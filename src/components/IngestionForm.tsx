@@ -8,7 +8,6 @@ import LevelRail from './LevelRail';
 import { formatWeight, useWeight } from '../lib/store';
 import { absorbedText } from './Absorption';
 import { useNavHeldAway } from './BottomNav';
-import Choice from './Choice';
 import { Molecule } from './Molecule';
 import { SearchField } from './SearchField';
 import { CareNote } from './CareNote';
@@ -513,25 +512,25 @@ export function IngestionForm({
                         <label className={label} htmlFor="dose-amount">
                             {tr('Amount')}
                         </label>
-                        {/* The unit's options unfold under the whole line, not under its own 6rem. */}
-                        <div className="flex flex-wrap items-end gap-x-3">
-                            <input
-                                id="dose-amount"
-                                className={`input-base min-w-0 flex-1 text-lg tabular-nums ${doseText ? 'is-inked' : ''}`}
-                                inputMode="decimal"
-                                autoComplete="off"
-                                placeholder={tr('Leave empty if unknown')}
-                                value={doseText}
-                                onChange={e => setDoseText(e.target.value)}
-                                aria-invalid={!doseOk}
-                            />
-                            <Choice
-                                className="w-24 shrink-0"
-                                options={[...new Set([row?.unit, unit, ...UNITS].filter(Boolean) as string[])].map(u => ({ id: u, label: u }))}
-                                value={unit}
-                                onChange={setUnit}
-                                label={tr('Unit')}
-                            />
+                        <input
+                            id="dose-amount"
+                            className={`input-base w-full text-lg tabular-nums ${doseText ? 'is-inked' : ''}`}
+                            inputMode="decimal"
+                            autoComplete="off"
+                            placeholder={tr('Leave empty if unknown')}
+                            value={doseText}
+                            onChange={e => setDoseText(e.target.value)}
+                            aria-invalid={!doseOk}
+                        />
+                        {/* The unit as chips, as the route is: one tap, all of
+                            them in sight, nothing unfolding over the form. The
+                            one its doses are given in comes first. */}
+                        <div className="mt-2.5 flex flex-wrap gap-2" role="group" aria-label={tr('Unit')}>
+                            {[...new Set([row?.unit, ...UNITS, unit].filter(Boolean) as string[])].map(u => (
+                                <button type="button" key={u} className={chip((unit || row?.unit) === u)} aria-pressed={(unit || row?.unit) === u} onClick={() => setUnit(u)}>
+                                    {tr(u, undefined, 'unit')}
+                                </button>
+                            ))}
                         </div>
                         {row?.segments && inRowUnit != null && (
                             <div className="mt-2">
