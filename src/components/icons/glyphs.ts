@@ -150,11 +150,9 @@ export const GLYPHS = {
     // Hand it on: a paper plane seen from a little above, flying off to
     // the right: its near wing washed, its keel folded down under it.
     share: [
-        { d: 'M20.6 3.5L9.75 13.3l3.1 7.05z', tint: true },
-        { d: 'M9.75 13.3l.15 5.35 2.15-2.45z', fill: true },
-        'M20.6 3.5C14.8 5.85 9.05 8.15 3.4 10.6c2.1.9 4.2 1.8 6.35 2.7 1.05 2.35 2.05 4.7 3.1 7.05 2.6-5.6 5.15-11.2 7.75-16.85',
-        'M20.5 3.6c-3.55 3.2-7.15 6.45-10.75 9.7',
-        'M9.75 13.35c.05 1.75.1 3.55.15 5.3.75-.8 1.45-1.6 2.2-2.4',
+        { d: 'M3.2 11.4 21 3.3l-4.2 17.1-5.4-4.6-2.9 3.4-.6-5.4z', tint: true },
+        'M3.2 11.4 21 3.3l-4.2 17.1-5.4-4.6-2.9 3.4-.6-5.4z',
+        'M21 3.3 7.9 14.3M11.4 15.8 21 3.3',
     ],
     // Two links of a chain, one through the other.
     link: [
