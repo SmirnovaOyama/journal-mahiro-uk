@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { loadCombos, loadDetail, search, type ComboMatrix, type Detail, type DoseRow, type IndexEntry, convertAmount, fmtAmount, isPerKg, nameOf } from '../lib/data';
-import { useJournal, type Ingestion, type Prefill } from '../lib/journal';
+import { SESSION_GAP, sessionsOf, useJournal, type Ingestion, type Prefill } from '../lib/journal';
 import { RANK, VERDICT, checkPair, type PairResult } from '../lib/mix';
 import { courseFor, formatMinutes } from '../lib/time';
 import { useDetail } from '../lib/useIndex';
@@ -8,16 +8,17 @@ import LevelRail from './LevelRail';
 import { formatWeight, useWeight } from '../lib/store';
 import { absorbedText } from './Absorption';
 import { useNavHeldAway } from './BottomNav';
-import Choice from './Choice';
 import { Molecule } from './Molecule';
 import { SearchField } from './SearchField';
 import { CareNote } from './CareNote';
 import { isCareSearch } from '../lib/care';
 import { WaitMark } from './Waiting';
 import Switch from './Switch';
-import { Alert, Close } from './icons';
-import { roaName, tr } from '../lib/i18n';
-import { LINGER_DAYS, PARACETAMOL, PARACETAMOL_DAY_MG, PARACETAMOL_SOURCE, lastNightOf, lastTime, lingering, nightTotal, paracetamolMg } from '../lib/advice';
+import { Alert, ChevronDown, Clock, Close } from './icons';
+import { dateLocale, phraseList, roaName, tr } from '../lib/i18n';
+import { ClockDial } from './ClockDial';
+import { headerAction, headerActionAccent } from './PageHeader';
+import { LINGER_DAYS, PARACETAMOL, PARACETAMOL_DAY_MG, PARACETAMOL_SOURCE, lastNightOf, lastTime, lingering, nightTotal, paracetamolMg, sessionEnd } from '../lib/advice';
 import { medicinesOf, productsOf, usePerson } from '../lib/person';
 import { LastTimeNote, gramsText } from './JournalNotes';
 import { Link } from './Link';
@@ -41,6 +42,28 @@ function toLocalInput(t: number) {
     const d = new Date(t);
     const p = (n: number) => String(n).padStart(2, '0');
     return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+const minuteOfDay = (t: number) => {
+    const d = new Date(t);
+    return d.getHours() * 60 + d.getMinutes();
+};
+
+/** Today at `m` minutes past midnight, or yesterday if that's over an hour ahead. */
+function atMinute(m: number) {
+    const d = new Date();
+    d.setHours(Math.floor(m / 60), m % 60, 0, 0);
+    return d.getTime() > Date.now() + 3600_000 ? d.getTime() - DAY : d.getTime();
+}
+
+/** "Now", "Today 00:20", "Yesterday 23:10", or the date and time. */
+function whenText(t: number) {
+    const hm = toLocalInput(t).slice(11);
+    if (Math.abs(Date.now() - t) < 60_000) return tr('Now');
+    const day = new Date(t).toDateString();
+    if (day === new Date().toDateString()) return tr('Today {0}', { 0: hm });
+    if (day === new Date(Date.now() - DAY).toDateString()) return tr('Yesterday {0}', { 0: hm });
+    return `${new Date(t).toLocaleDateString(dateLocale(), { month: 'short', day: 'numeric' })} ${hm}`;
 }
 
 type Band = 'below' | 'light' | 'common' | 'strong' | 'heavy';
@@ -192,6 +215,26 @@ export function IngestionForm({
     }, [recent, older, meds, byId, others]);
     const still = useMemo(() => (feat.on('lingering') ? lingering(data.ingestions, others, time, editing?.id) : []), [data.ingestions, others, time, editing?.id, feat.on]);
 
+    // The session this dose would join, when that one is already over (its
+    // effects done an hour ago, as the journal's Current goes): it asks
+    // whether this starts a new one instead, and says so on the dose
+    // (`fresh`, lib/journal.ts). Asked again when the dose is edited, so one
+    // logged into the old session can be moved out. Asked once the durations it needs are in.
+    const [dialOpen, setDialOpen] = useState(false);
+    const [fresh, setFresh] = useState(editing ? !!editing.fresh : true);
+    const ended = useMemo(() => {
+        const before = data.ingestions.filter(i => i.id !== editing?.id && i.time <= time);
+        if (!before.length) return null;
+        const prev = sessionsOf(before)[0];
+        if (time - prev.end > SESSION_GAP) return null;
+        if (prev.ingestions.some(i => time - i.time < DAY && byId.has(i.substance) && !others[i.substance])) return null;
+        return time >= sessionEnd(prev, others) + 3600_000 ? prev : null;
+    }, [editing?.id, data.ingestions, time, byId, others]);
+    const endedName = ended
+        ? data.meta?.[ended.id]?.title ||
+          phraseList([...new Set(ended.ingestions.map(i => i.substance))].map(x => (byId.get(x) && nameOf(byId.get(x)!)) || ended.ingestions.find(i => i.substance === x)!.name))
+        : '';
+
     // What this dose is logged under: the catalogue's id, or the name as typed.
     const key = substance && byId.get(substance) ? substance : custom.trim();
     const limit = key && feat.on('limits') ? person.limits[key] : undefined;
@@ -338,6 +381,7 @@ export function IngestionForm({
             estimate,
             time,
             ...(note.trim() ? { note: note.trim() } : {}),
+            ...((ended ? fresh : editing?.fresh) ? { fresh: true } : {}),
         });
     };
 
@@ -493,25 +537,25 @@ export function IngestionForm({
                         <label className={label} htmlFor="dose-amount">
                             {tr('Amount')}
                         </label>
-                        {/* The unit's options unfold under the whole line, not under its own 6rem. */}
-                        <div className="flex flex-wrap items-end gap-x-3">
-                            <input
-                                id="dose-amount"
-                                className={`input-base min-w-0 flex-1 text-lg tabular-nums ${doseText ? 'is-inked' : ''}`}
-                                inputMode="decimal"
-                                autoComplete="off"
-                                placeholder={tr('Leave empty if unknown')}
-                                value={doseText}
-                                onChange={e => setDoseText(e.target.value)}
-                                aria-invalid={!doseOk}
-                            />
-                            <Choice
-                                className="w-24 shrink-0"
-                                options={[...new Set([row?.unit, unit, ...UNITS].filter(Boolean) as string[])].map(u => ({ id: u, label: u }))}
-                                value={unit}
-                                onChange={setUnit}
-                                label={tr('Unit')}
-                            />
+                        <input
+                            id="dose-amount"
+                            className={`input-base w-full text-lg tabular-nums ${doseText ? 'is-inked' : ''}`}
+                            inputMode="decimal"
+                            autoComplete="off"
+                            placeholder={tr('Leave empty if unknown')}
+                            value={doseText}
+                            onChange={e => setDoseText(e.target.value)}
+                            aria-invalid={!doseOk}
+                        />
+                        {/* The unit as chips, as the route is: one tap, all of
+                            them in sight, nothing unfolding over the form. The
+                            one its doses are given in comes first. */}
+                        <div className="mt-2.5 flex flex-wrap gap-2" role="group" aria-label={tr('Unit')}>
+                            {[...new Set([row?.unit, ...UNITS, unit].filter(Boolean) as string[])].map(u => (
+                                <button type="button" key={u} className={chip((unit || row?.unit) === u)} aria-pressed={(unit || row?.unit) === u} onClick={() => setUnit(u)}>
+                                    {tr(u, undefined, 'unit')}
+                                </button>
+                            ))}
                         </div>
                         {row?.segments && inRowUnit != null && (
                             <div className="mt-2">
@@ -549,30 +593,64 @@ export function IngestionForm({
                         </label>
                     </div>
 
-                    {/* When */}
+                    {/* When: as a substance's page asks it, a line that says
+                        the time and unfolds the 24-hour dial, the effect drawn
+                        round it from the knob. Turning the dial keeps to the
+                        last day (a time later than an hour from now is
+                        yesterday's); the line under it is for any other day. */}
                     <div>
-                        <label className={label} htmlFor="dose-time">
-                            {tr('Taken at')}
-                        </label>
-                        <div className="flex items-end gap-3">
-                            <input
-                                id="dose-time"
-                                type="datetime-local"
-                                className="input-base flex-1 tabular-nums is-inked"
-                                value={toLocalInput(time)}
-                                onChange={e => {
-                                    const t = new Date(e.target.value).getTime();
-                                    if (Number.isFinite(t)) setTime(t);
-                                }}
-                            />
+                        <div className="flex items-center justify-between gap-3">
+                            <span className={`${label} !mb-0`}>{tr('Taken at')}</span>
                             <button
                                 type="button"
-                                className="inline-flex h-8 items-center px-2.5 text-sm font-medium rounded-full text-[var(--accent-ink)] hover:bg-[var(--accent-subtle)]"
-                                onClick={() => setTime(Date.now())}
+                                className={`${dialOpen ? headerActionAccent : headerAction} -me-2.5 tabular-nums`}
+                                aria-expanded={dialOpen}
+                                onClick={() => setDialOpen(o => !o)}
                             >
-                                {tr('Now')}
+                                <Clock size={16} />
+                                {whenText(time)}
+                                <ChevronDown size={15} className={`chev ${dialOpen ? 'rotate-180' : ''}`} />
                             </button>
                         </div>
+                        <div className="disclosure" data-open={dialOpen} {...(dialOpen ? {} : { inert: '' })}>
+                            <div className="disclosure-inner">
+                                <div className="pt-3 pb-1">
+                                    <ClockDial
+                                        start={minuteOfDay(time)}
+                                        onChange={m => setTime(atMinute(m))}
+                                        onNow={() => setTime(Date.now())}
+                                        isNow={Math.abs(Date.now() - time) < 60_000}
+                                        course={courseFor(detail?.durationRows, route)?.course ?? null}
+                                    />
+                                    <label className="mt-3 flex items-center justify-between gap-3 text-xs text-[var(--text-muted)]">
+                                        <span>{tr('Another day')}</span>
+                                        <input
+                                            id="dose-time"
+                                            type="datetime-local"
+                                            className="input-base w-auto text-sm tabular-nums is-inked"
+                                            value={toLocalInput(time)}
+                                            onChange={e => {
+                                                const t = new Date(e.target.value).getTime();
+                                                if (Number.isFinite(t)) setTime(t);
+                                            }}
+                                        />
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        {/* Whether it starts a new session hangs on when it was
+                            taken, so it's asked here, under the time. */}
+                        {ended && (
+                            <div className="mt-4">
+                                <label className="flex items-center justify-between gap-3 text-sm text-[var(--text)]">
+                                    <span>{tr('Start a new session')}</span>
+                                    <Switch checked={fresh} onChange={setFresh} label={tr('Start a new session')} />
+                                </label>
+                                <p className="mt-1.5 text-xs text-[var(--text-muted)]">
+                                    {fresh ? tr('{0} is over, so this starts a new one.', { 0: endedName }) : tr('Added to {0}, which is over.', { 0: endedName })}
+                                </p>
+                            </div>
+                        )}
                     </div>
 
                     <div>

@@ -571,7 +571,8 @@ export async function draw(p: NightPicture): Promise<Blob> {
     canvas.height = SIZE.h;
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('No canvas');
-    C = p.style === 'dial' ? DARK : LIGHT;
+    // Both styles on white, as the session chart is drawn.
+    C = LIGHT;
 
     const [logo, drawn] = await Promise.all([loadImage('/logo.png'), Promise.all(p.substances.map(s => structureOf(s.id)))]);
 
