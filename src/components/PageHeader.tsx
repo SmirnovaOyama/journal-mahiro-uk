@@ -18,6 +18,10 @@ export const headerAction =
 export const headerActionAccent =
     'inline-flex h-8 items-center gap-1 px-2.5 text-sm font-medium rounded-full text-[var(--accent-ink)] hover:bg-[var(--accent-subtle)]';
 
+/** The page's one main action (Log on a substance), filled terracotta so it reads first. */
+export const headerActionSolid =
+    'btn-primary inline-flex h-8 items-center gap-1 ps-2.5 pe-3 text-sm font-semibold rounded-full';
+
 const on = 'text-[var(--text)]';
 const muted = 'text-[var(--text-muted)]';
 

@@ -26,6 +26,7 @@ import { Absorption } from '../components/Absorption';
 import { Volumetric } from '../components/Volumetric';
 import { tooSmallToWeigh } from '../lib/volumetric';
 import { hrtLine, isHrt, sparkleFrom, toast } from '../lib/eggs';
+import { SongCard } from '../components/SongCard';
 import Doodle, { Route } from '../components/Doodle';
 import { Fold } from '../components/Fold';
 import { WithMedicines } from './Medicines';
@@ -34,14 +35,34 @@ import { SITE } from '../lib/preview';
 import { useFeature } from '../lib/features';
 import { Link } from '../components/Link';
 import { Molecule, useStructure } from '../components/Molecule';
-import PageHeader, { PAGE_COLUMN, headerAction, headerActionAccent } from '../components/PageHeader';
+import PageHeader, { PAGE_COLUMN, headerAction, headerActionAccent, headerActionSolid } from '../components/PageHeader';
 import Segmented from '../components/Segmented';
 import { rowBleed } from '../components/SettingsListItem';
 import { Timeline } from '../components/Timeline';
-import { Alert, ChevronRight, Clover, External, Heart, Info, Plus } from '../components/icons';
+import { Alert, ChevronRight, Clover, External, Heart, Info, Plus, Share } from '../components/icons';
 import { Waiting } from '../components/Waiting';
 import { Linked } from '../components/Linked';
 import { currentLang, dataText, dataWhole, dateLocale, isZh, roaName, termText, tr } from '../lib/i18n';
+
+
+/** Hands a page's address over, straight from the tap: the share sheet
+ *  where there is one, else the address is copied. */
+async function sharePage(title: string, url: string) {
+    if (typeof navigator.share === 'function') {
+        try {
+            await navigator.share({ title, url });
+            return;
+        } catch (e) {
+            if ((e as Error).name === 'AbortError') return;
+        }
+    }
+    try {
+        await navigator.clipboard.writeText(url);
+        toast(tr('Link copied.'));
+    } catch {
+        /* nothing to copy with: the address bar has it */
+    }
+}
 
 /** A link's line. The sync writes a handful of these, in English. */
 const linkSays = (d: string) => {
@@ -487,7 +508,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                         {!detail.learn && (
                         <button
                             type="button"
-                            className={`${headerActionAccent} tap-target`}
+                            className={`${headerActionSolid} tap-target`}
                             onClick={() => {
                                 // A dose given per kilogram goes in the journal as the amount.
                                 const asMg = dose && picked != null && isPerKg(dose.unit) && weight.kg ? convertAmount(picked, dose.unit, 'mg', weight.kg) : null;
@@ -503,6 +524,16 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                             {tr('Log')}
                         </button>
                         )}
+                        {/* The page's own address, to send: the share sheet on a phone, else copied. */}
+                        <button
+                            type="button"
+                            className={`${headerAction} tap-target max-sm:w-9 max-sm:justify-center max-sm:px-0`}
+                            aria-label={tr('Share')}
+                            onClick={() => void sharePage(nameOf(detail), `${location.origin}/s/${detail.id}`)}
+                        >
+                            <Share size={18} />
+                            <span className="max-sm:hidden">{tr('Share')}</span>
+                        </button>
                         <button
                             type="button"
                             className={`${isSaved ? headerActionAccent : headerAction} tap-target max-sm:w-9 max-sm:justify-center max-sm:px-0`}
@@ -644,6 +675,8 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                     )}
 
                     {entry && <WithMedicines entry={entry} byId={byId} />}
+
+                    <SongCard id={detail.id} />
 
                     {reference && (
                         <p className={`mt-5 text-sm leading-relaxed ${muted} max-w-prose`}>

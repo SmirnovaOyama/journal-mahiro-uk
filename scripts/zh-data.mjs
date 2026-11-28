@@ -103,6 +103,14 @@ const HAND_OTHER = {
     },
 };
 
+/* Names to search an entry by that Wikidata doesn't give, beside the ones
+   it does: brand names, mostly. */
+const MORE_SEARCH = {
+    zolpidem: '思诺思, 思諾思, 使蒂諾斯, 使蒂诺斯, 酒石酸唑吡坦, 酒石酸唑吡坦片',
+    // 愈美片 is guaifenesin with DXM; it's the DXM that's the drug here.
+    dextromethorphan: '愈美片, 愈美, 氢溴酸右美沙芬, 氫溴酸右美沙芬, 右美沙芬片',
+};
+
 const CJK = /[㐀-鿿]/;
 const cjkShare = s => [...s].filter(c => CJK.test(c)).length / Math.max(1, [...s].length);
 // A title's disambiguation: "鴉片 (藥物)".
@@ -178,7 +186,7 @@ for (const e of index) {
         // 愷他命 and 氯胺酮 both find ketamine whichever one is being read.
         // The names the hand-kept ones displaced are among them.
         const all = new Set(
-            [...Object.values(L), ...Object.values(t).map(bare), ...Object.values(it.aliases).flat(), hant, hans]
+            [...Object.values(L), ...Object.values(t).map(bare), ...Object.values(it.aliases).flat(), hant, hans, ...(MORE_SEARCH[e.id]?.split(', ') ?? [])]
                 .filter(Boolean)
                 .flatMap(bothForms)
                 .filter(searchable),

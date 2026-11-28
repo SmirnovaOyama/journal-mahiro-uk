@@ -1,3 +1,4 @@
+import { SONGS, songName } from '../components/SongCard';
 import React from 'react';
 import PageHeader, { PAGE_COLUMN } from '../components/PageHeader';
 import { rowBleed, settingsSection } from '../components/SettingsListItem';
@@ -130,6 +131,21 @@ export function CreditsPage() {
                     <div className={settingsSection}>
                         {data.map(e => (
                             <EntryRow key={e.href} entry={e} />
+                        ))}
+                    </div>
+                </div>
+                <div>
+                    <Heading>{tr('Songs')}</Heading>
+                    <div className={settingsSection}>
+                        {Object.values(SONGS).map(x => (
+                            <EntryRow
+                                key={x.video}
+                                entry={{
+                                    name: songName(x),
+                                    href: `https://www.youtube.com/watch?v=${x.video}`,
+                                    desc: tr('From YouTube'),
+                                }}
+                            />
                         ))}
                     </div>
                 </div>
