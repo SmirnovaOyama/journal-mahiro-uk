@@ -1,4 +1,3 @@
-import PixelCat from './PixelCat';
 import { External } from './icons';
 import { tr } from '../lib/i18n';
 
@@ -18,23 +17,17 @@ export function SongCard({ id }: { id: string }) {
     const song = SONGS[id];
     if (!song) return null;
     return (
-        <a href={`https://www.youtube.com/watch?v=${song.video}`} target="_blank" rel="noreferrer" className="song-card m-appear mt-5 no-underline">
+        <a href={`https://www.youtube.com/watch?v=${song.video}`} target="_blank" rel="noreferrer" className="song-row m-appear mt-5 no-underline">
             <span className="song-play" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="18" height="18">
+                <svg viewBox="0 0 24 24" width="12" height="12">
                     <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
                 </svg>
             </span>
             <span className="min-w-0 flex-1">
-                <span className="block text-xs text-[var(--text-muted)]">{tr('A song for this page')}</span>
-                <span className="mt-0.5 block text-sm font-semibold text-[var(--text)]">{tr(song.line)}</span>
-                <span className="mt-1 inline-flex items-center gap-1 text-xs text-[var(--accent-ink)]">
-                    {tr('Listen on YouTube')}
-                    <External size={12} />
-                </span>
+                <span className="block text-sm text-[var(--text)]">{tr(song.line)}</span>
+                <span className="block text-xs text-[var(--text-muted)]">{tr('A song, on YouTube')}</span>
             </span>
-            <span className="song-cat" aria-hidden="true">
-                <PixelCat pose={id === 'zolpidem' ? 'loaf' : 'donut'} size={56} />
-            </span>
+            <External size={14} className="shrink-0 text-[var(--text-muted)]" />
         </a>
     );
 }
