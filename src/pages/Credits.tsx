@@ -143,7 +143,7 @@ export function CreditsPage() {
                                 entry={{
                                     name: tr(x.line),
                                     href: `https://www.youtube.com/watch?v=${x.video}`,
-                                    desc: x.image ? tr('The song and its picture belong to their creators, on YouTube.') : tr('The song belongs to its creators, on YouTube.'),
+                                    desc: tr('From YouTube'),
                                 }}
                             />
                         ))}

@@ -78,7 +78,7 @@ export function SongCard({ id }: { id: string }) {
             <span className="song-art">
                 {song.image ? <img src={song.image} alt="" className={`absolute inset-0 h-full w-full object-cover ${song.top ? 'object-top' : ''}`} loading="lazy" /> : <Art scene={song.scene} />}
                 <span className="song-play" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="22" height="22">
+                    <svg viewBox="0 0 24 24" width="16" height="16">
                         <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
                     </svg>
                 </span>
@@ -91,7 +91,7 @@ export function SongCard({ id }: { id: string }) {
             <span className="mt-2.5 flex items-start justify-between gap-3">
                 <span className="min-w-0">
                     <span className="block text-sm font-semibold text-[var(--text)]">{tr(song.line)}</span>
-                    <span className="block text-xs text-[var(--text-muted)]">{song.image ? tr('A song, on YouTube. Picture from its video, by its creators.') : tr('A song, on YouTube')}</span>
+                    <span className="block text-xs text-[var(--text-muted)]">{tr('From YouTube')}</span>
                 </span>
                 <External size={14} className="mt-1 shrink-0 text-[var(--text-muted)]" />
             </span>
