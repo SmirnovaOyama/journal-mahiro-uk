@@ -26,6 +26,7 @@ import { Absorption } from '../components/Absorption';
 import { Volumetric } from '../components/Volumetric';
 import { tooSmallToWeigh } from '../lib/volumetric';
 import { hrtLine, isHrt, sparkleFrom, toast } from '../lib/eggs';
+import { SongCard } from '../components/SongCard';
 import Doodle, { Route } from '../components/Doodle';
 import { Fold } from '../components/Fold';
 import { WithMedicines } from './Medicines';
@@ -644,6 +645,8 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                     )}
 
                     {entry && <WithMedicines entry={entry} byId={byId} />}
+
+                    <SongCard id={detail.id} />
 
                     {reference && (
                         <p className={`mt-5 text-sm leading-relaxed ${muted} max-w-prose`}>
