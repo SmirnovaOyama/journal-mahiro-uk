@@ -573,39 +573,43 @@ export function IngestionForm({
                         <label className={label} htmlFor="dose-time">
                             {tr('Taken at')}
                         </label>
-                        <div className="flex items-end gap-3">
-                            <input
-                                id="dose-time"
-                                type="datetime-local"
-                                className="input-base flex-1 tabular-nums is-inked"
-                                value={toLocalInput(time)}
-                                onChange={e => {
-                                    const t = new Date(e.target.value).getTime();
-                                    if (Number.isFinite(t)) setTime(t);
-                                }}
-                            />
-                            <button
-                                type="button"
-                                className="inline-flex h-8 items-center px-2.5 text-sm font-medium rounded-full text-[var(--accent-ink)] hover:bg-[var(--accent-subtle)]"
-                                onClick={() => setTime(Date.now())}
-                            >
-                                {tr('Now')}
-                            </button>
+                        <input
+                            id="dose-time"
+                            type="datetime-local"
+                            className="input-base w-full tabular-nums is-inked"
+                            value={toLocalInput(time)}
+                            onChange={e => {
+                                const t = new Date(e.target.value).getTime();
+                                if (Number.isFinite(t)) setTime(t);
+                            }}
+                        />
+                        {/* The times most doses are logged at, a tap each, as
+                            the route and the unit are; the line above for any
+                            other. */}
+                        <div className="mt-2.5 flex flex-wrap gap-2" role="group" aria-label={tr('Taken at')}>
+                            {[0, 15, 30, 60].map(m => {
+                                const on = Math.round((Date.now() - time) / 60_000) === m;
+                                return (
+                                    <button type="button" key={m} className={chip(on)} aria-pressed={on} onClick={() => setTime(Date.now() - m * 60_000)}>
+                                        {m === 0 ? tr('Now') : m < 60 ? tr('{0} min ago', { 0: m }) : tr('{0} h ago', { 0: m / 60 })}
+                                    </button>
+                                );
+                            })}
                         </div>
+                        {/* Whether it starts a new session hangs on when it was
+                            taken, so it's asked here, under the time. */}
+                        {ended && (
+                            <div className="mt-4">
+                                <label className="flex items-center justify-between gap-3 text-sm text-[var(--text)]">
+                                    <span>{tr('Start a new session')}</span>
+                                    <Switch checked={fresh} onChange={setFresh} label={tr('Start a new session')} />
+                                </label>
+                                <p className="mt-1.5 text-xs text-[var(--text-muted)]">
+                                    {fresh ? tr('{0} is over, so this starts a new one.', { 0: endedName }) : tr('Added to {0}, which is over.', { 0: endedName })}
+                                </p>
+                            </div>
+                        )}
                     </div>
-
-                    {ended && (
-                        <div>
-                            <p className={label}>{tr('Session')}</p>
-                            <label className="flex items-center justify-between gap-3 text-sm text-[var(--text)]">
-                                <span>{tr('Start a new session')}</span>
-                                <Switch checked={fresh} onChange={setFresh} label={tr('Start a new session')} />
-                            </label>
-                            <p className="mt-2 text-xs text-[var(--text-muted)]">
-                                {fresh ? tr('{0} is over, so this starts a new one.', { 0: endedName }) : tr('Added to {0}, which is over.', { 0: endedName })}
-                            </p>
-                        </div>
-                    )}
 
                     <div>
                         <label className={label} htmlFor="dose-note">
