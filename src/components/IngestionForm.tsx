@@ -9,7 +9,6 @@ import { formatWeight, useWeight } from '../lib/store';
 import { absorbedText } from './Absorption';
 import { useNavHeldAway } from './BottomNav';
 import Choice from './Choice';
-import Segmented from './Segmented';
 import { Molecule } from './Molecule';
 import { SearchField } from './SearchField';
 import { CareNote } from './CareNote';
@@ -599,16 +598,13 @@ export function IngestionForm({
                     {ended && (
                         <div>
                             <p className={label}>{tr('Session')}</p>
-                            <p className="mb-2 text-sm text-[var(--text-muted)]">{tr('{0} is over. Is this the start of a new session?', { 0: endedName })}</p>
-                            <Segmented
-                                aria-label={tr('Session')}
-                                options={[
-                                    { id: 'new', label: tr('New session') },
-                                    { id: 'same', label: tr('Add to that one') },
-                                ]}
-                                value={fresh ? 'new' : 'same'}
-                                onChange={v => setFresh(v === 'new')}
-                            />
+                            <label className="flex items-center justify-between gap-3 text-sm text-[var(--text)]">
+                                <span>{tr('Start a new session')}</span>
+                                <Switch checked={fresh} onChange={setFresh} label={tr('Start a new session')} />
+                            </label>
+                            <p className="mt-2 text-xs text-[var(--text-muted)]">
+                                {fresh ? tr('{0} is over, so this starts a new one.', { 0: endedName }) : tr('Added to {0}, which is over.', { 0: endedName })}
+                            </p>
                         </div>
                     )}
 
