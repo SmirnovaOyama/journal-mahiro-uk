@@ -35,7 +35,7 @@ import { SITE } from '../lib/preview';
 import { useFeature } from '../lib/features';
 import { Link } from '../components/Link';
 import { Molecule, useStructure } from '../components/Molecule';
-import PageHeader, { PAGE_COLUMN, headerAction, headerActionAccent } from '../components/PageHeader';
+import PageHeader, { PAGE_COLUMN, headerAction, headerActionAccent, headerActionSolid } from '../components/PageHeader';
 import Segmented from '../components/Segmented';
 import { rowBleed } from '../components/SettingsListItem';
 import { Timeline } from '../components/Timeline';
@@ -508,7 +508,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                         {!detail.learn && (
                         <button
                             type="button"
-                            className={`${headerActionAccent} tap-target`}
+                            className={`${headerActionSolid} tap-target`}
                             onClick={() => {
                                 // A dose given per kilogram goes in the journal as the amount.
                                 const asMg = dose && picked != null && isPerKg(dose.unit) && weight.kg ? convertAmount(picked, dose.unit, 'mg', weight.kg) : null;
