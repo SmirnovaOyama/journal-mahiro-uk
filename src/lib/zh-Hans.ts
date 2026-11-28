@@ -634,7 +634,6 @@ const zh: Record<string, string> = {
     'Session': '场次',
     'Songs': '歌曲',
     'From YouTube': '来自 YouTube',
-    'Have some water, and a song.': '喝口水，听首歌吧',
     'Took it? Then off to sleep.': '吃完药就入睡吧',
     'Wanting to be cute.': '想要变得可爱',
     'Each dose’s curve along the hours.': '每一剂的曲线沿着时间排开。',

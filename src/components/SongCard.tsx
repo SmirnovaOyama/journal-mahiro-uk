@@ -10,9 +10,10 @@ import { tr } from '../lib/i18n';
 type Scene = 'water' | 'night' | 'flag';
 
 /** `image`: a picture of the song's own, kept on this site, in place of the
- *  drawn one; `top`: cropped from its top, where its title is. */
-export const SONGS: Record<string, { video: string; line: string; scene: Scene; image?: string; top?: boolean }> = {
-    water: { video: 'hMmZF3oz4LQ', line: 'Have some water, and a song.', scene: 'water', image: '/songs/water.jpg' },
+ *  drawn one; `top`: cropped from its top, where its title is; `raw`: the
+ *  song's own name, the same in every language. */
+export const SONGS: Record<string, { video: string; line: string; scene: Scene; image?: string; top?: boolean; raw?: boolean }> = {
+    water: { video: 'hMmZF3oz4LQ', line: 'Water', raw: true, scene: 'water', image: '/songs/water.jpg' },
     zolpidem: { video: 'iIgngiAgA_Y', line: 'Took it? Then off to sleep.', scene: 'night', image: '/songs/take-it-and-sleep.jpg', top: true },
     'estradiol-valerate': { video: 'o1WXFxHXieM', line: 'Wanting to be cute.', scene: 'flag', image: '/songs/wanting-to-be-cute.jpg' },
 };
@@ -70,6 +71,8 @@ function Art({ scene }: { scene: Scene }) {
     );
 }
 
+export const songName = (x: { line: string; raw?: boolean }) => (x.raw ? x.line : tr(x.line));
+
 export function SongCard({ id }: { id: string }) {
     const song = SONGS[id];
     if (!song) return null;
@@ -78,7 +81,7 @@ export function SongCard({ id }: { id: string }) {
             <span className="song-art">
                 {song.image ? <img src={song.image} alt="" className={`absolute inset-0 h-full w-full object-cover ${song.top ? 'object-top' : ''}`} loading="lazy" /> : <Art scene={song.scene} />}
                 <span className="song-play" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="16" height="16">
+                    <svg viewBox="0 0 24 24" width="40" height="40">
                         <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
                     </svg>
                 </span>
@@ -90,7 +93,7 @@ export function SongCard({ id }: { id: string }) {
             </span>
             <span className="mt-2.5 flex items-start justify-between gap-3">
                 <span className="min-w-0">
-                    <span className="block text-sm font-semibold text-[var(--text)]">{tr(song.line)}</span>
+                    <span className="block text-sm font-semibold text-[var(--text)]">{songName(song)}</span>
                     <span className="block text-xs text-[var(--text-muted)]">{tr('From YouTube')}</span>
                 </span>
                 <External size={14} className="mt-1 shrink-0 text-[var(--text-muted)]" />
