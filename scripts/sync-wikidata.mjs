@@ -21,6 +21,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readStructures } from './lib/structures.mjs';
+import { writtenByHand } from './lib/hand.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'public/data');
@@ -942,11 +943,15 @@ for (const e of index) {
     delete detail.zh;
     delete detail.summaryZh;
     delete detail.zhAliases;
-    detail.helpfulLinks = (detail.helpfulLinks ?? []).filter(l => !/zh\.wikipedia\.org/.test(l.url) && !CJK.test(l.title));
-    // This script's own links from before go; the item linked now adds its own.
-    detail.helpfulLinks = detail.helpfulLinks.filter(
-        l => !(l.description === 'Encyclopedia article' || /^Structured data on /.test(l.description) || l.description === 'Chemistry, safety and literature'),
-    );
+    // This script's own links from before go, and the item linked now adds
+    // its own. A substance written by hand keeps the links it was written
+    // with (lib/hand.mjs).
+    if (!writtenByHand(detail)) {
+        detail.helpfulLinks = (detail.helpfulLinks ?? []).filter(l => !/zh\.wikipedia\.org/.test(l.url) && !CJK.test(l.title));
+        detail.helpfulLinks = detail.helpfulLinks.filter(
+            l => !(l.description === 'Encyclopedia article' || /^Structured data on /.test(l.description) || l.description === 'Chemistry, safety and literature'),
+        );
+    }
     delete detail.wikidata;
     const d = enrich.get(e.id);
     if (d) {

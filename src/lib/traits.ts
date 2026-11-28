@@ -9,8 +9,8 @@ import type { IndexEntry } from './data';
    A substance's traits come from what kind of drug it is, and for the
    medicines below from a list Claude (Anthropic's AI) wrote on 2026-11-28
    from what is well known of each one. A substance on that list takes its
-   traits from the list alone, because its kind can mislead (guanfacine and
-   prazosin are filed as stimulants, bromocriptine as an antipsychotic).
+   traits from the list alone, because its kind can mislead (bromocriptine
+   is filed as an antipsychotic).
    Whatever these traits lead to is always shown as AI's estimate. */
 
 export type Trait =
@@ -61,6 +61,35 @@ export type Trait =
     /** Can overheat and dry the body out over a long night (MDMA, the
      *  amphetamines and cathinones), which strains the kidneys. */
     | 'overheat'
+    /** Releases noradrenaline or keeps it acting, which drives the heart and
+     *  narrows blood vessels: cocaine, the amphetamines and cathinones, MDMA. */
+    | 'adrenergic'
+    /** Cocaine itself, which a beta blocker leaves free to narrow the
+     *  heart's own arteries. */
+    | 'cocaine'
+    /** A medicine for blood pressure or the heart, taken every day. */
+    | 'bpmed'
+    /** A beta blocker. */
+    | 'betablocker'
+    /** Verapamil and diltiazem: slow the heart and how each beat passes
+     *  through it, and slow the liver enzyme CYP3A4. */
+    | 'ratecalcium'
+    /** Slows the heart (beta blockers, verapamil, diltiazem, ivabradine,
+     *  digoxin, clonidine, guanfacine). */
+    | 'slowheart'
+    /** Blocks the renin–angiotensin system: an ACE inhibitor or a sartan. */
+    | 'raas'
+    /** Makes the body keep potassium (spironolactone, ACE inhibitors, sartans). */
+    | 'keepk'
+    /** A diuretic: the body loses water and salt, and lithium stays. */
+    | 'diuretic'
+    /** An alpha-1 blocker (doxazosin, prazosin). */
+    | 'alpha1'
+    /** Digoxin, whose poisoning low potassium makes more likely. */
+    | 'digoxin'
+    /** Changes how other drugs are cleared (verapamil, diltiazem) or is
+     *  itself changed a lot by that (ivabradine): no blanket "low risk". */
+    | 'cyp3a4'
     /** What kind of drug it is, for the pairs nothing above covers. */
     | 'psychedelic'
     | 'dissociative'
@@ -161,13 +190,10 @@ export const AI_TRAITS: Record<string, Trait[]> = {
     // Stimulants
     yohimbine: T('stimulant'),
     epinephrine: T('stimulant'),
-    guanfacine: T('sedating lowbp'),
-    prazosin: T('lowbp dizzy'),
     atomoxetine: T('stimulant'),
     // The heart
     amiodarone: T('qt'),
-    propranolol: T('lowbp dizzy'),
-    clonidine: T('sedating lowbp'),
+    clonidine: T('sedating lowbp bpmed slowheart'),
     ibogaine: T('qt'),
     viagra: T('pde5 lowbp'),
     cialis: T('pde5 lowbp'),
@@ -188,8 +214,48 @@ export const AI_TRAITS: Record<string, Trait[]> = {
     zonisamide: T('dizzy sedating acidosis'),
     // Diabetes
     metformin: T('lactic'),
+    // Blood pressure and the heart (scripts/lib/heart-medicines.mjs)
+    propranolol: T('bpmed lowbp betablocker slowheart dizzy'),
+    metoprolol: T('bpmed lowbp betablocker slowheart'),
+    atenolol: T('bpmed lowbp betablocker slowheart'),
+    bisoprolol: T('bpmed lowbp betablocker slowheart'),
+    carvedilol: T('bpmed lowbp betablocker slowheart'),
+    nebivolol: T('bpmed lowbp betablocker slowheart'),
+    labetalol: T('bpmed lowbp betablocker slowheart'),
+    amlodipine: T('bpmed lowbp'),
+    nifedipine: T('bpmed lowbp'),
+    felodipine: T('bpmed lowbp'),
+    diltiazem: T('bpmed lowbp ratecalcium slowheart cyp3a4'),
+    verapamil: T('bpmed lowbp ratecalcium slowheart cyp3a4'),
+    captopril: T('bpmed lowbp raas keepk'),
+    enalapril: T('bpmed lowbp raas keepk'),
+    lisinopril: T('bpmed lowbp raas keepk'),
+    ramipril: T('bpmed lowbp raas keepk'),
+    perindopril: T('bpmed lowbp raas keepk'),
+    benazepril: T('bpmed lowbp raas keepk'),
+    losartan: T('bpmed lowbp raas keepk'),
+    valsartan: T('bpmed lowbp raas keepk'),
+    irbesartan: T('bpmed lowbp raas keepk'),
+    telmisartan: T('bpmed lowbp raas keepk'),
+    candesartan: T('bpmed lowbp raas keepk'),
+    olmesartan: T('bpmed lowbp raas keepk'),
+    hydrochlorothiazide: T('bpmed lowbp diuretic'),
+    chlortalidone: T('bpmed lowbp diuretic'),
+    indapamide: T('bpmed lowbp diuretic'),
+    furosemide: T('bpmed lowbp diuretic'),
+    spironolactone: T('bpmed lowbp diuretic keepk'),
+    doxazosin: T('bpmed lowbp alpha1 dizzy'),
+    prazosin: T('bpmed lowbp alpha1 dizzy'),
+    methyldopa: T('bpmed lowbp sedating'),
+    guanfacine: T('bpmed lowbp sedating slowheart'),
+    hydralazine: T('bpmed lowbp'),
+    minoxidil: T('bpmed lowbp'),
+    ivabradine: T('bpmed slowheart cyp3a4'),
+    digoxin: T('bpmed slowheart digoxin'),
     'valproic-acid': T('sedating liver bleeding'),
 };
+
+const ADRENERGIC = new Set(['cocaine', 'ephedrine', 'pseudoephedrine', 'methylphenidate']);
 
 const RESPIRATORY = /benzodiazepine|thienodiazepine|barbiturate|gabapentinoid/i;
 
@@ -232,5 +298,9 @@ export function traitsOf(e: IndexEntry): Set<Trait> {
     if (/Tricyclic/.test(e.chemicalClass)) out.add('serotonin').add('anticholinergic').add('qt').add('seizure');
     if (/Phenothiazine/.test(e.chemicalClass)) out.add('antidopamine').add('sedating');
     if (e.category === 'Empathogen' || /MDxx|amphetamine|cathinone/i.test(e.chemicalClass)) out.add('overheat');
+    // What drives the heart and narrows the arteries through noradrenaline:
+    // what overheats, cocaine and its kin, the phenidates and ephedrine.
+    if (out.has('overheat') || (out.has('stimulant') && (/tropane|phenidate/i.test(e.chemicalClass) || ADRENERGIC.has(e.id)))) out.add('adrenergic');
+    if (e.id === 'cocaine') out.add('cocaine');
     return out;
 }

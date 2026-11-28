@@ -419,8 +419,11 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
 
     const dose = detail.doseRows.find(r => r.roa === roa);
     const time = detail.durationRows.find(r => r.roa === roa);
+    // A medicine for the heart comes as tablets of a set strength, not as a
+    // powder to weigh: what's said of scales isn't for it.
+    const tablets = detail.category === 'Cardiovascular';
     // A dose of this, taken this way, is too small for a milligram scale.
-    const tooSmall = tooSmallToWeigh(dose);
+    const tooSmall = !tablets && tooSmallToWeigh(dose);
     const isSaved = saved.ids.includes(detail.id);
     const aliases = detail.aliases
         .split(',')
@@ -435,15 +438,15 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
         aliases.unshift(...other.split(',').map(a => a.trim()).filter(Boolean), detail.name);
     }
     const limited = detail.status === 'Limited data';
-    // In Chinese, zh.wikipedia's opening in that writing where it has one;
+    // In Chinese, an entry written by hand (water, metformin, the heart
+    // medicines) says what its English says, as the catalogue's words put
+    // it; else zh.wikipedia's opening in that writing, where it has one;
     // else the English sources'; else, where none has any, an AI's words.
-    const zhSummary = (isZh() && (hans ? detail.summaryZhHans ?? detail.summaryZh : detail.summaryZh)) || '';
-    // Else, for an entry written by hand (water), its summary as the
-    // catalogue's words put it in Chinese.
-    const handSummary = !zhSummary && detail.summary ? dataWhole(detail.summary) : '';
+    const handSummary = detail.summary ? dataWhole(detail.summary) : '';
+    const zhSummary = (!handSummary && isZh() && (hans ? detail.summaryZhHans ?? detail.summaryZh : detail.summaryZh)) || '';
     const ai = detail.ai;
     const aiSummary = !zhSummary && !detail.summary ? aiSays(ai?.summary) : '';
-    const summary = zhSummary || handSummary || detail.summary || aiSummary;
+    const summary = handSummary || zhSummary || detail.summary || aiSummary;
     const whatItIs = describe(
         { category: detail.category, chemicalClass: detail.chemicalClass ?? entry?.chemicalClass ?? '' },
     );
@@ -720,8 +723,8 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                         <Linked text={sentence(dataText(detail.doseBasis.replace(/^Note:\s*/i, '')))} />
                                     </p>
                                 )}
-                                {/* Not for a dose measured some other way than by weight (water, in mL). */}
-                                {(!dose || /^(g|mg|μg|µg)\b/.test(dose.unit)) && (
+                                {/* Not for a dose measured some other way than by weight (water, in mL), or a tablet. */}
+                                {!tablets && (!dose || /^(g|mg|μg|µg)\b/.test(dose.unit)) && (
                                     <p>
                                         {tooSmall
                                             ? tr('A milligram scale is too coarse for a dose of this, so it’s measured as a liquid. Start with a light dose, especially with a new batch.')

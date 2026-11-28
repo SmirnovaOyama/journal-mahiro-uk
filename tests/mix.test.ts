@@ -54,6 +54,50 @@ const AT_LEAST: [string, string, Verdict][] = [
     ['cocaine', 'alcohol', 'Caution'],
 ];
 
+/* Medicines for blood pressure and the heart, with what their labels warn
+   against: AI's, from what each one does (lib/traits.ts), and named on the
+   medicine's own page. Floors, as above. */
+const HEART: [string, string, Verdict][] = [
+    // A beta blocker doesn't make cocaine safe for the heart.
+    ['propranolol', 'cocaine', 'Unsafe'],
+    ['metoprolol', 'cocaine', 'Unsafe'],
+    ['bisoprolol', 'methamphetamine', 'Caution'],
+    ['propranolol', 'mdma', 'Caution'],
+    // Two that slow the heart and block its beat.
+    ['metoprolol', 'verapamil', 'Unsafe'],
+    ['bisoprolol', 'diltiazem', 'Unsafe'],
+    ['verapamil', 'ivabradine', 'Unsafe'],
+    ['digoxin', 'verapamil', 'Unsafe'],
+    // An ACE inhibitor with a sartan, and either with lithium.
+    ['ramipril', 'losartan', 'Unsafe'],
+    ['lisinopril', 'lithium', 'Unsafe'],
+    ['hydrochlorothiazide', 'lithium', 'Unsafe'],
+    // Potassium, the kidneys, and a night out.
+    ['spironolactone', 'enalapril', 'Caution'],
+    ['valsartan', 'ibuprofen', 'Caution'],
+    ['hydrochlorothiazide', 'mdma', 'Caution'],
+    ['amlodipine', 'alcohol', 'Caution'],
+    ['doxazosin', 'viagra', 'Caution'],
+    // Verapamil slows how the liver clears fentanyl.
+    ['verapamil', 'fentanyl', 'Unsafe'],
+];
+
+for (const [a, b, floor] of HEART)
+    test(`${a} with ${b} is at least ${floor}`, () => {
+        const r = check(a, b);
+        assert.ok(RANK[r.verdict] >= RANK[floor], `${a} + ${b}: ${r.verdict} (${r.source ?? 'no source'})`);
+        assert.equal(r.source, 'AI', `${a} with ${b} is AI’s`);
+        assert.ok(r.note, `${a} with ${b} says why`);
+    });
+
+test('blood pressure medicines prescribed together read low risk, and say what to watch', () => {
+    for (const [a, b] of [['amlodipine', 'losartan'], ['bisoprolol', 'ramipril'], ['indapamide', 'perindopril']]) {
+        const r = check(a, b);
+        assert.equal(r.verdict, 'Low risk', `${a} with ${b}`);
+        assert.ok(r.note, `${a} with ${b} says why`);
+    }
+});
+
 for (const [a, b, floor] of AT_LEAST)
     test(`${a} with ${b} is at least ${floor}`, () => {
         const r = check(a, b);
