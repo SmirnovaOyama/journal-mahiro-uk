@@ -3,7 +3,6 @@ import { Link } from '../components/Link';
 import PageHeader, { PAGE_COLUMN } from '../components/PageHeader';
 import { settingsSection } from '../components/SettingsListItem';
 import Switch from '../components/Switch';
-import Segmented from '../components/Segmented';
 import { setPictureStyle, usePictureStyle } from '../components/PictureExport';
 import { PALETTE } from '../lib/journal';
 import type { NightPicture, PictureStyle } from '../lib/picture';
@@ -34,40 +33,30 @@ function Row({ id, label, says, checked, onChange }: { id: Feature; label: strin
 
 /** How a night's picture is drawn: along a line (the default), or round a
  *  dial. Each with an example under it, drawn here as the real one is, of a
- *  made-up evening of tea and coffee; tapping an example picks it too. */
+ *  made-up evening of tea and coffee, with a line on what each is; tapping
+ *  one picks it. */
 function PictureStyleRow() {
     const style = usePictureStyle();
     const examples = useExamples();
     return (
         <div className="w-full py-3.5">
-            <div className="flex min-h-8 items-center justify-between gap-4">
-                <span className="text-sm text-[var(--text)]">{tr('Image style')}</span>
-                <Segmented
-                    options={[
-                        { id: 'lines', label: tr('Timeline') },
-                        { id: 'dial', label: tr('Clock') },
-                    ]}
-                    value={style}
-                    onChange={setPictureStyle}
-                    aria-label={tr('Image style')}
-                />
-            </div>
+            <span className="text-sm text-[var(--text)]">{tr('Image style')}</span>
             <div className="mt-3 grid grid-cols-2 gap-3">
                 {(['lines', 'dial'] as const).map(k => (
-                    <button
-                        type="button"
-                        key={k}
-                        onClick={() => setPictureStyle(k)}
-                        aria-pressed={style === k}
-                        aria-label={k === 'lines' ? tr('Timeline') : tr('Clock')}
-                        className={`block aspect-[3/4] overflow-hidden rounded-[var(--radius-md)] bg-[var(--surface-muted)] outline-offset-2 transition-[outline-color] ${style === k ? 'outline-2 outline-[var(--accent)]' : 'outline-1 outline-[var(--border)]'}`}
-                        style={{ outlineStyle: 'solid' }}
-                    >
-                        {examples[k] && <img src={examples[k]} alt="" className="h-full w-full object-cover" />}
+                    <button type="button" key={k} onClick={() => setPictureStyle(k)} aria-pressed={style === k} className="group block text-start">
+                        <span
+                            className={`block aspect-[3/4] overflow-hidden rounded-[var(--radius-md)] bg-[var(--surface-muted)] outline-offset-2 ${style === k ? 'outline-2 outline-[var(--accent)]' : 'outline-1 outline-[var(--border)]'}`}
+                            style={{ outlineStyle: 'solid' }}
+                        >
+                            {examples[k] && <img src={examples[k]} alt="" className="h-full w-full object-cover" />}
+                        </span>
+                        <span className={`mt-2.5 block text-sm font-medium ${style === k ? 'text-[var(--accent-ink)]' : 'text-[var(--text)]'}`}>{k === 'lines' ? tr('Timeline') : tr('Clock')}</span>
+                        <span className={`mt-0.5 block text-xs ${muted}`}>
+                            {k === 'lines' ? tr('Each dose’s curve along the hours, on white.') : tr('The night round a 24-hour dial, on black.')}
+                        </span>
                     </button>
                 ))}
             </div>
-            <p className={`mt-2 text-xs ${muted}`}>{tr('Examples, from a made-up evening.')}</p>
         </div>
     );
 }
