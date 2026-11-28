@@ -57,7 +57,8 @@ export function ClockDial({
   onChange: (m: number) => void;
   onNow: () => void;
   isNow: boolean;
-  course: Course;
+  /** Without one (no timing documented), the dial is a plain clock. */
+  course: Course | null;
 }) {
   const svg = useRef<SVGSVGElement>(null);
   const [dragging, setDragging] = useState(false);
@@ -97,7 +98,7 @@ export function ClockDial({
   // After-effects can outlast a whole day (LSD's run to two); round the
   // ring they'd lap the knob, so show at most six hours of them. The words
   // under the dial give the real time.
-  const end = start + Math.min(course.afterEnd ?? course.over, course.over + 360);
+  const end = course ? start + Math.min(course.afterEnd ?? course.over, course.over + 360) : start;
   const ticks = Array.from({ length: 24 }, (_, h) => h);
 
   return (
@@ -130,11 +131,11 @@ export function ClockDial({
         })}
 
         {/* the effect, round the ring from the knob */}
-        {course.afterEnd != null && (
+        {course?.afterEnd != null && (
           <path d={arc(start + course.over, end)} className="dial-after" strokeWidth={4} />
         )}
-        <path d={arc(start + course.firstEffects, start + course.over)} className="dial-effect" strokeWidth={TRACK - 6} />
-        <path d={arc(start + course.peakStart, start + course.peakEnd)} className="dial-peak" strokeWidth={TRACK - 6} />
+        {course && <path d={arc(start + course.firstEffects, start + course.over)} className="dial-effect" strokeWidth={TRACK - 6} />}
+        {course && <path d={arc(start + course.peakStart, start + course.peakEnd)} className="dial-peak" strokeWidth={TRACK - 6} />}
 
         {/* the knob */}
         <g

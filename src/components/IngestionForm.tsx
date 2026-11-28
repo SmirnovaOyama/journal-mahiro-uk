@@ -14,8 +14,10 @@ import { CareNote } from './CareNote';
 import { isCareSearch } from '../lib/care';
 import { WaitMark } from './Waiting';
 import Switch from './Switch';
-import { Alert, Close } from './icons';
-import { phraseList, roaName, tr } from '../lib/i18n';
+import { Alert, ChevronDown, Clock, Close } from './icons';
+import { dateLocale, phraseList, roaName, tr } from '../lib/i18n';
+import { ClockDial } from './ClockDial';
+import { headerAction, headerActionAccent } from './PageHeader';
 import { LINGER_DAYS, PARACETAMOL, PARACETAMOL_DAY_MG, PARACETAMOL_SOURCE, lastNightOf, lastTime, lingering, nightTotal, paracetamolMg, sessionEnd } from '../lib/advice';
 import { medicinesOf, productsOf, usePerson } from '../lib/person';
 import { LastTimeNote, gramsText } from './JournalNotes';
@@ -40,6 +42,28 @@ function toLocalInput(t: number) {
     const d = new Date(t);
     const p = (n: number) => String(n).padStart(2, '0');
     return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+const minuteOfDay = (t: number) => {
+    const d = new Date(t);
+    return d.getHours() * 60 + d.getMinutes();
+};
+
+/** Today at `m` minutes past midnight, or yesterday if that's over an hour ahead. */
+function atMinute(m: number) {
+    const d = new Date();
+    d.setHours(Math.floor(m / 60), m % 60, 0, 0);
+    return d.getTime() > Date.now() + 3600_000 ? d.getTime() - DAY : d.getTime();
+}
+
+/** "Now", "Today 00:20", "Yesterday 23:10", or the date and time. */
+function whenText(t: number) {
+    const hm = toLocalInput(t).slice(11);
+    if (Math.abs(Date.now() - t) < 60_000) return tr('Now');
+    const day = new Date(t).toDateString();
+    if (day === new Date().toDateString()) return tr('Today {0}', { 0: hm });
+    if (day === new Date(Date.now() - DAY).toDateString()) return tr('Yesterday {0}', { 0: hm });
+    return `${new Date(t).toLocaleDateString(dateLocale(), { month: 'short', day: 'numeric' })} ${hm}`;
 }
 
 type Band = 'below' | 'light' | 'common' | 'strong' | 'heavy';
@@ -196,6 +220,7 @@ export function IngestionForm({
     // whether this starts a new one instead, and says so on the dose
     // (`fresh`, lib/journal.ts). Asked again when the dose is edited, so one
     // logged into the old session can be moved out. Asked once the durations it needs are in.
+    const [dialOpen, setDialOpen] = useState(false);
     const [fresh, setFresh] = useState(editing ? !!editing.fresh : true);
     const ended = useMemo(() => {
         const before = data.ingestions.filter(i => i.id !== editing?.id && i.time <= time);
@@ -568,33 +593,50 @@ export function IngestionForm({
                         </label>
                     </div>
 
-                    {/* When */}
+                    {/* When: as a substance's page asks it, a line that says
+                        the time and unfolds the 24-hour dial, the effect drawn
+                        round it from the knob. Turning the dial keeps to the
+                        last day (a time later than an hour from now is
+                        yesterday's); the line under it is for any other day. */}
                     <div>
-                        <label className={label} htmlFor="dose-time">
-                            {tr('Taken at')}
-                        </label>
-                        <input
-                            id="dose-time"
-                            type="datetime-local"
-                            className="input-base w-full tabular-nums is-inked"
-                            value={toLocalInput(time)}
-                            onChange={e => {
-                                const t = new Date(e.target.value).getTime();
-                                if (Number.isFinite(t)) setTime(t);
-                            }}
-                        />
-                        {/* The times most doses are logged at, a tap each, as
-                            the route and the unit are; the line above for any
-                            other. */}
-                        <div className="mt-2.5 flex flex-wrap gap-2" role="group" aria-label={tr('Taken at')}>
-                            {[0, 15, 30, 60].map(m => {
-                                const on = Math.round((Date.now() - time) / 60_000) === m;
-                                return (
-                                    <button type="button" key={m} className={chip(on)} aria-pressed={on} onClick={() => setTime(Date.now() - m * 60_000)}>
-                                        {m === 0 ? tr('Now') : m < 60 ? tr('{0} min ago', { 0: m }) : tr('{0} h ago', { 0: m / 60 })}
-                                    </button>
-                                );
-                            })}
+                        <div className="flex items-center justify-between gap-3">
+                            <span className={`${label} !mb-0`}>{tr('Taken at')}</span>
+                            <button
+                                type="button"
+                                className={`${dialOpen ? headerActionAccent : headerAction} -me-2.5 tabular-nums`}
+                                aria-expanded={dialOpen}
+                                onClick={() => setDialOpen(o => !o)}
+                            >
+                                <Clock size={16} />
+                                {whenText(time)}
+                                <ChevronDown size={15} className={`chev ${dialOpen ? 'rotate-180' : ''}`} />
+                            </button>
+                        </div>
+                        <div className="disclosure" data-open={dialOpen} {...(dialOpen ? {} : { inert: '' })}>
+                            <div className="disclosure-inner">
+                                <div className="pt-3 pb-1">
+                                    <ClockDial
+                                        start={minuteOfDay(time)}
+                                        onChange={m => setTime(atMinute(m))}
+                                        onNow={() => setTime(Date.now())}
+                                        isNow={Math.abs(Date.now() - time) < 60_000}
+                                        course={courseFor(detail?.durationRows, route)?.course ?? null}
+                                    />
+                                    <label className="mt-3 flex items-center justify-between gap-3 text-xs text-[var(--text-muted)]">
+                                        <span>{tr('Another day')}</span>
+                                        <input
+                                            id="dose-time"
+                                            type="datetime-local"
+                                            className="input-base w-auto text-sm tabular-nums is-inked"
+                                            value={toLocalInput(time)}
+                                            onChange={e => {
+                                                const t = new Date(e.target.value).getTime();
+                                                if (Number.isFinite(t)) setTime(t);
+                                            }}
+                                        />
+                                    </label>
+                                </div>
+                            </div>
                         </div>
                         {/* Whether it starts a new session hangs on when it was
                             taken, so it's asked here, under the time. */}
