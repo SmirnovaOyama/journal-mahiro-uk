@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { sessionEnd } from '../lib/advice';
 import { loadCombos, loadDetail, type ComboMatrix, type Detail, type IndexEntry, convertAmount, nameOf as shownName } from '../lib/data';
 import {
     RATINGS,
@@ -17,7 +18,7 @@ import { RANK, VERDICT, checkPair, type PairResult } from '../lib/mix';
 import { go, useOpenedFromLink } from '../lib/router';
 import { useAccount } from '../lib/account';
 import { isHrt, sparkleFrom, toast } from '../lib/eggs';
-import { courseFor, courseOf, formatMinutes } from '../lib/time';
+import { courseOf, formatMinutes } from '../lib/time';
 import Doodle from '../components/Doodle';
 import { WeightLog } from '../components/WeightLog';
 import { IngestionForm } from '../components/IngestionForm';
@@ -135,18 +136,7 @@ export function chartDoses(s: Session, details: Record<string, Detail>, colors: 
     });
 }
 
-/** When a session is over: its last dose's effects done (or 6 hours on, if not known). */
-export function sessionEnd(s: Session, details: Record<string, Detail>) {
-    return Math.max(
-        ...s.ingestions.map(i => {
-            const d = details[i.substance];
-            // By its own route, or the longest any route lasts: never another
-            // route's shorter timing.
-            const c = courseFor(d?.durationRows, i.route);
-            return i.time + (c ? c.course.over : 360) * 60_000;
-        }),
-    );
-}
+export { sessionEnd };
 
 export function pairsOf(s: Session, byId: Map<string, IndexEntry>, details: Record<string, Detail>, matrix?: ComboMatrix): PairResult[] {
     const ids = [...new Set(s.ingestions.map(i => i.substance).filter(id => byId.has(id)))];

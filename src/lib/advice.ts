@@ -1,4 +1,5 @@
 import { convertAmount, type Detail, type IndexEntry } from './data';
+import { courseFor } from './time';
 import { SESSION_GAP, sessionsOf, type Ingestion, type JournalData, type Session } from './journal';
 
 /* What the journal says back, worked out from what's in it. Nothing here
@@ -232,4 +233,17 @@ export function runs(ingestions: Ingestion[], byId: Map<string, IndexEntry>, now
         if (days >= RUN_DAYS) out.push({ id, days, kind });
     }
     return out.sort((a, b) => b.days - a.days);
+}
+
+/** When a session is over: its last dose's effects done (or 6 hours on, if not known). */
+export function sessionEnd(s: Session, details: Record<string, Detail>) {
+    return Math.max(
+        ...s.ingestions.map(i => {
+            const d = details[i.substance];
+            // By its own route, or the longest any route lasts: never another
+            // route's shorter timing.
+            const c = courseFor(d?.durationRows, i.route);
+            return i.time + (c ? c.course.over : 360) * 60_000;
+        }),
+    );
 }

@@ -11,7 +11,8 @@ import { kv } from './kv';
 
    Ingestions are the record. Sessions are read from them: doses taken
    within SESSION_GAP of the one before are one session (an evening, a
-   night), which is what the timeline, the interactions and the redose
+   night), unless the dose was logged as the start of a new one (`fresh`),
+   which is what the timeline, the interactions and the redose
    warnings are worked out over. */
 
 export interface Ingestion {
@@ -29,6 +30,9 @@ export interface Ingestion {
     /** When it was taken, ms since 1970. */
     time: number;
     note?: string;
+    /** Starts a session of its own, though the last one ended less than
+     *  SESSION_GAP before it: asked when it's logged after that one is over. */
+    fresh?: boolean;
     /** When it was logged or last changed, ms; for merging copies. */
     at?: number;
 }
@@ -324,7 +328,7 @@ export function sessionsOf(list: Ingestion[]): Session[] {
     const out: Session[] = [];
     for (const i of sorted) {
         const cur = out[out.length - 1];
-        if (cur && i.time - cur.end <= SESSION_GAP) {
+        if (cur && !i.fresh && i.time - cur.end <= SESSION_GAP) {
             cur.ingestions.push(i);
             cur.end = i.time;
         } else out.push({ id: i.id, start: i.time, end: i.time, ingestions: [i] });

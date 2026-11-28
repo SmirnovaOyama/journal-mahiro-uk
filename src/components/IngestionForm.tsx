@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { loadCombos, loadDetail, search, type ComboMatrix, type Detail, type DoseRow, type IndexEntry, convertAmount, fmtAmount, isPerKg, nameOf } from '../lib/data';
-import { useJournal, type Ingestion, type Prefill } from '../lib/journal';
+import { SESSION_GAP, sessionsOf, useJournal, type Ingestion, type Prefill } from '../lib/journal';
 import { RANK, VERDICT, checkPair, type PairResult } from '../lib/mix';
 import { courseFor, formatMinutes } from '../lib/time';
 import { useDetail } from '../lib/useIndex';
@@ -9,6 +9,7 @@ import { formatWeight, useWeight } from '../lib/store';
 import { absorbedText } from './Absorption';
 import { useNavHeldAway } from './BottomNav';
 import Choice from './Choice';
+import Segmented from './Segmented';
 import { Molecule } from './Molecule';
 import { SearchField } from './SearchField';
 import { CareNote } from './CareNote';
@@ -16,8 +17,8 @@ import { isCareSearch } from '../lib/care';
 import { WaitMark } from './Waiting';
 import Switch from './Switch';
 import { Alert, Close } from './icons';
-import { roaName, tr } from '../lib/i18n';
-import { LINGER_DAYS, PARACETAMOL, PARACETAMOL_DAY_MG, PARACETAMOL_SOURCE, lastNightOf, lastTime, lingering, nightTotal, paracetamolMg } from '../lib/advice';
+import { phraseList, roaName, tr } from '../lib/i18n';
+import { LINGER_DAYS, PARACETAMOL, PARACETAMOL_DAY_MG, PARACETAMOL_SOURCE, lastNightOf, lastTime, lingering, nightTotal, paracetamolMg, sessionEnd } from '../lib/advice';
 import { medicinesOf, productsOf, usePerson } from '../lib/person';
 import { LastTimeNote, gramsText } from './JournalNotes';
 import { Link } from './Link';
@@ -192,6 +193,25 @@ export function IngestionForm({
     }, [recent, older, meds, byId, others]);
     const still = useMemo(() => (feat.on('lingering') ? lingering(data.ingestions, others, time, editing?.id) : []), [data.ingestions, others, time, editing?.id, feat.on]);
 
+    // The session this dose would join, when that one is already over (its
+    // effects done an hour ago, as the journal's Current goes): it asks
+    // whether this starts a new one instead, and says so on the dose
+    // (`fresh`, lib/journal.ts). Asked again when the dose is edited, so one
+    // logged into the old session can be moved out. Asked once the durations it needs are in.
+    const [fresh, setFresh] = useState(editing ? !!editing.fresh : true);
+    const ended = useMemo(() => {
+        const before = data.ingestions.filter(i => i.id !== editing?.id && i.time <= time);
+        if (!before.length) return null;
+        const prev = sessionsOf(before)[0];
+        if (time - prev.end > SESSION_GAP) return null;
+        if (prev.ingestions.some(i => time - i.time < DAY && byId.has(i.substance) && !others[i.substance])) return null;
+        return time >= sessionEnd(prev, others) + 3600_000 ? prev : null;
+    }, [editing?.id, data.ingestions, time, byId, others]);
+    const endedName = ended
+        ? data.meta?.[ended.id]?.title ||
+          phraseList([...new Set(ended.ingestions.map(i => i.substance))].map(x => (byId.get(x) && nameOf(byId.get(x)!)) || ended.ingestions.find(i => i.substance === x)!.name))
+        : '';
+
     // What this dose is logged under: the catalogue's id, or the name as typed.
     const key = substance && byId.get(substance) ? substance : custom.trim();
     const limit = key && feat.on('limits') ? person.limits[key] : undefined;
@@ -338,6 +358,7 @@ export function IngestionForm({
             estimate,
             time,
             ...(note.trim() ? { note: note.trim() } : {}),
+            ...((ended ? fresh : editing?.fresh) ? { fresh: true } : {}),
         });
     };
 
@@ -574,6 +595,22 @@ export function IngestionForm({
                             </button>
                         </div>
                     </div>
+
+                    {ended && (
+                        <div>
+                            <p className={label}>{tr('Session')}</p>
+                            <p className="mb-2 text-sm text-[var(--text-muted)]">{tr('{0} is over. Is this the start of a new session?', { 0: endedName })}</p>
+                            <Segmented
+                                aria-label={tr('Session')}
+                                options={[
+                                    { id: 'new', label: tr('New session') },
+                                    { id: 'same', label: tr('Add to that one') },
+                                ]}
+                                value={fresh ? 'new' : 'same'}
+                                onChange={v => setFresh(v === 'new')}
+                            />
+                        </div>
+                    )}
 
                     <div>
                         <label className={label} htmlFor="dose-note">
