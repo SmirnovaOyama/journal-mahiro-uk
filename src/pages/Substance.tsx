@@ -531,7 +531,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                             aria-label={tr('Share')}
                             onClick={() => void sharePage(nameOf(detail), `${location.origin}/s/${detail.id}`)}
                         >
-                            <Share size={17} />
+                            <Share size={18} />
                             <span className="max-sm:hidden">{tr('Share')}</span>
                         </button>
                         <button
