@@ -632,6 +632,7 @@ const zh: Record<string, string> = {
     'Previous': '先前',
     'Sessions': '场次',
     'Session': '场次',
+    'Examples, from a made-up evening.': '示例图，用一个虚构的晚上画的。',
     'Today {0}': '今天 {0}',
     'Yesterday {0}': '昨天 {0}',
     'Another day': '其他日期',
