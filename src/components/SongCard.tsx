@@ -4,15 +4,17 @@ import { tr } from '../lib/i18n';
 
 /* A song on a few substances' pages, chosen by the site's owner: a picture
    that opens it on YouTube. The picture is drawn here (a night sky, a
-   glass of water, the flag's colours), not YouTube's thumbnail, so nothing
-   of YouTube's loads until it's tapped. */
+   glass of water, the flag's colours) or one kept on this site, never
+   YouTube's thumbnail, so nothing of YouTube's loads until it's tapped. */
 
 type Scene = 'water' | 'night' | 'flag';
 
-const SONGS: Record<string, { video: string; line: string; scene: Scene }> = {
-    water: { video: 'hMmZF3oz4LQ', line: 'Have some water, and a song.', scene: 'water' },
-    zolpidem: { video: 'iIgngiAgA_Y', line: 'Took it? Then off to sleep.', scene: 'night' },
-    'estradiol-valerate': { video: 'o1WXFxHXieM', line: 'Wanting to be cute.', scene: 'flag' },
+/** `image`: a picture of the song's own, kept on this site, in place of the
+ *  drawn one; `top`: cropped from its top, where its title is. */
+export const SONGS: Record<string, { video: string; line: string; scene: Scene; image?: string; top?: boolean }> = {
+    water: { video: 'hMmZF3oz4LQ', line: 'Have some water, and a song.', scene: 'water', image: '/songs/water.jpg' },
+    zolpidem: { video: 'iIgngiAgA_Y', line: 'Took it? Then off to sleep.', scene: 'night', image: '/songs/take-it-and-sleep.jpg', top: true },
+    'estradiol-valerate': { video: 'o1WXFxHXieM', line: 'Wanting to be cute.', scene: 'flag', image: '/songs/wanting-to-be-cute.jpg' },
 };
 
 function Art({ scene }: { scene: Scene }) {
@@ -74,20 +76,22 @@ export function SongCard({ id }: { id: string }) {
     return (
         <a href={`https://www.youtube.com/watch?v=${song.video}`} target="_blank" rel="noreferrer" className="song-card m-appear mt-5 block no-underline">
             <span className="song-art">
-                <Art scene={song.scene} />
+                {song.image ? <img src={song.image} alt="" className={`absolute inset-0 h-full w-full object-cover ${song.top ? 'object-top' : ''}`} loading="lazy" /> : <Art scene={song.scene} />}
                 <span className="song-play" aria-hidden="true">
                     <svg viewBox="0 0 24 24" width="22" height="22">
                         <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
                     </svg>
                 </span>
-                <span className="song-cat" aria-hidden="true">
-                    <PixelCat pose={song.scene === 'night' ? 'loaf' : 'donut'} size={72} />
-                </span>
+                {!song.image && (
+                    <span className="song-cat" aria-hidden="true">
+                        <PixelCat pose={song.scene === 'night' ? 'loaf' : 'donut'} size={72} />
+                    </span>
+                )}
             </span>
             <span className="mt-2.5 flex items-start justify-between gap-3">
                 <span className="min-w-0">
                     <span className="block text-sm font-semibold text-[var(--text)]">{tr(song.line)}</span>
-                    <span className="block text-xs text-[var(--text-muted)]">{tr('A song, on YouTube')}</span>
+                    <span className="block text-xs text-[var(--text-muted)]">{song.image ? tr('A song, on YouTube. Picture from its video, by its creators.') : tr('A song, on YouTube')}</span>
                 </span>
                 <External size={14} className="mt-1 shrink-0 text-[var(--text-muted)]" />
             </span>

@@ -107,6 +107,8 @@ const HAND_OTHER = {
    it does: brand names, mostly. */
 const MORE_SEARCH = {
     zolpidem: '思诺思, 思諾思, 使蒂諾斯, 使蒂诺斯, 酒石酸唑吡坦, 酒石酸唑吡坦片',
+    // 愈美片 is guaifenesin with DXM; it's the DXM that's the drug here.
+    dextromethorphan: '愈美片, 愈美, 氢溴酸右美沙芬, 氫溴酸右美沙芬, 右美沙芬片',
 };
 
 const CJK = /[㐀-鿿]/;
