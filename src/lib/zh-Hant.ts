@@ -630,6 +630,7 @@ const zh: Record<string, string> = {
     'Sessions': '場次',
     'Session': '場次',
     'Songs': '歌曲',
+    'Share': '分享',
     'From YouTube': '來自 YouTube',
     'Took it? Then off to sleep.': '吃完藥就入睡吧',
     'Wanting to be cute.': '想要變得可愛',

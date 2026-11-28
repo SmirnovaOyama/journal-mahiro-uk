@@ -39,10 +39,30 @@ import PageHeader, { PAGE_COLUMN, headerAction, headerActionAccent } from '../co
 import Segmented from '../components/Segmented';
 import { rowBleed } from '../components/SettingsListItem';
 import { Timeline } from '../components/Timeline';
-import { Alert, ChevronRight, Clover, External, Heart, Info, Plus } from '../components/icons';
+import { Alert, ChevronRight, Clover, External, Heart, Info, Plus, Share } from '../components/icons';
 import { Waiting } from '../components/Waiting';
 import { Linked } from '../components/Linked';
 import { currentLang, dataText, dataWhole, dateLocale, isZh, roaName, termText, tr } from '../lib/i18n';
+
+
+/** Hands a page's address over, straight from the tap: the share sheet
+ *  where there is one, else the address is copied. */
+async function sharePage(title: string, url: string) {
+    if (typeof navigator.share === 'function') {
+        try {
+            await navigator.share({ title, url });
+            return;
+        } catch (e) {
+            if ((e as Error).name === 'AbortError') return;
+        }
+    }
+    try {
+        await navigator.clipboard.writeText(url);
+        toast(tr('Link copied.'));
+    } catch {
+        /* nothing to copy with: the address bar has it */
+    }
+}
 
 /** A link's line. The sync writes a handful of these, in English. */
 const linkSays = (d: string) => {
@@ -504,6 +524,16 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                             {tr('Log')}
                         </button>
                         )}
+                        {/* The page's own address, to send: the share sheet on a phone, else copied. */}
+                        <button
+                            type="button"
+                            className={`${headerAction} tap-target max-sm:w-9 max-sm:justify-center max-sm:px-0`}
+                            aria-label={tr('Share')}
+                            onClick={() => void sharePage(nameOf(detail), `${location.origin}/s/${detail.id}`)}
+                        >
+                            <Share size={17} />
+                            <span className="max-sm:hidden">{tr('Share')}</span>
+                        </button>
                         <button
                             type="button"
                             className={`${isSaved ? headerActionAccent : headerAction} tap-target max-sm:w-9 max-sm:justify-center max-sm:px-0`}
