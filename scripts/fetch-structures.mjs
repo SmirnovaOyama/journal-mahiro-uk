@@ -133,6 +133,8 @@ const DRAW = {
     'piper-nigrum-botany': { name: 'piperine', role: 'active' },
     cocoa: { name: 'theobromine', role: 'active' },
     'yerba-mate': { name: 'caffeine', role: 'active' },
+    'black-tea': { name: 'caffeine', role: 'active' },
+    'green-tea': { name: 'caffeine', role: 'active' },
     ashwagandha: { name: 'withaferin A', role: 'active' },
     poppers: { name: 'isoamyl nitrite', role: 'active' },
     pst: { name: 'morphine', role: 'active' },
