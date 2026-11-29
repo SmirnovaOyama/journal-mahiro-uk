@@ -470,3 +470,99 @@ export function checkPair(
 export function worst(results: PairResult[]): PairResult | undefined {
   return [...results].sort((x, y) => RANK[y.verdict] - RANK[x.verdict])[0];
 }
+
+/* The families TripSit's chart speaks of as one ("Opioids", "SSRIs"), as
+   an entry the checker can read: its kind and family give it the traits
+   the guesses and AI's rules go by (lib/traits.ts). */
+const FAMILIES: Record<string, { name: string; category: IndexEntry['category']; chemicalClass: string }> = {
+  opioids: { name: 'Opioids', category: 'Opioid', chemicalClass: '' },
+  benzodiazepines: { name: 'Benzodiazepines', category: 'Depressant', chemicalClass: 'Benzodiazepine' },
+  amphetamines: { name: 'Amphetamines', category: 'Stimulant', chemicalClass: 'Substituted amphetamines' },
+  ssris: { name: 'SSRIs', category: 'Antidepressant', chemicalClass: 'SSRI' },
+  maois: { name: 'MAOIs', category: 'Antidepressant', chemicalClass: 'MAOI' },
+  '2c-x': { name: '2C-x', category: 'Psychedelic', chemicalClass: 'Phenethylamine' },
+  '2c-t-x': { name: '2C-T-x', category: 'Psychedelic', chemicalClass: 'Phenethylamine' },
+  '5-meo-xxt': { name: '5-MeO-xxT', category: 'Psychedelic', chemicalClass: 'Tryptamine' },
+  dox: { name: 'DOx', category: 'Psychedelic', chemicalClass: 'Phenethylamine' },
+  nbomes: { name: 'NBOMes', category: 'Psychedelic', chemicalClass: 'Phenethylamine' },
+};
+/** A row of the chart that is one substance under another name. */
+const CHART_ID: Record<string, string> = { 'ghb/gbl': 'ghb' };
+
+function family(key: string): IndexEntry | undefined {
+  const f = FAMILIES[key];
+  if (!f) return undefined;
+  return {
+    id: key,
+    name: f.name,
+    aliases: '',
+    category: f.category,
+    chemicalClass: f.chemicalClass,
+    form: 'pill' as IndexEntry['form'],
+    status: '',
+    primaryBand: null,
+    primaryDuration: null,
+    richness: 0,
+    groups: [key],
+  };
+}
+
+export interface MixRow {
+  /** The substance, or none for a family ("Opioids"). */
+  entry?: IndexEntry;
+  /** A family's name, or a name from the list that isn't in the catalogue. */
+  name: string;
+  verdict: Verdict;
+  source?: Source;
+}
+
+/** What a substance does with each thing people most often take it with
+ *  (every row of TripSit's chart), and with whatever else its own sources
+ *  name: the same answer the mix checker gives for each pair, so its page
+ *  says something of alcohol, an opioid or a benzodiazepine even where its
+ *  own list is empty. */
+export function mixRows(
+  self: IndexEntry,
+  detail: Detail,
+  matrix: ComboMatrix | undefined,
+  byId: Map<string, IndexEntry>,
+  resolve: (name: string) => IndexEntry | undefined,
+): MixRow[] {
+  const rows = new Map<string, MixRow>();
+  /** Every name a row answers to, so the list doesn't name it twice. */
+  const named = new Map<string, string>();
+  const put = (key: string, row: MixRow, names: string[]) => {
+    rows.set(key, row);
+    for (const n of names) if (n) named.set(squash(n), key);
+  };
+  for (const k of Object.keys(matrix ?? {})) {
+    // A family is read as one, though the catalogue has a page by its name
+    // ("Opioids"), which says nothing of what it does.
+    const fam = family(k);
+    const real = fam ? undefined : byId.get(CHART_ID[k] ?? k);
+    const other = fam ?? real;
+    if (!other || other.id === self.id || other.learn) continue;
+    const r = checkPair(self, other, detail, undefined, matrix);
+    put(other.id, { entry: real, name: other.name, verdict: r.verdict, source: r.source }, [
+      k,
+      other.id,
+      other.name,
+      ...other.aliases.split(',').map((a) => a.trim()),
+    ]);
+  }
+  for (const c of detail.combinations) {
+    const other = resolve(c.substance);
+    if (other?.id === self.id) continue;
+    const source: Source | undefined = c.ai ? 'AI' : undefined;
+    const at = named.get(squash(c.substance)) ?? (other && named.get(squash(other.id)));
+    if (at) {
+      // Named already (the chart's row read this list too): a more serious
+      // word in it still counts, and any word counts over none.
+      const prev = rows.get(at)!;
+      if (prev.verdict === 'Unknown' || RANK[c.status] > RANK[prev.verdict]) rows.set(at, { ...prev, verdict: c.status, source });
+      continue;
+    }
+    put(other?.id ?? squash(c.substance), { entry: other, name: other?.name ?? c.substance, verdict: c.status, source }, [c.substance, other?.id ?? '']);
+  }
+  return [...rows.values()];
+}

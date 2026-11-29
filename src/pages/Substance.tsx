@@ -7,7 +7,7 @@ import {
     type ActHow,
     type BodyStep,
     type Combination,
-    type ComboStatus,
+    type ComboMatrix,
     type Detail,
     type Quoted,
     type AiText,
@@ -15,9 +15,10 @@ import {
     convertAmount,
     fmtAmount,
     isPerKg,
+    loadCombos,
 } from '../lib/data';
 import { historyOf, logFrom, useJournal } from '../lib/journal';
-import { RANK } from '../lib/mix';
+import { RANK, mixRows, type MixRow, type Verdict } from '../lib/mix';
 import { pushRecent, useSaved, formatWeight, useWeight } from '../lib/store';
 import { courseFor, formatMinutes } from '../lib/time';
 import { useDetail } from '../lib/useIndex';
@@ -73,7 +74,7 @@ const linkSays = (d: string) => {
 
 const MIX_GROUPS: {
     title: string;tone: string;
-    says: string;statuses: ComboStatus[];
+    says: string;statuses: Verdict[];
 }[] = [
     {
         title: 'Don’t mix with',
@@ -99,6 +100,12 @@ const MIX_GROUPS: {
         says: 'No harmful interaction known.',
         statuses: ['Low risk', 'Decrease'],
     },
+    {
+        title: 'Not documented',
+        tone: 'neutral',
+        says: 'No source covers these. That doesn’t mean they’re safe.',
+        statuses: ['Unknown'],
+    },
 ];
 
 
@@ -117,6 +124,14 @@ function dedupe(combos: Combination[]): Combination[] {
         if (!prev || RANK[c.status] > RANK[prev.status]) best.set(k, c);
     }
     return [...best.values()].sort((a, b) => a.substance.localeCompare(b.substance));
+}
+
+/** A row's name in the reader's language: a substance's own, a family's
+ *  ("Opioids"), or a name from its list the catalogue doesn't have. */
+function mixName(r: MixRow): string {
+    if (r.entry) return nameOf(r.entry);
+    const t = tr(r.name);
+    return t !== r.name ? t : dataText(r.name);
 }
 
 /** Ends a line from the data with a full stop if it has none. */
@@ -375,7 +390,18 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
     const volumetricOn = useFeature('volumetric');
 
 
-    const combos = useMemo(() => (detail ? dedupe(detail.combinations) : []), [detail]);
+    const [matrix, setMatrix] = useState<ComboMatrix>();
+    useEffect(() => {
+        loadCombos().then(setMatrix, () => {});
+    }, []);
+    // What it does with each thing people most often take it with, and with
+    // what its own sources name: the mix checker's answer for each pair.
+    const mix = useMemo<MixRow[]>(() => {
+        if (!detail) return [];
+        const self = entry ?? byId.get(detail.id);
+        if (!self || !index) return dedupe(detail.combinations).map(c => ({ name: c.substance, verdict: c.status, source: c.ai ? 'AI' : undefined }));
+        return mixRows(self, detail, matrix, byId, n => resolveName(index, n));
+    }, [detail, entry, byId, index, matrix]);
 
     if (loading)
         return (
@@ -791,14 +817,16 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                 {!detail.learn && (
                 <section>
                     <SectionTitle title={tr('Mixing')} />
-                    {combos.length === 0 ? (
+                    {mix.length === 0 ? (
                         <p className={`text-sm ${muted}`}>
                             {tr('No combinations are documented. That doesn’t mean any are safe.')}
                         </p>
                     ) : (
                         <div className="grid gap-5 mt-3">
                             {MIX_GROUPS.map(g => {
-                                const items = combos.filter(c => g.statuses.includes(c.status));
+                                const items = mix
+                                    .filter(r => g.statuses.includes(r.verdict))
+                                    .sort((a, b) => RANK[b.verdict] - RANK[a.verdict] || mixName(a).localeCompare(mixName(b)));
                                 if (!items.length) return null;
                                 return (
                                     <div key={g.title}>
@@ -808,32 +836,47 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                         </h3>
                                         <p className={`text-xs ${muted}`}>{tr(g.says)}</p>
                                         <ul className="flex flex-wrap gap-2 mt-2">
-                                            {items.map(c => {
-                                                const other = index ? resolveName(index, c.substance) : undefined;
-                                                return (
-                                                    <li key={c.substance}>
-                                                        {other && other.id !== detail.id ? (
-                                                            <Link
-                                                                to={{ page: 'mix', ids: [detail.id, other.id] }}
-                                                                className={`chip chip-${g.tone}`}
-                                                            >
-                                                                <Molecule id={other.id} form={other.form} size="xs" />
-                                                                {nameOf(other)}
-                                                            </Link>
-                                                        ) : (
-                                                            <span className={`chip chip-${g.tone} chip-static`}>
-                                                                {dataText(c.substance)}
-                                                            </span>
-                                                        )}
-                                                    </li>
-                                                );
-                                            })}
+                                            {items.map(r => (
+                                                <li key={r.entry?.id ?? r.name}>
+                                                    {r.entry ? (
+                                                        <Link
+                                                            to={{ page: 'mix', ids: [detail.id, r.entry.id] }}
+                                                            className={`chip chip-${g.tone}`}
+                                                        >
+                                                            <Molecule id={r.entry.id} form={r.entry.form} size="xs" />
+                                                            {mixName(r)}
+                                                            {r.source === 'AI' && <span className="ai-tag ms-1.5 !me-0">AI</span>}
+                                                        </Link>
+                                                    ) : (
+                                                        <span className={`chip chip-${g.tone} chip-static`}>
+                                                            {mixName(r)}
+                                                            {r.source === 'AI' && <span className="ai-tag ms-1.5 !me-0">AI</span>}
+                                                        </span>
+                                                    )}
+                                                </li>
+                                            ))}
                                         </ul>
                                     </div>
                                 );
                             })}
-                            {/* Pairs AI worked out where no source speaks (metformin's). */}
-                            {combos.some(c => c.ai) && <AiNote />}
+                            {(mix.some(r => r.source === 'AI') || mix.some(r => r.source === 'Guess')) && (
+                                <div>
+                                    {mix.some(r => r.source === 'AI') && (
+                                        <p className="footnote">
+                                            <span className="ai-tag">AI</span>
+                                            {tr('No source covers the pairs marked AI, so AI worked them out from what each one does in the body. They may be wrong.')}
+                                        </p>
+                                    )}
+                                    {mix.some(r => r.source === 'Guess') && (
+                                        <p className="footnote">
+                                            {tr('Where no source covers a pair, some answers are cautious estimates from what kind of drug each one is.')}
+                                        </p>
+                                    )}
+                                </div>
+                            )}
+                            <p className={`footnote !mt-0`}>
+                                {tr('Each one opens the mix checker, which says where its answer comes from.')}
+                            </p>
                         </div>
                     )}
                 </section>
