@@ -597,8 +597,9 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                             onClick={() =>
                                 void sharePage(
                                     nameOf(detail),
-                                    // Shared in Chinese, the link says so, and its preview is in Chinese too (worker/index.ts).
-                                    `${location.origin}/s/${detail.id}${isZh() ? `?lang=${currentLang()}` : ''}`,
+                                    // The link says the language it was shared in, and its preview
+                                    // follows (worker/index.ts): a bare link previews in 简体中文.
+                                    `${location.origin}/s/${detail.id}?lang=${currentLang()}`,
                                 )
                             }
                         >

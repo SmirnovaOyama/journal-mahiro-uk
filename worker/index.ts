@@ -255,7 +255,12 @@ export default {
            hk for short) comes before the one the request says: a chat app
            fetching a link says none, and this is how whoever shares it does. */
         const asked = addressLang(url.searchParams.get('lang'));
-        const lang = asked?.lang ?? langOf(request);
+        /* With none asked, a page is served in Chinese: its title, its line
+           and its card. Smirnova's choice (2026-11-29): most links are shared
+           among Chinese readers, and X and chat apps fetch a link saying
+           English or nothing. 正體中文 where the request asks for it; the
+           app itself then settles the reader's own language (lib/lang.ts). */
+        const lang = asked?.lang ?? (langOf(request) === 'zh-Hant' ? 'zh-Hant' : 'zh-Hans');
         const tag = asked?.tag ?? pageTag(lang, request);
         const [shell, page] = await Promise.all([env.ASSETS.fetch(new Request(url.origin + '/')), pageFor(env, url, lang)]);
         const canonical = SITE.origin + page.path;
