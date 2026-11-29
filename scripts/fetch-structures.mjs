@@ -12,6 +12,7 @@
 //   active  a plant's or a mixture's main active compound (mushrooms: psilocybin)
 //   core    a chemical family's parent structure (substituted tryptamines: tryptamine)
 //   example the family's best-known member, where it has no single parent
+//   unit    the one compound a chain of it is built from (starch: glucose)
 //
 //   node scripts/fetch-structures.mjs            everything again
 //   node scripts/fetch-structures.mjs --only=lsd those
@@ -136,6 +137,8 @@ const DRAW = {
     'black-tea': { name: 'caffeine', role: 'active' },
     'green-tea': { name: 'caffeine', role: 'active' },
     'monster-energy': { name: 'caffeine', role: 'active' },
+    // A chain of glucose: one of the units it's built from.
+    starch: { name: 'glucose', role: 'unit' },
     ashwagandha: { name: 'withaferin A', role: 'active' },
     poppers: { name: 'isoamyl nitrite', role: 'active' },
     pst: { name: 'morphine', role: 'active' },

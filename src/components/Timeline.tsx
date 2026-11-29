@@ -58,6 +58,13 @@ function phaseOf(course: Course, m: number, wording: Wording): string {
         if (m < d) return tr('Being passed');
         return tr('Mostly passed');
     }
+    if (wording === 'sugar') {
+        if (m < a) return tr('Not rising yet');
+        if (m < b) return tr('Blood sugar rising');
+        if (m < c) return tr('Blood sugar highest');
+        if (m < d) return tr('Blood sugar falling');
+        return tr('Mostly back down');
+    }
     const level = wording === 'level';
     if (m < a) return tr('Before it starts');
     if (m < b) return level ? tr('Rising') : tr('Coming up');
@@ -209,6 +216,8 @@ function Curve({
                 aria-label={
                     wording === 'absorb'
                         ? tr('How much has been absorbed over time; press and slide along it to read any moment')
+                        : wording === 'sugar'
+                          ? tr('How blood sugar rises and falls over time; press and slide along it to read any moment')
                         : wording === 'level'
                           ? tr('How much is in the body over time; press and slide along it to read any moment')
                           : tr('How strong it feels over time; press and slide along it to read any moment')
@@ -223,7 +232,7 @@ function Curve({
                     <line x1={x(b)} x2={x(b)} y1={TOP} y2={BASE} className="tl-peak-edge" />
                     <line x1={x(c)} x2={x(c)} y1={TOP} y2={BASE} className="tl-peak-edge" />
                     <text x={x(b) + 6} y={TOP + 14} className="tl-peak-label">
-                        {wording === 'absorb' ? tr('Most absorbed') : tr('Peak')}
+                        {wording === 'absorb' ? tr('Most absorbed') : wording === 'sugar' ? tr('Highest') : tr('Peak')}
                     </text>
                 </g>
                 {ticks
@@ -274,10 +283,12 @@ function Curve({
  *  `wording` (lib/wording.ts) is how its rows speak: 'level' for a medicine
  *  taken on a schedule (how much is in the body, and a footnote of the next
  *  dose), 'absorb' for water (taken up and passed again, and a footnote of
- *  how much the kidneys can pass). */
+ *  how much the kidneys can pass), 'sugar' for glucose (blood sugar rising
+ *  and falling, and a footnote of treating a low). */
 export function Timeline({ row, wording = 'feel' }: { row: DurationRow; wording?: Wording }) {
     const level = wording === 'level';
     const absorb = wording === 'absorb';
+    const sugar = wording === 'sugar';
     const [start, setStart] = useState(nowRounded);
     const [dialOpen, setDialOpen] = useState(false);
     const course = useMemo(() => courseOf(row), [row]);
@@ -399,7 +410,7 @@ export function Timeline({ row, wording = 'feel' }: { row: DurationRow; wording?
             ) : (
                 <div className="settings-section mt-2">
                     <div className="fact-row">
-                        <span>{absorb ? tr('Starts to be absorbed') : level ? tr('Starts acting') : tr('You’ll start to feel it')}</span>
+                        <span>{absorb ? tr('Starts to be absorbed') : sugar ? tr('Blood sugar starts to rise') : level ? tr('Starts acting') : tr('You’ll start to feel it')}</span>
                         <span className="tabular">
                             {tr('around {0}', { 0: at(start, course.firstEffects) })}
                             {s.onset && (
@@ -408,14 +419,14 @@ export function Timeline({ row, wording = 'feel' }: { row: DurationRow; wording?
                         </span>
                     </div>
                     <div className="fact-row">
-                        <span>{absorb ? tr('Absorbed most') : level ? tr('Highest level') : tr('Strongest')}</span>
+                        <span>{absorb ? tr('Absorbed most') : sugar ? tr('Blood sugar highest') : level ? tr('Highest level') : tr('Strongest')}</span>
                         <span className="tabular">
                             {tr('{0} to {1}', { 0: at(start, course.peakStart), 1: at(start, course.peakEnd) })}
                             {s.peak && <span className="fact-sub">{tr('for {0}', { 0: span(s.peak) })}</span>}
                         </span>
                     </div>
                     <div className="fact-row">
-                        <span>{absorb ? tr('Mostly passed by') : level ? tr('Mostly worn off by') : tr('Mostly over by')}</span>
+                        <span>{absorb ? tr('Mostly passed by') : sugar ? tr('Mostly back down by') : level ? tr('Mostly worn off by') : tr('Mostly over by')}</span>
                         <span className="tabular">
                             {at(start, course.over)}
                             {total && <span className="fact-sub">{tr('{0} in all', { 0: span(total) })}</span>}
@@ -439,6 +450,8 @@ export function Timeline({ row, wording = 'feel' }: { row: DurationRow; wording?
                     ? tr('It wears off within minutes, which makes it easy to keep redosing. Repeated doses add up, even though each one fades quickly.')
                     : absorb
                       ? tr('Times use the middle of each range: about {0} from start to finish. It may be faster or slower for you. Healthy kidneys pass about 0.8 to 1 litre an hour at most: drink more than that, hour after hour, and it builds up.', { 0: formatMinutes(course.over) })
+                      : sugar
+                      ? tr('Times use the middle of each range: about {0} from start to finish, in someone without diabetes. With diabetes it rises higher and falls more slowly. For a low, take 15 to 20 g and check again after 15 minutes.', { 0: formatMinutes(course.over) })
                       : level
                       ? tr('Times use the middle of each range: about {0} from start to finish. It may be faster or slower for you. Take the next dose at the interval you were given: taken early, doses add up.', { 0: formatMinutes(course.over) })
                       : tr('Times use the middle of each range: about {0} from start to finish. It may be faster or slower for you. Redosing before the peak is a common way to take too much.', { 0: formatMinutes(course.over) })}

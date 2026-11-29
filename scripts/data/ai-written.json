@@ -34154,6 +34154,20 @@
    "contains": [
     "caffeine"
    ]
+  },
+  "glucose": {
+   "fact": {
+    "en": "Its name comes from the Greek gleukos, sweet wine, and it was first isolated in 1747, by the German chemist Andreas Marggraf, from raisins. It’s also called dextrose because a solution of it turns polarised light to the right.",
+    "zh": "它的名字來自希臘文 gleukos，意思是甜葡萄酒。1747 年，德國化學家馬格拉夫首次從葡萄乾中分離出它。它也叫右旋糖，因為它的溶液會讓偏振光向右旋轉。",
+    "zhHans": "它的名字来自希腊文 gleukos，意思是甜葡萄酒。1747 年，德国化学家马格拉夫首次从葡萄干中分离出它。它也叫右旋糖，因为它的溶液会让偏振光向右旋转。"
+   }
+  },
+  "starch": {
+   "fact": {
+    "en": "Iodine turns starch blue-black, because the iodine slips inside amylose’s coiled chain. The same test is in the pens shops use on banknotes: ordinary paper is made with starch and turns dark, while real banknote paper has none.",
+    "zh": "碘會讓澱粉變成藍黑色，因為碘分子會鑽進直鏈澱粉捲曲的鏈中。商店用來驗鈔的筆也是同一個原理：一般紙張含有澱粉，一畫就會變深，真鈔的紙張則不含澱粉。",
+    "zhHans": "碘会让淀粉变成蓝黑色，因为碘分子会钻进直链淀粉卷曲的链中。商店用来验钞的笔也是同一个原理：一般纸张含有淀粉，一画就会变深，真钞的纸张则不含淀粉。"
+   }
   }
  }
 }

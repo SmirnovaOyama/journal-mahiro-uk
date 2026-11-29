@@ -263,6 +263,8 @@ export interface Detail {
   /** For a mixture with no one structure (air): what it's made of, by
    *  volume, in percent, written by hand. `id` where the part has a page. */
   parts?: { id?: string; name: string; zh?: string; zhHans?: string; formula: string; share: number }[];
+  /** What the shares are of, where it isn't dry air by volume (starch's). */
+  partsBasis?: string;
 }
 
 export type ComboMatrix = Record<string, Record<string, { status: string; note?: string }>>;

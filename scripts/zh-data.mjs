@@ -58,6 +58,8 @@ const TAIWAN = {
     water: '水',
     oxygen: '氧氣',
     air: '空氣',
+    glucose: '葡萄糖',
+    starch: '澱粉',
     metformin: '二甲雙胍',
     'black-tea': '紅茶',
     // The mood stabiliser, which no Wikidata label gave a Chinese name.
@@ -122,6 +124,8 @@ const MAINLAND = {
     water: '水',
     oxygen: '氧气',
     air: '空气',
+    glucose: '葡萄糖',
+    starch: '淀粉',
     metformin: '二甲双胍',
     'black-tea': '红茶',
     lithium: '锂盐',
@@ -187,6 +191,16 @@ const HAND_OTHER = {
         search: '大氣, 大气, 新鮮空氣, 新鲜空气',
         hant: '大氣',
         hans: '大气',
+    },
+    glucose: {
+        search: '右旋糖, 血糖, 葡萄糖片, 葡萄糖粉, 葡萄糖水, 葡萄糖凝膠, 葡萄糖凝胶, 口服葡萄糖, 低血糖, 糖, 單糖, 单糖, 玉米糖',
+        hant: '右旋糖, 血糖, 葡萄糖片',
+        hans: '右旋糖, 血糖, 葡萄糖片',
+    },
+    starch: {
+        search: '澱粉, 淀粉, 玉米澱粉, 玉米淀粉, 太白粉, 生粉, 地瓜粉, 木薯粉, 馬鈴薯澱粉, 马铃薯淀粉, 直鏈澱粉, 直链淀粉, 支鏈澱粉, 支链淀粉, 抗性澱粉, 抗性淀粉, 碳水, 碳水化合物, 米飯, 米饭, 主食',
+        hant: '太白粉, 玉米澱粉, 碳水化合物',
+        hans: '生粉, 玉米淀粉, 碳水化合物',
     },
     'black-tea': {
         search: '濃茶, 浓茶, 濃紅茶, 浓红茶, 奶茶, 港式奶茶, 檸檬茶, 柠檬茶, 英式紅茶, 英式红茶, 伯爵茶, 錫蘭紅茶, 锡兰红茶, 阿薩姆, 阿萨姆, 大吉嶺, 大吉岭, 祁門紅茶, 祁门红茶, 正山小種, 正山小种, 滇紅, 滇红, 金駿眉, 金骏眉, 茶, 茶葉, 茶叶',

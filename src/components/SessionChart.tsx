@@ -76,6 +76,15 @@ function absorbWord(stage: 'starting' | 'coming up' | 'peak' | 'wearing off' | '
     return tr('mostly passed');
 }
 
+/** A stage of glucose's time in the body, as blood sugar. */
+function sugarWord(stage: 'starting' | 'coming up' | 'peak' | 'wearing off' | 'over'): string {
+    if (stage === 'starting') return tr('blood sugar starting to rise');
+    if (stage === 'coming up') return tr('blood sugar rising');
+    if (stage === 'peak') return tr('blood sugar at its highest');
+    if (stage === 'wearing off') return tr('blood sugar falling');
+    return tr('blood sugar mostly back down');
+}
+
 /** Where a dose is at time T. */
 export function phaseAt(d: ChartDose, T: number): string {
     if (T < d.time) return tr('not taken yet');
@@ -83,6 +92,7 @@ export function phaseAt(d: ChartDose, T: number): string {
     const m = (T - d.time) / MIN;
     const { firstEffects: a, peakStart: b, peakEnd: e, over: f } = d.course;
     if (d.wording === 'absorb') return absorbWord(m < a ? 'starting' : m < b ? 'coming up' : m < e ? 'peak' : m < f ? 'wearing off' : 'over');
+    if (d.wording === 'sugar') return sugarWord(m < a ? 'starting' : m < b ? 'coming up' : m < e ? 'peak' : m < f ? 'wearing off' : 'over');
     if (m < a) return tr('starting');
     if (m < b) return tr('coming up');
     if (m < e) return tr('at its peak');
@@ -97,6 +107,7 @@ export function stackPhaseAt(ds: ChartDose[], T: number): string {
     const stage = stackStage(ds, T);
     if (stage === 'none') return T < ds[0].time ? tr('not taken yet') : tr('taken at {0}', { 0: clock(ds[0].time) });
     if (ds[0].wording === 'absorb') return absorbWord(stage);
+    if (ds[0].wording === 'sugar') return sugarWord(stage);
     return tr(stage === 'peak' ? 'at its peak' : stage);
 }
 

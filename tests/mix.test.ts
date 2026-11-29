@@ -193,6 +193,11 @@ const BY_AI: [string, string, Verdict][] = [
     // And with what it isn't known to touch, low risk.
     ['monster-energy', 'sertraline', 'Low risk'],
     ['monster-energy', 'melatonin', 'Low risk'],
+    // Glucose: the body's own fuel, and what treats the lows that alcohol
+    // and diabetes medicines bring.
+    ['glucose', 'metformin', 'Low risk'],
+    ['glucose', 'alcohol', 'Low risk'],
+    ['monster-energy', 'glucose', 'Low risk'],
     // Estrogen with smoking, and with what speeds up its breakdown.
     ['estradiol-valerate', 'nicotine', 'Caution'],
     ['estradiol-gel', 'carbamazepin', 'Caution'],

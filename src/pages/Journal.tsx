@@ -698,7 +698,12 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
                     total: t && t.sum && !t.mixed ? `${fmtDose(t.sum)} ${t.unit}` : undefined,
                     route: routes.length === 1 ? roaName(routes[0]) : undefined,
                     doses: own.map(x => `${clock(x.time)} ${amountOf(x)}`.trim()),
-                    words: wordingOf(details[i.substance]) === 'absorb' ? { peak: tr('Most absorbed'), over: tr('Mostly passed by') } : undefined,
+                    words:
+                        wordingOf(details[i.substance]) === 'absorb'
+                            ? { peak: tr('Most absorbed'), over: tr('Mostly passed by') }
+                            : wordingOf(details[i.substance]) === 'sugar'
+                              ? { peak: tr('Blood sugar highest'), over: tr('Mostly back down by') }
+                              : undefined,
                 };
             });
         const bad = pairsOf(s, byId, details, matrix).filter(p => RANK[p.verdict] >= RANK.Caution);
