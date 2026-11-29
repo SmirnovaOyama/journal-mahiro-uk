@@ -14,7 +14,7 @@ import { tr } from '../lib/i18n';
    (lib/xunxun.ts), in the reader's language. No dose and nothing to log. A second picture closes it:
    asleep under a cherry tree, in the light of dusk (graded into the file).
    Hearts the first time it opens on a visit, and again at a tap on the
-   picture. Before the last picture, a lollipop to give her, with how many
+   picture. Beside what else it's called, a lollipop to give her, with how many
    everyone has given (components/Lollipop.tsx). */
 
 let burst = false;
@@ -68,12 +68,15 @@ export function Xunxun() {
                             className="block size-28 flex-none rounded-3xl cursor-pointer select-none"
                             onClick={e => sparkleFrom(e.currentTarget)}
                         />
-                        <div className="min-w-0">
+                        <div className="min-w-0 flex-1">
                             <p className="text-sm text-[var(--text)]">{xunxunWhat()}</p>
-                            <p className={`text-xs ${muted} mt-1`}>
-                                {tr('Also called ')}
-                                {xunxunAliases()}
-                            </p>
+                            <div className="flex items-center justify-between gap-3 mt-1">
+                                <p className={`text-xs ${muted} min-w-0`}>
+                                    {tr('Also called ')}
+                                    {xunxunAliases()}
+                                </p>
+                                <Lollipop />
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -90,7 +93,6 @@ export function Xunxun() {
                         </p>
                     </section>
                 ))}
-                <Lollipop />
                 <img
                     src="/xunxun-dusk.webp"
                     alt=""

@@ -68,20 +68,20 @@ export function Lollipop() {
     const shown = count ?? 0;
 
     return (
-        <div className="flex items-center justify-center gap-3 py-2">
+        <div className="flex flex-none items-center gap-2">
             <button
                 ref={button}
                 type="button"
                 onClick={give}
                 aria-label={tr('Give {0} a lollipop', { 0: xunxunName() })}
-                className="lollipop-button tap-target grid place-items-center size-12 rounded-[15px] border-[1.5px] border-[var(--accent-ink)] bg-[var(--accent-subtle)] text-[var(--accent-ink)] transition-transform active:scale-90"
+                className="lollipop-button tap-target grid place-items-center size-11 rounded-[14px] border-[1.5px] border-[var(--accent-ink)] bg-[var(--accent-subtle)] text-[var(--accent-ink)] transition-transform active:scale-90"
             >
                 <span key={pop} className={pop ? 'lollipop-pop' : undefined}>
-                    <LollipopIcon size={26} strokeWidth={1.75} />
+                    <LollipopIcon size={24} strokeWidth={1.75} />
                 </span>
             </button>
             <span
-                className={`text-xl font-medium tabular-nums text-[var(--accent-ink)] min-w-[3ch] transition-opacity ${count === null ? 'opacity-0' : ''}`}
+                className={`text-lg font-medium tabular-nums text-[var(--accent-ink)] min-w-[2ch] transition-opacity ${count === null ? 'opacity-0' : ''}`}
                 role="status"
                 aria-label={tr('{0} lollipops', { 0: shown })}
             >
