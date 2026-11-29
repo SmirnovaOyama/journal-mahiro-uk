@@ -37,6 +37,7 @@ import { SITE } from '../lib/preview';
 import { useFeature } from '../lib/features';
 import { Link } from '../components/Link';
 import { Molecule, useStructure } from '../components/Molecule';
+import { StructureViewer, useHasShape } from '../components/StructureViewer';
 import PageHeader, { PAGE_COLUMN, headerAction, headerActionAccent, headerActionSolid } from '../components/PageHeader';
 import Segmented from '../components/Segmented';
 import { RouteName } from '../components/RouteName';
@@ -391,6 +392,21 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
         return shown ? nameOf(shown) : structure.name;
     }, [structure, index]);
     const inkRef = useRef<HTMLSpanElement>(null);
+    const [viewing, setViewing] = useState(false);
+    /** What the drawing is of, where it isn't the substance itself. */
+    const shownNote =
+        !structure || !structure.role || structure.role === 'self'
+            ? ''
+            : structure.role === 'active'
+              ? tr('Shown: its main active compound, {0}. ', { 0: structureName })
+              : structure.role === 'core'
+                ? tr('Shown: the family’s parent structure, {0}. ', { 0: structureName })
+                : structure.role === 'example'
+                  ? tr('Shown: the family’s best-known member, {0}. ', { 0: structureName })
+                  : structure.role === 'unit'
+                    ? tr('Shown: the unit its chains are built from, {0}. ', { 0: structureName })
+                    : '';
+    const hasShape = useHasShape(structure?.cid);
     const weight = useWeight();
     /** The amount per kilogram of the reader's weight, or a per-kilogram dose
      *  as an amount; nothing for units that aren't a mass. */
@@ -632,6 +648,17 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                             >
                                 <Molecule id={detail.id} form={detail.form} size="lg" />
                             </span>
+                        ) : structure ? (
+                            // Tapped, the structure large, and in 3D where it can be.
+                            <button
+                                type="button"
+                                className="structure-open"
+                                aria-label={tr('View the structure of {0}', { 0: structureName })}
+                                onClick={() => setViewing(true)}
+                            >
+                                <Molecule id={detail.id} form={detail.form} size="lg" />
+                                {hasShape && <span className="structure-badge" aria-hidden="true">3D</span>}
+                            </button>
                         ) : (
                             <Molecule id={detail.id} form={detail.form} size="lg" />
                         )}
@@ -646,7 +673,13 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                             )}
                             {detail.formula && (
                                 <p className="text-sm text-[var(--text)] mt-1">
-                                    <Formula of={detail.formula} />
+                                    {structure ? (
+                                        <button type="button" className="formula-open" aria-label={tr('View the structure of {0}', { 0: structureName })} onClick={() => setViewing(true)}>
+                                            <Formula of={detail.formula} />
+                                        </button>
+                                    ) : (
+                                        <Formula of={detail.formula} />
+                                    )}
                                     {detail.molarMass != null && <span className={`text-xs ${muted}`}>{tr(', {0} g/mol', { 0: detail.molarMass })}</span>}
                                 </p>
                             )}
@@ -668,19 +701,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                             {!detail.formula && !detail.parts && ai?.contains && ai.contains.length > 0 && (
                                 <AiCite className="!mt-2">{tr('Compounds listed by AI; formulas from PubChem.')}</AiCite>
                             )}
-                            {structure && structure.role && structure.role !== 'self' && (
-                                <p className={`text-xs ${muted} mt-1`}>
-                                    {structure.role === 'active'
-                                        ? tr('Shown: its main active compound, {0}. ', { 0: structureName })
-                                        : structure.role === 'core'
-                                          ? tr('Shown: the family’s parent structure, {0}. ', { 0: structureName })
-                                          : structure.role === 'example'
-                                            ? tr('Shown: the family’s best-known member, {0}. ', { 0: structureName })
-                                            : structure.role === 'unit'
-                                              ? tr('Shown: the unit its chains are built from, {0}. ', { 0: structureName })
-                                              : ''}
-                                </p>
-                            )}
+                            {shownNote && <p className={`text-xs ${muted} mt-1`}>{shownNote}</p>}
                             {structure && (
                                 <Cite
                                     className="!mt-2"
@@ -691,6 +712,18 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                             url: `https://pubchem.ncbi.nlm.nih.gov/compound/${structure.cid}`,
                                         },
                                     ]}
+                                />
+                            )}
+                            {structure && (
+                                <StructureViewer
+                                    open={viewing}
+                                    onClose={() => setViewing(false)}
+                                    id={detail.id}
+                                    structure={structure}
+                                    title={structure.role === 'self' ? nameOf(detail) : structureName}
+                                    note={structure.role === 'self' ? undefined : shownNote.trim()}
+                                    formula={structure.role === 'self' && detail.formula ? <Formula of={detail.formula} /> : undefined}
+                                    molarMass={structure.role === 'self' ? detail.molarMass : undefined}
                                 />
                             )}
                         </div>
