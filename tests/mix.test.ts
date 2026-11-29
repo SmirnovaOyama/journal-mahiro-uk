@@ -1,8 +1,8 @@
 import { data } from './setup';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import type { ComboMatrix, Detail, IndexEntry } from '../src/lib/data';
-import { RANK, checkPair, worst, type Verdict } from '../src/lib/mix';
+import { resolveName, type ComboMatrix, type Detail, type IndexEntry } from '../src/lib/data';
+import { RANK, checkPair, mixRows, worst, type Verdict } from '../src/lib/mix';
 
 /* The mix checker, against the catalogue as it is in the repository. A
    wrong answer here is the kind that hurts someone, so each pair below is
@@ -167,4 +167,25 @@ test('a pair no source covers gets AI’s estimate, labelled as AI’s', () => {
 
 test('AI never stands in for a source', () => {
     for (const [a, b] of AT_LEAST) assert.notEqual(check(a, b).source, 'AI', `${a} with ${b}`);
+});
+
+/* A substance's page names what it does with each row of TripSit's chart,
+   so its Mixing is never empty for want of a list of its own. */
+function mixOf(id: string) {
+    const rows = mixRows(byId.get(id)!, detail(id), matrix, byId, n => resolveName(index, n));
+    return new Map(rows.map(r => [r.entry?.id ?? r.name, r]));
+}
+
+test('a page’s Mixing covers the chart, families read as one', () => {
+    const z = mixOf('zolpidem');
+    for (const k of ['alcohol', 'Opioids', 'Benzodiazepines', 'ghb'])
+        assert.ok(RANK[z.get(k)!.verdict] >= RANK.Dangerous, `zolpidem with ${k}`);
+    assert.ok(z.size >= 30, 'every row of the chart');
+    assert.ok(!z.has('zolpidem'), 'not itself');
+    // A row the chart has an answer for keeps it.
+    const lsd = mixOf('lsd');
+    assert.equal(lsd.get('lithium')!.verdict, 'Dangerous');
+    assert.equal(lsd.get('lithium')!.source, 'TripSit');
+    // What its own list names beyond the chart is there too.
+    assert.ok(mixOf('alprazolam').has('Depressants'));
 });

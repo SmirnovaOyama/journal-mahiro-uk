@@ -11,6 +11,7 @@ import {
     type Detail,
     type Quoted,
     type AiText,
+    type Translated,
     type IndexEntry,
     convertAmount,
     fmtAmount,
@@ -257,6 +258,31 @@ function aiSays(t?: AiText): string {
     return (l === 'zh-Hans' && t.zhHans) || t.zh;
 }
 
+/** A source's English in the reader's Chinese, where AI put it there; ''
+ *  in English, or where it hasn't. */
+function inZh(t?: Translated): string {
+    if (!t || !isZh()) return '';
+    return (currentLang() === 'zh-Hans' && t.zhHans) || t.zh;
+}
+
+/** A passage from a source in the reader's language: the catalogue's own
+ *  Chinese for a line written by hand, else AI's translation, else as the
+ *  source wrote it. */
+function said(q?: Quoted): string {
+    if (!q?.text) return '';
+    return dataWhole(q.text) || inZh(q.tr) || q.text;
+}
+
+/** The line under a source's words that AI put into Chinese. */
+function TranslatedNote() {
+    return (
+        <p className="footnote">
+            <span className="ai-tag">AI</span>
+            {tr('Translated from the English by AI. It may be wrong.')}
+        </p>
+    );
+}
+
 /** The line under anything an AI wrote, so it's never taken for a source. */
 function AiNote({ fact }: { fact?: boolean }) {
     return (
@@ -272,7 +298,18 @@ function AiNote({ fact }: { fact?: boolean }) {
 /** Where a quote is from, linked to the place in the article; and where the
  *  rows beside it are from (`figures`: a Wikipedia article's infobox), if
  *  that's somewhere else. */
-function QuotedFrom({ q, figures, also }: { q: Quoted; figures?: string; also?: React.ReactNode }) {
+function QuotedFrom(props: { q: Quoted; figures?: string; also?: React.ReactNode }) {
+    const q = props.q;
+    const translated = !!q.text && !dataWhole(q.text) && !!inZh(q.tr);
+    return (
+        <>
+            {translated && <TranslatedNote />}
+            <Source {...props} />
+        </>
+    );
+}
+
+function Source({ q, figures, also }: { q: Quoted; figures?: string; also?: React.ReactNode }) {
     // Words written by hand for the catalogue (oxygen's), from the sources named.
     if (q.text && q.source && !q.page) return <p className="footnote">{tr('From {0}.', { 0: q.source })}</p>;
     const what = q.source === 'PsychonautWiki' ? tr('PsychonautWiki’s page on {0}', { 0: q.page ?? '' }) : tr('Wikipedia’s article on {0}', { 0: q.page ?? '' });
@@ -470,9 +507,11 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
     // else the English sources'; else, where none has any, an AI's words.
     const handSummary = detail.summary ? dataWhole(detail.summary) : '';
     const zhSummary = (!handSummary && isZh() && (hans ? detail.summaryZhHans ?? detail.summaryZh : detail.summaryZh)) || '';
+    // Else the English sources' words, as AI put them into Chinese.
+    const trSummary = !handSummary && !zhSummary ? inZh(detail.summaryTr) : '';
     const ai = detail.ai;
     const aiSummary = !zhSummary && !detail.summary ? aiSays(ai?.summary) : '';
-    const summary = handSummary || zhSummary || detail.summary || aiSummary;
+    const summary = handSummary || zhSummary || trSummary || detail.summary || aiSummary;
     const whatItIs = describe(
         { category: detail.category, chemicalClass: detail.chemicalClass ?? entry?.chemicalClass ?? '' },
     );
@@ -875,7 +914,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                 </div>
                             )}
                             <p className={`footnote !mt-0`}>
-                                {tr('Each one opens the mix checker, which says where its answer comes from.')}
+                                {tr('A substance’s name opens the mix checker, which says where its answer comes from.')}
                             </p>
                         </div>
                     )}
@@ -894,7 +933,8 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                     return first.length < summary.trim().length - 2 ? first : undefined;
                                 })()}
                             >
-                                <p className="text-sm max-w-prose" lang={zhSummary || handSummary || aiSummary ? undefined : 'en'}><Linked text={summary} /></p>
+                                <p className="text-sm max-w-prose" lang={zhSummary || handSummary || trSummary || aiSummary ? undefined : 'en'}><Linked text={summary} /></p>
+                                {trSummary && <TranslatedNote />}
                                 {aiSummary ? (
                                     <AiNote />
                                 ) : zhSummary ? (
@@ -918,7 +958,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                     !how || aiHow
                                         ? firstSentence(how?.text || aiHow)
                                         : how.text
-                                        ? firstSentence(dataWhole(how.text) || how.text)
+                                        ? firstSentence(said(how))
                                         : how.acts
                                           ? how.acts.map(a => `${tr(ACTS[a.how][0])} ${targetNames(a.on.slice(0, 3)).join(', ')}`).join('; ')
                                           : (termText(how.kind ?? '') || how.body?.map(r => tr('{0}: {1}', { 0: tr(BODY[r.what][0]), 1: termText(r.says) })).join(tr('. ')))
@@ -926,7 +966,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                             >
                                 {aiHow && <p className="text-sm max-w-prose">{aiHow}</p>}
                                 {how && (<>
-                                {how.text && <p className="text-sm max-w-prose">{dataWhole(how.text) || how.text}</p>}
+                                {how.text && <p className="text-sm max-w-prose">{said(how)}</p>}
                                 {(how.kind || how.acts) && (
                                     <dl className={how.text || aiHow ? 'mt-2' : undefined}>
                                         {how.kind && <Fact about={tr('Kind of drug')}>{termText(how.kind)}</Fact>}
@@ -988,7 +1028,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                     !uses || aiUses
                                         ? firstSentence(uses?.text || aiUses)
                                         : uses.text
-                                        ? firstSentence(dataWhole(uses.text) || uses.text)
+                                        ? firstSentence(said(uses))
                                         : uses.treats
                                           ? cap(uses.treats.slice(0, 4).map(termText).join(tr(', ')))
                                           : uses.brands
@@ -998,8 +1038,8 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                             >
                                 {aiUses && <p className="text-sm max-w-prose">{aiUses}</p>}
                                 {uses && (<>
-                                {uses.text && <p className="text-sm max-w-prose">{dataWhole(uses.text) || uses.text}</p>}
-                                {uses.recreational && <p className="text-sm max-w-prose mt-3">{uses.recreational}</p>}
+                                {uses.text && <p className="text-sm max-w-prose">{said(uses)}</p>}
+                                {uses.recreational && <p className="text-sm max-w-prose mt-3">{dataWhole(uses.recreational) || inZh(uses.recreationalTr) || uses.recreational}</p>}
                                 {(uses.treats || uses.brands || uses.routes) && (
                                     <dl className={uses.text || aiUses ? 'mt-2' : undefined}>
                                         {uses.treats && <Fact about={tr('Listed as a treatment for')}>{cap(uses.treats.map(termText).join(tr(', ')))}</Fact>}
@@ -1020,13 +1060,13 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                     !side || aiSide
                                         ? firstSentence(side?.text || aiSide)
                                         : side.text
-                                        ? firstSentence(dataWhole(side.text) || side.text)
+                                        ? firstSentence(said(side))
                                         : [side.addiction && tr('Addiction: {0}', { 0: dataText(side.addiction) }), side.dependence && tr('Dependence: {0}', { 0: dataText(side.dependence) })].filter(Boolean).join(tr('. '))
                                 }
                             >
                                 {aiSide && <p className="text-sm max-w-prose">{aiSide}</p>}
                                 {side && (<>
-                                {side.text && <p className="text-sm max-w-prose">{dataWhole(side.text) || side.text}</p>}
+                                {side.text && <p className="text-sm max-w-prose">{said(side)}</p>}
                                 {(side.addiction || side.dependence) && (
                                     <dl className={side.text || aiSide ? 'mt-2' : undefined}>
                                         {side.addiction && (
@@ -1047,7 +1087,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                             </Fold>
                         )}
                         {safety.length > 0 && (
-                            <Fold title={tr('Safety')} icon="shield" hint={safety.map(([k]) => k).join(tr(', '))}>
+                            <Fold title={tr('Safety')} icon="shield" hint={safety.map(([k, v]) => tr('{0}: {1}', { 0: k, 1: v })).join(tr('. '))}>
                                 <dl>
                                     {safety.map(([k, v]) => (
                                         <div className="fact-row" key={k}>
@@ -1118,7 +1158,11 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                             <Fold
                                 title={tr('Effects people report')}
                                 icon="person"
-                                hint={tr('{0} documented effects', { 0: detail.subjectiveEffects.length })}
+                                hint={(() => {
+                                    const shown = detail.subjectiveEffects.slice(0, 4).map(e => dataText(e.name)).join(tr(', '));
+                                    const rest = detail.subjectiveEffects.length - 4;
+                                    return rest > 0 ? tr('{0} and {1} more', { 0: shown, 1: rest }) : shown;
+                                })()}
                             >
                                 <ul className="effect-list">
                                     {detail.subjectiveEffects.map(e => (

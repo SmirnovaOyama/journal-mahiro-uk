@@ -263,7 +263,9 @@ const RESPIRATORY = /benzodiazepine|thienodiazepine|barbiturate|gabapentinoid/i;
 export function traitsOf(e: IndexEntry): Set<Trait> {
     const listed = AI_TRAITS[e.id];
     if (listed) return new Set(listed);
-    const out = new Set<Trait>();
+    // What AI judged of each substance in the catalogue, on top of what its
+    // kind says: a trait either gives counts.
+    const out = new Set<Trait>((e.traits ?? []) as Trait[]);
     const groups = e.groups ?? [];
     switch (e.category) {
         case 'Opioid':
