@@ -94,7 +94,10 @@ export function SongCard({ id }: { id: string }) {
             <span className="mt-2.5 flex items-start justify-between gap-3">
                 <span className="min-w-0">
                     <span className="block text-sm font-semibold text-[var(--text)]">{songName(song)}</span>
-                    <span className="block text-xs text-[var(--text-muted)]">{tr('From YouTube')}</span>
+                    <span className="cite !mt-1">
+                        <span className="cite-label">{tr('Source')}</span>
+                        <span className="cite-pill">YouTube</span>
+                    </span>
                 </span>
                 <External size={14} className="mt-1 shrink-0 text-[var(--text-muted)]" />
             </span>

@@ -3,6 +3,7 @@ import { useOpenedFromLink } from '../lib/router';
 import PageHeader, { PAGE_COLUMN } from '../components/PageHeader';
 import Doodle, { type DoodleName } from '../components/Doodle';
 import { Linked } from '../components/Linked';
+import { Cite } from '../components/Cite';
 import { currentLang, isZh, tr } from '../lib/i18n';
 
 export type CaseReport = {
@@ -117,10 +118,7 @@ export function Report({ id }: { id: string }) {
                                 ))}
                             </div>
                         )}
-                        <p className="text-xs text-[var(--text-muted)]">
-                            {tr('Original, in Chinese: ')}
-                            <a href={report.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">FreeODwiki RP-74</a>
-                        </p>
+                        <Cite label={tr('Original, in Chinese')} items={[{ name: 'FreeODwiki', page: 'RP-74', url: report.url }]} />
                     </article>
                 ) : null}
             </div>
