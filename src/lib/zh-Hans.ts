@@ -914,7 +914,7 @@ const zh: Record<string, string> = {
     'A substance’s name opens the mix checker, which says where its answer comes from.': '点物质的名称会打开混用检查，那里会说明答案出自哪里。',
     'Translated from the English by AI. It may be wrong.': '由 AI 从英文翻译，可能有误。',
     '{0} and {1} more': '{0}等，另有 {1} 项',
-    'Benzodiazepines': '苯二氮䓬类',
+    'Benzodiazepines': '苯二氮平类',
     'Amphetamines': '苯丙胺类',
     'SSRIs': '选择性血清素再摄取抑制剂',
     'MAOIs': '单胺氧化酶抑制剂',
