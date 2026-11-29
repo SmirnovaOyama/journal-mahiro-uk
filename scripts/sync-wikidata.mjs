@@ -22,6 +22,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readStructures } from './lib/structures.mjs';
 import { writtenByHand } from './lib/hand.mjs';
+import { mendPairs } from './lib/pairs.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'public/data');
@@ -472,15 +473,21 @@ function opening(text) {
         .replace(/[\u3000-\u9fff\uff00-\uffef]+/g, '')
         .replace(/\s{2,}/g, ' ');
     if (FOREIGN.test(text)) return '';
-    const para = text.split('\n').map(s => s.trim()).filter(Boolean)[0] ?? '';
+    // A bracket of a template Wikipedia didn't print is mended first, so
+    // the long aside taken out below takes its pair with it.
+    const para = mendPairs(text.split('\n').map(s => s.trim()).filter(Boolean)[0] ?? '');
     const clean = para.replace(/\s*\([^()]*\)/g, m => (m.length > 60 ? '' : m)).replace(/\s{2,}/g, ' ');
-    const sentences = clean.match(/[^.!?]+(?:[.!?](?=\s|$)|$)/g) ?? [clean];
+    // A sentence ends at a stop with a space or the end after it; one inside
+    // a number ("Ki = 7.3 nM") or a name ("D. Shulgin") is part of it. Before,
+    // such a stop ended nothing and what came before it was dropped, so a
+    // summary read "derivative.3–40 nM) and" with a sentence gone.
+    const sentences = clean.match(/(?:[^.!?]|[.!?](?!\s|$))+(?:[.!?]+(?=\s|$)|$)/g) ?? [clean];
     let out = '';
     for (const s of sentences) {
         if (out && (out + s).length > 420) break;
         out += s;
     }
-    return out.trim();
+    return mendPairs(out.trim());
 }
 
 /* ── sorting each item into the site's kinds ─────────────────────────── */
@@ -928,7 +935,8 @@ for (const e of index) {
     delete e.zh;
     if (RENAME[e.id]) e.name = RENAME[e.id];
     e.aliases = e.aliases
-        .split(',')
+        // Not at a comma inside a name: 1-(1,2-diphenylethyl)piperidine is one.
+        .split(/,(?![^()]*\))/)
         .map(a => a.trim())
         .filter(a => a && !CJK.test(a))
         .join(', ');
