@@ -7,17 +7,29 @@ import { Odometer } from './Odometer';
 
 /* A lollipop for 寻寻, on her page (pages/Xunxun.tsx): a rounded square
    with the sweet drawn in it, and beside it how many have been given, by
-   everyone (worker/api.ts, /api/lollipop). A tap gives one at once, here,
+   everyone (worker/api.ts, /api/lollipop). Light until this device has
+   given one, filled after. A tap gives one at once, here,
    and the taps of a burst go to the server together a moment after the
    last, which answers the count as it now is. If the server can't be
    reached the taps are kept and tried again with the next. */
 
 const SEND_AFTER = 700;
+/** Set once this device has given one: the button stays filled after. */
+const GIVEN_KEY = 'journal.lollipop.given';
+
+const wasGiven = () => {
+    try {
+        return localStorage.getItem(GIVEN_KEY) === 'true';
+    } catch {
+        return false;
+    }
+};
 const MAX_SEND = 30;
 
 export function Lollipop() {
     const [count, setCount] = useState<number | null>(null);
     const [pop, setPop] = useState(0);
+    const [given, setGiven] = useState(wasGiven);
     const pending = useRef(0);
     const timer = useRef<number | undefined>(undefined);
     const button = useRef<HTMLButtonElement>(null);
@@ -58,6 +70,14 @@ export function Lollipop() {
 
     const give = () => {
         pending.current += 1;
+        if (!given) {
+            setGiven(true);
+            try {
+                localStorage.setItem(GIVEN_KEY, 'true');
+            } catch {
+                /* a private window: filled for this visit only */
+            }
+        }
         setCount(c => (c ?? 0) + 1);
         setPop(p => p + 1);
         sparkleFrom(button.current);
@@ -78,7 +98,8 @@ export function Lollipop() {
                 type="button"
                 onClick={give}
                 aria-label={tr('Give {0} a lollipop', { 0: xunxunName() })}
-                className="lollipop-button tap-target grid place-items-center size-[43px] rounded-[9px] border-[1.5px] border-[var(--accent-ink)] bg-[var(--accent-subtle)] text-[var(--accent-ink)] transition-transform active:scale-90"
+                aria-pressed={given}
+                className={`lollipop-button tap-target grid place-items-center size-[43px] rounded-[9px] border-[1.5px] border-[var(--accent-ink)] transition-[transform,background-color,color] duration-300 active:scale-90 ${given ? 'bg-[var(--accent)] text-[var(--on-accent)]' : 'bg-[var(--accent-subtle)] text-[var(--accent-ink)]'}`}
             >
                 <span key={pop} className={pop ? 'lollipop-pop' : undefined}>
                     <LollipopIcon size={26} strokeWidth={1.75} />
