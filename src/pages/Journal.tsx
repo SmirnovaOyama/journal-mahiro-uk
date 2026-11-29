@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
-import { sessionEnd } from '../lib/advice';
+import { sessionEnd, sessionOver } from '../lib/advice';
 import { loadCombos, loadDetail, type ComboMatrix, type Detail, type IndexEntry, convertAmount, nameOf as shownName } from '../lib/data';
 import { wordingOf } from '../lib/wording';
 import {
@@ -147,7 +147,7 @@ export function chartDoses(s: Session, details: Record<string, Detail>, colors: 
     });
 }
 
-export { sessionEnd };
+export { sessionEnd, sessionOver };
 
 export function pairsOf(s: Session, byId: Map<string, IndexEntry>, details: Record<string, Detail>, matrix?: ComboMatrix): PairResult[] {
     const ids = [...new Set(s.ingestions.map(i => i.substance).filter(id => byId.has(id)))];
@@ -413,7 +413,7 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
     const sessions = useMemo(() => sessionsOf(data.ingestions), [data.ingestions]);
     const latest = sessions[0];
     const details = useDetails(latest ? latest.ingestions : [], byId);
-    const live = latest && now < sessionEnd(latest, details) + 60 * 60_000 ? latest : null;
+    const live = latest && !sessionOver(latest, details, now) ? latest : null;
     const color = (s: string) => colorOf(data, s);
     const previous = sessions.filter(s => s !== live && (!onlyStarred || data.meta?.[s.id]?.favorite));
     // Each year its own heading once the record runs past this one.
@@ -668,7 +668,7 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
         }
         totals.set(k, t);
     }
-    const live = now < sessionEnd(s, details) + 60 * 60_000;
+    const live = !sessionOver(s, details, now);
 
     /* The night as a picture (lib/picture.ts), drawn on this device: its
        doses round a dial or along a line (Settings, Features), each with

@@ -734,6 +734,8 @@ const zh: Record<string, string> = {
     'Start a new session': '開始新的場次',
     '{0} is over, so this starts a new one.': '{0} 已經結束，這一劑會另起一場。',
     'Added to {0}, which is over.': '這一劑會接在已結束的 {0} 裡。',
+    'This starts a new one, apart from {0}.': '這一劑會另起一場，和 {0} 分開。',
+    'Added to {0}.': '這一劑會接在 {0} 裡。',
     'This session no longer exists.': '此場次已不存在。',
     'Favourite': '最愛',
     'Add to favourites': '加入最愛',

@@ -19,7 +19,7 @@ import { dateLocale, phraseList, tr } from '../lib/i18n';
 import { RouteName } from './RouteName';
 import { ClockDial } from './ClockDial';
 import { headerAction, headerActionAccent } from './PageHeader';
-import { LINGER_DAYS, PARACETAMOL, PARACETAMOL_DAY_MG, PARACETAMOL_SOURCE, lastNightOf, lastTime, lingering, nightTotal, paracetamolMg, sessionEnd } from '../lib/advice';
+import { LINGER_DAYS, PARACETAMOL, PARACETAMOL_DAY_MG, PARACETAMOL_SOURCE, lastNightOf, lastTime, lingering, nightTotal, paracetamolMg, sessionOver } from '../lib/advice';
 import { medicinesOf, productsOf, usePerson } from '../lib/person';
 import { LastTimeNote, gramsText } from './JournalNotes';
 import { Link } from './Link';
@@ -218,24 +218,28 @@ export function IngestionForm({
     }, [recent, older, meds, byId, others]);
     const still = useMemo(() => (feat.on('lingering') ? lingering(data.ingestions, others, time, editing?.id) : []), [data.ingestions, others, time, editing?.id, feat.on]);
 
-    // The session this dose would join, when that one is already over (its
-    // effects done an hour ago, as the journal's Current goes): it asks
-    // whether this starts a new one instead, and says so on the dose
-    // (`fresh`, lib/journal.ts). Asked again when the dose is edited, so one
-    // logged into the old session can be moved out. Asked once the durations it needs are in.
+    // The session this dose would join (one within SESSION_GAP before it):
+    // it always asks whether this starts a new one instead, on by default,
+    // ended or not, and says so on the dose (`fresh`, lib/journal.ts). Asked
+    // again when the dose is edited, so one logged into the old session can
+    // be moved out. Whether that one is over (sessionOver) only changes the
+    // words under the switch, once the durations it needs are in.
     const [dialOpen, setDialOpen] = useState(false);
     const [fresh, setFresh] = useState(editing ? !!editing.fresh : true);
-    const ended = useMemo(() => {
+    const joins = useMemo(() => {
         const before = data.ingestions.filter(i => i.id !== editing?.id && i.time <= time);
         if (!before.length) return null;
         const prev = sessionsOf(before)[0];
-        if (time - prev.end > SESSION_GAP) return null;
-        if (prev.ingestions.some(i => time - i.time < DAY && byId.has(i.substance) && !others[i.substance])) return null;
-        return time >= sessionEnd(prev, others) + 3600_000 ? prev : null;
-    }, [editing?.id, data.ingestions, time, byId, others]);
-    const endedName = ended
-        ? data.meta?.[ended.id]?.title ||
-          phraseList([...new Set(ended.ingestions.map(i => i.substance))].map(x => (byId.get(x) && nameOf(byId.get(x)!)) || ended.ingestions.find(i => i.substance === x)!.name))
+        return time - prev.end > SESSION_GAP ? null : prev;
+    }, [editing?.id, data.ingestions, time]);
+    const joinsOver = useMemo(() => {
+        if (!joins) return false;
+        if (joins.ingestions.some(i => time - i.time < DAY && byId.has(i.substance) && !others[i.substance])) return false;
+        return sessionOver(joins, others, time);
+    }, [joins, time, byId, others]);
+    const joinsName = joins
+        ? data.meta?.[joins.id]?.title ||
+          phraseList([...new Set(joins.ingestions.map(i => i.substance))].map(x => (byId.get(x) && nameOf(byId.get(x)!)) || joins.ingestions.find(i => i.substance === x)!.name))
         : '';
 
     // What this dose is logged under: the catalogue's id, or the name as typed.
@@ -384,7 +388,7 @@ export function IngestionForm({
             estimate,
             time,
             ...(note.trim() ? { note: note.trim() } : {}),
-            ...((ended ? fresh : editing?.fresh) ? { fresh: true } : {}),
+            ...((joins ? fresh : editing?.fresh) ? { fresh: true } : {}),
         });
     };
 
@@ -643,14 +647,20 @@ export function IngestionForm({
                         </div>
                         {/* Whether it starts a new session hangs on when it was
                             taken, so it's asked here, under the time. */}
-                        {ended && (
+                        {joins && (
                             <div className="mt-4">
                                 <label className="flex items-center justify-between gap-3 text-sm text-[var(--text)]">
                                     <span>{tr('Start a new session')}</span>
                                     <Switch checked={fresh} onChange={setFresh} label={tr('Start a new session')} />
                                 </label>
                                 <p className="mt-1.5 text-xs text-[var(--text-muted)]">
-                                    {fresh ? tr('{0} is over, so this starts a new one.', { 0: endedName }) : tr('Added to {0}, which is over.', { 0: endedName })}
+                                    {joinsOver
+                                        ? fresh
+                                            ? tr('{0} is over, so this starts a new one.', { 0: joinsName })
+                                            : tr('Added to {0}, which is over.', { 0: joinsName })
+                                        : fresh
+                                          ? tr('This starts a new one, apart from {0}.', { 0: joinsName })
+                                          : tr('Added to {0}.', { 0: joinsName })}
                                 </p>
                             </div>
                         )}
