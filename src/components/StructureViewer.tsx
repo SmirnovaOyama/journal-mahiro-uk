@@ -200,7 +200,7 @@ function Stage({ shape, hydrogens, label }: { shape: Shape; hydrogens: boolean; 
         const R = reach;
         /** Nearer is lit, farther sits a little in shadow: depth without fog. */
         const dim = (z: number) => 0.12 * Math.min(1, Math.max(0, (R - z) / (2 * R)));
-        const atomR = (i: number) => 0.4 * (SIZE[shape.a[i][0]] ?? 1.1) * scale * P[i].f;
+        const atomR = (i: number) => 0.31 * (SIZE[shape.a[i][0]] ?? 1.1) * scale * P[i].f;
         const colour = (i: number) => pal.el[shape.a[i][0]] || pal.el.X;
 
         // The molecule's soft shadow on the ground below it.
@@ -233,8 +233,10 @@ function Stage({ shape, hydrogens, label }: { shape: Shape; hydrogens: boolean; 
             const nx = -dy / len,
                 ny = dx / len;
             const n = Math.round(order) || 1;
-            const width = (n === 1 ? stick : stick * (n === 2 ? 0.58 : 0.46)) * ((a.f + b.f) / 2);
-            const gap = width * 1.45;
+            // A double bond as two rods and a triple as three, each thinner,
+            // with clear space between, so they read as more than one.
+            const width = (n === 1 ? stick : stick * (n === 2 ? 0.62 : 0.5)) * ((a.f + b.f) / 2);
+            const gap = width * (n === 2 ? 2.3 : 2.1);
             const offsets = n === 1 ? [0] : n === 2 ? [-gap / 2, gap / 2] : [-gap, 0, gap];
             const mx = (a.x + b.x) / 2,
                 my = (a.y + b.y) / 2;
