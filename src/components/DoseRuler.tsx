@@ -6,6 +6,7 @@ import { Odometer } from './Odometer';
 import Tick from './Tick';
 import { fmt } from './SubstanceRow';
 import { tr } from '../lib/i18n';
+import type { Wording } from '../lib/wording';
 
 type Band = 'below' | 'light' | 'common' | 'strong' | 'heavy';
 
@@ -30,6 +31,16 @@ const BANDS: Record<Band, { label: string; says: string;}> = {
     label: 'Heavy',
     says: 'Overwhelming for most people, and the risk of serious harm climbs steeply.',
   },
+};
+
+/* What each band means for glucose, which isn't felt: how far it lifts
+   blood sugar (lib/wording.ts). */
+const SUGAR_SAYS: Record<Band, string> = {
+    below: 'Too little to lift blood sugar much.',
+    light: 'A small lift in blood sugar, as from a few sweets.',
+    common: 'What a low blood sugar is treated with: 15 to 20 g, then check again after 15 minutes.',
+    strong: 'More than a low needs: blood sugar rises higher, then falls back.',
+    heavy: 'As much as a glucose tolerance test gives (75 g) or more: blood sugar climbs high, more so with diabetes.',
 };
 
 const ORDER: Exclude<Band, 'below'>[] = ['light', 'common', 'strong', 'heavy'];
@@ -60,8 +71,11 @@ export function DoseRuler({
   footer,
   onPick,
   aside,
+  wording,
 }: {
   row: DoseRow;
+  /** How its amounts are spoken of (lib/wording.ts): glucose's by blood sugar. */
+  wording?: Wording;
   /** A line beside the amount, from it: the same dose per kilogram of the
    *  reader's weight, or a per-kilogram dose as an amount. */
   aside?: (value: number) => React.ReactNode;
@@ -216,7 +230,7 @@ export function DoseRuler({
         />
       </div>
 
-      <p className={`mt-3 text-sm ${muted}`}>{tr(BANDS[band].says)}</p>
+      <p className={`mt-3 text-sm ${muted}`}>{tr(wording === 'sugar' ? SUGAR_SAYS[band] : BANDS[band].says)}</p>
 
       <div className="mt-2">
         {ORDER.map((b) => {

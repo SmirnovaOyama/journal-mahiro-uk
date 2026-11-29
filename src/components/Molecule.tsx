@@ -14,7 +14,7 @@ import { PICTURES } from '../lib/xunxun';
    Each drawing is made once per substance, when it scrolls near the screen,
    one per frame, and kept as markup for every size. */
 
-export type StructureRole = 'self' | 'active' | 'core' | 'example';
+export type StructureRole = 'self' | 'active' | 'core' | 'example' | 'unit';
 
 interface Structure extends Mol {
     cid: number;

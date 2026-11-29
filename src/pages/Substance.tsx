@@ -203,14 +203,16 @@ function Formula({ of }: { of: string }) {
     const parts = of.match(/[A-Z][a-z]?|\d+|[+-]\d*|./g) ?? [];
     return (
         <span className="whitespace-nowrap">
-            {parts.map((p, i) => (/^\d+$/.test(p) ? <sub key={i}>{p}</sub> : /^[+-]/.test(p) ? <sup key={i}>{p}</sup> : p))}
+            {parts.map((p, i) =>
+                /^\d+$/.test(p) || (p === 'n' && parts[i - 1] === ')') ? <sub key={i}>{p}</sub> : /^[+-]/.test(p) ? <sup key={i}>{p}</sup> : p,
+            )}
         </span>
     );
 }
 
 /** What a mixture with no one structure is made of (air): each part, its
  *  formula and its share, over a bar of the shares. */
-function Parts({ parts }: { parts: NonNullable<Detail['parts']> }) {
+function Parts({ parts, basis }: { parts: NonNullable<Detail['parts']>; basis?: string }) {
     const hans = currentLang() === 'zh-Hans';
     const named = (p: (typeof parts)[number]) => (isZh() ? (hans ? p.zhHans ?? p.zh : p.zh) : '') || p.name;
     const share = (n: number) => `${n.toLocaleString(dateLocale(), { maximumFractionDigits: 2 })}%`;
@@ -218,7 +220,7 @@ function Parts({ parts }: { parts: NonNullable<Detail['parts']> }) {
         <div className="mt-2">
             <p className="text-sm text-[var(--text)]">
                 {parts.map((p, k) => (
-                    <React.Fragment key={p.formula}>
+                    <React.Fragment key={p.name}>
                         {k > 0 && tr(', ')}
                         {p.id ? <Link to={{ page: 'substance', id: p.id }}>{named(p)}</Link> : named(p)}{' '}
                         <span className="text-xs text-[var(--text-muted)]">
@@ -230,13 +232,13 @@ function Parts({ parts }: { parts: NonNullable<Detail['parts']> }) {
             <div className="mt-1.5 flex h-1.5 w-full max-w-60 overflow-hidden rounded-full bg-[var(--border)]" aria-hidden="true">
                 {parts.map((p, k) => (
                     <span
-                        key={p.formula}
+                        key={p.name}
                         style={{ width: `${p.share}%`, minWidth: 2, opacity: 1 - k * 0.22 }}
                         className="h-full bg-[var(--accent)] first:bg-[var(--text-muted)] border-r border-[var(--bg)] last:border-r-0"
                     />
                 ))}
             </div>
-            <p className="text-xs text-[var(--text-muted)] mt-1">{tr('Dry air, by volume.')}</p>
+            <p className="text-xs text-[var(--text-muted)] mt-1">{basis ? dataText(basis) : tr('Dry air, by volume.')}</p>
         </div>
     );
 }
@@ -648,7 +650,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                     {detail.molarMass != null && <span className={`text-xs ${muted}`}>{tr(', {0} g/mol', { 0: detail.molarMass })}</span>}
                                 </p>
                             )}
-                            {detail.parts && detail.parts.length > 0 && <Parts parts={detail.parts} />}
+                            {detail.parts && detail.parts.length > 0 && <Parts parts={detail.parts} basis={detail.partsBasis} />}
                             {!detail.formula && !detail.parts && ai?.contains && ai.contains.length > 0 && (
                                 <p className="text-sm text-[var(--text)] mt-1">
                                     {tr('Mainly ')}
@@ -674,7 +676,9 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                           ? tr('Shown: the family’s parent structure, {0}. ', { 0: structureName })
                                           : structure.role === 'example'
                                             ? tr('Shown: the family’s best-known member, {0}. ', { 0: structureName })
-                                            : ''}
+                                            : structure.role === 'unit'
+                                              ? tr('Shown: the unit its chains are built from, {0}. ', { 0: structureName })
+                                              : ''}
                                 </p>
                             )}
                             {structure && (
@@ -807,6 +811,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                         <DoseRuler
                             key={detail.id}
                             row={dose}
+                            wording={wordingOf(detail)}
                             onPick={setPicked}
                             aside={v => weightAside(dose.unit, v)}
                             label={roa ? tr('{0}, in {1}', { 0: roaName(roa), 1: dose.unit }) : dose.unit}
