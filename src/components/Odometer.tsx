@@ -207,7 +207,13 @@ export function Odometer({
                     <span
                         className="odo-slot"
                         ref={el => {
-                            at(k).slot = el;
+                            // A place that comes back (a route with a longer
+                            // range) is a new node: forget what the old one
+                            // showed, so it's painted (folded) rather than
+                            // skipped and left a blank digit wide.
+                            const n = at(k);
+                            if (n.slot !== el) n.shown = '';
+                            n.slot = el;
                         }}
                     >
                         <span
