@@ -4,6 +4,7 @@ import { useFeature } from '../lib/features';
 import { isZh, tr } from '../lib/i18n';
 import { newId } from '../lib/journal';
 import { productsOf, usePerson } from '../lib/person';
+import { Cite } from './Cite';
 import { SOURCE, SYRINGE_STEP_ML, massText, mlFor, mlNum, mlText, strengthOf } from '../lib/volumetric';
 import { Fold } from './Fold';
 import Segmented from './Segmented';
@@ -62,7 +63,6 @@ export function Volumetric({ row, substance, name, benzo }: { row: DoseRow; subs
     // What follows each field, the same width on every line so the fields end together.
     const unitSlot = 'w-24 shrink-0';
     // Lines with a part drawn on its own, in the order the language puts them.
-    const [fromBefore, fromAfter] = tr('From {0}.').split('{0}');
     const [isBefore, isAfter] = tr('is {0} of this liquid.').split('{0}');
     const [eachBefore, eachAfter] = tr('{0} in each mL').split('{0}');
 
@@ -214,13 +214,7 @@ export function Volumetric({ row, substance, name, benzo }: { row: DoseRow; subs
                         <li>{tr('It’s shaken before each dose and measured with an oral syringe, which is the most accurate.')}</li>
                         <li>{tr('The bottle is labelled with what’s in it and how strong it is, and kept away from light, heat and children: one bottle holds many doses.')}</li>
                     </ul>
-                    <p className="footnote">
-                        {fromBefore}
-                        <a href={SOURCE.href} target="_blank" rel="noopener noreferrer">
-                            {SOURCE.name}
-                        </a>
-                        {fromAfter}
-                    </p>
+                    <Cite items={[{ name: SOURCE.name, url: SOURCE.href }]} />
                 </Fold>
             </div>
         </section>
