@@ -4,6 +4,7 @@ import { pushRecent, useSaved } from '../lib/store';
 import { PICTURES, XUNXUN_ID, xunxunAliases, xunxunName, xunxunSections, xunxunWhat } from '../lib/xunxun';
 import PageHeader, { PAGE_COLUMN, headerAction, headerActionAccent } from '../components/PageHeader';
 import { Heart } from '../components/icons';
+import { Lollipop } from '../components/Lollipop';
 import { tr } from '../lib/i18n';
 
 /* 寻寻's page, set out as a substance's is (pages/Substance.tsx): the name
@@ -13,7 +14,8 @@ import { tr } from '../lib/i18n';
    (lib/xunxun.ts), in the reader's language. No dose and nothing to log. A second picture closes it:
    asleep under a cherry tree, in the light of dusk (graded into the file).
    Hearts the first time it opens on a visit, and again at a tap on the
-   picture. */
+   picture. Beside what else it's called, a lollipop to give her, with how many
+   everyone has given (components/Lollipop.tsx). */
 
 let burst = false;
 
@@ -54,7 +56,7 @@ export function Xunxun() {
 
             <header className="pt-2 pb-5 border-b-(length:--hairline) border-[var(--border)]">
                 <div className={PAGE_COLUMN}>
-                    <div className="flex items-center gap-4">
+                    <div className="flex items-stretch gap-4">
                         <img
                             ref={picture}
                             src={PICTURES[XUNXUN_ID]}
@@ -66,12 +68,19 @@ export function Xunxun() {
                             className="block size-28 flex-none rounded-3xl cursor-pointer select-none"
                             onClick={e => sparkleFrom(e.currentTarget)}
                         />
-                        <div className="min-w-0">
-                            <p className="text-sm text-[var(--text)]">{xunxunWhat()}</p>
-                            <p className={`text-xs ${muted} mt-1`}>
-                                {tr('Also called ')}
-                                {xunxunAliases()}
-                            </p>
+                        {/* Cut at the golden ratio: the picture's 112px is
+                            69 + 43, what it is above, and below it a band
+                            112/φ² tall that the lollipop exactly fills,
+                            its foot on the picture's foot. */}
+                        <div className="min-w-0 flex-1 grid grid-rows-[1.618fr_1fr] gap-0">
+                            <p className="self-center text-sm text-[var(--text)]">{xunxunWhat()}</p>
+                            <div className="flex items-end justify-between gap-3">
+                                <p className={`self-center text-xs ${muted} min-w-0`}>
+                                    {tr('Also called ')}
+                                    {xunxunAliases()}
+                                </p>
+                                <Lollipop />
+                            </div>
                         </div>
                     </div>
                 </div>

@@ -49,6 +49,7 @@ export const ChevronUp = glyph('chevron-up', 'ChevronUp');
 export const Search = glyph('search', 'Search');
 export const Bookmark = glyph('bookmark', 'Bookmark');
 export const Heart = glyph('heart', 'Heart');
+export const Lollipop = glyph('lollipop', 'Lollipop');
 export const BookmarkPlus = glyph('bookmark-plus', 'BookmarkPlus');
 export const Select = glyph('select', 'Select');
 export const Merge = glyph('merge', 'Merge');

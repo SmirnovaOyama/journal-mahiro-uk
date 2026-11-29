@@ -959,6 +959,8 @@ const zh: Record<string, string> = {
     'an unknown amount': '未知用量',
     ' Tolerance should be back to normal around {0}.': '耐受性大约会在 {0} 恢复正常。',
     'You found it.': '被您找到了。',
+    'Give {0} a lollipop': '送{0}一根棒棒糖',
+    '{0} lollipops': '{0} 根棒棒糖',
     'Also called ': '又称 ',
     'Shown: its main active compound, {0}. ': '图为其主要活性成分 {0}。',
     'Shown: the family’s parent structure, {0}. ': '图为此家族的母体结构 {0}。',
