@@ -63,6 +63,7 @@ const TAIWAN = {
     // The mood stabiliser, which no Wikidata label gave a Chinese name.
     lithium: '鋰鹽',
     'green-tea': '綠茶',
+    'monster-energy': '魔爪',
     hydroxybupropion: '羥基安非他酮',
     // The estradiol family that Wikidata has no item for, or names as plain
     // estradiol (the spray), by what each one is (scripts/sync-substances.mjs)
@@ -123,6 +124,7 @@ const MAINLAND = {
     'black-tea': '红茶',
     lithium: '锂盐',
     'green-tea': '绿茶',
+    'monster-energy': '魔爪',
     hydroxybupropion: '羟基安非他酮',
     // The estradiol family
     estradiol: '雌二醇',
@@ -193,6 +195,11 @@ const HAND_OTHER = {
         search: '濃綠茶, 浓绿茶, 濃茶, 浓茶, 抹茶, 煎茶, 玉露, 龍井, 龙井, 西湖龍井, 西湖龙井, 碧螺春, 毛尖, 信陽毛尖, 信阳毛尖, 黃山毛峰, 黄山毛峰, 茉莉花茶, 香片, 珠茶, 綠茶萃取物, 绿茶提取物, 茶多酚, 兒茶素, 儿茶素, 茶, 茶葉, 茶叶',
         hant: '抹茶, 煎茶, 龍井, 碧螺春, 茉莉花茶',
         hans: '抹茶, 煎茶, 龙井, 碧螺春, 茉莉花茶',
+    },
+    'monster-energy': {
+        search: '魔爪能量飲料, 魔爪能量饮料, 魔爪能量風味飲料, 魔爪能量风味饮料, 魔爪超越, 魔爪無糖, 魔爪无糖, 魔爪果汁, 魔爪咖啡, 怪獸, 怪兽, 怪獸飲料, 怪兽饮料, 能量飲料, 能量饮料, 功能飲料, 功能饮料, 提神飲料, 提神饮料, 牛磺酸',
+        hant: '魔爪能量飲料, 魔爪超越, 能量飲料',
+        hans: '魔爪能量饮料, 魔爪超越, 能量饮料',
     },
     metformin: {
         search: '甲福明, 格華止, 格华止, 庫魯化, 库鲁化, 鹽酸二甲雙胍, 盐酸二甲双胍, 二甲雙胍緩釋片, 二甲双胍缓释片, 降糖藥, 降糖药',

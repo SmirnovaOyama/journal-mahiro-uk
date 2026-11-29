@@ -90,10 +90,13 @@ export type Trait =
     /** Changes how other drugs are cleared (verapamil, diltiazem) or is
      *  itself changed a lot by that (ivabradine): no blanket "low risk". */
     | 'cyp3a4'
-    /** Has caffeine in it (caffeine, yerba mate, black and green tea). */
+    /** Has caffeine in it (caffeine, yerba mate, black and green tea,
+     *  Monster Energy). */
     | 'caffeine'
     /** Black or green tea (scripts/lib/teas.mjs): caffeine in a drink. */
     | 'tea'
+    /** An energy drink (scripts/lib/energy-drinks.mjs): a lot of caffeine in a can. */
+    | 'energy'
     /** What kind of drug it is, for the pairs nothing above covers. */
     | 'psychedelic'
     | 'dissociative'
@@ -201,6 +204,9 @@ export const AI_TRAITS: Record<string, Trait[]> = {
     'yerba-mate': T('stimulant caffeine'),
     'black-tea': T('caffeine tea'),
     'green-tea': T('caffeine tea'),
+    // An energy drink, like tea not a stimulant here, though its caffeine
+    // with alcohol or a stimulant is Caution (lib/mix.ts).
+    'monster-energy': T('caffeine energy'),
     // The heart
     amiodarone: T('qt'),
     clonidine: T('sedating lowbp bpmed slowheart'),

@@ -180,6 +180,19 @@ const BY_AI: [string, string, Verdict][] = [
     // And with what it isn't known to touch, low risk.
     ['black-tea', 'sertraline', 'Low risk'],
     ['green-tea', 'melatonin', 'Low risk'],
+    // Monster Energy: its caffeine adds to every other, alcohol feels
+    // weaker on it, a stimulant on top strains the heart.
+    ['monster-energy', 'caffeine', 'Caution'],
+    ['monster-energy', 'black-tea', 'Caution'],
+    ['green-tea', 'monster-energy', 'Caution'],
+    ['monster-energy', 'alcohol', 'Caution'],
+    ['monster-energy', 'amphetamine', 'Caution'],
+    ['monster-energy', 'mdma', 'Caution'],
+    ['monster-energy', 'lithium', 'Caution'],
+    ['monster-energy', 'fluvoxamine', 'Caution'],
+    // And with what it isn't known to touch, low risk.
+    ['monster-energy', 'sertraline', 'Low risk'],
+    ['monster-energy', 'melatonin', 'Low risk'],
     // Estrogen with smoking, and with what speeds up its breakdown.
     ['estradiol-valerate', 'nicotine', 'Caution'],
     ['estradiol-gel', 'carbamazepin', 'Caution'],

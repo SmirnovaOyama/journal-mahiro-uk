@@ -135,6 +135,7 @@ const DRAW = {
     'yerba-mate': { name: 'caffeine', role: 'active' },
     'black-tea': { name: 'caffeine', role: 'active' },
     'green-tea': { name: 'caffeine', role: 'active' },
+    'monster-energy': { name: 'caffeine', role: 'active' },
     ashwagandha: { name: 'withaferin A', role: 'active' },
     poppers: { name: 'isoamyl nitrite', role: 'active' },
     pst: { name: 'morphine', role: 'active' },

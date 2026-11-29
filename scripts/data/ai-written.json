@@ -34144,6 +34144,16 @@
     "zh": "它在人體上所知甚少；目前只在動物身上研究過。",
     "zhHans": "它在人体上所知甚少；目前只在动物身上研究过。"
    }
+  },
+  "monster-energy": {
+   "fact": {
+    "en": "Taurine, the drink’s other big ingredient, is named after the bull, taurus in Latin, because it was first found in ox bile, in 1827. The taurine in energy drinks isn’t taken from animals, though: it’s made in factories.",
+    "zh": "這款飲料的另一個主要成分牛磺酸，名字來自公牛（拉丁文 taurus），因為它在 1827 年最早是從牛膽汁裡發現的。不過能量飲料裡的牛磺酸並不是從動物身上取得，而是在工廠裡合成的。",
+    "zhHans": "这款饮料的另一个主要成分牛磺酸，名字来自公牛（拉丁文 taurus），因为它在 1827 年最早是从牛胆汁里发现的。不过能量饮料里的牛磺酸并不是从动物身上取得，而是在工厂里合成的。"
+   },
+   "contains": [
+    "caffeine"
+   ]
   }
  }
 }

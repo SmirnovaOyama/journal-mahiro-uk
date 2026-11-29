@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { HEART_MEDICINES } from './lib/heart-medicines.mjs';
 import { TEAS } from './lib/teas.mjs';
+import { ENERGY_DRINKS } from './lib/energy-drinks.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -1824,11 +1825,11 @@ async function main() {
   }
 
   // 4. And the hand-written ones that fit no group (water, oxygen, air,
-  // metformin), black and green tea (scripts/lib/teas.mjs), and the
-  // medicines for blood pressure and the heart
+  // metformin), black and green tea (scripts/lib/teas.mjs), Monster Energy
+  // (scripts/lib/energy-drinks.mjs), and the medicines for blood pressure and the heart
   // (scripts/lib/heart-medicines.mjs). Propranolol's, written there, takes
   // the place of TripSit's.
-  for (const entry of [...OTHER_ENTRIES, ...TEAS, ...HEART_MEDICINES]) {
+  for (const entry of [...OTHER_ENTRIES, ...TEAS, ...ENERGY_DRINKS, ...HEART_MEDICINES]) {
     mergedMap.set(entry.id, { ...entry, subjectiveEffects: entry.subjectiveEffects ?? [], citations: [], _richness: 10 });
   }
 
