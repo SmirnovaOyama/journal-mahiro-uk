@@ -117,6 +117,18 @@ export function namesFor(e: IndexEntry): Set<string> {
   return keys;
 }
 
+/** SNRIs and tricyclics raise serotonin as SSRIs do, and TripSit's chart,
+ *  which has a row for SSRIs and none for them, means them too where it
+ *  warns of serotonin syndrome: with an MAOI, tramadol, DXM. They borrow
+ *  that row's warnings only (Unsafe and worse), not its "low risk" cells,
+ *  which were judged for SSRIs alone: a tricyclic sedates, an SSRI doesn't. */
+const SEROTONERGIC_CLASSES = new Set(['snris', 'tricyclic antidepressants']);
+function borrowed(e: IndexEntry): Set<string> {
+  const keys = new Set<string>();
+  if (SEROTONERGIC_CLASSES.has((e.chemicalClass || '').toLowerCase()) && !namesFor(e).has('ssris')) keys.add('ssris');
+  return keys;
+}
+
 function fromMatrix(raw: string): ComboStatus {
   const s = raw.toLowerCase();
   if (s.includes('dangerous')) return 'Dangerous';
@@ -462,13 +474,32 @@ export function checkPair(
   scan(detailB, keysA);
 
   if (matrix) {
+    const lentA = borrowed(a);
+    const lentB = borrowed(b);
     for (const [rk, row] of Object.entries(matrix)) {
-      if (!keysA.has(squash(rk))) continue;
+      const r = squash(rk);
+      if (!keysA.has(r) && !lentA.has(r)) continue;
       for (const [ck, cell] of Object.entries(row)) {
-        if (keysB.has(squash(ck)))
-          found.push({ a, b, verdict: fromMatrix(cell.status), note: cell.note, source: 'TripSit' });
+        const c = squash(ck);
+        if (!keysB.has(c) && !lentB.has(c)) continue;
+        const verdict = fromMatrix(cell.status);
+        const lent = !keysA.has(r) || !keysB.has(c);
+        if (lent && RANK[verdict] < RANK.Unsafe) continue;
+        found.push({ a, b, verdict, note: cell.note, source: 'TripSit' });
       }
     }
+  }
+
+  // Wikidata says only that two drugs interact, not how badly, and the sync
+  // files every such pair as Caution. Where that is all a source has, what
+  // the two are known to do (an MAOI with a stimulant) may say worse, and
+  // the worse answer stands.
+  if (found.length && found.every((f) => f.source === 'Wikidata')) {
+    const said = Math.max(...found.map((f) => RANK[f.verdict]));
+    const worse = [guess(a, b), inferred(a, b)]
+      .filter((r): r is PairResult => !!r && RANK[r.verdict] > said)
+      .sort((x, y) => RANK[y.verdict] - RANK[x.verdict])[0];
+    if (worse) return worse;
   }
 
   if (found.length) {

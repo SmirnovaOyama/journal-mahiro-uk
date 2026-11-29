@@ -49,6 +49,19 @@ const AT_LEAST: [string, string, Verdict][] = [
     ['sertraline', 'dextromethorphan', 'Unsafe'],
     ['fluoxetine', 'dextromethorphan', 'Unsafe'],
     ['escitalopram', 'tramadol', 'Unsafe'],
+    // SNRIs and tricyclics raise serotonin as SSRIs do. Once they stopped
+    // being filed as SSRIs, TripSit's SSRI row no longer reached them and
+    // these fell to Caution.
+    ['venlafaxine', 'phenelzine', 'Dangerous'],
+    ['venlafaxine', 'moclobemide', 'Dangerous'],
+    ['venlafaxine', 'tramadol', 'Dangerous'],
+    ['desvenlafaxine', 'phenelzine', 'Dangerous'],
+    ['desvenlafaxine', 'tramadol', 'Dangerous'],
+    ['milnacipran', 'phenelzine', 'Dangerous'],
+    ['milnacipran', 'tramadol', 'Dangerous'],
+    ['desipramine', 'phenelzine', 'Dangerous'],
+    ['desipramine', 'tramadol', 'Dangerous'],
+    ['cidoxepin', 'phenelzine', 'Dangerous'],
     ['lithium', 'lsd', 'Dangerous'],
     ['tramadol', 'alcohol', 'Dangerous'],
     ['cocaine', 'alcohol', 'Caution'],
@@ -178,6 +191,17 @@ test('a pair no source covers gets AI’s estimate, labelled as AI’s', () => {
         assert.equal(r.verdict, v, `${a} with ${b}`);
         assert.equal(r.source, 'AI', `${a} with ${b} is AI’s`);
         assert.ok(r.note, `${a} with ${b} says why`);
+    }
+});
+
+/* Wikidata says two drugs interact, not how badly, and the sync files
+   every such pair as Caution. Where it is the only source, what the two
+   are known to do decides when that says worse: a stimulant or a
+   decongestant with an MAOI. */
+test('Wikidata’s bare “they interact” never makes a pair milder', () => {
+    for (const [a, b] of [['phendimetrazine', 'phenelzine'], ['phenylephrine', 'phenelzine'], ['venlafaxine', 'isocarboxazid']]) {
+        const r = check(a, b);
+        assert.equal(r.verdict, 'Dangerous', `${a} with ${b}`);
     }
 });
 
