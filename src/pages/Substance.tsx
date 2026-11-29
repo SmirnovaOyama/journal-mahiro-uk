@@ -7,17 +7,19 @@ import {
     type ActHow,
     type BodyStep,
     type Combination,
-    type ComboStatus,
+    type ComboMatrix,
     type Detail,
     type Quoted,
     type AiText,
+    type Translated,
     type IndexEntry,
     convertAmount,
     fmtAmount,
     isPerKg,
+    loadCombos,
 } from '../lib/data';
 import { historyOf, logFrom, useJournal } from '../lib/journal';
-import { RANK } from '../lib/mix';
+import { RANK, mixRows, type MixRow, type Verdict } from '../lib/mix';
 import { pushRecent, useSaved, formatWeight, useWeight } from '../lib/store';
 import { courseFor, formatMinutes } from '../lib/time';
 import { useDetail } from '../lib/useIndex';
@@ -74,7 +76,7 @@ const linkSays = (d: string) => {
 
 const MIX_GROUPS: {
     title: string;tone: string;
-    says: string;statuses: ComboStatus[];
+    says: string;statuses: Verdict[];
 }[] = [
     {
         title: 'Don’t mix with',
@@ -100,6 +102,12 @@ const MIX_GROUPS: {
         says: 'No harmful interaction known.',
         statuses: ['Low risk', 'Decrease'],
     },
+    {
+        title: 'Not documented',
+        tone: 'neutral',
+        says: 'No source covers these. That doesn’t mean they’re safe.',
+        statuses: ['Unknown'],
+    },
 ];
 
 
@@ -118,6 +126,14 @@ function dedupe(combos: Combination[]): Combination[] {
         if (!prev || RANK[c.status] > RANK[prev.status]) best.set(k, c);
     }
     return [...best.values()].sort((a, b) => a.substance.localeCompare(b.substance));
+}
+
+/** A row's name in the reader's language: a substance's own, a family's
+ *  ("Opioids"), or a name from its list the catalogue doesn't have. */
+function mixName(r: MixRow): string {
+    if (r.entry) return nameOf(r.entry);
+    const t = tr(r.name);
+    return t !== r.name ? t : dataText(r.name);
 }
 
 /** Ends a line from the data with a full stop if it has none. */
@@ -159,6 +175,8 @@ const ACTS: Record<ActHow, [string, string]> = {
 /** The targets as they read in a line: the receptors together, said once
  *  ("5-HT1A, 5-HT2A, Dopamine D2 receptors"), then the rest. */
 function targetNames(on: string[]): string[] {
+    // In Chinese each is named whole, as the catalogue's words have it.
+    if (isZh()) return on.map(termText);
     const receptors = on.filter(t => / receptor$/.test(t)).map(t => t.replace(/ receptor$/, ''));
     const rest = on.filter(t => !/ receptor$/.test(t));
     if (receptors.length) receptors[receptors.length - 1] += receptors.length > 1 ? ' receptors' : ' receptor';
@@ -243,6 +261,31 @@ function aiSays(t?: AiText): string {
     return (l === 'zh-Hans' && t.zhHans) || t.zh;
 }
 
+/** A source's English in the reader's Chinese, where AI put it there; ''
+ *  in English, or where it hasn't. */
+function inZh(t?: Translated): string {
+    if (!t || !isZh()) return '';
+    return (currentLang() === 'zh-Hans' && t.zhHans) || t.zh;
+}
+
+/** A passage from a source in the reader's language: the catalogue's own
+ *  Chinese for a line written by hand, else AI's translation, else as the
+ *  source wrote it. */
+function said(q?: Quoted): string {
+    if (!q?.text) return '';
+    return dataWhole(q.text) || inZh(q.tr) || q.text;
+}
+
+/** The line under a source's words that AI put into Chinese. */
+function TranslatedNote() {
+    return (
+        <p className="footnote">
+            <span className="ai-tag">AI</span>
+            {tr('Translated from the English by AI. It may be wrong.')}
+        </p>
+    );
+}
+
 /** The line under anything an AI wrote, so it's never taken for a source. */
 function AiNote({ fact }: { fact?: boolean }) {
     return (
@@ -256,8 +299,20 @@ function AiNote({ fact }: { fact?: boolean }) {
 
 /** Where a quote is from, linked to the place in the article; and where the
  *  rows beside it are from (`figures`: a Wikipedia article's infobox), if
- *  that's somewhere else; and `also`, whatever else the section drew on. */
-function QuotedFrom({ q, figures, also = [] }: { q: Quoted; figures?: string; also?: CiteItem[] }) {
+ *  that's somewhere else; and `also`, whatever else the section drew on.
+ *  Under a passage AI put into Chinese, a line saying so comes first. */
+function QuotedFrom(props: { q: Quoted; figures?: string; also?: CiteItem[] }) {
+    const q = props.q;
+    const translated = !!q.text && !dataWhole(q.text) && !!inZh(q.tr);
+    return (
+        <>
+            {translated && <TranslatedNote />}
+            <Source {...props} />
+        </>
+    );
+}
+
+function Source({ q, figures, also = [] }: { q: Quoted; figures?: string; also?: CiteItem[] }) {
     // Words written by hand for the catalogue (oxygen's), from the sources named.
     if (q.text && q.source && !q.page) return <Cite items={citeNames(q.source).map(i => ({ name: dataText(String(i.name)) }))} />;
     const same = !!q.text && q.source === 'Wikipedia' && q.page === figures;
@@ -357,7 +412,18 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
     const volumetricOn = useFeature('volumetric');
 
 
-    const combos = useMemo(() => (detail ? dedupe(detail.combinations) : []), [detail]);
+    const [matrix, setMatrix] = useState<ComboMatrix>();
+    useEffect(() => {
+        loadCombos().then(setMatrix, () => {});
+    }, []);
+    // What it does with each thing people most often take it with, and with
+    // what its own sources name: the mix checker's answer for each pair.
+    const mix = useMemo<MixRow[]>(() => {
+        if (!detail) return [];
+        const self = entry ?? byId.get(detail.id);
+        if (!self || !index) return dedupe(detail.combinations).map(c => ({ name: c.substance, verdict: c.status, source: c.ai ? 'AI' : undefined }));
+        return mixRows(self, detail, matrix, byId, n => resolveName(index, n));
+    }, [detail, entry, byId, index, matrix]);
 
     if (loading)
         return (
@@ -427,9 +493,11 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
     // else the English sources'; else, where none has any, an AI's words.
     const handSummary = detail.summary ? dataWhole(detail.summary) : '';
     const zhSummary = (!handSummary && isZh() && (hans ? detail.summaryZhHans ?? detail.summaryZh : detail.summaryZh)) || '';
+    // Else the English sources' words, as AI put them into Chinese.
+    const trSummary = !handSummary && !zhSummary ? inZh(detail.summaryTr) : '';
     const ai = detail.ai;
     const aiSummary = !zhSummary && !detail.summary ? aiSays(ai?.summary) : '';
-    const summary = handSummary || zhSummary || detail.summary || aiSummary;
+    const summary = handSummary || zhSummary || trSummary || detail.summary || aiSummary;
     const whatItIs = describe(
         { category: detail.category, chemicalClass: detail.chemicalClass ?? entry?.chemicalClass ?? '' },
     );
@@ -777,14 +845,16 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                 {!detail.learn && (
                 <section>
                     <SectionTitle title={tr('Mixing')} />
-                    {combos.length === 0 ? (
+                    {mix.length === 0 ? (
                         <p className={`text-sm ${muted}`}>
                             {tr('No combinations are documented. That doesn’t mean any are safe.')}
                         </p>
                     ) : (
                         <div className="grid gap-5 mt-3">
                             {MIX_GROUPS.map(g => {
-                                const items = combos.filter(c => g.statuses.includes(c.status));
+                                const items = mix
+                                    .filter(r => g.statuses.includes(r.verdict))
+                                    .sort((a, b) => RANK[b.verdict] - RANK[a.verdict] || mixName(a).localeCompare(mixName(b)));
                                 if (!items.length) return null;
                                 return (
                                     <div key={g.title}>
@@ -794,36 +864,51 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                         </h3>
                                         <p className={`text-xs ${muted}`}>{tr(g.says)}</p>
                                         <ul className="flex flex-wrap gap-2 mt-2">
-                                            {items.map(c => {
-                                                const other = index ? resolveName(index, c.substance) : undefined;
-                                                return (
-                                                    <li key={c.substance}>
-                                                        {other && other.id !== detail.id ? (
-                                                            <Link
-                                                                to={{ page: 'mix', ids: [detail.id, other.id] }}
-                                                                className={`chip chip-${g.tone}`}
-                                                            >
-                                                                <Molecule id={other.id} form={other.form} size="xs" />
-                                                                {nameOf(other)}
-                                                            </Link>
-                                                        ) : (
-                                                            <span className={`chip chip-${g.tone} chip-static`}>
-                                                                {dataText(c.substance)}
-                                                            </span>
-                                                        )}
-                                                    </li>
-                                                );
-                                            })}
+                                            {items.map(r => (
+                                                <li key={r.entry?.id ?? r.name}>
+                                                    {r.entry ? (
+                                                        <Link
+                                                            to={{ page: 'mix', ids: [detail.id, r.entry.id] }}
+                                                            className={`chip chip-${g.tone}`}
+                                                        >
+                                                            <Molecule id={r.entry.id} form={r.entry.form} size="xs" />
+                                                            {mixName(r)}
+                                                            {r.source === 'AI' && <span className="ai-tag ms-1.5 !me-0">AI</span>}
+                                                        </Link>
+                                                    ) : (
+                                                        <span className={`chip chip-${g.tone} chip-static`}>
+                                                            {mixName(r)}
+                                                            {r.source === 'AI' && <span className="ai-tag ms-1.5 !me-0">AI</span>}
+                                                        </span>
+                                                    )}
+                                                </li>
+                                            ))}
                                         </ul>
                                     </div>
                                 );
                             })}
-                            {/* Pairs written by hand from a source (estradiol valerate's, MtF.wiki's). */}
-                            {combos.some(c => c.from) && (
-                                <Cite items={[...new Set(combos.map(c => c.from).filter(Boolean))].map(name => ({ name: name as string }))} />
+                            {(mix.some(r => r.source === 'AI') || mix.some(r => r.source === 'Guess')) && (
+                                <div>
+                                    {mix.some(r => r.source === 'AI') && (
+                                        <p className="footnote">
+                                            <span className="ai-tag">AI</span>
+                                            {tr('No source covers the pairs marked AI, so AI worked them out from what each one does in the body. They may be wrong.')}
+                                        </p>
+                                    )}
+                                    {mix.some(r => r.source === 'Guess') && (
+                                        <p className="footnote">
+                                            {tr('Where no source covers a pair, some answers are cautious estimates from what kind of drug each one is.')}
+                                        </p>
+                                    )}
+                                </div>
                             )}
-                            {/* Pairs AI worked out where no source speaks (metformin's). */}
-                            {combos.some(c => c.ai) && <AiNote />}
+                            <p className={`footnote !mt-0`}>
+                                {tr('A substance’s name opens the mix checker, which says where its answer comes from.')}
+                            </p>
+                            {/* Pairs written by hand from a source (estradiol valerate's, MtF.wiki's). */}
+                            {detail.combinations.some(c => c.from) && (
+                                <Cite items={[...new Set(detail.combinations.map(c => c.from).filter(Boolean))].map(name => ({ name: name as string }))} />
+                            )}
                         </div>
                     )}
                 </section>
@@ -841,7 +926,8 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                     return first.length < summary.trim().length - 2 ? first : undefined;
                                 })()}
                             >
-                                <p className="text-sm max-w-prose" lang={zhSummary || handSummary || aiSummary ? undefined : 'en'}><Linked text={summary} /></p>
+                                <p className="text-sm max-w-prose" lang={zhSummary || handSummary || trSummary || aiSummary ? undefined : 'en'}><Linked text={summary} /></p>
+                                {trSummary && <TranslatedNote />}
                                 {aiSummary ? (
                                     <AiNote />
                                 ) : zhSummary ? (
@@ -865,7 +951,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                     !how || aiHow
                                         ? firstSentence(how?.text || aiHow)
                                         : how.text
-                                        ? firstSentence(dataWhole(how.text) || how.text)
+                                        ? firstSentence(said(how))
                                         : how.acts
                                           ? how.acts.map(a => `${tr(ACTS[a.how][0])} ${targetNames(a.on.slice(0, 3)).join(', ')}`).join('; ')
                                           : (termText(how.kind ?? '') || how.body?.map(r => tr('{0}: {1}', { 0: tr(BODY[r.what][0]), 1: termText(r.says) })).join(tr('. ')))
@@ -873,7 +959,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                             >
                                 {aiHow && <p className="text-sm max-w-prose">{aiHow}</p>}
                                 {how && (<>
-                                {how.text && <p className="text-sm max-w-prose">{dataWhole(how.text) || how.text}</p>}
+                                {how.text && <p className="text-sm max-w-prose">{said(how)}</p>}
                                 {(how.kind || how.acts) && (
                                     <dl className={how.text || aiHow ? 'mt-2' : undefined}>
                                         {how.kind && <Fact about={tr('Kind of drug')}>{termText(how.kind)}</Fact>}
@@ -931,7 +1017,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                     !uses || aiUses
                                         ? firstSentence(uses?.text || aiUses)
                                         : uses.text
-                                        ? firstSentence(dataWhole(uses.text) || uses.text)
+                                        ? firstSentence(said(uses))
                                         : uses.treats
                                           ? cap(uses.treats.slice(0, 4).map(termText).join(tr(', ')))
                                           : uses.brands
@@ -941,8 +1027,8 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                             >
                                 {aiUses && <p className="text-sm max-w-prose">{aiUses}</p>}
                                 {uses && (<>
-                                {uses.text && <p className="text-sm max-w-prose">{dataWhole(uses.text) || uses.text}</p>}
-                                {uses.recreational && <p className="text-sm max-w-prose mt-3">{uses.recreational}</p>}
+                                {uses.text && <p className="text-sm max-w-prose">{said(uses)}</p>}
+                                {uses.recreational && <p className="text-sm max-w-prose mt-3">{dataWhole(uses.recreational) || inZh(uses.recreationalTr) || uses.recreational}</p>}
                                 {(uses.treats || uses.brands || uses.routes) && (
                                     <dl className={uses.text || aiUses ? 'mt-2' : undefined}>
                                         {uses.treats && <Fact about={tr('Listed as a treatment for')}>{cap(uses.treats.map(termText).join(tr(', ')))}</Fact>}
@@ -963,13 +1049,13 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                     !side || aiSide
                                         ? firstSentence(side?.text || aiSide)
                                         : side.text
-                                        ? firstSentence(dataWhole(side.text) || side.text)
+                                        ? firstSentence(said(side))
                                         : [side.addiction && tr('Addiction: {0}', { 0: dataText(side.addiction) }), side.dependence && tr('Dependence: {0}', { 0: dataText(side.dependence) })].filter(Boolean).join(tr('. '))
                                 }
                             >
                                 {aiSide && <p className="text-sm max-w-prose">{aiSide}</p>}
                                 {side && (<>
-                                {side.text && <p className="text-sm max-w-prose">{dataWhole(side.text) || side.text}</p>}
+                                {side.text && <p className="text-sm max-w-prose">{said(side)}</p>}
                                 {(side.addiction || side.dependence) && (
                                     <dl className={side.text || aiSide ? 'mt-2' : undefined}>
                                         {side.addiction && (
@@ -990,7 +1076,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                             </Fold>
                         )}
                         {safety.length > 0 && (
-                            <Fold title={tr('Safety')} icon="shield" hint={safety.map(([k]) => k).join(tr(', '))}>
+                            <Fold title={tr('Safety')} icon="shield" hint={safety.map(([k, v]) => tr('{0}: {1}', { 0: k, 1: v.replace(/[.。]\s*$/, '') })).join(tr('. '))}>
                                 <dl>
                                     {safety.map(([k, v]) => (
                                         <div className="fact-row" key={k}>
@@ -1056,7 +1142,11 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                             <Fold
                                 title={tr('Effects people report')}
                                 icon="person"
-                                hint={tr('{0} documented effects', { 0: detail.subjectiveEffects.length })}
+                                hint={(() => {
+                                    const shown = detail.subjectiveEffects.slice(0, 4).map(e => dataText(e.name)).join(tr(', '));
+                                    const rest = detail.subjectiveEffects.length - 4;
+                                    return rest > 0 ? tr('{0} and {1} more', { 0: shown, 1: rest }) : shown;
+                                })()}
                             >
                                 <ul className="effect-list">
                                     {detail.subjectiveEffects.map(e => (

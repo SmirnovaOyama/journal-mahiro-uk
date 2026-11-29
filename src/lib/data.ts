@@ -72,6 +72,9 @@ export interface IndexEntry {
   /** To read about, not to log (oxygen, air): the journal's forms and the
    *  mix checker don't offer it. */
   learn?: true;
+  /** What it does in the body that matters in a mix, as AI judged it for
+   *  every substance (scripts/ai-check.mjs; lib/traits.ts). */
+  traits?: string[];
 }
 
 export interface DoseRow {
@@ -124,7 +127,12 @@ export interface Quoted {
   source?: string;
   page?: string;
   url?: string;
+  /** `text` put into 正體中文 and 简体中文 by AI (scripts/ai-check.mjs). */
+  tr?: Translated;
 }
+
+/** A source's English words in each Chinese writing, put there by AI. */
+export interface Translated { zh: string; zhHans: string }
 
 /** How a substance acts on something it binds to, as the Guide to Pharmacology records it. */
 export type ActHow =
@@ -191,6 +199,8 @@ export interface Detail {
   zhHans?: string;
   summaryZh?: string;
   summaryZhHans?: string;
+  /** `summary` put into Chinese by AI, where zh.wikipedia has no opening of its own. */
+  summaryTr?: Translated;
   /** The other names it goes by in Chinese, in each writing, for the page
    *  to name under the one it leads with ("氯胺酮, K他命"). */
   zhOther?: string;
@@ -212,7 +222,7 @@ export interface Detail {
    *  and of the one on recreational use if it has both; what it's sold as
    *  and how it's taken, from the infobox. `treats` is what Wikidata lists it
    *  for, kept only where there are no words. */
-  uses?: Quoted & { recreational?: string; treats?: string[]; brands?: string; routes?: string; figures?: string };
+  uses?: Quoted & { recreational?: string; recreationalTr?: Translated; treats?: string[]; brands?: string; routes?: string; figures?: string };
   /** Its side effects, as the article sums them up, and how likely it is to
    *  be habit-forming, from the infobox. */
   sideEffects?: Quoted & { addiction?: string; dependence?: string; figures?: string };

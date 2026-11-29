@@ -1,0 +1,1976 @@
+{
+ "by": "Claude (Anthropic)",
+ "date": "2026-11-28",
+ "rules": "Each place the AI check flagged (scripts/data/ai-checked.json, flag) looked at again by a second AI pass, which changed a kind, family, mix-checker groups or Chinese name only where what is well established of the compound says so, and kept what was there when unsure; reviewed by hand where a change took a warning away. `text` marks source text that is broken or about another compound; `notDrug` an entry that is no single substance. scripts/ai-fill.mjs applies them. Rules: scripts/data/ai-check/CORRECTIONS.md.",
+ "entries": {
+  "1-2-methylenedioxy-benzene": {
+   "category": "Other",
+   "zh": "1,3-苯並二氧戊環",
+   "zhHans": "1,3-苯并二氧戊环",
+   "why": "1,3-Benzodioxole is an industrial building block, not a psychoactive drug; the zh name had a wrong character (熳)"
+  },
+  "1-3-butanediol": {
+   "category": "Depressant",
+   "chemicalClass": "Alkanediol",
+   "why": "An alcohol/diol metabolised to beta-hydroxybutyrate, intoxicating like ethanol; not a tryptamine or psychedelic."
+  },
+  "18-methoxycoronaridine": {
+   "category": "Other",
+   "why": "Non-hallucinogenic ibogaine congener studied against addiction, never a psychedelic"
+  },
+  "2-ethylamino-1-2-diphenylethanone": {
+   "category": "Other",
+   "chemicalClass": "",
+   "why": "Only researched as an antidepressant in 1969 and never marketed; a diphenyl aminoketone, not a substituted cathinone, with no established human effect."
+  },
+  "2-methylpentan-2-ol": {
+   "why": "A tertiary alcohol; like its relatives it is plausibly sedating, and the alcohol warning is apt; too unsure to change"
+  },
+  "2-nmc": {
+   "text": true,
+   "why": "Kind 'Other' is right for a cathinone isomer reported inactive, but the whole source text is the one word 'Inactive.'"
+  },
+  "2-np": {
+   "category": "Psychedelic",
+   "chemicalClass": "Substituted piperazines",
+   "why": "Arylpiperazine 5-HT agonist related to quipazine, a putative psychedelic, not a stimulant"
+  },
+  "2-phenylmorpholine": {
+   "category": "Stimulant",
+   "chemicalClass": "Phenylmorpholine",
+   "text": true,
+   "why": "Parent of the phenylmorpholine stimulants (phenmetrazine-type monoamine releasers), not a psychedelic; source text is wiki fragments."
+  },
+  "2-toet": {
+   "category": "Psychedelic",
+   "why": "A DOx analogue reported active as a psychedelic by Shulgin"
+  },
+  "2-tom": {
+   "category": "Psychedelic",
+   "why": "2-thio-DOM, a DOx-family psychedelic; phenethylamine family kept."
+  },
+  "25i-nbf": {
+   "text": true,
+   "why": "Summary muddles its parent compound"
+  },
+  "25x-nboh": {
+   "text": true,
+   "notDrug": true,
+   "why": "Placeholder for the whole NBOH series rather than one substance, with placeholder about text."
+  },
+  "25x-nbome": {
+   "category": "Psychedelic",
+   "chemicalClass": "Substituted phenethylamines",
+   "groups": [
+    "nbomes"
+   ],
+   "notDrug": true,
+   "why": "Placeholder for the whole NBOMe series, not one substance"
+  },
+  "3-4-ctmp": {
+   "why": "3,4-CTMP and 3,4-DCMP are the same dichlorinated methylphenidate (CTMP names the threo isomer), so the text is not another compound; stimulant/phenidate is right."
+  },
+  "3-4-methylenedioxy-a-pyrrolidinobutiophenone": {
+   "category": "Stimulant",
+   "why": "MDPBP is a pyrrolidinophenone cathinone stimulant (reuptake inhibitor)"
+  },
+  "3-4-methylenedioxyphenyl-1-propanone": {
+   "category": "Other",
+   "why": "MDP1P is a plant phenylpropanoid and synthesis precursor, with no entactogenic effect of its own."
+  },
+  "3-4-methylenedioxyphenylpropan-2-one": {
+   "category": "Other",
+   "why": "MDP2P/PMK is a synthesis precursor, not used as a drug"
+  },
+  "3-amtbi": {
+   "category": "Other",
+   "why": "A cyclized-tryptamine serotonin receptor modulator studied as a research compound; no psychedelic effect established in people."
+  },
+  "3-apbt": {
+   "why": "Benzothiophene analogue of AMT: releaser and 5-HT2A agonist; too unsure to move it"
+  },
+  "3-dfmc": {
+   "text": true,
+   "why": "Name says 3-DFMC but the source text is about 3,5-DFMC; kind Stimulant and the cathinone family are right either way."
+  },
+  "3-hydroxyindolin-2-one": {
+   "category": "Other",
+   "chemicalClass": "",
+   "groups": [],
+   "why": "3-Hydroxyoxindole is an endogenous metabolite; no established MAOI or antidepressant use"
+  },
+  "4-chlorodeschloroalprazolam": {
+   "category": "Depressant",
+   "why": "A triazolobenzodiazepine designer sedative, not a dissociative; family and benzodiazepines group already right."
+  },
+  "4-chlorokynurenine": {
+   "category": "Other",
+   "why": "Prodrug of a glycine-site NMDA antagonist, studied for depression and never used; not dissociative"
+  },
+  "4-fluoroisobutyrfentanyl": {
+   "text": true,
+   "why": "Summary carries a cut-and-paste fragment of the EC50 sentence; opioid kind, fentanyl family and opioids group are right."
+  },
+  "4-fluoroselegiline": {
+   "chemicalClass": "Substituted amphetamines",
+   "groups": [
+    "maois"
+   ],
+   "why": "Irreversible MAO-B inhibitor derived from selegiline (an amphetamine); MAOI interactions apply"
+  },
+  "4-fpm": {
+   "category": "Stimulant",
+   "chemicalClass": "Phenylmorpholine",
+   "why": "4-fluorophenmetrazine, a phenmetrazine-type releasing-agent stimulant."
+  },
+  "4-ho-eibt": {
+   "text": true,
+   "why": "Source summary is a broken fragment"
+  },
+  "4-ho-tmt": {
+   "text": true,
+   "why": "The source's '324-fold lower' contradicts its own figures, so the text is mismatched; kind kept as given."
+  },
+  "4-hydroxyvaleric-acid": {
+   "zh": "γ-羥基戊酸",
+   "zhHans": "γ-羟基戊酸",
+   "why": "Greek gamma should be lowercase"
+  },
+  "4-methylmethamphetamine": {
+   "text": true,
+   "why": "Stimulant / substituted amphetamine / amphetamines group are right; the source sentence misdescribes 4-MMA as the 'beta-diketone analogue' of mephedrone."
+  },
+  "4f-mdmb-binaca": {
+   "chemicalClass": "Indazolecarboxamide",
+   "text": true,
+   "why": "Summary has a stray fragment; it is an indazole-3-carboxamide"
+  },
+  "4f-neb": {
+   "category": "Stimulant",
+   "chemicalClass": "Substituted cathinones",
+   "why": "The 4-fluoro analogue of N-ethylbuphedrone is a substituted cathinone stimulant."
+  },
+  "5-2-aminopropyl-2-methoxyphenol": {
+   "why": "An amphetamine metabolite of MDMA; effects unknown, keeping the stimulant caution"
+  },
+  "5-6-dibromo-n-methyltryptamine": {
+   "category": "Other",
+   "why": "A marine sponge tryptamine alkaloid with no established psychedelic effect; tryptamine family kept."
+  },
+  "5-6-dibromotryptamine": {
+   "category": "Other",
+   "why": "Marine sponge alkaloid with no known psychedelic effect"
+  },
+  "5-apb": {
+   "category": "Empathogen",
+   "why": "A serotonin-norepinephrine-dopamine releasing agent of the benzofuran MDMA analogues, not a classic psychedelic."
+  },
+  "5-apdb": {
+   "category": "Empathogen",
+   "chemicalClass": "Substituted benzofurans",
+   "why": "MDMA-like entactogen and serotonin releaser, a dihydrobenzofuran amphetamine"
+  },
+  "5-eapb": {
+   "category": "Empathogen",
+   "chemicalClass": "Substituted benzofurans",
+   "why": "A benzofuran entactogen/stimulant of the 5-MAPB type, not a psychedelic."
+  },
+  "5-fluoro-ept": {
+   "category": "Psychedelic",
+   "chemicalClass": "Substituted tryptamines",
+   "text": true,
+   "why": "A psychedelic tryptamine (5-HT2A full agonist), not a cannabinoid; summary has a fragment"
+  },
+  "5-it": {
+   "category": "Stimulant",
+   "why": "A releasing agent and MAO-A inhibitor with long-lasting stimulant effects, not a classic psychedelic."
+  },
+  "5-mapdb": {
+   "category": "Empathogen",
+   "chemicalClass": "Substituted benzofurans",
+   "why": "MDMA-like entactogen and serotonin releaser"
+  },
+  "5-meo-bet": {
+   "text": true,
+   "why": "All the passages are about 5-MeO-DBT, a different tryptamine; classification left alone until the sources are matched to 5-MeO-BET."
+  },
+  "5-methoxy-7-n-n-trimethyltryptamine": {
+   "text": true,
+   "why": "About text is a broken fragment"
+  },
+  "5-methoxytryptophol": {
+   "category": "Other",
+   "why": "An endogenous pineal/retinal indole related to melatonin, not a depressant drug."
+  },
+  "5-n-n-tmt": {
+   "why": "Tryptamine that may be psychedelic; nothing better established"
+  },
+  "5-nonyloxy-tryptamine": {
+   "category": "Other",
+   "text": true,
+   "why": "A selective 5-HT1B agonist used as a research tool, not a psychedelic; the source text also breaks mid-figure."
+  },
+  "5-tfmo-dmt": {
+   "text": true,
+   "why": "Summary has a broken fragment"
+  },
+  "5-toet": {
+   "category": "Psychedelic",
+   "why": "The source describes a DOx-family psychedelic (the thio analogue of DOET), not a stimulant."
+  },
+  "5-tom": {
+   "category": "Psychedelic",
+   "why": "A DOx psychedelic (5-thio-DOM)"
+  },
+  "5f-adb-pinaca": {
+   "chemicalClass": "Indazolecarboxamide",
+   "text": true,
+   "why": "Cannabinoid is right for a potent CB1/CB2 agonist; it is an indazole-3-carboxamide, and the summary ends in a broken fragment."
+  },
+  "5f-cumyl-pinaca": {
+   "chemicalClass": "Indazolecarboxamide",
+   "text": true,
+   "why": "Summary tail is broken; it is an indazole-3-carboxamide"
+  },
+  "5f-mpmi": {
+   "category": "Psychedelic",
+   "why": "A cyclized tryptamine acting as a 5-HT2 agonist; it was mis-sold as a synthetic cannabinoid but has no cannabinoid activity."
+  },
+  "6-apdb": {
+   "category": "Empathogen",
+   "chemicalClass": "Substituted benzofurans",
+   "text": true,
+   "why": "Uses passage is about 5-APDB; 6-APDB is an MDMA-like entactogen"
+  },
+  "6-iodopravadoline": {
+   "text": true,
+   "why": "AM-630 is a cannabinoid-receptor ligand (CB2 inverse agonist, weak CB1 partial agonist), so kind and family stand; the summary starts mid-sentence."
+  },
+  "69": {
+   "text": true,
+   "why": "About text is a truncated fragment"
+  },
+  "7-8-dichloro-1-2-3-4-tetrahydroisoquinoline": {
+   "category": "Other",
+   "chemicalClass": "",
+   "groups": [],
+   "why": "SKF 64139 is a PNMT inhibitor used in research; it does not inhibit monoamine oxidase and was never an antidepressant."
+  },
+  "7-nitroindazole": {
+   "category": "Other",
+   "chemicalClass": "Indazole",
+   "why": "Research nNOS inhibitor, not a depressant"
+  },
+  "7-pet": {
+   "text": true,
+   "why": "An oripavine-derived mu agonist far more potent than morphine, so Opioid and the opioids group are right; the summary has a garbled fragment."
+  },
+  "70": {
+   "category": "Other",
+   "text": true,
+   "why": "Garbled summary; and (R)-70 is described as non-hallucinogenic"
+  },
+  "8-hydroxy-2-di-n-propylamino-tetralin": {
+   "category": "Other",
+   "why": "8-OH-DPAT is a 5-HT1A agonist used as a laboratory tool, with no empathogenic use in people."
+  },
+  "8-tetrahydrocannabinol": {
+   "category": "Cannabinoid",
+   "chemicalClass": "Cannabinoids",
+   "text": true,
+   "why": "Δ8-THC is a CB1/CB2 partial agonist cannabinoid; summary is a placeholder"
+  },
+  "a-796260": {
+   "text": true,
+   "why": "A cannabinoid CB2 agonist, so the kind and family stand; the summary is garbled."
+  },
+  "a-834735": {
+   "text": true,
+   "why": "Summary starts mid-sentence"
+  },
+  "a-836-339": {
+   "text": true,
+   "why": "Summary holds a broken affinity fragment; the compound is a CB1/CB2 full agonist, so the cannabinoid kind stands."
+  },
+  "a-pihp": {
+   "category": "Stimulant",
+   "chemicalClass": "Substituted cathinones",
+   "why": "Pyrrolidinyl cathinone stimulant"
+  },
+  "a-streptozocin": {
+   "category": "Other",
+   "groups": [],
+   "why": "Streptozocin is a nitrosourea alkylating antineoplastic, with no opioid activity; the opioids group would warn wrongly."
+  },
+  "ab-chminaca": {
+   "category": "Cannabinoid",
+   "chemicalClass": "Indazolecarboxamide",
+   "why": "Potent CB1/CB2 agonist synthetic cannabinoid, indazole-3-carboxamide"
+  },
+  "acetryptine": {
+   "category": "Other",
+   "why": "A never-marketed antihypertensive tryptamine; no psychedelic activity is established."
+  },
+  "acetylcholine": {
+   "category": "Other",
+   "chemicalClass": "Choline derivative",
+   "why": "The neurotransmitter; not a racetam or deliriant"
+  },
+  "adatanserin": {
+   "category": "Other",
+   "why": "A 5-HT2A/2C antagonist and 5-HT1A partial agonist dropped in development; never used as an antidepressant and not psychedelic."
+  },
+  "afamelanotide": {
+   "category": "Other",
+   "chemicalClass": "Peptide",
+   "why": "Melanocortin peptide for erythropoietic protoporphyria"
+  },
+  "allobarbital": {
+   "chemicalClass": "Barbiturates",
+   "groups": [
+    "barbiturates"
+   ],
+   "text": true,
+   "why": "Uses text is garbled; it is a barbiturate, so the family and barbiturates group are filled in."
+  },
+  "alosetron": {
+   "category": "Other",
+   "why": "5-HT3 antagonist for IBS"
+  },
+  "alpha-methyltryptophan": {
+   "category": "Other",
+   "chemicalClass": "Amino acid",
+   "why": "An artificial amino acid and prodrug of alpha-methylserotonin used mainly as a PET tracer; not a psychedelic tryptamine."
+  },
+  "am-1218": {
+   "text": true,
+   "why": "Passages describe AM-1221, another compound"
+  },
+  "am-2201": {
+   "category": "Cannabinoid",
+   "why": "A potent synthetic cannabinoid full agonist at CB1 and CB2."
+  },
+  "amda": {
+   "category": "Other",
+   "why": "Research 5-HT2A antagonist, not a psychedelic"
+  },
+  "amesergide": {
+   "category": "Other",
+   "why": "A 5-HT2 antagonist of the ergoline/lysergamide group, never marketed and not psychedelic; family kept."
+  },
+  "amfecloral": {
+   "category": "Stimulant",
+   "chemicalClass": "Substituted amphetamines",
+   "groups": [
+    "amphetamines"
+   ],
+   "why": "Amphetamine-releasing anorectic (prodrug of amphetamine and chloral hydrate)"
+  },
+  "amfepramone": {
+   "category": "Stimulant",
+   "groups": [
+    "amphetamines"
+   ],
+   "why": "Diethylpropion is an amphetamine-class stimulant appetite suppressant and a prodrug to ethcathinone; it does not inhibit MAO."
+  },
+  "aminotadalafil": {
+   "text": true,
+   "why": "Source text confuses tadalafil (Cialis) with Viagra and misspells it"
+  },
+  "amitifadine": {
+   "category": "Other",
+   "why": "A triple reuptake inhibitor that was studied for depression but never marketed, and no psychedelic."
+  },
+  "amphetamine-disambiguation": {
+   "notDrug": true,
+   "why": "Disambiguation page, not a substance"
+  },
+  "amylocaine": {
+   "category": "Other",
+   "why": "The first synthetic local anaesthetic, used for spinal anaesthesia; not a stimulant."
+  },
+  "angelicin": {
+   "category": "Other",
+   "why": "Plant furanocoumarin, not a depressant"
+  },
+  "aniline": {
+   "category": "Other",
+   "chemicalClass": "",
+   "groups": [],
+   "why": "An industrial aromatic amine and chemical precursor, not an opioid and not a fentanyl analogue."
+  },
+  "apimostinel": {
+   "category": "Other",
+   "why": "NMDA modulator studied for depression, not dissociative and never used"
+  },
+  "apiole": {
+   "category": "Other",
+   "chemicalClass": "Phenylpropenes",
+   "why": "A phenylpropene from parsley and celery essential oil, not a phenethylamine or an empathogen."
+  },
+  "aplindore": {
+   "category": "Other",
+   "why": "D2 partial agonist developed for Parkinson's and RLS, not an antipsychotic"
+  },
+  "apomorphine": {
+   "category": "Other",
+   "groups": [],
+   "why": "A non-selective dopamine agonist used for Parkinson's and erectile dysfunction; despite the morphine-derived structure it has no opioid activity."
+  },
+  "aprepitant": {
+   "category": "Other",
+   "why": "NK1 antagonist antiemetic"
+  },
+  "arbaclofen-placarbil": {
+   "chemicalClass": "",
+   "why": "A prodrug of R-baclofen, a GABA-B agonist; it is not an alpha-2-delta ligand, so no gabapentinoid family. Depressant kind kept."
+  },
+  "ariadne": {
+   "why": "Non-hallucinogenic DOM homologue, but readers would look for it with the psychedelic phenethylamines; unsure of a better kind"
+  },
+  "asenapine": {
+   "text": true,
+   "why": "Antipsychotic is right for this atypical; the sideEffects passage is a stray table heading."
+  },
+  "asr-2001": {
+   "category": "Other",
+   "why": "Non-hallucinogenic 5-HT2A agonist in development"
+  },
+  "at-076": {
+   "category": "Other",
+   "groups": [],
+   "text": true,
+   "why": "A balanced antagonist at all four opioid receptors, so not an opioid by effect; the source text is also broken."
+  },
+  "atazanavir": {
+   "category": "Other",
+   "chemicalClass": "Protease inhibitors",
+   "groups": [],
+   "why": "HIV protease inhibitor, not a barbiturate"
+  },
+  "atipamezole": {
+   "category": "Other",
+   "why": "A veterinary alpha-2 adrenergic antagonist used to reverse sedation; it is the opposite of a depressant."
+  },
+  "atranorin": {
+   "category": "Other",
+   "why": "Lichen depside, not an antidepressant"
+  },
+  "awd-52-39": {
+   "category": "Nootropic",
+   "why": "Described as a nootropic lysergamide and a 5-HT2 antagonist, not a hallucinogen; the lysergamide family is right."
+  },
+  "azabon": {
+   "text": true,
+   "why": "Source text has a broken fragment"
+  },
+  "azacyclonol": {
+   "category": "Other",
+   "text": true,
+   "why": "Its own source says the antipsychotic label is inaccurate; a terfenadine metabolite with little effect of its own. The 'about' text also starts mid-sentence."
+  },
+  "azd-1940": {
+   "text": true,
+   "why": "Summary starts with a broken fragment"
+  },
+  "b-methyl-dom": {
+   "category": "Other",
+   "why": "Reported to have virtually no hallucinogen-like activity in animals, so the DOx structure alone does not make it a psychedelic."
+  },
+  "batelapine": {
+   "category": "Antipsychotic",
+   "why": "Clozapine analogue investigated as an antipsychotic, not a depressant"
+  },
+  "batoprazine": {
+   "category": "Other",
+   "chemicalClass": "Substituted piperazines",
+   "why": "A phenylpiperazine serenic (5-HT1A/1B agonist) studied for aggression, not an empathogen."
+  },
+  "benactyzine": {
+   "text": true,
+   "why": "Summary is a broken fragment; it was marketed for depression, so the kind stands"
+  },
+  "benanserin": {
+   "category": "Other",
+   "why": "An early serotonin receptor antagonist; it is not a GABAergic or alcohol-like depressant."
+  },
+  "benocyclidine": {
+   "category": "Stimulant",
+   "why": "BTCP is a selective DRI stimulant with negligible NMDA affinity"
+  },
+  "benzatropine": {
+   "category": "Other",
+   "chemicalClass": "Substituted tropanes",
+   "why": "A centrally acting anticholinergic/antihistamine for parkinsonism and antipsychotic side effects, not a stimulant; chemically a tropane."
+  },
+  "benzoate": {
+   "category": "Other",
+   "why": "Sodium benzoate is a food preservative"
+  },
+  "benzphetamine": {
+   "category": "Stimulant",
+   "groups": [
+    "amphetamines"
+   ],
+   "why": "An amphetamine-type stimulant and appetite suppressant; it is not an antidepressant and does not inhibit MAO."
+  },
+  "benzydamine": {
+   "why": "An NSAID, but misused at high doses for deliriant and stimulant effects; indazole is right"
+  },
+  "beta-eucaine": {
+   "category": "Other",
+   "why": "A local anaesthetic designed from cocaine but without stimulant action."
+  },
+  "beta-neoendorphin": {
+   "zh": "β-新內啡肽",
+   "zhHans": "β-新内啡肽",
+   "wrongName": true,
+   "why": "zh named beta-endorphin; this is beta-neoendorphin"
+  },
+  "bhba": {
+   "category": "Other",
+   "why": "Beta-hydroxybutyrate is an endogenous ketone body, not a CNS depressant drug."
+  },
+  "biotin": {
+   "category": "Other",
+   "why": "Vitamin B7"
+  },
+  "blue-lotus": {
+   "text": true,
+   "why": "The summary is a placeholder stub with no description; kind 'Other' kept for the plant preparation."
+  },
+  "bmy-14802": {
+   "category": "Antipsychotic",
+   "why": "Sigma antagonist / 5-HT1A agonist developed as an antipsychotic"
+  },
+  "boceprevir": {
+   "category": "Other",
+   "chemicalClass": "Protease inhibitors",
+   "groups": [],
+   "why": "A hepatitis C NS3 protease inhibitor; nothing about it is barbiturate or depressant."
+  },
+  "bradanicline": {
+   "category": "Other",
+   "why": "Alpha7 nicotinic partial agonist that failed in trials; no established effect in people"
+  },
+  "brodifacoum": {
+   "category": "Other",
+   "chemicalClass": "",
+   "why": "A 4-hydroxycoumarin anticoagulant rodenticide, not a cannabinoid in any sense."
+  },
+  "bromantane": {
+   "category": "Stimulant",
+   "why": "Atypical stimulant (actoprotector) and anxiolytic"
+  },
+  "bromocriptine": {
+   "category": "Other",
+   "why": "An ergoline dopamine agonist used for hyperprolactinaemia and Parkinson's disease, the functional opposite of an antipsychotic."
+  },
+  "bromolysergide": {
+   "category": "Other",
+   "why": "BOL-148 is non-hallucinogenic"
+  },
+  "bucinnazine": {
+   "category": "Opioid",
+   "groups": [
+    "opioids"
+   ],
+   "why": "AP-237 is an opioid analgesic used clinically in China, so it needs the opioid warnings, not a stimulant kind."
+  },
+  "buprenorphine-3-glucuronide": {
+   "text": true,
+   "why": "Source text garbled by wiki debris"
+  },
+  "butanamide-4-amino-9ci": {
+   "category": "Other",
+   "chemicalClass": "",
+   "why": "GABAmide is GABA's amide and a progabide metabolite that does not cross the blood-brain barrier; not a gabapentinoid and not a depressant in people."
+  },
+  "butyltolylquinuclidine": {
+   "chemicalClass": "",
+   "why": "A quinuclidine, not a phenidate"
+  },
+  "bw723c86": {
+   "category": "Other",
+   "why": "A 5-HT2B agonist research tool with anxiolytic effects in animals; no psychedelic action."
+  },
+  "c-8813": {
+   "why": "Thiobromadol is a 4-amino-4-arylcyclohexanol, like bromadol, so arylcyclohexylamine holds structurally"
+  },
+  "c16577": {
+   "text": true,
+   "why": "The code name does not match the text, which is about codeine-6-glucuronide; the opioid kind and group are right for C6G."
+  },
+  "cabergoline": {
+   "category": "Endocrine",
+   "why": "Dopamine agonist used for high prolactin; not a psychedelic"
+  },
+  "cake": {
+   "category": "Other",
+   "notDrug": true,
+   "why": "A joke/vandalised page ('Cakecadine', 'c1 and c2 receptors'); not a real substance, and the depressant kind would warn about a thing that does not exist."
+  },
+  "cannabis": {
+   "category": "Cannabinoid",
+   "why": "Cannabis is filed as a cannabinoid"
+  },
+  "carbenoxolone": {
+   "category": "Other",
+   "why": "A licorice-derived ulcer medicine and 11beta-HSD/gap-junction blocker, not a cognitive enhancer."
+  },
+  "carpipramine": {
+   "category": "Antipsychotic",
+   "why": "Atypical antipsychotic"
+  },
+  "casopitant": {
+   "category": "Other",
+   "text": true,
+   "why": "An NK1 antagonist developed as an antiemetic, never an antidepressant; the summary also begins with wiki debris."
+  },
+  "centanafadine": {
+   "category": "Stimulant",
+   "why": "SNDRI stimulant for ADHD"
+  },
+  "chlordimeform": {
+   "category": "Other",
+   "chemicalClass": "",
+   "why": "A withdrawn formamidine acaricide, not an antidepressant; its reported MAO inhibition is kept as a trait but it is not of the MAOI chemical family."
+  },
+  "cibinetide": {
+   "category": "Other",
+   "chemicalClass": "Peptide",
+   "why": "Erythropoietin receptor agonist peptide; depression development discontinued"
+  },
+  "cidoxepin": {
+   "chemicalClass": "Tricyclic antidepressants",
+   "groups": [],
+   "why": "The cis isomer of doxepin, a tricyclic, not an SSRI; the ssris group would warn wrongly. Antidepressant kept as the kind."
+  },
+  "cinnarizine": {
+   "category": "Other",
+   "chemicalClass": "Substituted piperazines",
+   "why": "Sedating antihistamine and calcium channel blocker, diphenylmethylpiperazine"
+  },
+  "clavulanic-acid": {
+   "category": "Other",
+   "why": "A beta-lactamase inhibitor given with penicillins; not an antidepressant."
+  },
+  "coca": {
+   "category": "Stimulant",
+   "zh": "古柯",
+   "zhHans": "古柯",
+   "wrongName": true,
+   "text": true,
+   "why": "The coca plant (古柯), not cocaine; its leaves are a mild stimulant; summary is a placeholder"
+  },
+  "codeine-methyl-bromide": {
+   "text": true,
+   "why": "A quaternary codeine derivative, so Opioid and the opioids group stand; the 'dual mechanism of action' from the bromide reads as an old label claim rather than established pharmacology."
+  },
+  "codeinone": {
+   "text": true,
+   "why": "Summary misnames its alkaloid class; morphinan is right"
+  },
+  "coronaridine": {
+   "category": "Other",
+   "why": "A non-hallucinogenic iboga alkaloid studied for anti-addictive effects."
+  },
+  "corticotropin-4-10": {
+   "chemicalClass": "Peptide",
+   "why": "ACTH(4-10) is a peptide fragment, not a tryptamine"
+  },
+  "cp-135-807": {
+   "category": "Other",
+   "why": "A selective 5-HT1D agonist used to study that receptor, triptan-like rather than psychedelic."
+  },
+  "cp-96345": {
+   "category": "Other",
+   "why": "NK1 antagonist research compound"
+  },
+  "cpca": {
+   "category": "Stimulant",
+   "groups": [],
+   "why": "Nocaine is a dopamine reuptake inhibitor stimulant; the resemblance to pethidine is structural only, with no opioid action."
+  },
+  "cpd-1": {
+   "category": "Other",
+   "chemicalClass": "Substituted piperazines",
+   "why": "Research 5-HT2C-preferring agonist, a benzofuranyl piperazine"
+  },
+  "cpx": {
+   "category": "Other",
+   "chemicalClass": "Xanthines",
+   "why": "DPCPX is a xanthine adenosine A1 antagonist used in research, with no NMDA or dissociative action."
+  },
+  "crinecerfont": {
+   "category": "Endocrine",
+   "why": "CRF1 antagonist for congenital adrenal hyperplasia"
+  },
+  "cuprizone": {
+   "category": "Other",
+   "chemicalClass": "",
+   "groups": [],
+   "why": "A copper chelator used to model demyelination in mice; not an antidepressant and not an MAO inhibitor."
+  },
+  "cx614": {
+   "category": "Nootropic",
+   "why": "Ampakine research compound, grouped with cognitive enhancers"
+  },
+  "cyanamide": {
+   "text": true,
+   "why": "The passages and the old Chinese name are calcium cyanamide (氰氨化鈣), a different compound; cyanamide itself is 氰胺."
+  },
+  "cyclomethycaine": {
+   "category": "Other",
+   "why": "Local anaesthetic"
+  },
+  "cyclopropane": {
+   "chemicalClass": "",
+   "groups": [],
+   "why": "A simple cycloalkane gas once used as an inhalational anaesthetic; nothing amphetamine-like about it. Depressant kind kept."
+  },
+  "dapiprazole": {
+   "category": "Other",
+   "why": "Alpha-1 blocker eye drop"
+  },
+  "deanol": {
+   "category": "Nootropic",
+   "chemicalClass": "Ethanolamine",
+   "why": "DMAE is sold as a nootropic supplement and skin-care ingredient; it was never an established antidepressant."
+  },
+  "deimdhpca": {
+   "text": true,
+   "why": "Name does not match the text (UCD0179)"
+  },
+  "desipramine": {
+   "chemicalClass": "Tricyclic antidepressants",
+   "groups": [],
+   "why": "A tricyclic antidepressant and selective norepinephrine reuptake inhibitor, not a phenidate and not an SSRI."
+  },
+  "desvenlafaxine": {
+   "chemicalClass": "SNRIs",
+   "groups": [],
+   "why": "An SNRI, not an SSRI"
+  },
+  "dexfenfluramine": {
+   "category": "Other",
+   "groups": [
+    "amphetamines"
+   ],
+   "why": "A withdrawn serotonergic appetite suppressant with no stimulant or antidepressant use; it is a releaser, not an SSRI, so the ssris group goes, while the amphetamine family and its MAOI warning stay."
+  },
+  "dibucaine": {
+   "zh": "地布卡因",
+   "why": "zh suggested cocaine; Taiwan writes 地布卡因, mainland 辛可卡因"
+  },
+  "dibutylone": {
+   "category": "Stimulant",
+   "chemicalClass": "Substituted cathinones",
+   "text": true,
+   "why": "The 'inactive' summary is a broken report; dibutylone is a substituted cathinone with stimulant effects."
+  },
+  "dichloropane": {
+   "chemicalClass": "Substituted tropanes",
+   "text": true,
+   "why": "Source text truncated mid-sentence"
+  },
+  "didiavalo": {
+   "category": "Other",
+   "groups": [],
+   "why": "Methadone intermediate has no analgesic activity of its own and matters only as a precursor, so the opioid warnings do not apply."
+  },
+  "diethyl-glutamate": {
+   "category": "Other",
+   "why": "Glutamate ester, a glutamate antagonist research tool; no ground for Depressant"
+  },
+  "dimemorfan": {
+   "category": "Other",
+   "groups": [],
+   "why": "A morphinan cough suppressant acting at sigma-1 receptors with no opioid receptor activity, so not an opioid; morphinan family kept."
+  },
+  "dimethyl": {
+   "zhHans": "富马酸二甲酯",
+   "text": true,
+   "why": "id/name truncated (dimethyl fumarate); the simplified zh named another acid"
+  },
+  "dimethyl-methylphosphonate": {
+   "category": "Other",
+   "why": "An organophosphorus flame retardant, not a psychoactive stimulant."
+  },
+  "dimethylone": {
+   "category": "Empathogen",
+   "chemicalClass": "Substituted cathinones",
+   "text": true,
+   "why": "Summary 'Inactive.' belongs to MDDM; dimethylone is a stimulant/empathogen cathinone"
+  },
+  "disulergine": {
+   "category": "Other",
+   "why": "An ergoline dopamine agonist and prolactin inhibitor, never marketed and not hallucinogenic."
+  },
+  "divaplon": {
+   "chemicalClass": "",
+   "groups": [],
+   "why": "Imidazopyrimidine nonbenzodiazepine acting at the benzodiazepine site"
+  },
+  "dixyrazine": {
+   "chemicalClass": "Phenothiazines",
+   "text": true,
+   "why": "A phenothiazine typical antipsychotic, so the kind is right and the family can be named; the summary ends in a stray fragment."
+  },
+  "dl-lysine": {
+   "category": "Other",
+   "chemicalClass": "Amino acid",
+   "groups": [],
+   "why": "Essential amino acid"
+  },
+  "dn-1417": {
+   "category": "Other",
+   "why": "A TRH analogue studied in research, not an antipsychotic."
+  },
+  "dopamine": {
+   "category": "Cardiovascular",
+   "chemicalClass": "Substituted phenethylamines",
+   "why": "Neurotransmitter, given as a drug for shock and low blood pressure; a catecholamine phenethylamine"
+  },
+  "doramectin": {
+   "category": "Other",
+   "why": "A veterinary macrocyclic-lactone antiparasitic, not a depressant."
+  },
+  "dosergoside": {
+   "category": "Other",
+   "why": "Dopamine agonist never marketed, not a psychedelic"
+  },
+  "dpi-3290": {
+   "text": true,
+   "why": "Summary ends in a stray affinity fragment; it is a mu/delta opioid agonist, so the opioid kind and group stand."
+  },
+  "drinabant": {
+   "category": "Other",
+   "text": true,
+   "why": "CB1 antagonist that never reached use; uses text has an unrelated sentence"
+  },
+  "droxidopa": {
+   "category": "Cardiovascular",
+   "why": "A norepinephrine prodrug given for neurogenic orthostatic hypotension; nothing psychedelic about it."
+  },
+  "droxypropine": {
+   "zh": "羥哌丙酮",
+   "why": "Keep Opioid (phenylpiperidine antitussive akin to pethidine/prodines); zh used simplified 羟 and 呱"
+  },
+  "e-monocrotophos": {
+   "category": "Other",
+   "chemicalClass": "",
+   "groups": [],
+   "text": true,
+   "why": "An organophosphate insecticide and cholinesterase inhibitor, not an antidepressant or MAOI; the about text is also garbled."
+  },
+  "ebselen": {
+   "category": "Other",
+   "why": "Experimental organoselenium compound"
+  },
+  "ecopipam": {
+   "why": "A selective D1/D5 antagonist developed for Tourette and Lesch-Nyhan; the label is loose but a dopamine antagonist is still what a reader finds under Antipsychotic, so left as it is."
+  },
+  "edma": {
+   "category": "Empathogen",
+   "why": "MDMA analogue serotonin releaser, an empathogen"
+  },
+  "eem": {
+   "category": "Psychedelic",
+   "why": "A TMA-2 analogue of the DOx family, described with the psychedelics rather than the stimulants."
+  },
+  "efavirenz": {
+   "why": "An antiretroviral, but its misuse for 5-HT2A-mediated psychedelic effects is documented; benzoxazinone is right"
+  },
+  "elinzanetant": {
+   "category": "Other",
+   "why": "An NK1/NK3 antagonist for menopausal hot flushes, with no antipsychotic action or use."
+  },
+  "elopiprazole": {
+   "text": true,
+   "why": "Summary has a stray fragment"
+  },
+  "eltoprazine": {
+   "category": "Other",
+   "why": "A never-marketed serotonergic 'serenic' for aggression, with no MDMA-like empathogenic use."
+  },
+  "emdt": {
+   "category": "Other",
+   "why": "Research 5-HT6 agonist, not known as a psychedelic"
+  },
+  "eme": {
+   "category": "Psychedelic",
+   "why": "A TMA-2 analogue of the DOx psychedelic family, not a stimulant; phenethylamine family kept."
+  },
+  "endomorphin-1": {
+   "category": "Opioid",
+   "chemicalClass": "Peptide",
+   "groups": [
+    "opioids"
+   ],
+   "why": "Endogenous mu-opioid peptide"
+  },
+  "epinephrine": {
+   "text": true,
+   "why": "The about text starts mid-sentence with a stray fragment; the kind is left as it is."
+  },
+  "eplivanserin": {
+   "category": "Other",
+   "why": "5-HT2A inverse agonist developed for insomnia"
+  },
+  "eptapirone": {
+   "category": "Other",
+   "text": true,
+   "why": "An azapirone 5-HT1A full agonist that was discontinued and never used as an antidepressant; the passages also end in a stray fragment."
+  },
+  "ergometrine": {
+   "category": "Other",
+   "why": "Uterotonic ergoline medicine, not a psychedelic"
+  },
+  "etazolate": {
+   "category": "Depressant",
+   "why": "An anxiolytic that is a positive allosteric modulator of GABA-A at the barbiturate site, so a depressant rather than an antipsychotic."
+  },
+  "ethyl-eicosapentaenoate": {
+   "category": "Cardiovascular",
+   "why": "Icosapent ethyl lowers triglycerides and cardiovascular risk"
+  },
+  "ethylcathinone": {
+   "category": "Stimulant",
+   "why": "A cathinone stimulant and monoamine releaser; the cathinone family is already right."
+  },
+  "ethylone": {
+   "category": "Empathogen",
+   "chemicalClass": "Substituted cathinones",
+   "why": "Cathinone serotonin releaser and reuptake inhibitor, stimulant-empathogen"
+  },
+  "etisulergine": {
+   "category": "Other",
+   "why": "An ergoline dopamine agonist and antiparkinsonian agent, never marketed and not hallucinogenic."
+  },
+  "etodesnitazene": {
+   "category": "Opioid",
+   "chemicalClass": "Nitazenes",
+   "groups": [
+    "opioids"
+   ],
+   "text": true,
+   "why": "Etazene is a nitazene opioid; summary is a placeholder"
+  },
+  "etybenzatropine": {
+   "category": "Other",
+   "chemicalClass": "Substituted tropanes",
+   "why": "An anticholinergic/antihistamine antiparkinsonian of the tropane class, not a stimulant."
+  },
+  "eugenol": {
+   "category": "Other",
+   "chemicalClass": "Phenylpropenes",
+   "why": "Clove-oil allylbenzene (phenylpropene)"
+  },
+  "examorelin": {
+   "category": "Endocrine",
+   "chemicalClass": "Peptide",
+   "why": "Hexarelin is a peptide ghrelin/GHS receptor agonist that raises growth hormone; endocrine, not a tryptamine or a psychedelic."
+  },
+  "ezogabine": {
+   "chemicalClass": "",
+   "why": "KCNQ potassium channel opener, not a gabapentinoid"
+  },
+  "ezs-8": {
+   "category": "Other",
+   "text": true,
+   "why": "A 5-HT2A partial agonist with about 0.15% of serotonin's potency, far too weak to be a psychedelic; the summary is garbled ('15%')."
+  },
+  "f-15599": {
+   "category": "Other",
+   "why": "Selective 5-HT1A agonist in research, never used"
+  },
+  "farampator": {
+   "category": "Nootropic",
+   "why": "An ampakine AMPA modulator studied for cognition; it was only trialled in schizophrenia and Alzheimer's, so not an antipsychotic."
+  },
+  "fasiplon": {
+   "chemicalClass": "",
+   "groups": [],
+   "why": "Imidazopyrimidine nonbenzodiazepine"
+  },
+  "fencamfamin": {
+   "category": "Stimulant",
+   "why": "A Merck stimulant marketed as Reactivan; nothing antipsychotic about it."
+  },
+  "feprosidnine": {
+   "chemicalClass": "",
+   "why": "A sydnone imine related to mesocarb, not a substituted amphetamine"
+  },
+  "fg-7142": {
+   "category": "Other",
+   "why": "A partial inverse agonist at the benzodiazepine site, anxiogenic and proconvulsant; a research tool, neither nootropic nor depressant."
+  },
+  "filorexant": {
+   "category": "Depressant",
+   "why": "Orexin antagonist hypnotic; depression trials failed"
+  },
+  "flecainide": {
+   "category": "Cardiovascular",
+   "why": "A class Ic antiarrhythmic sodium-channel blocker, not a stimulant."
+  },
+  "flibanserin": {
+   "category": "Other",
+   "why": "Approved for HSDD, not depression"
+  },
+  "fluorexetamine": {
+   "text": true,
+   "why": "The about text ends in a truncated wiki fragment; the dissociative kind and arylcyclohexylamine family are right."
+  },
+  "fluparoxan": {
+   "category": "Other",
+   "text": true,
+   "why": "Source text truncated; an alpha2 antagonist studied for depression but never used"
+  },
+  "flupentixol": {
+   "text": true,
+   "why": "A thioxanthene typical antipsychotic, so the kind is right; the pharmacology and sideEffects passages are wiki table debris."
+  },
+  "flupentixol-decanoate": {
+   "category": "Antipsychotic",
+   "text": true,
+   "why": "Typical thioxanthene antipsychotic depot; pharmacology text is table debris"
+  },
+  "fluprazine": {
+   "category": "Other",
+   "why": "A phenylpiperazine serenic (antiaggressive) agent, not an empathogen."
+  },
+  "furethidine": {
+   "text": true,
+   "why": "Summary ends in stray table debris"
+  },
+  "gabaculine": {
+   "chemicalClass": "",
+   "why": "An irreversible GABA transaminase inhibitor and neurotoxin, not an alpha-2-delta ligand, so the gabapentinoid family goes; no listed family fits. Kind left as it is, since raising GABA is depressant-like and the compound is not well characterised in people."
+  },
+  "ganesha": {
+   "category": "Psychedelic",
+   "why": "3-methyl-DOM, a psychedelic DOx amphetamine"
+  },
+  "gedocarnil": {
+   "chemicalClass": "",
+   "groups": [],
+   "why": "A beta-carboline anxiolytic, a nonbenzodiazepine at the benzodiazepine site, so no benzodiazepine family or group. Depressant kind kept."
+  },
+  "glaucine": {
+   "category": "Other",
+   "why": "Aporphine alkaloid antitussive, not an opioid"
+  },
+  "glcnac": {
+   "text": true,
+   "why": "Every passage is about aceglutamide (acetylglutamine), not GlcNAc; the wrong article is matched, so the classification is left for a human to settle with the right sources."
+  },
+  "golexanolone": {
+   "category": "Other",
+   "why": "GABA-A negative modulator in development, not a stimulant"
+  },
+  "gr-55562": {
+   "category": "Other",
+   "why": "A selective 5-HT1B/1D antagonist used only as a research tool."
+  },
+  "gyki-52895": {
+   "category": "Stimulant",
+   "why": "Selective dopamine reuptake inhibitor"
+  },
+  "hexylcaine": {
+   "category": "Other",
+   "why": "A short-acting local anaesthetic acting by sodium-channel block, not a stimulant."
+  },
+  "imiloxan": {
+   "category": "Other",
+   "why": "Selective alpha-2B antagonist research tool"
+  },
+  "indole-3-pyruvic-acid": {
+   "category": "Other",
+   "why": "A tryptophan metabolite, not a depressant drug."
+  },
+  "indolylpropylaminopentane": {
+   "category": "Stimulant",
+   "chemicalClass": "Substituted tryptamines",
+   "why": "Monoaminergic activity enhancer like BPAP, stimulant-like rather than psychedelic"
+  },
+  "indorenate": {
+   "category": "Other",
+   "chemicalClass": "Substituted tryptamines",
+   "why": "A tryptamine serotonin receptor agonist studied as an antihypertensive; not a depressant."
+  },
+  "ioflupane-i-123": {
+   "category": "Other",
+   "why": "Diagnostic radiopharmaceutical"
+  },
+  "ipsapirone": {
+   "category": "Other",
+   "why": "An azapirone 5-HT1A partial agonist like buspirone, never marketed; not a sedative depressant."
+  },
+  "isoaminile": {
+   "category": "Other",
+   "groups": [],
+   "why": "Non-opioid antitussive"
+  },
+  "isotryptamine": {
+   "category": "Other",
+   "why": "The parent positional isomer of tryptamine, a chemical compound with no psychedelic effect reported for itself."
+  },
+  "isoxsuprine": {
+   "category": "Cardiovascular",
+   "zh": "異克舒令",
+   "zhHans": "异克舒令",
+   "wrongName": true,
+   "why": "Beta-2 agonist vasodilator; zh named another substance (異蘇氨酸) Not an amphetamine: a beta-2 agonist (by hand).",
+   "chemicalClass": "",
+   "groups": []
+  },
+  "istradefylline": {
+   "category": "Other",
+   "why": "An adenosine A2A antagonist used as an add-on in Parkinson's disease, not an antidepressant."
+  },
+  "jjc8-089": {
+   "category": "Stimulant",
+   "text": true,
+   "why": "Summary garbled; it is a dopamine reuptake inhibitor"
+  },
+  "jtc-801": {
+   "category": "Other",
+   "groups": [],
+   "why": "A selective nociceptin (ORL-1) antagonist with no mu-opioid agonism, so the opioid warnings do not hold even though the source calls it an opioid analgesic."
+  },
+  "juncosamine": {
+   "chemicalClass": "Substituted piperidines",
+   "why": "2-benzylpiperidine 5-HT2A agonist, not a phenidate"
+  },
+  "jwh-133": {
+   "text": true,
+   "why": "The summary text starts mid-sentence with its figures missing; the cannabinoid kind is right."
+  },
+  "jwh-176": {
+   "text": true,
+   "why": "Summary text was garbled"
+  },
+  "jwh-249": {
+   "text": true,
+   "why": "A phenylacetylindole synthetic cannabinoid agonist, so the kind is right; the summary starts mid-figure."
+  },
+  "jwh-368": {
+   "text": true,
+   "why": "Summary starts mid-sentence"
+  },
+  "jwh-398": {
+   "text": true,
+   "why": "The summary is garbled and a sentence with the affinities is missing; cannabinoid kind and family stand."
+  },
+  "ketanserin": {
+   "category": "Cardiovascular",
+   "why": "5-HT2 antagonist antihypertensive"
+  },
+  "ketobemidone": {
+   "groups": [
+    "opioids"
+   ],
+   "why": "A mu agonist as potent as morphine, so it must carry the opioids group for the mix checker; kind already Opioid."
+  },
+  "knx-100": {
+   "category": "Other",
+   "groups": [],
+   "why": "ALOX15 inhibitor oxytocin-like drug, not an opioid"
+  },
+  "l-368899": {
+   "category": "Other",
+   "why": "A research oxytocin receptor antagonist, which blocks rather than produces empathogenic effects."
+  },
+  "l-menthol": {
+   "category": "Other",
+   "chemicalClass": "Terpenoid",
+   "groups": [],
+   "why": "Mint monoterpenoid, not an opioid"
+  },
+  "lergotrile": {
+   "category": "Other",
+   "why": "An ergoline dopamine agonist developed for Parkinson's and abandoned for liver toxicity, not a psychedelic; lysergamide family kept."
+  },
+  "levodopa": {
+   "category": "Other",
+   "chemicalClass": "Amino acid",
+   "why": "Dopamine precursor amino acid for Parkinson's"
+  },
+  "lit-001": {
+   "category": "Other",
+   "why": "A research small-molecule oxytocin agonist with no established MDMA-like effects in people."
+  },
+  "lithium": {
+   "chemicalClass": "Lithium",
+   "text": true,
+   "why": "Summary is a placeholder"
+  },
+  "lithium-carbonate": {
+   "category": "Other",
+   "chemicalClass": "Lithium",
+   "text": true,
+   "why": "A mood stabiliser, not an antidepressant, and no listed kind covers it; the pharmacology passage is about ceramic glaze instead of the body."
+  },
+  "lophophorine": {
+   "category": "Other",
+   "why": "Minor peyote alkaloid with vasodilation and headache, not a depressant"
+  },
+  "ly-2624803": {
+   "category": "Depressant",
+   "why": "A sedating H1 inverse agonist with 5-HT2A antagonism developed for insomnia, so a depressant, not a psychedelic."
+  },
+  "ly-344864": {
+   "category": "Other",
+   "why": "5-HT1F agonist, triptan-like"
+  },
+  "ly-367-265": {
+   "category": "Other",
+   "why": "A research 5-HT2A antagonist and serotonin reuptake inhibitor, never marketed; a 5-HT2A antagonist is not a psychedelic."
+  },
+  "ly215840": {
+   "category": "Other",
+   "why": "5-HT2/5-HT7 antagonist ergoline, not a psychedelic"
+  },
+  "ly341495": {
+   "category": "Other",
+   "why": "An mGluR2/3 antagonist used as a research tool."
+  },
+  "lysergol": {
+   "category": "Psychedelic",
+   "why": "Ergoline alkaloid of morning glory seeds and 5-HT2A ligand, not an antipsychotic"
+  },
+  "marinol": {
+   "category": "Cannabinoid",
+   "chemicalClass": "Cannabinoids",
+   "why": "Dronabinol is synthetic delta-9-THC, a cannabinoid, not a depressant."
+  },
+  "masitinib": {
+   "category": "Other",
+   "why": "Tyrosine kinase inhibitor"
+  },
+  "mbl-61": {
+   "category": "Other",
+   "why": "1-methyl-2-bromo-LSD, an antiserotonin lysergamide like BOL-148 with no known hallucinogenic effect; lysergamide family kept."
+  },
+  "mda-19": {
+   "category": "Cannabinoid",
+   "chemicalClass": "Cannabinoids",
+   "why": "CB2-selective cannabinoid agonist, not an MDA analogue"
+  },
+  "mdmb-fubinaca": {
+   "chemicalClass": "Indazolecarboxamide",
+   "text": true,
+   "why": "An indazole-3-carboxamide synthetic cannabinoid, so the kind is right and the family can be named; the summary ends in a stray fragment."
+  },
+  "mecamylamine": {
+   "category": "Cardiovascular",
+   "why": "Ganglionic nicotinic blocker marketed for hypertension"
+  },
+  "meclinertant": {
+   "category": "Other",
+   "why": "A neurotensin NTS1 antagonist used only in research."
+  },
+  "mee": {
+   "category": "Psychedelic",
+   "text": true,
+   "why": "Summary has a stray fragment; a TMA-2 (DOx) analogue, not a stimulant"
+  },
+  "mefloquine": {
+   "category": "Other",
+   "chemicalClass": "",
+   "why": "An antimalarial quinoline; neither psychedelic nor a phenidate, whatever its neuropsychiatric side effects."
+  },
+  "megestrol-acetate": {
+   "category": "Endocrine",
+   "chemicalClass": "Steroidal progestogen / antiandrogen",
+   "why": "Progestin with antiandrogen activity"
+  },
+  "mephedrone": {
+   "why": "甲氧麻黃酮 names a methoxy-ephedrone; mephedrone (4-MMC) is 4-甲基甲基卡西酮 in both scripts."
+  },
+  "mesocarb": {
+   "category": "Stimulant",
+   "why": "Selective dopamine reuptake inhibitor stimulant"
+  },
+  "metabutoxycaine": {
+   "category": "Other",
+   "why": "A dental local anaesthetic, not a stimulant."
+  },
+  "metadoxine": {
+   "category": "Other",
+   "why": "Drug for alcohol intoxication"
+  },
+  "methyl-eugenol": {
+   "category": "Other",
+   "chemicalClass": "Phenylpropenes",
+   "why": "A phenylpropene flavouring compound from essential oils, not a phenethylamine and not a depressant."
+  },
+  "methylenedioxynitazene": {
+   "category": "Opioid",
+   "groups": [
+    "opioids"
+   ],
+   "why": "A nitazene, presumed opioid"
+  },
+  "methylergonovine": {
+   "category": "Other",
+   "why": "An ergoline oxytocic and antimigraine medicine, not psychedelic at the doses used; lysergamide family kept."
+  },
+  "methylone": {
+   "category": "Empathogen",
+   "why": "Cathinone entactogen (serotonin/catecholamine releaser)"
+  },
+  "mexamine": {
+   "category": "Other",
+   "why": "5-Methoxytryptamine is an endogenous tryptamine, orally inactive with no reported recreational use, so not a psychedelic."
+  },
+  "mifepristone": {
+   "category": "Endocrine",
+   "why": "Antiprogestogen and antiglucocorticoid"
+  },
+  "milnacipran": {
+   "chemicalClass": "SNRIs",
+   "groups": [],
+   "why": "An SNRI, not an SSRI, so the family is corrected and the ssris group dropped; Antidepressant kept as the kind."
+  },
+  "mitragynine": {
+   "category": "Opioid",
+   "chemicalClass": "Indole alkaloids",
+   "groups": [
+    "opioids"
+   ],
+   "why": "Kratom alkaloid, mu-opioid partial agonist"
+  },
+  "mk-212": {
+   "category": "Other",
+   "why": "A 5-HT2C-preferring arylpiperazine agonist used as a neuroendocrine research probe, not described as psychedelic."
+  },
+  "mn-18": {
+   "chemicalClass": "Indazolecarboxamide",
+   "text": true,
+   "why": "Summary is a truncated fragment; an indazole-3-carboxamide cannabinoid"
+  },
+  "mn-24": {
+   "chemicalClass": "Indolecarboxamide",
+   "text": true,
+   "why": "NNE1 is an indole-3-carboxamide cannabinoid agonist, so the kind is right; the summary is a garbled fragment of NNE1's figures."
+  },
+  "moperone": {
+   "chemicalClass": "Butyrophenones",
+   "text": true,
+   "why": "Summary is garbled; it is a butyrophenone"
+  },
+  "morning-glory": {
+   "text": true,
+   "why": "The summary is only a PsychonautWiki placeholder sentence; the kind is left as it is."
+  },
+  "morphiceptin": {
+   "chemicalClass": "Peptide",
+   "text": true,
+   "why": "Summary garbled in the middle; a tetrapeptide"
+  },
+  "morphinan": {
+   "notDrug": true,
+   "why": "A structural class (the parent skeleton of opiates, antitussives and dissociatives), not a single substance."
+  },
+  "mpep": {
+   "category": "Other",
+   "why": "mGluR5 antagonist research drug"
+  },
+  "mpm": {
+   "category": "Psychedelic",
+   "why": "A DOx-family TMA-2 derivative that produces the head-twitch response, described as a possible psychedelic rather than a stimulant."
+  },
+  "n-2c-fentanyl": {
+   "text": true,
+   "why": "Placeholder summary; nothing about the compound is given"
+  },
+  "n-acetylserotonin": {
+   "category": "Other",
+   "why": "Normelatonin, an intermediate between serotonin and melatonin with melatonin-receptor and TrkB activity; not psychedelic. Tryptamine family kept."
+  },
+  "n-acetyltryptamine": {
+   "category": "Other",
+   "why": "Melatonin receptor partial agonist, not psychedelic"
+  },
+  "n-methylphenethylamine": {
+   "category": "Stimulant",
+   "why": "An endogenous trace amine, TAAR1 agonist and pressor with stimulant-like action, not a psychedelic; phenethylamine family kept."
+  },
+  "n-methylserotonin": {
+   "category": "Other",
+   "why": "Tryptamine alkaloid with no known psychedelic effect"
+  },
+  "nalorphine": {
+   "chemicalClass": "Morphinans",
+   "why": "N-allylnormorphine is a morphinan, not a nitazene; it keeps the Opioid kind and opioids group as a mixed agonist-antagonist with kappa agonism."
+  },
+  "necopidem": {
+   "chemicalClass": "Imidazopyridine",
+   "groups": [],
+   "why": "Imidazopyridine nonbenzodiazepine"
+  },
+  "nelotanserin": {
+   "category": "Other",
+   "why": "A 5-HT2A inverse agonist trialled for insomnia and never marketed; the opposite of a psychedelic."
+  },
+  "nicotine": {
+   "category": "Stimulant",
+   "chemicalClass": "Pyridine",
+   "why": "Nicotinic agonist stimulant; a pyridine alkaloid"
+  },
+  "nimetazepam": {
+   "chemicalClass": "Benzodiazepines",
+   "groups": [
+    "benzodiazepines"
+   ],
+   "text": true,
+   "why": "A benzodiazepine hypnotic, so it needs the benzodiazepine family and group it was missing; the 'anticonvulsant in children' sentence in uses looks mistaken for this hypnotic."
+  },
+  "nomifensine": {
+   "chemicalClass": "NDRIs",
+   "why": "Tetrahydroisoquinoline NDRI, not a phenidate"
+  },
+  "norepinephrine": {
+   "category": "Other",
+   "chemicalClass": "",
+   "why": "An endogenous catecholamine neurotransmitter and hormone, not a psychedelic and not a cathinone."
+  },
+  "norfenefrine": {
+   "category": "Cardiovascular",
+   "why": "Alpha-adrenergic agonist for low blood pressure"
+  },
+  "norfenfluramine": {
+   "category": "Other",
+   "groups": [
+    "amphetamines"
+   ],
+   "why": "A never-marketed metabolite of appetite suppressants, used for nothing, so not an antidepressant; it is a releaser, not an SSRI, so the ssris group goes while the amphetamine one stays."
+  },
+  "noscapine": {
+   "category": "Other",
+   "chemicalClass": "",
+   "groups": [],
+   "why": "Benzylisoquinoline antitussive without opioid effects"
+  },
+  "octopamine": {
+   "category": "Stimulant",
+   "why": "A sympathomimetic trace amine sold as a stimulant (Norfen), not a psychedelic; phenethylamine family kept."
+  },
+  "octreotide": {
+   "category": "Endocrine",
+   "chemicalClass": "Peptide",
+   "groups": [],
+   "why": "Somatostatin analogue peptide (acromegaly, tumours), not an opioid"
+  },
+  "olanzapine": {
+   "chemicalClass": "",
+   "groups": [],
+   "why": "An atypical antipsychotic (a thienobenzodiazepine) with no serotonin reuptake inhibition; no listed family fits, and the ssris group would warn wrongly."
+  },
+  "ondansetron": {
+   "category": "Other",
+   "why": "5-HT3 antagonist antiemetic"
+  },
+  "org-12962": {
+   "category": "Other",
+   "why": "A 5-HT2C-preferring agonist trialled for depression but never marketed, so neither a stimulant nor an antidepressant in use."
+  },
+  "orlistat": {
+   "category": "Other",
+   "why": "Gut lipase inhibitor for obesity"
+  },
+  "osanetant": {
+   "category": "Other",
+   "text": true,
+   "why": "An NK3 antagonist researched for schizophrenia and hot flushes, discontinued and never an antidepressant; the about text is also cut off."
+  },
+  "osu-6162": {
+   "category": "Other",
+   "why": "Dopamine stabilizer in research, never used"
+  },
+  "oxaflozane": {
+   "text": true,
+   "why": "The summary and about text hold a leftover broken fragment; it was a marketed antidepressant, so the kind stands."
+  },
+  "oxidopamine": {
+   "category": "Other",
+   "why": "Laboratory neurotoxin (6-OHDA)"
+  },
+  "oxprenolol": {
+   "category": "Cardiovascular",
+   "why": "A non-selective beta blocker for angina, arrhythmia and hypertension, not a depressant."
+  },
+  "oxybate": {
+   "zh": "γ-羥基丁酸鈉",
+   "zhHans": "γ-羟基丁酸钠",
+   "why": "zh began with a capital Gamma"
+  },
+  "p-88-8991": {
+   "text": true,
+   "why": "The id and name are a development code while the text is about milsaperidone; as an iloperidone prodrug the antipsychotic kind is right."
+  },
+  "para-chlorophenylpiperazine": {
+   "chemicalClass": "Substituted piperazines",
+   "zh": "對氯苯基哌嗪",
+   "why": "正體 name was in simplified script with 呱 for 哌"
+  },
+  "phenacaine": {
+   "category": "Other",
+   "why": "An ophthalmic local anaesthetic, not a stimulant."
+  },
+  "phenazocine": {
+   "chemicalClass": "",
+   "why": "Benzomorphan opioid, not a phenethylamine; no listed family fits"
+  },
+  "phendimetrazine": {
+   "category": "Stimulant",
+   "chemicalClass": "Phenylmorpholine",
+   "groups": [],
+   "why": "A morpholine-class stimulant appetite suppressant and prodrug to phenmetrazine; it does not inhibit MAO."
+  },
+  "phenelzine": {
+   "chemicalClass": "MAOIs",
+   "groups": [
+    "maois"
+   ],
+   "why": "Hydrazine MAOI, not an amphetamine"
+  },
+  "pheniprazine": {
+   "chemicalClass": "MAOIs",
+   "groups": [
+    "amphetamines",
+    "maois"
+   ],
+   "why": "An irreversible non-selective hydrazine MAOI used as an antidepressant; it must be in the maois group for the mix checker, and it is also an amphetamine derivative that yields amphetamine as a metabolite."
+  },
+  "phenol": {
+   "category": "Other",
+   "why": "Industrial chemical and disinfectant"
+  },
+  "phenoxyethanol": {
+   "category": "Other",
+   "why": "A glycol ether used as a cosmetic and vaccine preservative, not a depressant drug."
+  },
+  "phenylbutyrate": {
+   "category": "Other",
+   "why": "Used for urea cycle disorders"
+  },
+  "phenylephrine": {
+   "chemicalClass": "Substituted phenethylamines",
+   "groups": [],
+   "why": "A selective alpha-1 agonist decongestant: a phenethylamine, not an amphetamine, so the amphetamines group goes. Kind Stimulant kept, which keeps the MAOI warning that a sympathomimetic does need."
+  },
+  "phenylpropylaminopentane": {
+   "category": "Stimulant",
+   "why": "Catecholaminergic activity enhancer, a psychostimulant"
+  },
+  "pipequaline": {
+   "chemicalClass": "",
+   "groups": [],
+   "why": "A quinoline nonbenzodiazepine GABA-A partial agonist, structurally unrelated to benzodiazepines. Depressant kind kept."
+  },
+  "piperocaine": {
+   "category": "Other",
+   "chemicalClass": "Substituted piperidines",
+   "why": "Local anaesthetic"
+  },
+  "piperonal": {
+   "category": "Other",
+   "why": "A fragrance and flavour aldehyde (heliotropin) and MDMA precursor, with no empathogenic effect of its own."
+  },
+  "piritramide": {
+   "chemicalClass": "Diphenylpropylamine",
+   "text": true,
+   "why": "Diphenylpropylamine opioid; source potency figures contradict"
+  },
+  "pivagabine": {
+   "chemicalClass": "",
+   "why": "N-pivaloyl-GABA acting via corticotropin-releasing factor, not an alpha-2-delta ligand; it was marketed as an antidepressant, so the kind stands."
+  },
+  "pma": {
+   "category": "Empathogen",
+   "chemicalClass": "Substituted amphetamines",
+   "groups": [
+    "amphetamines"
+   ],
+   "why": "Serotonergic amphetamine sold as MDMA, not psychedelic"
+  },
+  "pramipexole": {
+   "category": "Other",
+   "why": "A non-ergoline dopamine agonist for Parkinson's and restless legs; a dopamine agonist is the opposite of an antipsychotic."
+  },
+  "pramoxine": {
+   "category": "Other",
+   "why": "Topical local anaesthetic"
+  },
+  "prenylamine": {
+   "category": "Cardiovascular",
+   "why": "A calcium channel blocker used as an antianginal vasodilator, withdrawn for QT prolongation; the amphetamine-class chemistry and trait are kept."
+  },
+  "pridopidine": {
+   "category": "Other",
+   "why": "Sigma-1 agonist for Huntington's disease"
+  },
+  "progabide": {
+   "category": "Depressant",
+   "chemicalClass": "GABA",
+   "why": "A GABA prodrug and non-selective GABA-A/GABA-B agonist used for epilepsy: a GABAergic depressant, not an antidepressant, and not an alpha-2-delta gabapentinoid."
+  },
+  "proglumide": {
+   "category": "Other",
+   "groups": [],
+   "why": "Cholecystokinin antagonist"
+  },
+  "proterguride": {
+   "category": "Other",
+   "why": "An ergoline dopamine agonist and antiparkinsonian agent, never marketed and not hallucinogenic."
+  },
+  "pruvanserin": {
+   "category": "Other",
+   "why": "5-HT2A antagonist developed for insomnia"
+  },
+  "q111170088": {
+   "chemicalClass": "Benzazepine",
+   "text": true,
+   "why": "A benzazepine 5-HT2 agonist developed for glaucoma; the passages break mid-figure. The kind is left alone: a selective 5-HT2A agonist could be psychedelic, but nothing is established in people either way."
+  },
+  "q20707127": {
+   "chemicalClass": "Indolecarboxamide",
+   "text": true,
+   "why": "Summary is a truncated fragment; indole-3-carboxamide"
+  },
+  "q27292370": {
+   "category": "Cannabinoid",
+   "why": "3-(4-hydroxymethylbenzoyl)-1-pentylindole is a synthetic cannabinoid, not a psychedelic."
+  },
+  "q4545722": {
+   "chemicalClass": "Substituted tryptamines",
+   "text": true,
+   "why": "Summary is a truncated fragment"
+  },
+  "q4545725": {
+   "category": "Other",
+   "groups": [],
+   "why": "W-18 was shown not to be an opioid (weak sigma and TSPO activity instead), so the opioid kind and warnings do not hold."
+  },
+  "q4639627": {
+   "category": "Other",
+   "chemicalClass": "Substituted tryptamines",
+   "why": "5-HT2A antagonist"
+  },
+  "q5205608": {
+   "category": "Other",
+   "chemicalClass": "",
+   "groups": [],
+   "why": "DMCM is a convulsant beta-carboline and negative allosteric modulator of GABA-A, the functional opposite of a benzodiazepine."
+  },
+  "q7118739": {
+   "category": "Other",
+   "why": "D2/D3 agonist research tool"
+  },
+  "q76614076": {
+   "category": "Other",
+   "why": "Ciforadenant is an investigational adenosine A2A antagonist for cancer, not a stimulant."
+  },
+  "q7864654": {
+   "category": "Other",
+   "why": "5-HT1A silent antagonist research tool"
+  },
+  "quadazocine": {
+   "category": "Other",
+   "why": "A silent opioid antagonist used in research, so neither a stimulant nor an opioid by effect."
+  },
+  "quinidine": {
+   "category": "Cardiovascular",
+   "why": "Class IA antiarrhythmic"
+  },
+  "r-4066": {
+   "text": true,
+   "why": "A norpipanone-derived mu agonist far more potent than methadone, so Opioid and the opioids group stand; the summary is garbled."
+  },
+  "relcovaptan": {
+   "category": "Other",
+   "why": "Vasopressin V1A antagonist"
+  },
+  "remlifanserin": {
+   "category": "Antipsychotic",
+   "why": "A selective 5-HT2A inverse agonist in late development for Alzheimer's disease psychosis, like pimavanserin; not a psychedelic."
+  },
+  "rima": {
+   "category": "Antidepressant",
+   "chemicalClass": "MAOIs",
+   "groups": [
+    "maois"
+   ],
+   "notDrug": true,
+   "why": "A drug class (reversible MAO-A inhibitors), not one substance"
+  },
+  "rimiterol": {
+   "category": "Other",
+   "chemicalClass": "",
+   "why": "A short-acting beta-2 agonist bronchodilator, neither a stimulant nor a phenidate."
+  },
+  "risocaine": {
+   "category": "Other",
+   "why": "Local anaesthetic"
+  },
+  "ritalinic-acid": {
+   "category": "Other",
+   "why": "The inactive major metabolite of methylphenidate, with no stimulant action of its own; phenidate family kept."
+  },
+  "ritodrine": {
+   "category": "Other",
+   "chemicalClass": "Substituted phenethylamines",
+   "groups": [],
+   "why": "Beta2 agonist tocolytic, not an amphetamine stimulant"
+  },
+  "ro-5-3335": {
+   "category": "Other",
+   "groups": [],
+   "why": "A RUNX1 transcription-factor inhibitor: benzodiazepine in structure only, with no GABA-A activity, so neither the depressant kind nor the benzodiazepines group holds. Chemical family kept."
+  },
+  "ro60-0175": {
+   "why": "5-HT2 agonist isotryptamine; human effects unknown, too unsure to move"
+  },
+  "robalzotan": {
+   "category": "Other",
+   "why": "A 5-HT1A antagonist that was never marketed, not a psychedelic."
+  },
+  "roflumilast": {
+   "category": "Other",
+   "why": "PDE-4 inhibitor for COPD and skin disease"
+  },
+  "roluperidone": {
+   "category": "Antipsychotic",
+   "why": "A 5-HT2A and sigma-2 antagonist in development for schizophrenia; a 5-HT2A antagonist is the opposite of a psychedelic."
+  },
+  "s-ethylisothiourea": {
+   "category": "Other",
+   "why": "Nitric oxide synthase inhibitor research tool"
+  },
+  "sabcomeline": {
+   "category": "Other",
+   "why": "An M1 muscarinic partial agonist trialled for Alzheimer's disease and discontinued, not an antipsychotic."
+  },
+  "safinamide": {
+   "category": "Other",
+   "groups": [
+    "maois"
+   ],
+   "why": "Antiparkinson drug and MAO-B inhibitor; MAOI interactions apply"
+  },
+  "sarmazenil": {
+   "category": "Other",
+   "groups": [],
+   "why": "A partial inverse agonist at the benzodiazepine site used to reverse sedation, anxiogenic and convulsant; as an inverse agonist it is not a depressant and must not carry benzodiazepine mix warnings. Chemical family kept."
+  },
+  "sb-204070": {
+   "category": "Other",
+   "why": "Selective 5-HT4 antagonist research tool"
+  },
+  "sb-206553": {
+   "category": "Other",
+   "why": "A 5-HT2B/2C antagonist used as a research tool, not a depressant."
+  },
+  "sb-216641": {
+   "category": "Other",
+   "why": "Research 5-HT1B antagonist"
+  },
+  "sb-242084": {
+   "category": "Other",
+   "why": "A selective 5-HT2C antagonist used in research, not an empathogen."
+  },
+  "sl-164": {
+   "chemicalClass": "Quinazolinone",
+   "text": true,
+   "why": "Source text garbled; methaqualone analogue (quinazolinone)"
+  },
+  "sulfate": {
+   "text": true,
+   "why": "The name is a bare ion while the text and Chinese name are magnesium sulfate; the kind is left as it is."
+  },
+  "tcs-1205": {
+   "category": "Depressant",
+   "chemicalClass": "",
+   "groups": [],
+   "why": "Benzodiazepine-site agonist (GABAA PAM), not a benzodiazepine"
+  },
+  "tetrapeptide-15": {
+   "text": true,
+   "why": "The passages describe endomorphin-2 while the entry is Tetrapeptide-15, a cosmetic peptide; the sources are mismatched, so the classification is left for a human rather than guessed."
+  },
+  "tiagabine": {
+   "chemicalClass": "GABAergic",
+   "why": "GABA reuptake inhibitor, not a gabapentinoid; sedating GABAergic so Depressant stands"
+  },
+  "tifluadom": {
+   "category": "Opioid",
+   "groups": [
+    "opioids"
+   ],
+   "why": "A benzodiazepine derivative with no GABA-A activity acting as a selective kappa-opioid agonist, so an opioid by effect; the chemical family is kept but the benzodiazepine mix group does not hold."
+  },
+  "tiflucarbine": {
+   "why": "5-HT1/5-HT2 agonist with head-twitch response; not an antidepressant in use, psychedelic unproven but plausible"
+  },
+  "tipepidine": {
+   "category": "Other",
+   "groups": [],
+   "why": "A non-opioid antitussive of the thiambutene class that works by GIRK channel inhibition, so the opioid kind and warnings do not hold."
+  },
+  "tma-3": {
+   "category": "Psychedelic",
+   "why": "Putative psychedelic trimethoxyamphetamine"
+  },
+  "tma-4": {
+   "category": "Psychedelic",
+   "why": "2,3,5-TMA is described as a psychedelic and substitutes for DOM in drug discrimination, not a stimulant."
+  },
+  "tocinoic-acid": {
+   "category": "Other",
+   "chemicalClass": "Peptide",
+   "why": "Peptide oxytocin antagonist research tool"
+  },
+  "tofisopam": {
+   "category": "Other",
+   "groups": [],
+   "why": "A 2,3-benzodiazepine anxiolytic with no sedative, anticonvulsant or muscle-relaxant action and no benzodiazepine-site agonism, so it is neither an antidepressant nor a depressant and must not carry benzodiazepine mix warnings. Chemical family kept."
+  },
+  "tolgabide": {
+   "chemicalClass": "GABAergic",
+   "text": true,
+   "why": "Progabide analogue GABA prodrug, not a gabapentinoid; summary has a stray fragment"
+  },
+  "tomso": {
+   "category": "Psychedelic",
+   "why": "A DOx-series compound described as a psychedelic, hallucinogenic when taken with alcohol, not a stimulant."
+  },
+  "tp-13": {
+   "chemicalClass": "",
+   "groups": [],
+   "why": "Structurally a nonbenzodiazepine"
+  },
+  "tp003": {
+   "chemicalClass": "",
+   "groups": [],
+   "why": "A nonbenzodiazepine GABA-A alpha-3 positive modulator: structurally distinct, so it belongs in neither the benzodiazepine family nor that group. Kind Depressant kept, as a benzodiazepine-site agonist."
+  },
+  "tpa-023": {
+   "chemicalClass": "",
+   "groups": [],
+   "why": "Triazolopyridazine nonbenzodiazepine (benzodiazepine-site partial agonist)"
+  },
+  "trazodone": {
+   "category": "Antidepressant",
+   "why": "A marketed SARI antidepressant, also used as a hypnotic; antidepressant is the kind a reader looks for."
+  },
+  "trecadrine": {
+   "category": "Other",
+   "chemicalClass": "",
+   "groups": [],
+   "why": "Beta3 agonist, not an amphetamine stimulant"
+  },
+  "trichocereine": {
+   "why": "N,N-dimethylmescaline substitutes for mescaline in rodent discrimination but was inactive in the avoidance test; the human picture is too thin to move the kind either way."
+  },
+  "trihexyphenidyl": {
+   "category": "Deliriant",
+   "chemicalClass": "Anticholinergics",
+   "why": "Antimuscarinic, used recreationally as a deliriant"
+  },
+  "u-49900": {
+   "category": "Opioid",
+   "groups": [
+    "opioids"
+   ],
+   "why": "An analogue of the opioid U-47700, not a dissociative."
+  },
+  "u-51754": {
+   "category": "Opioid",
+   "groups": [
+    "opioids"
+   ],
+   "why": "Potent opioid, U-47700 analogue"
+  },
+  "urea": {
+   "category": "Other",
+   "chemicalClass": "",
+   "groups": [],
+   "why": "An ordinary nitrogen waste product and fertiliser; it is not a barbiturate and has no depressant action, so the family, group and kind all go."
+  },
+  "vcu-1012": {
+   "category": "Psychedelic",
+   "chemicalClass": "Substituted piperazines",
+   "why": "Arylpiperazine 5-HT2A agonist psychedelic"
+  },
+  "venlafaxine": {
+   "chemicalClass": "SNRIs",
+   "groups": [],
+   "why": "An SNRI, not an SSRI: the ssris mix group and family do not hold."
+  },
+  "ver-3323": {
+   "category": "Other",
+   "why": "5-HT2C/2B agonist with low 5-HT2A affinity"
+  },
+  "vestipitant": {
+   "category": "Other",
+   "why": "An NK1 antagonist studied as an antiemetic and anxiolytic, never marketed as an antidepressant."
+  },
+  "vigabatrin": {
+   "chemicalClass": "GABAergic",
+   "why": "GABA transaminase inhibitor, not a gabapentinoid"
+  },
+  "volinanserin": {
+   "category": "Other",
+   "why": "A highly selective 5-HT2A antagonist used in research, which blocks psychedelic effects rather than producing them."
+  },
+  "vornorexant": {
+   "text": true,
+   "why": "Summary has scraped dose debris"
+  },
+  "w-15": {
+   "groups": [
+    "opioids"
+   ],
+   "why": "Unlike W-18, W-15 was confirmed in later work to be a mu-opioid agonist, so the Opioid kind stands and it needs the opioids group it was missing."
+  },
+  "xylazine": {
+   "chemicalClass": "",
+   "why": "Alpha-2 agonist sedative (thiazine), not a nitazene"
+  },
+  "y-23684": {
+   "chemicalClass": "",
+   "groups": [],
+   "why": "A nonbenzodiazepine GABA-A partial agonist with a novel structure, so no benzodiazepine family or group. Depressant kind kept."
+  },
+  "ym348": {
+   "category": "Other",
+   "chemicalClass": "Indazole",
+   "why": "5-HT2C agonist indazolethylamine studied for obesity"
+  },
+  "zalsupindole": {
+   "category": "Other",
+   "why": "A non-hallucinogenic psychoplastogen (low-potency, low-efficacy 5-HT2A partial agonist) in development for depression and never marketed, so neither Psychedelic nor Antidepressant."
+  },
+  "zelquistinel": {
+   "category": "Other",
+   "why": "NMDA positive modulator in development for depression, not dissociative"
+  },
+  "zk93423": {
+   "chemicalClass": "",
+   "groups": [],
+   "why": "A beta-carboline nonbenzodiazepine GABA-A agonist, so no benzodiazepine family or group. Depressant kind kept."
+  },
+  "zk93426": {
+   "why": "Weak inverse agonist reported to have nootropic and alerting effects; Nootropic is defensible"
+  },
+  "zolpidem": {
+   "why": "Kind Depressant and the imidazopyridine family are already right; the 'Hallucinogens' label came from the hallucinations it can cause, and Z-drugs rightly carry no benzodiazepines group."
+  },
+  "zopiclone": {
+   "why": "Already a Depressant in Cyclopyrrolone; nothing to change"
+  }
+ }
+}
