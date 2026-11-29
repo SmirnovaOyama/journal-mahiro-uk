@@ -858,6 +858,7 @@ const zh: Record<string, string> = {
     // pages/Report.tsx
     'Report': '报告',
     'Report not found.': '找不到此报告。',
+    'Original, in Chinese': '中文原文',
     'Original, in Chinese: ': '中文原文：',
 
     // pages/Saved.tsx

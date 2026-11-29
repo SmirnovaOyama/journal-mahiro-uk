@@ -1286,6 +1286,10 @@ const passages: Record<string, string> = {
     'Both can make the blood more acidic, and together that adds up. Watch for fast deep breathing, unusual tiredness or stomach pain.': '兩者都可能讓血液變得更酸，一起用會疊加。留意呼吸又快又深、異常疲倦或腹痛。',
     'Anti-inflammatory painkillers can strain the kidneys, and metformin builds up when they slow. The NHS lists them among what may not mix well with it: ask a pharmacist before taking them for more than a day or two.': '消炎止痛藥可能加重腎臟負擔，而腎臟一慢下來，二甲雙胍就會累積。英國國民保健署把它們列為可能和二甲雙胍相衝的藥：要連吃超過一兩天前，先問藥師。',
     'From the NHS and the FDA label.': '出自英國國民保健署（NHS）與美國 FDA 藥品說明書。',
+    'FDA label': 'FDA 藥品說明書',
+    'Progynova label': '補佳樂說明書',
+    'Estrofem label': '諾坤復說明書',
+    'EMA SmPC': 'EMA 產品特性摘要',
     'From the FDA label.': '出自美國 FDA 藥品說明書。',
     'From Wikipedia.': '出自維基百科。',
     // Estradiol valerate, retold from MtF.wiki (scripts/sync-substances.mjs, ENDOCRINE_ENTRIES)
