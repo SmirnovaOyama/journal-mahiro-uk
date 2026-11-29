@@ -238,6 +238,7 @@ export const AI_TRAITS: Record<string, Trait[]> = {
     carvedilol: T('bpmed lowbp betablocker slowheart'),
     nebivolol: T('bpmed lowbp betablocker slowheart'),
     labetalol: T('bpmed lowbp betablocker slowheart'),
+    arotinolol: T('bpmed lowbp betablocker slowheart'),
     amlodipine: T('bpmed lowbp'),
     nifedipine: T('bpmed lowbp'),
     felodipine: T('bpmed lowbp'),

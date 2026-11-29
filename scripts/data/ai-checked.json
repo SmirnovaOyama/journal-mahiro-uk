@@ -13492,6 +13492,16 @@
     "dopamine"
    ]
   },
+  "arotinolol": {
+   "traits": [
+    "bpmed",
+    "betablocker",
+    "alpha1",
+    "lowbp",
+    "slowheart",
+    "dizzy"
+   ]
+  },
   "arylcyclohexylamines": {
    "tr": {
     "pharmacology": {

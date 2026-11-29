@@ -20,6 +20,9 @@
 
 const DAILYMED = (setid) => `https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=${setid}`;
 const NHS = (slug) => `https://www.nhs.uk/medicines/${slug}/`;
+// Arotinolol isn't sold in the US: its label is Japan's, as the PMDA serves
+// it (Sumitomo Pharma's, which was Almarl until 2012), read on 2026-11-29.
+const PMDA_AROTINOLOL = 'https://www.pmda.go.jp/PmdaSearch/iyakuDetail/400093_2123014F1094_1_09';
 const AHA = 'https://doi.org/10.1161/CIRCULATIONAHA.107.188950';
 const SICK_DAYS = 'https://www.thinkkidneys.nhs.uk/aki/wp-content/uploads/sites/2/2018/01/Think-Kidneys-Sick-Day-Guidance-2018.pdf';
 
@@ -38,7 +41,7 @@ function rail({ roa, unit = 'mg', light, common, strong, heavy, absorbed, source
     roa,
     source,
     unit,
-    ...(absorbed ? { absorbed: { min: absorbed[0], max: absorbed[1], source: 'FDA label' } } : {}),
+    ...(absorbed ? { absorbed: { min: absorbed[0], max: absorbed[1], source } } : {}),
     light: span(light, unit),
     common: span(common, unit),
     strong: span(strong, unit),
@@ -245,9 +248,12 @@ const COMBOS = {
 /* ── one medicine ────────────────────────────────────────────────────────── */
 
 function med(m) {
+  // Its label: the FDA's on DailyMed, or for one the US doesn't sell
+  // (arotinolol), the label where it is sold, given as `labelSource`.
+  const src = m.labelSource ?? { name: 'FDA label', title: `DailyMed: ${m.label}`, url: DAILYMED(m.setid) };
   const links = [];
   if (m.nhs) links.push({ title: `NHS: ${m.name}`, description: 'Health service guide', url: NHS(m.nhs) });
-  links.push({ title: `DailyMed: ${m.label}`, description: 'FDA label', url: DAILYMED(m.setid) });
+  links.push({ title: src.title, description: src.name, url: src.url });
   links.push({ title: 'Wikipedia', description: 'Encyclopedia article', url: `https://en.wikipedia.org/wiki/${m.wiki ?? m.name}` });
   if (m.zhwiki) {
     const t = encodeURIComponent(m.zhwiki);
@@ -256,8 +262,9 @@ function med(m) {
       { title: '维基百科', description: 'zh:Encyclopedia article', url: `https://zh.wikipedia.org/zh-cn/${t}` },
     );
   }
-  const label = DAILYMED(m.setid);
+  const label = src.url;
   const nhs = m.nhs ? NHS(m.nhs) : null;
+  const named = m.nhs ? `NHS, ${src.name}` : src.name;
   // A warning with no address of its own points to this medicine's label,
   // or to its NHS page where the NHS says it.
   const warn = ({ nhsFallback, ...w }) => ({ ...w, url: w.url ?? (/NHS/.test(w.source) ? nhs ?? nhsFallback ?? label : label) });
@@ -271,17 +278,17 @@ function med(m) {
     chemicalClass: m.family,
     psychoactiveClass: m.use,
     halfLife: m.halfLife,
-    summarySources: m.nhs ? 'NHS, FDA label' : 'FDA label',
+    summarySources: named,
     summary: m.summary,
-    pharmacology: { text: m.pharm, source: 'FDA label', kind: m.kind, body: m.body },
-    uses: { text: m.uses, source: m.nhs ? 'NHS, FDA label' : 'FDA label', brands: m.brands, routes: 'Oral' },
-    sideEffects: { text: m.side, source: m.nhs ? 'NHS, FDA label' : 'FDA label' },
+    pharmacology: { text: m.pharm, source: src.name, kind: m.kind, body: m.body },
+    uses: { text: m.uses, source: named, brands: m.brands, routes: 'Oral' },
+    sideEffects: { text: m.side, source: named },
     advisory: m.advisory,
     warnings: (m.warnings ?? []).map(warn),
     doseBasis: m.doseBasis,
     doseUnit: m.doseRows[0].unit,
     doseRows: m.doseRows,
-    durationSources: 'FDA label',
+    durationSources: src.name,
     durationRows: m.durationRows,
     subjectiveEffects: (m.effects ?? []).map((name) => ({ name })),
     combinations: m.combos ?? [],
@@ -555,6 +562,54 @@ export const HEART_MEDICINES = [
     label: 'Labetalol Hydrochloride',
     setid: '143ae21e-c350-4c92-b318-7537f4e46596',
     zhwiki: '拉贝洛尔',
+  }),
+  med({
+    ...BB,
+    id: 'arotinolol',
+    name: 'Arotinolol',
+    aliases: 'Almarl, arotinolol hydrochloride, S-596',
+    kind: 'Beta and alpha-1 blocker',
+    halfLife: '10 h',
+    summary:
+      'Arotinolol is a beta blocker that also widens blood vessels, sold in Japan and China but not in the US or Europe. It slows the heart and lowers blood pressure, and in Japan it’s also licensed for essential tremor, a shaking of the hands that often runs in families. It’s taken twice a day. It’s only available with a prescription.',
+    pharm:
+      'It blocks beta-1 and beta-2 receptors, which slows the heart and makes it beat less forcefully, and alpha-1 receptors in the blood vessels, which widens them; its hold on alpha-1 is about an eighth of its hold on beta. Blocking beta receptors in muscle is thought to be how it calms a tremor, and blocking the airways’ beta-2 receptors is why it isn’t given to people with asthma. The body turns some of it into a metabolite that blocks beta receptors too, but not alpha-1.',
+    body: body(null, '10 hours', 'Liver (esterases)', 'Urine (4–5% unchanged)', 'AC-623 (blocks beta receptors)'),
+    uses:
+      'In Japan: mild to moderate high blood pressure, angina, a fast heart rhythm, and essential tremor. It’s second choice for most of these, after a better-known beta blocker such as propranolol. In China it’s sold for blood pressure and tremor too.',
+    brands: 'Almarl',
+    side: 'Dizziness or light-headedness, above all on standing up and in the first weeks, tiredness, a slow heartbeat, low blood pressure, headaches, drowsiness, and loose stools, stomach ache or feeling sick are the commonest. Less often it causes wheezing, cold or painful hands and feet, sleeping badly, low mood or erection problems. People taking it for a tremor have a slow heartbeat, dizziness and low blood pressure more often than those taking it for blood pressure. A heartbeat so slow that you feel faint, or wheezing, needs a doctor that day.',
+    // Its own label says these two as well.
+    warnings: [
+      { ...W.bbStop, source: 'From the PMDA label.' },
+      {
+        text: 'It blocks the airways’ beta-2 receptors as well as the heart’s, so it can tighten them and bring on an asthma attack. Its label says it isn’t taken by anyone with asthma or a tendency to wheeze, and wheezing or breathlessness on it needs a doctor that day.',
+        source: 'From the PMDA label.',
+      },
+      {
+        text: 'It isn’t taken with a very slow heartbeat, heart block or heart failure. With a tremor the heart slows more often than with blood pressure: a pulse that feels very slow, fainting, or new breathlessness or swollen ankles needs a doctor.',
+        source: 'From the PMDA label.',
+      },
+      {
+        text: 'Its alpha-1 block widens blood vessels, so blood pressure can drop when you stand up, above all in the first weeks and after a dose goes up. Get up slowly, sit or lie down if you feel light-headed, and take care driving until you know how it affects you. Older people start at 5 mg.',
+        source: 'From the PMDA label.',
+      },
+      { ...W.bbSugar, source: 'From the PMDA label.' },
+      W.bbStimulants,
+      {
+        text: 'Its label says it isn’t taken in pregnancy, or by anyone who may be pregnant, and advises against breastfeeding on it.',
+        source: 'From the PMDA label.',
+      },
+    ],
+    doseBasis:
+      'Amounts are for one dose, taken twice a day: usually 10 mg, so 20 mg a day, and up to 15 mg, 30 mg a day, if that isn’t enough. For a tremor it starts at 10 mg a day and usually rises to 10 mg twice a day. Older people start at 5 mg. Take it as it’s prescribed.',
+    doseRows: [rail({ roa: 'Oral', light: [5, 5], common: [10, 10], strong: [15, 15], heavy: 20, source: 'PMDA label' })],
+    durationRows: [time('Oral', '30–60 min', '1–2 h', '2–4 h', '6–8 h', '12 h')],
+    effects: [...EFFECTS.bb, 'Dizziness on standing'],
+    formula: 'C15H21N3O2S3',
+    molarMass: 371.5,
+    labelSource: { name: 'PMDA label', title: 'PMDA: アロチノロール塩酸塩錠「DSP」', url: PMDA_AROTINOLOL },
+    links: [{ title: 'PubChem', description: 'Structure', url: 'https://pubchem.ncbi.nlm.nih.gov/compound/2239' }],
   }),
 
   /* ── calcium channel blockers ─────────────────────────────────────────── */
