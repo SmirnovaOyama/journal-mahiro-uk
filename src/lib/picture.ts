@@ -99,6 +99,9 @@ export interface NightPicture {
         route?: string;
         /** Each dose of it, its time and amount ("11:58 330 mL"). */
         doses?: string[];
+        /** Its own words for the times, where the night's don't fit it:
+         *  water is absorbed most and passed, not at a peak and over. */
+        words?: { peak: string; over: string };
     }[];
     doses: ChartDose[];
     now?: { at: number; label: string };
@@ -670,7 +673,7 @@ function rowsOf(ctx: CanvasRenderingContext2D, p: NightPicture, drawn: (Drawn | 
         const end = stackEnd(ds);
         ctx.font = font(LINE);
         const doses = wrap(ctx, (s.doses ?? ds.map(d => d.detail)).join('  ·  '), textW, 1)[0] ?? '';
-        const lines = 1 + (doses ? 1 : 0) + (peak && p.words ? 1 : 0);
+        const lines = 1 + (doses ? 1 : 0) + (peak && (s.words ?? p.words) ? 1 : 0);
         const text = NAME * 1.3 + (lines - 1) * LINE * 1.55 + 4;
         return { s, d: drawn[k], doses, peak, over: end ? when(end, first) : undefined, h: Math.max(TILE, text) };
     });
@@ -699,7 +702,7 @@ function drawRow(ctx: CanvasRenderingContext2D, p: NightPicture, r: Row, img: HT
         ctx.font = font(NAME, 500);
         totalW = ctx.measureText(r.s.total).width;
     }
-    const textH = r.h === TILE ? NAME * 1.3 + (r.doses ? LINE * 1.55 : 0) + (r.peak && p.words ? LINE * 1.55 : 0) : r.h;
+    const textH = r.h === TILE ? NAME * 1.3 + (r.doses ? LINE * 1.55 : 0) + (r.peak && (r.s.words ?? p.words) ? LINE * 1.55 : 0) : r.h;
     let ty = y + (r.h - textH) / 2;
     const mid = ty + (NAME * 1.3) / 2;
     ctx.textBaseline = 'middle';
@@ -728,7 +731,8 @@ function drawRow(ctx: CanvasRenderingContext2D, p: NightPicture, r: Row, img: HT
         ctx.fillText(r.doses, tx, ty + (LINE * 1.55) / 2 + 2);
         ty += LINE * 1.55;
     }
-    if (r.peak && p.words) {
+    const words = r.s.words ?? p.words;
+    if (r.peak && words) {
         // "Peak 12:53–14:28   Mostly over by 17:28": the words muted, the times in ink.
         let lx = tx;
         const yy = ty + (LINE * 1.55) / 2 + 2;
@@ -738,12 +742,12 @@ function drawRow(ctx: CanvasRenderingContext2D, p: NightPicture, r: Row, img: HT
             ctx.fillText(text, lx, yy);
             lx += ctx.measureText(text).width + after;
         };
-        part(p.words.peak, C.muted, 10);
+        part(words.peak, C.muted, 10);
         part(r.peak, C.text, 32);
         ctx.font = font(LINE);
-        const overW = r.over ? ctx.measureText(`${p.words.over} `).width + ((ctx.font = font(LINE, 500)), ctx.measureText(r.over).width) : 0;
+        const overW = r.over ? ctx.measureText(`${words.over} `).width + ((ctx.font = font(LINE, 500)), ctx.measureText(r.over).width) : 0;
         if (r.over && lx + overW <= right) {
-            part(p.words.over, C.muted, 10);
+            part(words.over, C.muted, 10);
             part(r.over, C.text, 0);
         }
     }

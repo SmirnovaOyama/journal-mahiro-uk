@@ -15,6 +15,7 @@ import { headerAction, headerActionAccent } from './PageHeader';
 import { ChevronDown, Clock } from './icons';
 import { useScrub, yOnPieces, type Piece } from './scrub';
 import { tr } from '../lib/i18n';
+import type { Wording } from '../lib/wording';
 
 /* How long, drawn as hrt.mahiro.uk draws its hormone level timeline
    (components/ResultChart.tsx there): a small title with its control on the
@@ -48,8 +49,16 @@ function nowMinutes() {
 }
 
 /** Where it is, so many minutes after taking it. */
-function phaseOf(course: Course, m: number, level: boolean): string {
+function phaseOf(course: Course, m: number, wording: Wording): string {
     const { firstEffects: a, peakStart: b, peakEnd: c, over: d, afterEnd } = course;
+    if (wording === 'absorb') {
+        if (m < a) return tr('Not absorbed yet');
+        if (m < b) return tr('Being absorbed');
+        if (m < c) return tr('Most absorbed');
+        if (m < d) return tr('Being passed');
+        return tr('Mostly passed');
+    }
+    const level = wording === 'level';
     if (m < a) return tr('Before it starts');
     if (m < b) return level ? tr('Rising') : tr('Coming up');
     if (m < c) return tr('Peak');
@@ -63,13 +72,13 @@ function Curve({
     start,
     W,
     relative,
-    level,
+    wording,
 }: {
     course: Course;
     start: number;
     W: number;
     relative: boolean;
-    level: boolean;
+    wording: Wording;
 }) {
     const scrub = useScrub();
     // Long after-effects (LSD's run to two days) would squash the night into
@@ -198,9 +207,11 @@ function Curve({
                 className="block tabular-nums select-none"
                 role="img"
                 aria-label={
-                    level
-                        ? tr('How much is in the body over time; press and slide along it to read any moment')
-                        : tr('How strong it feels over time; press and slide along it to read any moment')
+                    wording === 'absorb'
+                        ? tr('How much has been absorbed over time; press and slide along it to read any moment')
+                        : wording === 'level'
+                          ? tr('How much is in the body over time; press and slide along it to read any moment')
+                          : tr('How strong it feels over time; press and slide along it to read any moment')
                 }
             >
                 {grid.map((gy, i) => (
@@ -212,7 +223,7 @@ function Curve({
                     <line x1={x(b)} x2={x(b)} y1={TOP} y2={BASE} className="tl-peak-edge" />
                     <line x1={x(c)} x2={x(c)} y1={TOP} y2={BASE} className="tl-peak-edge" />
                     <text x={x(b) + 6} y={TOP + 14} className="tl-peak-label">
-                        {tr('Peak')}
+                        {wording === 'absorb' ? tr('Most absorbed') : tr('Peak')}
                     </text>
                 </g>
                 {ticks
@@ -245,9 +256,13 @@ function Curve({
                     style={{ top: place.top, ...(place.right ? { left: cx! + 10 } : { right: W - cx! + 10 }) }}
                     aria-live="polite"
                 >
-                    <p className="font-medium text-[var(--text)]">{phaseOf(course, m, level)}</p>
+                    <p className="font-medium text-[var(--text)]">{phaseOf(course, m, wording)}</p>
                     <p className="tabular-nums text-[var(--text-muted)] whitespace-nowrap">
-                        {relative ? when : tr('{0}, {1} after', { 0: when, 1: formatMinutes(Math.max(1, m)) })}
+                        {relative
+                            ? when
+                            : wording === 'absorb'
+                              ? tr('{0}, {1} after drinking', { 0: when, 1: formatMinutes(Math.max(1, m)) })
+                              : tr('{0}, {1} after', { 0: when, 1: formatMinutes(Math.max(1, m)) })}
                     </p>
                 </div>
             )}
@@ -256,10 +271,13 @@ function Curve({
 }
 
 /** How long: the night drawn out on the clock, from the time it's taken.
- *  `level` is for a medicine taken on a schedule (a hormone, a blood
- *  pressure tablet, metformin): its rows speak of how much is in the body
- *  rather than of feeling it, and its footnote of the next dose. */
-export function Timeline({ row, level = false }: { row: DurationRow; level?: boolean }) {
+ *  `wording` (lib/wording.ts) is how its rows speak: 'level' for a medicine
+ *  taken on a schedule (how much is in the body, and a footnote of the next
+ *  dose), 'absorb' for water (taken up and passed again, and a footnote of
+ *  how much the kidneys can pass). */
+export function Timeline({ row, wording = 'feel' }: { row: DurationRow; wording?: Wording }) {
+    const level = wording === 'level';
+    const absorb = wording === 'absorb';
     const [start, setStart] = useState(nowRounded);
     const [dialOpen, setDialOpen] = useState(false);
     const course = useMemo(() => courseOf(row), [row]);
@@ -325,7 +343,7 @@ export function Timeline({ row, level = false }: { row: DurationRow; level?: boo
                         onClick={() => setDialOpen(o => !o)}
                     >
                         <Clock size={16} />
-                        {tr('Taken at {0}', { 0: toClock(start) })}
+                        {absorb ? tr('Drunk at {0}', { 0: toClock(start) }) : tr('Taken at {0}', { 0: toClock(start) })}
                         <ChevronDown size={15} className={`chev ${dialOpen ? 'rotate-180' : ''}`} />
                     </button>
                 )}
@@ -348,7 +366,7 @@ export function Timeline({ row, level = false }: { row: DurationRow; level?: boo
             )}
 
             <div ref={box} className="-mx-4 md:-mx-6">
-                <Curve course={course} start={relative ? 0 : start} W={W} relative={relative} level={level} />
+                <Curve course={course} start={relative ? 0 : start} W={W} relative={relative} wording={wording} />
             </div>
 
             {relative ? (
@@ -381,7 +399,7 @@ export function Timeline({ row, level = false }: { row: DurationRow; level?: boo
             ) : (
                 <div className="settings-section mt-2">
                     <div className="fact-row">
-                        <span>{level ? tr('Starts acting') : tr('You’ll start to feel it')}</span>
+                        <span>{absorb ? tr('Starts to be absorbed') : level ? tr('Starts acting') : tr('You’ll start to feel it')}</span>
                         <span className="tabular">
                             {tr('around {0}', { 0: at(start, course.firstEffects) })}
                             {s.onset && (
@@ -390,14 +408,14 @@ export function Timeline({ row, level = false }: { row: DurationRow; level?: boo
                         </span>
                     </div>
                     <div className="fact-row">
-                        <span>{level ? tr('Highest level') : tr('Strongest')}</span>
+                        <span>{absorb ? tr('Absorbed most') : level ? tr('Highest level') : tr('Strongest')}</span>
                         <span className="tabular">
                             {tr('{0} to {1}', { 0: at(start, course.peakStart), 1: at(start, course.peakEnd) })}
                             {s.peak && <span className="fact-sub">{tr('for {0}', { 0: span(s.peak) })}</span>}
                         </span>
                     </div>
                     <div className="fact-row">
-                        <span>{level ? tr('Mostly worn off by') : tr('Mostly over by')}</span>
+                        <span>{absorb ? tr('Mostly passed by') : level ? tr('Mostly worn off by') : tr('Mostly over by')}</span>
                         <span className="tabular">
                             {at(start, course.over)}
                             {total && <span className="fact-sub">{tr('{0} in all', { 0: span(total) })}</span>}
@@ -419,7 +437,9 @@ export function Timeline({ row, level = false }: { row: DurationRow; level?: boo
             <p className="footnote">
                 {relative
                     ? tr('It wears off within minutes, which makes it easy to keep redosing. Repeated doses add up, even though each one fades quickly.')
-                    : level
+                    : absorb
+                      ? tr('Times use the middle of each range: about {0} from start to finish. It may be faster or slower for you. Healthy kidneys pass about 0.8 to 1 litre an hour at most: drink more than that, hour after hour, and it builds up.', { 0: formatMinutes(course.over) })
+                      : level
                       ? tr('Times use the middle of each range: about {0} from start to finish. It may be faster or slower for you. Take the next dose at the interval you were given: taken early, doses add up.', { 0: formatMinutes(course.over) })
                       : tr('Times use the middle of each range: about {0} from start to finish. It may be faster or slower for you. Redosing before the peak is a common way to take too much.', { 0: formatMinutes(course.over) })}
             </p>

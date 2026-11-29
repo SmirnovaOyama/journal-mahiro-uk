@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useElementSize } from '../hooks/useElementSize';
 import { DRAW_MS, DrawnCurve } from './DrawnCurve';
 import type { Course } from '../lib/time';
+import type { Wording } from '../lib/wording';
 import { chartTop, clockTimes, loads, nightSpan, stackEnd, stackPieces, stackStage, stacks, type LoadKind } from '../lib/curve';
 import { useScrub, yOnPieces, type Piece } from './scrub';
 import { tr } from '../lib/i18n';
@@ -47,6 +48,8 @@ export interface ChartDose {
     load?: LoadKind;
     /** Its kind as the catalogue has it ("Psychedelic"). */
     category?: string;
+    /** How its time is spoken of (lib/wording.ts): water is absorbed, not felt. */
+    wording?: Wording;
 }
 
 /** What a load's dashed line is called. */
@@ -64,12 +67,22 @@ function clock(t: number) {
     return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 }
 
+/** A stage of water's time in the body, in the words of absorption. */
+function absorbWord(stage: 'starting' | 'coming up' | 'peak' | 'wearing off' | 'over'): string {
+    if (stage === 'starting') return tr('starting to be absorbed');
+    if (stage === 'coming up') return tr('being absorbed');
+    if (stage === 'peak') return tr('most absorbed');
+    if (stage === 'wearing off') return tr('being passed');
+    return tr('mostly passed');
+}
+
 /** Where a dose is at time T. */
 export function phaseAt(d: ChartDose, T: number): string {
     if (T < d.time) return tr('not taken yet');
     if (!d.course) return tr('taken at {0}', { 0: clock(d.time) });
     const m = (T - d.time) / MIN;
     const { firstEffects: a, peakStart: b, peakEnd: e, over: f } = d.course;
+    if (d.wording === 'absorb') return absorbWord(m < a ? 'starting' : m < b ? 'coming up' : m < e ? 'peak' : m < f ? 'wearing off' : 'over');
     if (m < a) return tr('starting');
     if (m < b) return tr('coming up');
     if (m < e) return tr('at its peak');
@@ -83,6 +96,7 @@ export function stackPhaseAt(ds: ChartDose[], T: number): string {
     if (ds.length === 1) return phaseAt(ds[0], T);
     const stage = stackStage(ds, T);
     if (stage === 'none') return T < ds[0].time ? tr('not taken yet') : tr('taken at {0}', { 0: clock(ds[0].time) });
+    if (ds[0].wording === 'absorb') return absorbWord(stage);
     return tr(stage === 'peak' ? 'at its peak' : stage);
 }
 
