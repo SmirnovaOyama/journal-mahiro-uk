@@ -1,5 +1,6 @@
 import type { DoseRow } from '../lib/data';
 import { dataText, roaName, spaced, tr } from '../lib/i18n';
+import { Cite } from './Cite';
 
 /* How much of a dose gets into the blood, by route: why the same amount
    isn't the same dose another way (oral estradiol, a few percent; a depot
@@ -16,7 +17,7 @@ export function absorbedText(a: NonNullable<DoseRow['absorbed']>): string {
     return `${fmt(a.min)}–${fmt(a.max)}%`;
 }
 
-const sourceOf = (a: NonNullable<DoseRow['absorbed']>) => (a.source === 'Wikipedia' && a.page ? `Wikipedia, ${a.page}` : (a.source ?? 'PsychonautWiki'));
+const sourceOf = (a: NonNullable<DoseRow['absorbed']>) => (a.source === 'Wikipedia' && a.page ? `Wikipedia|${a.page}` : (a.source ?? 'PsychonautWiki'));
 
 export function Absorption({ rows, roa, onPick }: { rows: DoseRow[]; roa: string; onPick: (roa: string) => void }) {
     const known = rows.filter(r => r.absorbed);
@@ -75,12 +76,16 @@ export function Absorption({ rows, roa, onPick }: { rows: DoseRow[]; roa: string
                 </div>
             )}
 
-            <p className={`mt-3 text-xs leading-relaxed ${muted}`}>
-                {known.length > 1 || rows.length > 1
-                    ? tr('So the same amount isn’t the same dose by another route. Use each route’s own doses. ')
-                    : ''}
-                {tr('From {0}.', { 0: sources.join('; ') })}
-            </p>
+            {(known.length > 1 || rows.length > 1) && (
+                <p className={`mt-3 text-xs leading-relaxed ${muted}`}>{tr('So the same amount isn’t the same dose by another route. Use each route’s own doses. ').trim()}</p>
+            )}
+            <Cite
+                className="!mt-2"
+                items={sources.map(s => {
+                    const [name, page] = s.split('|');
+                    return { name, page, url: page ? `https://en.wikipedia.org/wiki/${encodeURIComponent(page.replace(/ /g, '_'))}` : undefined };
+                })}
+            />
         </section>
     );
 }
