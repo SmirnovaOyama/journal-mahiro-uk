@@ -11,10 +11,12 @@ import {
     nightTotal,
     paracetamolMg,
     runs,
+    sessionEnd,
+    sessionOver,
     stopKind,
 } from '../src/lib/advice';
 import type { Detail, IndexEntry } from '../src/lib/data';
-import { emptyJournal, type Ingestion } from '../src/lib/journal';
+import { emptyJournal, sessionsOf, type Ingestion } from '../src/lib/journal';
 
 const HOUR = 3600_000;
 const DAY = 24 * HOUR;
@@ -131,4 +133,16 @@ test('a week of pregabalin every day is noticed; a week of caffeine is not', () 
     assert.equal(stopKind(byId.get('etizolam')!), 'benzodiazepine');
     assert.equal(stopKind(byId.get('zolpidem')!), 'z-drug');
     assert.equal(stopKind(byId.get('lsd')!), null);
+});
+
+test('a session is over once everything in it has ended, with no hour after', () => {
+    // Water at 18:53 and estradiol valerate under the tongue at 22:30: both
+    // read as ended by about 06:30, so a dose at 06:41 starts a new session.
+    const t0 = Date.UTC(2026, 10, 28, 10, 53);
+    const s = sessionsOf([dose('water', t0), dose('estradiol-valerate', t0 + 3.6 * HOUR, { route: 'Sublingual' })])[0];
+    const details = { water: detail('water'), 'estradiol-valerate': detail('estradiol-valerate') };
+    const end = sessionEnd(s, details);
+    assert.equal(sessionOver(s, details, end - 60_000), false);
+    assert.equal(sessionOver(s, details, end), true);
+    assert.equal(sessionOver(s, details, end + 10 * 60_000), true);
 });

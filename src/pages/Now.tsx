@@ -13,7 +13,7 @@ import { colorOf, logFrom, sessionsOf, useJournal } from '../lib/journal';
 import { RANK } from '../lib/mix';
 import { useFeature } from '../lib/features';
 import { go } from '../lib/router';
-import { Interactions, chartDoses, clock, pairsOf, sessionEnd, since, useDetails, useNow } from './Journal';
+import { Interactions, chartDoses, clock, pairsOf, sessionOver, since, useDetails, useNow } from './Journal';
 
 /* The night that's going on, on one screen, for someone who isn't at their
    sharpest: the time, where each thing taken is on its course and about
@@ -133,7 +133,7 @@ export function Now({ byId }: { byId: Map<string, IndexEntry> }) {
 
     const latest = useMemo(() => sessionsOf(data.ingestions)[0], [data.ingestions]);
     const details = useDetails(latest ? latest.ingestions : [], byId);
-    const live = latest && now < sessionEnd(latest, details) + 60 * 60_000 ? latest : null;
+    const live = latest && !sessionOver(latest, details, now) ? latest : null;
     // Turned off in Settings: the journal's own page is where the night is.
     const wanted = useFeature('now');
     useEffect(() => {

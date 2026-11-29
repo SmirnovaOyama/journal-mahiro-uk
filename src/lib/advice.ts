@@ -247,3 +247,10 @@ export function sessionEnd(s: Session, details: Record<string, Detail>) {
         }),
     );
 }
+
+/** Whether a session is over at `t`: everything in it has ended, as each
+ *  dose's own line says. No grace after that, so the next dose starts a
+ *  new session as soon as the last one reads 已结束 (asked, IngestionForm). */
+export function sessionOver(s: Session, details: Record<string, Detail>, t: number) {
+    return t >= sessionEnd(s, details);
+}

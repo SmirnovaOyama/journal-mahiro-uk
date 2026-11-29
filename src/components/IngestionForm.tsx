@@ -19,7 +19,7 @@ import { dateLocale, phraseList, tr } from '../lib/i18n';
 import { RouteName } from './RouteName';
 import { ClockDial } from './ClockDial';
 import { headerAction, headerActionAccent } from './PageHeader';
-import { LINGER_DAYS, PARACETAMOL, PARACETAMOL_DAY_MG, PARACETAMOL_SOURCE, lastNightOf, lastTime, lingering, nightTotal, paracetamolMg, sessionEnd } from '../lib/advice';
+import { LINGER_DAYS, PARACETAMOL, PARACETAMOL_DAY_MG, PARACETAMOL_SOURCE, lastNightOf, lastTime, lingering, nightTotal, paracetamolMg, sessionOver } from '../lib/advice';
 import { medicinesOf, productsOf, usePerson } from '../lib/person';
 import { LastTimeNote, gramsText } from './JournalNotes';
 import { Link } from './Link';
@@ -218,8 +218,8 @@ export function IngestionForm({
     }, [recent, older, meds, byId, others]);
     const still = useMemo(() => (feat.on('lingering') ? lingering(data.ingestions, others, time, editing?.id) : []), [data.ingestions, others, time, editing?.id, feat.on]);
 
-    // The session this dose would join, when that one is already over (its
-    // effects done an hour ago, as the journal's Current goes): it asks
+    // The session this dose would join, when that one is already over
+    // (everything in it ended, as the journal's Current goes): it asks
     // whether this starts a new one instead, and says so on the dose
     // (`fresh`, lib/journal.ts). Asked again when the dose is edited, so one
     // logged into the old session can be moved out. Asked once the durations it needs are in.
@@ -231,7 +231,7 @@ export function IngestionForm({
         const prev = sessionsOf(before)[0];
         if (time - prev.end > SESSION_GAP) return null;
         if (prev.ingestions.some(i => time - i.time < DAY && byId.has(i.substance) && !others[i.substance])) return null;
-        return time >= sessionEnd(prev, others) + 3600_000 ? prev : null;
+        return sessionOver(prev, others, time) ? prev : null;
     }, [editing?.id, data.ingestions, time, byId, others]);
     const endedName = ended
         ? data.meta?.[ended.id]?.title ||
