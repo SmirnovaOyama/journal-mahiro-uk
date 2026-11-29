@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 
 /**
  * Where the chosen button sits in its row, for a mark that slides to it: the
- * Tabs underline and the Segmented thumb. Put `rowRef` on the row and each
+ * Tabs underline. Put `rowRef` on the row and each
  * button in `itemRefs` under its id. Measured on layout, and again whenever
  * the row resizes. `items` is the list the row was drawn from, so a new list
  * measures again too.
