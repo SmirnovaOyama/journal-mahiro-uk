@@ -93,6 +93,12 @@ const HEART: [string, string, Verdict][] = [
     ['doxazosin', 'viagra', 'Caution'],
     // Verapamil slows how the liver clears fentanyl.
     ['verapamil', 'fentanyl', 'Unsafe'],
+    // Arotinolol blocks beta and alpha-1 receptors, as labetalol does.
+    ['arotinolol', 'cocaine', 'Unsafe'],
+    ['arotinolol', 'diltiazem', 'Unsafe'],
+    ['arotinolol', 'amphetamine', 'Caution'],
+    ['arotinolol', 'alcohol', 'Caution'],
+    ['arotinolol', 'viagra', 'Caution'],
 ];
 
 for (const [a, b, floor] of HEART)

@@ -83,6 +83,7 @@ const TAIWAN = {
     carvedilol: '卡維地洛',
     nebivolol: '耐比洛',
     labetalol: '拉貝洛爾',
+    arotinolol: '阿羅洛爾',
     amlodipine: '氨氯地平',
     nifedipine: '硝苯地平',
     felodipine: '非洛地平',
@@ -145,6 +146,7 @@ const MAINLAND = {
     carvedilol: '卡维地洛',
     nebivolol: '奈必洛尔',
     labetalol: '拉贝洛尔',
+    arotinolol: '阿罗洛尔',
     amlodipine: '氨氯地平',
     nifedipine: '硝苯地平',
     felodipine: '非洛地平',
@@ -276,6 +278,11 @@ const HAND_OTHER = {
         search: '柳胺苄心定, 柳胺芐心定, 鹽酸拉貝洛爾, 盐酸拉贝洛尔, β受體阻斷劑, β受体阻滞剂, 乙型阻斷劑, β阻滞剂, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药',
         hant: '',
         hans: '柳胺苄心定',
+    },
+    arotinolol: {
+        search: '阿爾馬爾, 阿尔马尔, 鹽酸阿羅洛爾, 盐酸阿罗洛尔, 阿羅洛爾片, 阿罗洛尔片, 原發性震顫, 原发性震颤, 特發性震顫, 特发性震颤, β受體阻斷劑, β受体阻滞剂, 乙型阻斷劑, β阻滞剂, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药, 降心率藥, 降心率药',
+        hant: '阿爾馬爾',
+        hans: '阿尔马尔',
     },
     amlodipine: {
         search: '脈優, 脉优, 絡活喜, 络活喜, 苯磺酸氨氯地平, 苯磺酸氨氯地平片, 地平類, 地平类, 鈣離子通道阻斷劑, 钙通道阻滞剂, 鈣通道阻斷劑, 钙拮抗剂, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药',
