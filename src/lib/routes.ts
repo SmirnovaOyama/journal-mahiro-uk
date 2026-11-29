@@ -20,7 +20,8 @@ export function addressLang(value: string | null | undefined): { lang: 'en' | 'z
 
 export type Route =
     | { page: 'home' }
-    | { page: 'substance'; id: string }
+    /** `structure`: its structure on a page of its own, /s/lsd/structure. */
+    | { page: 'substance'; id: string; structure?: boolean }
     | { page: 'report'; id: string }
     | { page: 'mix'; ids: string[] }
     | { page: 'kind'; category: string }
@@ -94,7 +95,7 @@ const SETTINGS_SUBS: readonly SettingsSub[] = [
 
 export function parse(path: string): Route {
     const parts = path.replace(/^[#/]+/, '').split('/').map(decodeURIComponent);
-    if (parts[0] === 's' && parts[1]) return { page: 'substance', id: parts[1].toLowerCase() };
+    if (parts[0] === 's' && parts[1]) return parts[2] === 'structure' ? { page: 'substance', id: parts[1].toLowerCase(), structure: true } : { page: 'substance', id: parts[1].toLowerCase() };
     if (parts[0] === 'report' && parts[1]) return { page: 'report', id: parts[1].toLowerCase() };
     if (parts[0] === 'mix') return { page: 'mix', ids: (parts[1] || '').split('+').filter(Boolean) };
     if (parts[0] === 'kind' && parts[1]) return { page: 'kind', category: parts[1] };
@@ -131,7 +132,7 @@ export function parse(path: string): Route {
 export function href(r: Route): string {
     switch (r.page) {
         case 'substance':
-            return `/s/${encodeURIComponent(r.id)}`;
+            return `/s/${encodeURIComponent(r.id)}${r.structure ? '/structure' : ''}`;
         case 'report':
             return `/report/${encodeURIComponent(r.id)}`;
         case 'mix':

@@ -37,7 +37,8 @@ import { SITE } from '../lib/preview';
 import { useFeature } from '../lib/features';
 import { Link } from '../components/Link';
 import { Molecule, useStructure } from '../components/Molecule';
-import { StructureViewer, useHasShape } from '../components/StructureViewer';
+import { useHasShape } from '../components/StructureViewer';
+import { Formula } from '../components/Formula';
 import PageHeader, { PAGE_COLUMN, headerAction, headerActionAccent, headerActionSolid } from '../components/PageHeader';
 import Segmented from '../components/Segmented';
 import { RouteName } from '../components/RouteName';
@@ -197,19 +198,6 @@ const BODY: Record<BodyStep, [string, string]> = {
 };
 
 const wikipedia = (title: string) => `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}`;
-
-/** A chemical formula as it's written: C8H10N4O2 with its figures set low,
- *  and a charge, if it has one, set high. */
-function Formula({ of }: { of: string }) {
-    const parts = of.match(/[A-Z][a-z]?|\d+|[+-]\d*|./g) ?? [];
-    return (
-        <span className="whitespace-nowrap">
-            {parts.map((p, i) =>
-                /^\d+$/.test(p) || (p === 'n' && parts[i - 1] === ')') ? <sub key={i}>{p}</sub> : /^[+-]/.test(p) ? <sup key={i}>{p}</sup> : p,
-            )}
-        </span>
-    );
-}
 
 /** What a mixture with no one structure is made of (air): each part, its
  *  formula and its share, over a bar of the shares. */
@@ -392,7 +380,6 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
         return shown ? nameOf(shown) : structure.name;
     }, [structure, index]);
     const inkRef = useRef<HTMLSpanElement>(null);
-    const [viewing, setViewing] = useState(false);
     /** What the drawing is of, where it isn't the substance itself. */
     const shownNote =
         !structure || !structure.role || structure.role === 'self'
@@ -650,15 +637,14 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                             </span>
                         ) : structure ? (
                             // Tapped, the structure large, and in 3D where it can be.
-                            <button
-                                type="button"
+                            <Link
+                                to={{ page: 'substance', id: detail.id, structure: true }}
                                 className="structure-open"
                                 aria-label={tr('View the structure of {0}', { 0: structureName })}
-                                onClick={() => setViewing(true)}
                             >
                                 <Molecule id={detail.id} form={detail.form} size="lg" />
                                 {hasShape && <span className="structure-badge" aria-hidden="true">3D</span>}
-                            </button>
+                            </Link>
                         ) : (
                             <Molecule id={detail.id} form={detail.form} size="lg" />
                         )}
@@ -674,9 +660,9 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                             {detail.formula && (
                                 <p className="text-sm text-[var(--text)] mt-1">
                                     {structure ? (
-                                        <button type="button" className="formula-open" aria-label={tr('View the structure of {0}', { 0: structureName })} onClick={() => setViewing(true)}>
+                                        <Link to={{ page: 'substance', id: detail.id, structure: true }} className="formula-open" aria-label={tr('View the structure of {0}', { 0: structureName })}>
                                             <Formula of={detail.formula} />
-                                        </button>
+                                        </Link>
                                     ) : (
                                         <Formula of={detail.formula} />
                                     )}
@@ -712,18 +698,6 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                             url: `https://pubchem.ncbi.nlm.nih.gov/compound/${structure.cid}`,
                                         },
                                     ]}
-                                />
-                            )}
-                            {structure && (
-                                <StructureViewer
-                                    open={viewing}
-                                    onClose={() => setViewing(false)}
-                                    id={detail.id}
-                                    structure={structure}
-                                    title={structure.role === 'self' ? nameOf(detail) : structureName}
-                                    note={structure.role === 'self' ? undefined : shownNote.trim()}
-                                    formula={structure.role === 'self' && detail.formula ? <Formula of={detail.formula} /> : undefined}
-                                    molarMass={structure.role === 'self' ? detail.molarMass : undefined}
                                 />
                             )}
                         </div>

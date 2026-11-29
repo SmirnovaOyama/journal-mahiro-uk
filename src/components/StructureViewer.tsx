@@ -1,20 +1,23 @@
-import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
-import { drawMolecule, type StructureInfo } from './Molecule';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { drawMolecule, useStructure } from './Molecule';
+import PageHeader, { PAGE_COLUMN } from './PageHeader';
+import { Formula } from './Formula';
+import { useDetail } from '../lib/useIndex';
+import { nameOf, type IndexEntry } from '../lib/data';
 import Segmented from './Segmented';
 import { Cite } from './Cite';
-import { Close, Retry } from './icons';
-import { tr } from '../lib/i18n';
+import { isZh, tr } from '../lib/i18n';
 
-/* A substance's structure, opened from its drawing or its formula: the flat
-   drawing large, and the molecule in space, to turn with a finger and pinch
-   closer. A sheet from the bottom on a phone, a card in the middle on a wide
-   screen, in the page's own surfaces and ink.
+/* A substance's structure, on a page of its own reached from its drawing or
+   its formula: the molecule in space, to turn with a finger and pinch
+   closer, or the flat drawing large. Drawn as the flat drawing is, in one
+   ink on the page's paper: bonds as lines, every atom but carbon as its
+   letter, the far side fading as a pen drawing gives depth.
 
    The shape in space is worked out when the data is built
    (scripts/shapes.py, from the same PubChem structure the drawing is made
    from) and kept on this site, one small file per compound, fetched only
-   when the sheet is opened. A compound with no shape (one too large to place
+   when the page is opened. A compound with no shape (one too large to place
    well) opens on the drawing alone. */
 
 interface Shape {
@@ -103,24 +106,16 @@ function principalAxes(pts: number[][]): Mat {
     return [...x, ...y, ...z];
 }
 
-/** How big each kind of atom is drawn, as a share of a carbon. */
-const SIZE: Record<string, number> = { H: 0.62, C: 1, N: 0.97, O: 0.95, F: 0.9, Cl: 1.15, Br: 1.25, I: 1.4, S: 1.2, P: 1.2 };
-
-/** The element tokens the stage sets (app.css, .structure-stage). */
-const INKED = ['C', 'H', 'N', 'O', 'S', 'P', 'F', 'Cl', 'Br', 'I'];
-const tokenOf = (el: string) => (INKED.includes(el) ? `--el-${el.toLowerCase()}` : '--el-other');
-
 interface Palette {
     bg: string;
-    rim: string;
-    el: Record<string, string>;
+    ink: string;
+    muted: string;
+    font: string;
 }
 function readPalette(host: HTMLElement): Palette {
     const cs = getComputedStyle(host);
     const v = (n: string) => cs.getPropertyValue(n).trim();
-    const el: Record<string, string> = {};
-    for (const e of [...INKED, 'other']) el[e] = v(tokenOf(e === 'other' ? 'X' : e));
-    return { bg: v('--stage-bg') || '#fff', rim: v('--stage-rim') || 'rgba(0,0,0,.25)', el };
+    return { bg: v('--bg') || '#fff', ink: v('--illustration-line') || '#c77', muted: v('--text-muted') || '#888', font: v('--font-sans') || 'system-ui, sans-serif' };
 }
 
 function Stage({ shape, hydrogens, label }: { shape: Shape; hydrogens: boolean; label: string }) {
@@ -136,7 +131,7 @@ function Stage({ shape, hydrogens, label }: { shape: Shape; hydrogens: boolean; 
         dirty: true,
     });
     const pts = useRef<number[][]>([]);
-    const radius = useRef(1);
+    const radii = useRef([1, 1]);
     const palette = useRef<Palette | null>(null);
 
     useEffect(() => {
@@ -146,7 +141,8 @@ function Stage({ shape, hydrogens, label }: { shape: Shape; hydrogens: boolean; 
         state.current.base = axes;
         // Rotated a little, so it reads as a thing in space from the start.
         state.current.rot = mul(rotX(-0.32), mul(rotY(0.42), axes));
-        radius.current = Math.max(1.6, ...raw.map(p => Math.hypot(p[0], p[1], p[2]))) + 0.55;
+        const reach = (keep: (el: string) => boolean) => Math.max(1.6, ...raw.filter((_, i) => keep(shape.a[i][0])).map(p => Math.hypot(p[0], p[1], p[2]))) + 0.45;
+        radii.current = [reach(el => el !== 'H'), reach(() => true)];
         state.current.dirty = true;
     }, [shape]);
 
@@ -183,8 +179,10 @@ function Stage({ shape, hydrogens, label }: { shape: Shape; hydrogens: boolean; 
         ctx.clearRect(0, 0, w, h);
 
         const { rot, zoom } = state.current;
-        const scale = ((Math.min(w, h) / 2) * 0.92 * zoom) / radius.current;
-        const cam = radius.current * 3.2;
+        // Framed on what's drawn: without its hydrogens, the skeleton fills the page.
+        const reach = radii.current[hydrogens ? 1 : 0];
+        const scale = ((Math.min(w, h) / 2) * 0.96 * zoom) / reach;
+        const cam = reach * 3.2;
         const show = shape.a.map(([el]) => hydrogens || el !== 'H');
         const P = pts.current.map(p => {
             const x = rot[0] * p[0] + rot[1] * p[1] + rot[2] * p[2];
@@ -193,18 +191,18 @@ function Stage({ shape, hydrogens, label }: { shape: Shape; hydrogens: boolean; 
             const f = cam / (cam - z);
             return { x: w / 2 + x * scale * f, y: h / 2 - y * scale * f, z, f };
         });
-        const R = radius.current;
-        /** Far is faded into the stage, near is drawn full. */
-        const fog = (z: number) => Math.min(0.45, Math.max(0, (R - z) / (2 * R)) * 0.55);
-        const atomR = (i: number) => 0.34 * (SIZE[shape.a[i][0]] ?? 1.1) * scale * P[i].f;
-        const colour = (i: number) => {
-            const el = shape.a[i][0];
-            return pal.el[INKED.includes(el) ? el : 'other'] || pal.el.C;
-        };
+        const R = reach;
+        /** Near is full ink, far fades into the paper, as a pen drawing gives depth. */
+        const ink = (z: number) => 0.42 + 0.58 * Math.min(1, Math.max(0, (z + R) / (2 * R)));
+        const font = Math.max(11, 0.5 * scale);
+        /** An atom written as its letter, as the flat drawing writes it: every
+         *  one but carbon. */
+        const lettered = (i: number) => shape.a[i][0] !== 'C';
+        const gapFor = (i: number) => (lettered(i) ? font * (shape.a[i][0].length > 1 ? 0.62 : 0.5) * P[i].f : 0);
 
         type Item = { z: number; paint: () => void };
         const items: Item[] = [];
-        const stick = Math.max(1.8, 0.085 * scale);
+        const pen = Math.max(1.5, 0.055 * scale);
 
         shape.b.forEach(([i, j, order]) => {
             if (!show[i] || !show[j]) return;
@@ -213,69 +211,66 @@ function Stage({ shape, hydrogens, label }: { shape: Shape; hydrogens: boolean; 
             const dx = b.x - a.x,
                 dy = b.y - a.y;
             const len = Math.hypot(dx, dy) || 1;
-            const nx = -dy / len,
-                ny = dx / len;
+            const ux = dx / len,
+                uy = dy / len;
+            // Stops short of a letter, as in the flat drawing.
+            const ga = Math.min(gapFor(i), len * 0.4),
+                gb = Math.min(gapFor(j), len * 0.4);
+            const x1 = a.x + ux * ga,
+                y1 = a.y + uy * ga,
+                x2 = b.x - ux * gb,
+                y2 = b.y - uy * gb;
             const n = Math.round(order) || 1;
-            const gap = stick * 1.25;
+            const gap = Math.max(3, 0.13 * scale) * ((a.f + b.f) / 2);
             const offsets = n === 1 ? [0] : n === 2 ? [-gap / 2, gap / 2] : [-gap, 0, gap];
-            const width = n === 1 ? stick : stick * (n === 2 ? 0.62 : 0.5);
-            // Each half in its own atom's colour, faded by its own depth.
-            for (const [from, to, k] of [
-                [a, { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, i],
-                [b, { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, j],
-            ] as const) {
-                const z = (P[i].z + P[j].z) / 2 + (k === i ? (a.z - b.z) / 4 : (b.z - a.z) / 4);
-                items.push({
-                    z: z - 0.001,
-                    paint: () => {
-                        ctx.lineCap = 'round';
+            const z = (a.z + b.z) / 2;
+            const f = (a.f + b.f) / 2;
+            items.push({
+                z,
+                paint: () => {
+                    ctx.lineCap = 'round';
+                    // A ribbon of paper under each bond, so a nearer bond
+                    // passes over a farther one instead of tangling with it.
+                    for (const pass of [0, 1]) {
                         for (const o of offsets) {
                             ctx.beginPath();
-                            ctx.moveTo(from.x + nx * o, from.y + ny * o);
-                            ctx.lineTo(to.x + nx * o, to.y + ny * o);
-                            ctx.lineWidth = width * P[k].f;
-                            ctx.strokeStyle = colour(k);
-                            ctx.globalAlpha = 1;
-                            ctx.stroke();
-                            ctx.strokeStyle = pal.bg;
-                            ctx.globalAlpha = fog(z);
+                            ctx.moveTo(x1 - uy * o, y1 + ux * o);
+                            ctx.lineTo(x2 - uy * o, y2 + ux * o);
+                            if (pass === 0) {
+                                ctx.globalAlpha = 1;
+                                ctx.strokeStyle = pal.bg;
+                                ctx.lineWidth = pen * f + 5;
+                            } else {
+                                ctx.globalAlpha = ink(z);
+                                ctx.strokeStyle = pal.ink;
+                                ctx.lineWidth = pen * f;
+                            }
                             ctx.stroke();
                         }
-                        ctx.globalAlpha = 1;
-                    },
-                });
-            }
+                    }
+                    ctx.globalAlpha = 1;
+                },
+            });
         });
 
         P.forEach((p, i) => {
             if (!show[i]) return;
+            const el = shape.a[i][0];
+            if (el === 'C') {
+                // A joint: a dot so faint it only rounds the corner.
+                return;
+            }
             items.push({
-                z: p.z,
+                z: p.z + 0.01,
                 paint: () => {
-                    const r = atomR(i);
+                    const size = font * p.f * (el === 'H' ? 0.8 : 1);
+                    ctx.globalAlpha = ink(p.z);
+                    ctx.fillStyle = el === 'H' ? pal.muted : pal.ink;
+                    ctx.font = `${el === 'H' ? 400 : 500} ${size}px ${pal.font}`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(el, p.x, p.y + size * 0.04);
                     ctx.globalAlpha = 1;
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-                    ctx.fillStyle = colour(i);
-                    ctx.fill();
-                    // Lit from the upper left: a soft glint, a shaded edge.
-                    const g = ctx.createRadialGradient(p.x - r * 0.38, p.y - r * 0.42, r * 0.05, p.x, p.y, r);
-                    g.addColorStop(0, 'rgba(255,255,255,0.62)');
-                    g.addColorStop(0.35, 'rgba(255,255,255,0.12)');
-                    g.addColorStop(0.75, 'rgba(0,0,0,0)');
-                    g.addColorStop(1, 'rgba(0,0,0,0.28)');
-                    ctx.fillStyle = g;
-                    ctx.fill();
-                    ctx.lineWidth = 0.75;
-                    ctx.strokeStyle = pal.rim;
-                    ctx.stroke();
-                    const f = fog(p.z);
-                    if (f > 0) {
-                        ctx.globalAlpha = f;
-                        ctx.fillStyle = pal.bg;
-                        ctx.fill();
-                        ctx.globalAlpha = 1;
-                    }
                 },
             });
         });
@@ -394,69 +389,28 @@ function Stage({ shape, hydrogens, label }: { shape: Shape; hydrogens: boolean; 
     }, []);
 
     return (
-        <div ref={host} className="structure-stage-3d">
+        <div ref={host} className="absolute inset-0">
             <canvas ref={canvas} className="structure-canvas" role="img" aria-label={label} />
         </div>
     );
 }
 
-/* ── the sheet ─────────────────────────────────────────────────────────── */
-
-const ELEMENT_NAMES: Record<string, string> = {
-    C: 'Carbon',
-    H: 'Hydrogen',
-    N: 'Nitrogen',
-    O: 'Oxygen',
-    S: 'Sulfur',
-    P: 'Phosphorus',
-    F: 'Fluorine',
-    Cl: 'Chlorine',
-    Br: 'Bromine',
-    I: 'Iodine',
-};
-
-export interface StructureViewerProps {
-    open: boolean;
-    onClose: () => void;
-    /** the substance's id, for its drawing */
-    id: string;
-    structure: StructureInfo;
-    /** what the page calls the compound drawn */
-    title: string;
-    /** a line under the title: what the drawing is of, where it isn't the substance itself */
-    note?: string;
-    /** the formula, already set (subscripts), and its molar mass */
-    formula?: React.ReactNode;
-    molarMass?: number | null;
-}
+/* ── the page ──────────────────────────────────────────────────────────── */
 
 type View = '3d' | '2d';
 
-export function StructureViewer({ open, onClose, id, structure, title, note, formula, molarMass }: StructureViewerProps) {
+/** A substance's structure on a page of its own (/s/<id>/structure), reached
+ *  from its drawing or its formula, with the way back in its title. */
+export function StructurePage({ id, index }: { id: string; index: IndexEntry[] | null }) {
+    const { detail, failed } = useDetail(id);
+    const structure = useStructure(id);
     const [shape, setShape] = useState<Shape | null | undefined>(undefined);
     const [markup, setMarkup] = useState<string | null | undefined>(undefined);
     const [view, setView] = useState<View>('3d');
-    const [hydrogens, setHydrogens] = useState(true);
-    const [shown, setShown] = useState(open);
-    const [leaving, setLeaving] = useState(false);
-    const closeRef = useRef<HTMLButtonElement>(null);
-    const opener = useRef<Element | null>(null);
-
-    // Stays mounted through its closing slide.
-    useLayoutEffect(() => {
-        if (open) {
-            setShown(true);
-            setLeaving(false);
-        } else if (shown) {
-            setLeaving(true);
-            const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-            const t = setTimeout(() => setShown(false), reduce ? 0 : 240);
-            return () => clearTimeout(t);
-        }
-    }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
+    const [hydrogens, setHydrogens] = useState(false);
 
     useEffect(() => {
-        if (!open) return;
+        if (!structure) return;
         let live = true;
         loadShape(structure.cid).then(s => {
             if (!live) return;
@@ -467,114 +421,101 @@ export function StructureViewer({ open, onClose, id, structure, title, note, for
         return () => {
             live = false;
         };
-    }, [open, id, structure.cid]);
+    }, [id, structure]);
 
-    // Escape closes; the page behind stays where it was.
+    const name = detail ? nameOf(detail) : '';
     useEffect(() => {
-        if (!open) return;
-        opener.current = document.activeElement;
-        const key = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') onClose();
-        };
-        document.addEventListener('keydown', key);
-        const html = document.documentElement;
-        const before = html.style.overflow;
-        html.style.overflow = 'hidden';
-        requestAnimationFrame(() => closeRef.current?.focus({ preventScroll: true }));
-        return () => {
-            document.removeEventListener('keydown', key);
-            html.style.overflow = before;
-            (opener.current as HTMLElement | null)?.focus?.({ preventScroll: true });
-        };
-    }, [open, onClose]);
+        if (name) document.title = `${name} · ${tr('Structure')}`;
+    }, [name]);
 
-    if (!shown) return null;
+    /** The compound drawn, in the reader's language where the catalogue has it. */
+    const drawnName = useMemo(() => {
+        if (!structure) return '';
+        const shown = isZh() ? index?.find(e => e.name.toLowerCase() === structure.name.toLowerCase()) : undefined;
+        return shown ? nameOf(shown) : structure.name;
+    }, [structure, index]);
 
-    const elements = shape ? [...new Set(shape.a.map(a => a[0]))].sort((a, b) => (a === 'C' ? -1 : b === 'C' ? 1 : a === 'H' ? -1 : b === 'H' ? 1 : a.localeCompare(b))) : [];
-    const hasH = elements.includes('H');
-    const options = shape ? [
-        { id: '3d' as const, label: tr('3D') },
-        { id: '2d' as const, label: tr('Flat', undefined, 'structure') },
-    ] : [];
+    const self = structure?.role === 'self';
+    const note = !structure || self
+        ? ''
+        : structure.role === 'active'
+          ? tr('Shown: its main active compound, {0}. ', { 0: drawnName })
+          : structure.role === 'core'
+            ? tr('Shown: the family’s parent structure, {0}. ', { 0: drawnName })
+            : structure.role === 'example'
+              ? tr('Shown: the family’s best-known member, {0}. ', { 0: drawnName })
+              : structure.role === 'unit'
+                ? tr('Shown: the unit its chains are built from, {0}. ', { 0: drawnName })
+                : '';
+    const hasH = !!shape?.a.some(a => a[0] === 'H');
+    const options = shape
+        ? [
+              { id: '3d' as const, label: tr('3D') },
+              { id: '2d' as const, label: tr('Flat', undefined, 'structure') },
+          ]
+        : [];
 
-    return createPortal(
-        <div className={`structure-sheet-root ${leaving ? 'is-leaving' : ''}`}>
-            <div className="structure-scrim" onClick={onClose} aria-hidden="true" />
-            <div className="structure-sheet" role="dialog" aria-modal="true" aria-labelledby="structure-title">
-                <div className="flex items-start gap-3">
-                    <div className="min-w-0 flex-1">
-                        <p className="text-xs font-medium text-[var(--text-muted)]">{tr('Structure')}</p>
-                        <h2 id="structure-title" className="mt-0.5 text-lg font-semibold leading-snug text-[var(--text)] [overflow-wrap:anywhere]">
-                            {title}
-                        </h2>
-                        {(formula || molarMass != null) && (
-                            <p className="mt-0.5 text-sm text-[var(--text)]">
-                                {formula}
-                                {molarMass != null && <span className="text-xs text-[var(--text-muted)]">{tr(', {0} g/mol', { 0: molarMass })}</span>}
-                            </p>
+    return (
+        <div className="pb-24">
+            <PageHeader title={name || tr('Structure')} backTo subtitle={tr('Structure')} />
+            <div className={PAGE_COLUMN}>
+                {failed && <p className="mt-4 text-sm text-[var(--text-muted)]">{tr('Check your connection and reload the page.')}</p>}
+                {detail && (
+                    <p className="text-sm text-[var(--text)]">
+                        {self && detail.formula ? (
+                            <>
+                                <Formula of={detail.formula} />
+                                {detail.molarMass != null && <span className="text-xs text-[var(--text-muted)]">{tr(', {0} g/mol', { 0: detail.molarMass })}</span>}
+                            </>
+                        ) : (
+                            <span className="text-xs text-[var(--text-muted)]">{note.trim()}</span>
                         )}
-                        {note && <p className="mt-1 text-xs text-[var(--text-muted)]">{note}</p>}
-                    </div>
-                    <button ref={closeRef} type="button" className="structure-close tap-target" aria-label={tr('Close')} onClick={onClose}>
-                        <Close size={18} />
-                    </button>
-                </div>
+                    </p>
+                )}
 
                 {options.length > 0 && (
                     <div className="mt-4 flex items-center justify-between gap-3">
                         <Segmented options={options} value={view} onChange={setView} aria-label={tr('View')} />
                         {view === '3d' && hasH && (
-                            <button type="button" aria-pressed={hydrogens} onClick={() => setHydrogens(h => !h)} className={`chip tap-target whitespace-nowrap ${hydrogens ? 'chip-on' : 'chip-static'}`}>
+                            <button
+                                type="button"
+                                aria-pressed={hydrogens}
+                                onClick={() => setHydrogens(h => !h)}
+                                className={`chip tap-target whitespace-nowrap ${hydrogens ? 'chip-on' : 'chip-static'}`}
+                            >
                                 {tr('Hydrogens')}
                             </button>
                         )}
                     </div>
                 )}
 
-                <div className="structure-stage mt-3">
+                <div className="structure-stage mt-2">
                     {view === '3d' && shape ? (
-                        <Stage shape={shape} hydrogens={hydrogens} label={tr('{0}, in 3D', { 0: title })} />
+                        <Stage shape={shape} hydrogens={hydrogens} label={tr('{0}, in 3D', { 0: drawnName || name })} />
                     ) : markup ? (
-                        <span className="structure-flat molecule-ink" role="img" aria-label={title} dangerouslySetInnerHTML={{ __html: markup }} />
-                    ) : (
+                        <span key="flat" className="structure-flat molecule-ink" role="img" aria-label={drawnName || name} dangerouslySetInnerHTML={{ __html: markup }} />
+                    ) : structure === null || markup === null ? null : (
                         <span className="structure-wait" aria-hidden="true" />
                     )}
-                    {view === '3d' && shape && (
-                        <p className="structure-hint" aria-hidden="true">
-                            <Retry size={12} />
-                            {tr('Drag to turn, pinch to zoom')}
-                        </p>
-                    )}
                 </div>
+                {view === '3d' && shape && <p className="structure-hint">{tr('Drag to turn, pinch to zoom')}</p>}
 
-                {view === '3d' && shape && (
-                    <ul className="structure-legend mt-3" aria-label={tr('Atoms')}>
-                        {elements
-                            .filter(e => hydrogens || e !== 'H')
-                            .map(e => (
-                                <li key={e}>
-                                    <span className="structure-dot" style={{ background: `var(${tokenOf(e)})` }} />
-                                    <span className="font-medium text-[var(--text)]">{e}</span>
-                                    {ELEMENT_NAMES[e] && <span className="text-[var(--text-muted)]">{tr(ELEMENT_NAMES[e], undefined, 'element')}</span>}
-                                </li>
-                            ))}
-                    </ul>
-                )}
-
-                <Cite
-                    className="!mt-4"
-                    items={[
-                        { what: tr('Structure'), name: 'PubChem', page: `CID ${structure.cid}`, url: `https://pubchem.ncbi.nlm.nih.gov/compound/${structure.cid}` },
-                        ...(shape ? [{ what: tr('3D shape'), name: tr('worked out with RDKit'), url: 'https://www.rdkit.org/' }] : []),
-                    ]}
-                />
-                {shape && view === '3d' && (
-                    <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">
-                        {tr('One likely shape of the molecule, worked out from its structure. In the body it bends and turns between many.')}
-                    </p>
+                {structure && (
+                    <div className="mt-6 border-t-(length:--hairline) border-[var(--border)] pt-4">
+                        <Cite
+                            items={[
+                                { what: tr('Structure'), name: 'PubChem', page: `CID ${structure.cid}`, url: `https://pubchem.ncbi.nlm.nih.gov/compound/${structure.cid}` },
+                                ...(shape ? [{ what: tr('3D shape'), name: tr('worked out with RDKit'), url: 'https://www.rdkit.org/' }] : []),
+                            ]}
+                        />
+                        {shape && (
+                            <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">
+                                {tr('One likely shape of the molecule, worked out from its structure. In the body it bends and turns between many.')}
+                            </p>
+                        )}
+                    </div>
                 )}
             </div>
-        </div>,
-        document.body,
+        </div>
     );
 }

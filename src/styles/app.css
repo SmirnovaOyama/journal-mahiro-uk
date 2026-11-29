@@ -1061,217 +1061,63 @@ a.cite-pill {
   bottom: 0.25rem;
 }
 
-/* ── structure viewer (components/StructureViewer.tsx) ──
-   A sheet from the bottom on a phone, a card in the middle on a wide
-   screen. The atoms are in the page's own colours: carbon in the
-   illustration's clay, hydrogen the paper, and the rest as quiet as a
-   chemist's colours can be made while each still reads as itself. */
+/* ── structure page (components/StructureViewer.tsx) ──
+   The molecule drawn on the page's own paper, in the illustration's ink. */
 .structure-stage {
   position: relative;
   display: grid;
   place-items: center;
   width: 100%;
   aspect-ratio: 1;
-  max-height: min(46dvh, 420px);
+  max-height: min(64dvh, 560px);
   margin-inline: auto;
-  border-radius: var(--radius-xl);
-  background: var(--stage-bg);
-  overflow: hidden;
 }
-.structure-stage-3d,
 .structure-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-}
-.structure-canvas {
   touch-action: none;
   cursor: grab;
+  animation: fade-in var(--duration-slow) var(--ease-standard) both;
 }
 .structure-canvas:active {
   cursor: grabbing;
 }
 .structure-flat {
-  padding: 18%;
+  padding: 16%;
   color: var(--illustration-line);
   animation: fade-in var(--duration-base) var(--ease-standard) both;
 }
 .structure-flat line {
-  stroke-width: 1.8px;
+  stroke-width: 1.6px;
 }
 .structure-wait {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  border: 2px solid var(--border);
-  border-top-color: var(--accent);
+  border: 1.5px solid var(--border);
+  border-top-color: var(--illustration-line);
   animation: busy-turn 900ms linear infinite;
 }
 .structure-hint {
-  position: absolute;
-  left: 50%;
-  bottom: 10px;
-  translate: -50% 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  border-radius: var(--radius-full);
-  font-size: 11px;
-  white-space: nowrap;
-  color: var(--text-muted);
-  background: color-mix(in oklch, var(--surface) 78%, transparent);
-  backdrop-filter: blur(6px);
-  pointer-events: none;
-}
-.structure-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 14px;
+  margin-top: 4px;
+  text-align: center;
   font-size: 12px;
-}
-.structure-legend li {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-.structure-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  box-shadow:
-    inset -1.5px -1.5px 2px rgba(0, 0, 0, 0.22),
-    inset 1px 1px 1.5px rgba(255, 255, 255, 0.5),
-    0 0 0 0.75px var(--stage-rim);
-}
-.structure-sheet-root {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-}
-.structure-scrim {
-  position: absolute;
-  inset: 0;
-  background: var(--scrim);
-  animation: fade-in var(--duration-slow) var(--ease-standard) both;
-}
-.structure-sheet {
-  /* The stage and its atoms (read by the canvas, and the legend's dots). */
-  --stage-bg: var(--surface-muted);
-  --stage-rim: rgba(24, 23, 20, 0.18);
-  --el-c: var(--clay-500);
-  --el-h: oklch(98.5% 0.004 80);
-  --el-o: oklch(60% 0.165 22);
-  --el-n: oklch(57% 0.105 252);
-  --el-s: oklch(83% 0.12 92);
-  --el-p: oklch(72% 0.13 60);
-  --el-f: oklch(78% 0.1 150);
-  --el-cl: oklch(66% 0.11 150);
-  --el-br: oklch(48% 0.09 35);
-  --el-i: oklch(50% 0.13 305);
-  --el-other: var(--neutral-400);
-  position: relative;
-  width: 100%;
-  max-width: 460px;
-  max-height: 94dvh;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
-  border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
-  background: var(--surface);
-  color: var(--text);
-  box-shadow: var(--shadow-lg);
-  animation: structure-up var(--duration-page) var(--ease-page) both;
-}
-.dark .structure-sheet {
-  --stage-rim: rgba(0, 0, 0, 0.45);
-  --el-c: var(--clay-400);
-  --el-h: oklch(90% 0.006 85);
-  --el-o: oklch(65% 0.15 22);
-  --el-n: oklch(66% 0.1 252);
-  --el-br: oklch(58% 0.09 35);
-  --el-i: oklch(60% 0.13 305);
-  box-shadow: var(--shadow-lg), inset 0 0 0 1px var(--border);
-}
-@media (min-width: 640px) {
-  .structure-sheet-root {
-    align-items: center;
-    padding: 24px;
-  }
-  .structure-sheet {
-    padding: 24px;
-    border-radius: var(--radius-2xl);
-    animation-name: structure-rise;
-  }
-}
-.structure-sheet-root.is-leaving .structure-scrim {
-  animation: fade-out 220ms var(--ease-standard) both;
-}
-.structure-sheet-root.is-leaving .structure-sheet {
-  animation: structure-down 240ms var(--ease-standard) both;
-}
-@media (min-width: 640px) {
-  .structure-sheet-root.is-leaving .structure-sheet {
-    animation-name: structure-sink;
-  }
-}
-@keyframes structure-up {
-  from {
-    translate: 0 100%;
-  }
-}
-@keyframes structure-down {
-  to {
-    translate: 0 100%;
-  }
-}
-@keyframes structure-rise {
-  from {
-    opacity: 0;
-    translate: 0 12px;
-    scale: 0.98;
-  }
-}
-@keyframes structure-sink {
-  to {
-    opacity: 0;
-    translate: 0 8px;
-    scale: 0.98;
-  }
+  color: var(--text-muted);
 }
 @media (prefers-reduced-motion: reduce) {
-  .structure-sheet,
-  .structure-scrim,
-  .structure-flat,
-  .structure-sheet-root.is-leaving .structure-sheet,
-  .structure-sheet-root.is-leaving .structure-scrim {
+  .structure-canvas,
+  .structure-flat {
     animation: none;
   }
-}
-.structure-close {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  margin: -4px -6px 0 0;
-  border-radius: var(--radius-full);
-  color: var(--text-muted);
-  background: var(--surface-muted);
-  transition: background-color var(--duration-quick) var(--ease-standard), color var(--duration-quick) var(--ease-standard);
-}
-.structure-close:hover {
-  color: var(--text);
-  background: var(--surface-hover);
 }
 /* What opens it: the drawing at the top of a substance's page, and its
    formula. Each is quietly a button, saying so under the pointer. */
 .structure-open {
   position: relative;
+  display: block;
+  text-decoration: none;
   border-radius: var(--radius-lg);
   cursor: pointer;
   transition: background-color var(--duration-quick) var(--ease-standard);
@@ -1299,6 +1145,7 @@ a.cite-pill {
   box-shadow: 0 0 0 2px var(--bg);
 }
 .formula-open {
+  color: inherit;
   display: inline-flex;
   align-items: baseline;
   gap: 4px;
