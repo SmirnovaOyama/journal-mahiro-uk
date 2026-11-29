@@ -40,6 +40,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readStructures } from './lib/structures.mjs';
 import { fieldItems, plainText, sectionsOf, sentences, sound, unknownTemplates } from './lib/wikitext.mjs';
+import { writtenByHand } from './lib/hand.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIR = path.join(ROOT, 'public/data/substances');
@@ -908,6 +909,9 @@ const count = { how: 0, uses: 0, side: 0, howText: 0, usesText: 0, acts: 0, body
 const from = {};
 const skipped = [];
 for (const { d } of all) {
+    // A substance written by hand says these in its own words: they aren't
+    // this script's to replace (lib/hand.mjs).
+    if (writtenByHand(d)) continue;
     delete d.pharmacology;
     delete d.uses;
     delete d.sideEffects;

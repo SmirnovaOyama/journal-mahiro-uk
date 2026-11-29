@@ -211,6 +211,28 @@ const RULES: { when: (x: Set<Trait>, y: Set<Trait>) => boolean; verdict: ComboSt
     verdict: 'Unsafe',
     note: () => tr('The painkiller keeps lithium in the body, and lithium can build up to a poisonous level.'),
   },
+  // Medicines for blood pressure and the heart (lib/traits.ts): the pairs
+  // their labels warn against.
+  {
+    when: (x, y) => (x.has('betablocker') && y.has('cocaine')) || (y.has('betablocker') && x.has('cocaine')),
+    verdict: 'Unsafe',
+    note: () => tr('A beta blocker leaves cocaine free to narrow blood vessels, the heart’s own among them, so blood pressure can climb and chest pain get worse. Doctors avoid giving one for chest pain after cocaine.'),
+  },
+  {
+    when: (x, y) => (x.has('betablocker') && y.has('ratecalcium')) || (y.has('betablocker') && x.has('ratecalcium')),
+    verdict: 'Unsafe',
+    note: () => tr('Both slow the heart and the passing of each beat through it. Together the pulse can fall dangerously low or the beat stop getting through: they’re combined only when a doctor is watching the heart rate.'),
+  },
+  {
+    when: (x, y) => x.has('raas') && y.has('raas'),
+    verdict: 'Unsafe',
+    note: () => tr('Both block the same hormone system. Together they make kidney failure and dangerously high potassium more likely without protecting the heart any more, so they aren’t prescribed together.'),
+  },
+  {
+    when: (x, y) => (x.has('lithium') && (y.has('raas') || y.has('diuretic'))) || (y.has('lithium') && (x.has('raas') || x.has('diuretic'))),
+    verdict: 'Unsafe',
+    note: () => tr('It makes the kidneys hold on to lithium, which can build up to a poisonous level. If both are prescribed, lithium levels are checked more often.'),
+  },
   {
     when: (x, y) => x.has('serotonin') && y.has('serotonin'),
     verdict: 'Caution',
@@ -280,6 +302,59 @@ const RULES: { when: (x: Set<Trait>, y: Set<Trait>) => boolean; verdict: ComboSt
     verdict: 'Decrease',
     note: () => tr('A depressant dulls a trip. Don’t take more of either to make up for it.'),
   },
+  // Blood pressure and the heart again: what to watch, and then, for two
+  // that are often prescribed together, that their effects add up.
+  {
+    when: (x, y) => (x.has('betablocker') && y.has('adrenergic')) || (y.has('betablocker') && x.has('adrenergic')),
+    verdict: 'Caution',
+    note: () => tr('A beta blocker slows the pulse but doesn’t protect the heart from a stimulant, which can still narrow blood vessels and push blood pressure up. Keep the stimulant dose low.'),
+  },
+  {
+    when: (x, y) => x.has('slowheart') && y.has('slowheart'),
+    verdict: 'Caution',
+    note: () => tr('Both slow the heart. Together the pulse can drop low enough to make you dizzy or faint.'),
+  },
+  {
+    when: (x, y) => x.has('keepk') && y.has('keepk'),
+    verdict: 'Caution',
+    note: () => tr('Both make the body keep potassium. Together it can climb high enough to upset the heartbeat, so they’re prescribed together only with regular blood tests.'),
+  },
+  {
+    when: (x, y) => (x.has('digoxin') && y.has('diuretic')) || (y.has('digoxin') && x.has('diuretic')),
+    verdict: 'Caution',
+    note: () => tr('The diuretic can lower potassium, and with less potassium digoxin poisons the heart more easily. Blood tests check both.'),
+  },
+  {
+    when: (x, y) => (x.has('nsaid') && (y.has('raas') || y.has('diuretic'))) || (y.has('nsaid') && (x.has('raas') || x.has('diuretic'))),
+    verdict: 'Caution',
+    note: () => tr('Anti-inflammatory painkillers weaken its effect on blood pressure and, taken for more than a few days, can strain the kidneys, more so with a diuretic as well. An occasional dose is usually fine, and so is low-dose aspirin taken for the heart.'),
+  },
+  {
+    when: (x, y) => (x.has('alpha1') && y.has('pde5')) || (y.has('alpha1') && x.has('pde5')),
+    verdict: 'Caution',
+    note: () => tr('Both widen blood vessels. Together blood pressure can drop sharply, more so in the first days of either: take the lowest dose of the erection medicine, hours apart from the alpha blocker.'),
+  },
+  {
+    when: (x, y) => (x.has('bpmed') && y.has('ethanol')) || (y.has('bpmed') && x.has('ethanol')),
+    verdict: 'Caution',
+    note: () => tr('Alcohol lowers blood pressure for a few hours as well, so you may feel dizzy or faint, above all when standing up quickly. Drink less than usual, and sit or lie down if you feel light-headed.'),
+  },
+  {
+    when: (x, y) => (x.has('diuretic') && y.has('overheat')) || (y.has('diuretic') && x.has('overheat')),
+    verdict: 'Caution',
+    note: () => tr('A diuretic dries the body out and can lower the sodium in the blood, and a long night on MDMA or a stimulant does both too. Sip water steadily, no more than about 500 mL an hour, have something salty or a sports drink, and get help for a headache, vomiting or confusion.'),
+  },
+  {
+    // Not guanfacine or clonidine, which are prescribed with stimulants for ADHD.
+    when: (x, y) => (x.has('bpmed') && !x.has('sedating') && y.has('adrenergic')) || (y.has('bpmed') && !y.has('sedating') && x.has('adrenergic')),
+    verdict: 'Caution',
+    note: () => tr('The stimulant pushes blood pressure and heart rate up, against what this medicine is for, and strains a heart that may already need it. Keep the stimulant dose low.'),
+  },
+  {
+    when: (x, y) => x.has('bpmed') && y.has('bpmed'),
+    verdict: 'Low risk',
+    note: () => tr('Medicines for blood pressure are often prescribed together, and their effects add up. In the first days of a new one, or after a dose goes up, standing up quickly can make you dizzy.'),
+  },
   {
     when: (x, y) => x.has('lowbp') && y.has('lowbp'),
     verdict: 'Caution',
@@ -321,6 +396,17 @@ const RULES: { when: (x: Set<Trait>, y: Set<Trait>) => boolean; verdict: ComboSt
     when: (x, y) => x.has('lactic') || y.has('lactic'),
     verdict: 'Low risk',
     note: () => tr('Metformin doesn’t act on the brain and isn’t broken down by the liver, so it isn’t known to change how this one works. If either makes you vomit or stop eating and drinking, ask a pharmacist whether to pause metformin until you’re eating again.'),
+  },
+  // And a blood pressure medicine with what it isn't known to touch. Not
+  // verapamil, diltiazem, ivabradine or digoxin, which change or are
+  // changed by too much to say so.
+  {
+    when: (x, y) => {
+      const plain = (t: Set<Trait>) => t.has('bpmed') && !t.has('cyp3a4') && !t.has('digoxin');
+      return plain(x) || plain(y);
+    },
+    verdict: 'Low risk',
+    note: () => tr('This medicine isn’t known to change how the other one works. If either makes you dizzy, sit or lie down, and get up slowly.'),
   },
 ];
 

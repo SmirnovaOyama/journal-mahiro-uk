@@ -15,6 +15,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { writtenByHand } from './lib/hand.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'public/data');
@@ -58,6 +59,39 @@ const TAIWAN = {
     air: '空氣',
     metformin: '二甲雙胍',
     hydroxybupropion: '羥基安非他酮',
+    // Medicines for blood pressure and the heart (scripts/lib/heart-medicines.mjs)
+    metoprolol: '美托洛爾',
+    atenolol: '阿替洛爾',
+    bisoprolol: '畢索洛爾',
+    carvedilol: '卡維地洛',
+    nebivolol: '耐比洛',
+    labetalol: '拉貝洛爾',
+    amlodipine: '氨氯地平',
+    nifedipine: '硝苯地平',
+    felodipine: '非洛地平',
+    diltiazem: '地爾硫䓬',
+    verapamil: '維拉帕米',
+    captopril: '卡托普利',
+    enalapril: '依那普利',
+    lisinopril: '賴諾普利',
+    ramipril: '雷米普利',
+    perindopril: '培哚普利',
+    benazepril: '貝那普利',
+    losartan: '氯沙坦',
+    valsartan: '纈沙坦',
+    telmisartan: '替米沙坦',
+    candesartan: '坎地沙坦',
+    olmesartan: '奧美沙坦',
+    hydrochlorothiazide: '氫氯噻嗪',
+    chlortalidone: '氯噻酮',
+    indapamide: '吲達帕胺',
+    spironolactone: '螺內酯',
+    furosemide: '呋塞米',
+    doxazosin: '多沙唑嗪',
+    methyldopa: '甲基多巴',
+    hydralazine: '肼屈嗪',
+    minoxidil: '米諾地爾',
+    digoxin: '地高辛',
 };
 
 /* And what the mainland calls them, where the same holds: Wikidata's label
@@ -75,6 +109,39 @@ const MAINLAND = {
     air: '空气',
     metformin: '二甲双胍',
     hydroxybupropion: '羟基安非他酮',
+    // Medicines for blood pressure and the heart
+    metoprolol: '美托洛尔',
+    atenolol: '阿替洛尔',
+    bisoprolol: '比索洛尔',
+    carvedilol: '卡维地洛',
+    nebivolol: '奈必洛尔',
+    labetalol: '拉贝洛尔',
+    amlodipine: '氨氯地平',
+    nifedipine: '硝苯地平',
+    felodipine: '非洛地平',
+    diltiazem: '地尔硫䓬',
+    verapamil: '维拉帕米',
+    captopril: '卡托普利',
+    enalapril: '依那普利',
+    lisinopril: '赖诺普利',
+    ramipril: '雷米普利',
+    perindopril: '培哚普利',
+    benazepril: '贝那普利',
+    losartan: '氯沙坦',
+    valsartan: '缬沙坦',
+    telmisartan: '替米沙坦',
+    candesartan: '坎地沙坦',
+    olmesartan: '奥美沙坦',
+    hydrochlorothiazide: '氢氯噻嗪',
+    chlortalidone: '氯噻酮',
+    indapamide: '吲达帕胺',
+    spironolactone: '螺内酯',
+    furosemide: '呋塞米',
+    doxazosin: '多沙唑嗪',
+    methyldopa: '甲基多巴',
+    hydralazine: '肼屈嗪',
+    minoxidil: '米诺地尔',
+    digoxin: '地高辛',
 };
 
 /* Names Wikidata has that are simply wrong, which are neither shown nor
@@ -101,6 +168,169 @@ const HAND_OTHER = {
         hant: '甲福明, 庫魯化, 格華止',
         hans: '甲福明, 格华止',
     },
+    // Medicines for blood pressure and the heart: brand names and the older
+    // names people still say (心得安, 速尿, 双氢克尿噻), and the kind of
+    // medicine, so a search for 降压药 finds them all.
+    metoprolol: {
+        search: '倍他樂克, 倍他乐克, 酒石酸美托洛爾, 酒石酸美托洛尔, 琥珀酸美托洛爾, 琥珀酸美托洛尔, 美多心安, β受體阻斷劑, β受体阻滞剂, 乙型阻斷劑, β阻滞剂, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药, 降心率藥, 降心率药',
+        hant: '酒石酸美托洛爾, 琥珀酸美托洛爾',
+        hans: '倍他乐克, 美多心安',
+    },
+    atenolol: {
+        search: '天諾敏, 天诺敏, 氨醯心安, 氨酰心安, β受體阻斷劑, β受体阻滞剂, 乙型阻斷劑, β阻滞剂, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药, 降心率藥, 降心率药',
+        hant: '天諾敏',
+        hans: '氨酰心安',
+    },
+    bisoprolol: {
+        search: '比索洛爾, 毕索洛尔, 康肯, 康忻, 富馬酸比索洛爾, 富马酸比索洛尔, β受體阻斷劑, β受体阻滞剂, 乙型阻斷劑, β阻滞剂, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药, 降心率藥, 降心率药',
+        hant: '康肯',
+        hans: '康忻',
+    },
+    carvedilol: {
+        search: '達利全, 达利全, β受體阻斷劑, β受体阻滞剂, 乙型阻斷劑, β阻滞剂, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药, 降心率藥, 降心率药',
+        hant: '達利全',
+        hans: '达利全',
+    },
+    nebivolol: {
+        search: '奈必洛爾, 耐比洛爾, β受體阻斷劑, β受体阻滞剂, 乙型阻斷劑, β阻滞剂, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药, 降心率藥, 降心率药',
+        hant: '',
+        hans: '',
+    },
+    labetalol: {
+        search: '柳胺苄心定, 柳胺芐心定, 鹽酸拉貝洛爾, 盐酸拉贝洛尔, β受體阻斷劑, β受体阻滞剂, 乙型阻斷劑, β阻滞剂, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药',
+        hant: '',
+        hans: '柳胺苄心定',
+    },
+    amlodipine: {
+        search: '脈優, 脉优, 絡活喜, 络活喜, 苯磺酸氨氯地平, 苯磺酸氨氯地平片, 地平類, 地平类, 鈣離子通道阻斷劑, 钙通道阻滞剂, 鈣通道阻斷劑, 钙拮抗剂, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药',
+        hant: '脈優',
+        hans: '络活喜',
+    },
+    nifedipine: {
+        search: '心痛定, 拜新同, 冠達悅, 冠达悦, 硝苯地平緩釋片, 硝苯地平缓释片, 硝苯地平控釋片, 硝苯地平控释片, 地平類, 地平类, 鈣離子通道阻斷劑, 钙通道阻滞剂, 鈣通道阻斷劑, 钙拮抗剂, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药',
+        hant: '冠達悅',
+        hans: '拜新同, 心痛定',
+    },
+    felodipine: {
+        search: '波依定, 普心寧, 普心宁, 非洛地平緩釋片, 非洛地平缓释片, 地平類, 地平类, 鈣離子通道阻斷劑, 钙通道阻滞剂, 鈣通道阻斷劑, 钙拮抗剂, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药',
+        hant: '普心寧',
+        hans: '波依定',
+    },
+    diltiazem: {
+        search: '地爾硫卓, 地尔硫卓, 合心爽, 鹽酸地爾硫䓬, 盐酸地尔硫䓬, 鈣離子通道阻斷劑, 钙通道阻滞剂, 鈣通道阻斷劑, 钙拮抗剂, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药, 降心率藥, 降心率药',
+        hant: '地爾硫卓',
+        hans: '合心爽, 地尔硫卓',
+    },
+    verapamil: {
+        search: '異搏定, 异搏定, 鹽酸維拉帕米, 盐酸维拉帕米, 鈣離子通道阻斷劑, 钙通道阻滞剂, 鈣通道阻斷劑, 钙拮抗剂, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药, 降心率藥, 降心率药',
+        hant: '',
+        hans: '异搏定',
+    },
+    captopril: {
+        search: '開博通, 开博通, 巰甲丙脯酸, 巯甲丙脯酸, 血管張力素轉化酶抑制劑, 血管紧张素转换酶抑制剂, ACEI, 普利類, 普利类, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药',
+        hant: '',
+        hans: '开博通',
+    },
+    enalapril: {
+        search: '悅寧定, 悦宁定, 馬來酸依那普利, 马来酸依那普利, 血管張力素轉化酶抑制劑, 血管紧张素转换酶抑制剂, ACEI, 普利類, 普利类, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药',
+        hant: '',
+        hans: '悦宁定',
+    },
+    lisinopril: {
+        search: '捷賜瑞, 捷赐瑞, 血管張力素轉化酶抑制劑, 血管紧张素转换酶抑制剂, ACEI, 普利類, 普利类, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药',
+        hant: '捷賜瑞',
+        hans: '捷赐瑞',
+    },
+    ramipril: {
+        search: '瑞泰, 血管張力素轉化酶抑制劑, 血管紧张素转换酶抑制剂, ACEI, 普利類, 普利类, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药',
+        hant: '',
+        hans: '瑞泰',
+    },
+    perindopril: {
+        search: '雅施達, 雅施达, 培哚普利叔丁胺, 精氨酸培哚普利, 培哚普利精胺酸, 血管張力素轉化酶抑制劑, 血管紧张素转换酶抑制剂, ACEI, 普利類, 普利类, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药',
+        hant: '雅施達',
+        hans: '雅施达',
+    },
+    benazepril: {
+        search: '洛汀新, 鹽酸貝那普利, 盐酸贝那普利, 血管張力素轉化酶抑制劑, 血管紧张素转换酶抑制剂, ACEI, 普利類, 普利类, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药',
+        hant: '',
+        hans: '洛汀新',
+    },
+    losartan: {
+        search: '可悅您, 可悦您, 科素亞, 科素亚, 氯沙坦鉀, 氯沙坦钾, 血管張力素受體阻斷劑, 血管紧张素受体拮抗剂, ARB, 沙坦類, 沙坦类, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药',
+        hant: '可悅您',
+        hans: '科素亚',
+    },
+    valsartan: {
+        search: '得安穩, 得安稳, 代文, 血管張力素受體阻斷劑, 血管紧张素受体拮抗剂, ARB, 沙坦類, 沙坦类, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药',
+        hant: '得安穩',
+        hans: '代文',
+    },
+    telmisartan: {
+        search: '美卡素, 血管張力素受體阻斷劑, 血管紧张素受体拮抗剂, ARB, 沙坦類, 沙坦类, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药',
+        hant: '',
+        hans: '美卡素',
+    },
+    candesartan: {
+        search: '必洛斯, 博脈舒, 博脉舒, 坎地沙坦酯, 血管張力素受體阻斷劑, 血管紧张素受体拮抗剂, ARB, 沙坦類, 沙坦类, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药',
+        hant: '',
+        hans: '必洛斯, 坎地沙坦酯',
+    },
+    olmesartan: {
+        search: '傲坦, 雅脈, 雅脉, 奧美沙坦酯, 奥美沙坦酯, 血管張力素受體阻斷劑, 血管紧张素受体拮抗剂, ARB, 沙坦類, 沙坦类, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药',
+        hant: '',
+        hans: '傲坦, 奥美沙坦酯',
+    },
+    hydrochlorothiazide: {
+        search: '雙氫克尿噻, 双氢克尿噻, 氫氯噻𠯤, 噻嗪類利尿劑, 噻嗪类利尿剂, 利尿劑, 利尿剂, 排尿劑, 利尿藥, 利尿药, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药',
+        hant: '',
+        hans: '双氢克尿噻',
+    },
+    chlortalidone: {
+        search: '氯酞酮, 利尿劑, 利尿剂, 排尿劑, 利尿藥, 利尿药, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药',
+        hant: '氯酞酮',
+        hans: '氯酞酮',
+    },
+    indapamide: {
+        search: '納催離, 纳催离, 壽比山, 寿比山, 吲達帕胺緩釋片, 吲达帕胺缓释片, 利尿劑, 利尿剂, 排尿劑, 利尿藥, 利尿药, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药',
+        hant: '',
+        hans: '纳催离',
+    },
+    spironolactone: {
+        search: '安體舒通, 安体舒通, 安達通, 安达通, 螺旋內酯, 螺旋内酯, 抗雄, 抗雄激素, 利尿劑, 利尿剂, 排尿劑, 利尿藥, 利尿药, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药',
+        hant: '安達通',
+        hans: '安体舒通',
+    },
+    furosemide: {
+        search: '速尿, 來適泄, 来适泄, 呋喃苯胺酸, 利尿劑, 利尿剂, 排尿劑, 利尿藥, 利尿药, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药',
+        hant: '來適泄',
+        hans: '速尿',
+    },
+    doxazosin: {
+        search: '可多華, 可多华, 甲磺酸多沙唑嗪, α阻斷劑, α受体阻滞剂, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药',
+        hant: '',
+        hans: '可多华',
+    },
+    methyldopa: {
+        search: '愛道美, 爱道美, α-甲基多巴, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药',
+        hant: '',
+        hans: '爱道美',
+    },
+    hydralazine: {
+        search: '肼苯噠嗪, 肼苯哒嗪, 鹽酸肼屈嗪, 盐酸肼屈嗪, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药',
+        hant: '肼苯噠嗪',
+        hans: '肼苯哒嗪',
+    },
+    minoxidil: {
+        search: '落健, 長壓定, 长压定, 生髮藥, 生发药, 口服米諾地爾, 口服米诺地尔, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药',
+        hant: '落健',
+        hans: '长压定',
+    },
+    digoxin: {
+        search: '狄戈辛, 毛地黃, 毛地黄, 洋地黃, 洋地黄, 強心苷, 强心苷, 降心率藥, 降心率药',
+        hant: '',
+        hans: '',
+    },
 };
 
 /* Names to search an entry by that Wikidata doesn't give, beside the ones
@@ -109,6 +339,12 @@ const MORE_SEARCH = {
     zolpidem: '思诺思, 思諾思, 使蒂諾斯, 使蒂诺斯, 酒石酸唑吡坦, 酒石酸唑吡坦片',
     // 愈美片 is guaifenesin with DXM; it's the DXM that's the drug here.
     dextromethorphan: '愈美片, 愈美, 氢溴酸右美沙芬, 氫溴酸右美沙芬, 右美沙芬片',
+    // Medicines for blood pressure and the heart that Wikidata names
+    propranolol: '心得安, 恩特來, 恩特来, 鹽酸普萘洛爾, 盐酸普萘洛尔, β受體阻斷劑, β受体阻滞剂, 乙型阻斷劑, β阻滞剂, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药, 降心率藥, 降心率药',
+    irbesartan: '安博維, 安博维, 安普諾維, 安普诺维, 血管張力素受體阻斷劑, 血管紧张素受体拮抗剂, ARB, 沙坦類, 沙坦类, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药',
+    prazosin: '脈寧平, 脉宁平, 鹽酸哌唑嗪, 盐酸哌唑嗪, α阻斷劑, α受体阻滞剂, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药',
+    guanfacine: '樂兒靜, 乐儿静, 鹽酸胍法辛, 盐酸胍法辛, 胍法新, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药',
+    ivabradine: '可蘭特, 可兰特, 鹽酸伊伐布雷定, 盐酸伊伐布雷定, 降心率藥, 降心率药',
 };
 
 const CJK = /[㐀-鿿]/;
@@ -159,7 +395,9 @@ for (const e of index) {
     delete d.summaryZhHans;
     delete d.zhOther;
     delete d.zhHansOther;
-    d.helpfulLinks = (d.helpfulLinks ?? []).filter(l => !/zh\.wikipedia\.org/.test(l.url));
+    // Its links to zh.wikipedia from before go, unless it was written by
+    // hand with them (lib/hand.mjs); the article found now adds its own.
+    if (!writtenByHand(d)) d.helpfulLinks = (d.helpfulLinks ?? []).filter(l => !/zh\.wikipedia\.org/.test(l.url));
     const qid = d.wikidata ?? qidOf[e.id];
     const it = qid && items[qid];
     if (it) {

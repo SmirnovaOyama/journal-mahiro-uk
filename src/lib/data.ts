@@ -21,6 +21,7 @@ export type Category =
   | 'Deliriant'
   | 'Antidepressant'
   | 'Antipsychotic'
+  | 'Cardiovascular'
   | 'Other';
 
 /** Each kind in the order people look for them, with a plain line on what it does. */
@@ -36,6 +37,7 @@ export const CATEGORIES: readonly { id: Category; plural: string; blurb: string;
   { id: 'Nootropic', plural: 'Nootropics', blurb: 'Taken for focus and memory',},
   { id: 'Antidepressant', plural: 'Antidepressants', blurb: 'Prescribed for depression and anxiety',},
   { id: 'Antipsychotic', plural: 'Antipsychotics', blurb: 'Prescribed for psychosis, mania and agitation',},
+  { id: 'Cardiovascular', plural: 'Heart and blood pressure', blurb: 'Lower blood pressure or slow the heart',},
   { id: 'Endocrine', plural: 'Hormones', blurb: 'Hormones and what acts on them',},
   { id: 'Other', plural: 'Everything else', blurb: 'Substances that fit no group above',},
 ];
@@ -382,8 +384,13 @@ export function describe(e: Pick<IndexEntry, 'category' | 'chemicalClass'>): str
   // amphetamines"); name the broadest one, the "substituted" family if given.
   const fams = (e.chemicalClass || '').split(',').map((f) => f.trim()).filter(Boolean);
   const fam = fams.find((f) => /^substituted /i.test(f)) ?? fams[0] ?? '';
-  const family = fam.replace(/s$/i, '').toLowerCase();
-  // An acronym keeps its capitals: "the SSRI family", not "the ssri family".
+  // An acronym keeps its capitals, alone or in a name: "the SSRI family",
+  // "the ACE inhibitor family", not "the ssri family".
+  const family = fam
+    .replace(/s$/i, '')
+    .split(' ')
+    .map((w) => (/^[A-Z]{2,}s?$/.test(w) ? w : w.toLowerCase()))
+    .join(' ');
   let familyText = /^[A-Z]{3,}s?$/.test(fam) ? fam.replace(/s$/, '') : family;
   // In Chinese the family has its own name ("取代色胺"), with no plural to strip.
   if (isZh() && fam) {
@@ -392,7 +399,14 @@ export function describe(e: Pick<IndexEntry, 'category' | 'chemicalClass'>): str
   }
   const word = e.category.toLowerCase();
   // Chinese has no article and names the kind as the lists do.
-  const kind = e.category === 'Other' ? tr('A substance') : isZh() ? tr(e.category) : `${/^[aeiou]/.test(word) ? 'An' : 'A'} ${word}`;
+  const kind =
+    e.category === 'Other'
+      ? tr('A substance')
+      : e.category === 'Cardiovascular'
+        ? tr('A cardiovascular medicine')
+        : isZh()
+          ? tr(e.category)
+          : `${/^[aeiou]/.test(word) ? 'An' : 'A'} ${word}`;
   if (!family) return tr('{kind}.', { kind });
   return tr('{kind} in the {family} family.', { kind, family: familyText });
 }

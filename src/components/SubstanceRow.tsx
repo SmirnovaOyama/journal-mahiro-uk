@@ -32,7 +32,8 @@ export function SubstanceRow({ entry, sub, active, onPick, id }: Props) {
             </span>
             {band && (
                 <span className="shrink-0 text-xs text-[var(--text-muted)] tabular-nums">
-                    {fmt(band.low)}–{fmt(band.high)} {band.unit}
+                    {/* A usual dose of one amount (irbesartan's 150 mg) reads as that amount. */}
+                    {band.low === band.high ? fmt(band.low) : `${fmt(band.low)}–${fmt(band.high)}`} {band.unit}
                 </span>
             )}
             <ChevronRight size={18} className="shrink-0 text-[var(--text-muted)] opacity-70" />
