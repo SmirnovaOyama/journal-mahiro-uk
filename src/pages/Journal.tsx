@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { sessionEnd } from '../lib/advice';
 import { loadCombos, loadDetail, type ComboMatrix, type Detail, type IndexEntry, convertAmount, nameOf as shownName } from '../lib/data';
+import { wordingOf } from '../lib/wording';
 import {
     RATINGS,
     clearPrefill,
@@ -142,7 +143,7 @@ export function chartDoses(s: Session, details: Record<string, Detail>, colors: 
         // In the row's own unit: 0.1 mg of LSD is 100 µg against its µg doses.
         const amount = i.dose != null && row ? convertAmount(i.dose, i.unit, row.unit) : null;
         const strength = amount != null && common ? amount / ((common[0] + common[1]) / 2) : 1;
-        return { id: i.id, time: i.time, color: colors(i.substance), course, strength, label: (d && shownName(d)) || i.name, group: i.substance, load: loadKindOf(d?.category), category: d?.category };
+        return { id: i.id, time: i.time, color: colors(i.substance), course, strength, label: (d && shownName(d)) || i.name, group: i.substance, load: loadKindOf(d?.category), category: d?.category, wording: wordingOf(d) };
     });
 }
 
@@ -697,6 +698,7 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
                     total: t && t.sum && !t.mixed ? `${fmtDose(t.sum)} ${t.unit}` : undefined,
                     route: routes.length === 1 ? roaName(routes[0]) : undefined,
                     doses: own.map(x => `${clock(x.time)} ${amountOf(x)}`.trim()),
+                    words: wordingOf(details[i.substance]) === 'absorb' ? { peak: tr('Most absorbed'), over: tr('Mostly passed by') } : undefined,
                 };
             });
         const bad = pairsOf(s, byId, details, matrix).filter(p => RANK[p.verdict] >= RANK.Caution);
