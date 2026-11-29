@@ -812,8 +812,8 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                         </div>
                     </div>
 
-                    {/* What's in this can, where the routes are a drink's cans. */}
-                    {dose?.swatch && dose.note && <p className={`mb-4 text-sm leading-relaxed max-w-prose ${muted}`}>{dataText(dose.note)}</p>}
+                    {/* What's in this can, where the routes are a drink's cans, or in this tablet (methylphenidate's Concerta). */}
+                    {dose?.note && <p className={`mb-4 text-sm leading-relaxed max-w-prose ${muted}`}>{dataText(dose.note)}</p>}
                     {dose ? (
                         <DoseRuler
                             key={detail.id}
