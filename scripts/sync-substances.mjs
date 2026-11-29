@@ -864,17 +864,44 @@ const ENDOCRINE_ENTRIES = [
     chemicalClass: 'Estrogen ester (17β-estradiol 3-benzoate)',
     psychoactiveClass: 'Endocrine / Injectable depot',
     halfLife: '2–5 days (in oil depot)',
-    summarySources: 'MtF.wiki',
+    summarySources: 'MtF.wiki, Wikipedia',
     summary:
       'Estradiol benzoate is a short-acting estradiol ester in oil, injected into a muscle. MtF.wiki advises against it for feminising therapy: it has to be injected every 2 to 3 days, its levels can swing four-fold or more within three days, which can blunt its effect and bring side effects and risk for nothing, and no transgender health guideline recommends it. It’s used more in veterinary medicine.',
     sideEffects: { text: E2_SIDE, source: 'MtF.wiki' },
     advisory: E2_ADVISORY,
     warnings: [...E2_WARNINGS, E2_WARN.injecting],
+    doseBasis:
+      'Amounts are for one injection. Wikipedia gives 0.5–1.5 mg two to three times a week for trans women, and 1.66 mg two to three times a week for low estrogen; one dose of 0.3–1.7 mg lasts 2 to 3 days. MtF.wiki doesn’t give a dose, since it advises against it. Fit the dose to blood tests: more than needed only adds to the risks.',
+    doseMaxTick: 4,
     doseUnit: 'mg',
-    doseRows: [],
-    durationRows: [],
+    doseRows: [
+      {
+        roa: 'Intramuscular',
+        source: 'Wikipedia',
+        unit: 'mg',
+        absorbed: { min: 100, max: 100, source: 'MtF.wiki' },
+        light: '0.33–0.5 mg',
+        common: '0.5–1.5 mg',
+        strong: '1.5–2.5 mg',
+        heavy: '2.5 mg+',
+        commonEstimate: 1,
+        band: { low: 0.5, high: 1.5 },
+        domain: [0.25, 3.5],
+        segments: { light: [0.33, 0.5], common: [0.5, 1.5], strong: [1.5, 2.5], heavy: [2.5, 3.36] },
+      },
+    ],
+    // A 5 mg dose peaks at about 2 days; 0.3–1.7 mg lasts 2 to 3 days.
+    durationSources: 'Wikipedia',
+    durationRows: [
+      { roa: 'Intramuscular', onset: '6–12 h', comeup: '12–24 h', peak: '1–2 d', offset: '1–2 d', afterEffects: '—', total: '2–3 d' },
+    ],
     combinations: E2_PAIRS,
-    helpfulLinks: [E2_LINKS.injection, E2_LINKS.monitoring, E2_LINKS.risk],
+    helpfulLinks: [
+      E2_LINKS.injection,
+      E2_LINKS.monitoring,
+      E2_LINKS.risk,
+      { title: 'Wikipedia', description: 'Encyclopedia article', url: 'https://en.wikipedia.org/wiki/Estradiol_benzoate' },
+    ],
   },
   {
     id: 'estradiol-gel',
