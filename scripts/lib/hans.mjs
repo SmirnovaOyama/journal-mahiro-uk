@@ -2,6 +2,8 @@
 // site puts in place of what it leaves: shared by scripts/zh-hans.mjs and
 // scripts/ai-check.mjs.
 
+import { hansQuotes, mendPairs } from './pairs.mjs';
+
 const UA = 'substance-reference-sync/1.0 (harm-reduction reference; contact via site)';
 const API = 'https://zh.wikipedia.org/w/api.php';
 
@@ -180,6 +182,8 @@ export async function toHans(lines, log = () => {}) {
     return lines.map(l => {
         let t = l.replace(RUN, r => hans.get(r) ?? r);
         for (const w of longest) if (t.includes(w)) t = t.split(w).join(WORDS[w]);
-        return t;
+        // A 「 beside Latin letters is in a run with no Han, which the
+        // converter leaves: 简体 takes its own marks all the same.
+        return mendPairs(hansQuotes(t));
     });
 }

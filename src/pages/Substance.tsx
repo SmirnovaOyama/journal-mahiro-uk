@@ -404,6 +404,13 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
     const [picked, setPicked] = useState<number | null>(null);
     const journal = useJournal();
     const structure = useStructure(id);
+    /** The compound drawn, in the reader's language where the catalogue has
+     *  its name (咖啡因 for caffeine, shown on tea's page). */
+    const structureName = useMemo(() => {
+        if (!structure) return '';
+        const shown = isZh() ? index?.find(e => e.name.toLowerCase() === structure.name.toLowerCase()) : undefined;
+        return shown ? nameOf(shown) : structure.name;
+    }, [structure, index]);
     const inkRef = useRef<HTMLSpanElement>(null);
     const weight = useWeight();
     /** The amount per kilogram of the reader's weight, or a per-kilogram dose
@@ -678,11 +685,11 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                             {structure && (
                                 <p className={`text-xs ${muted} mt-1`}>
                                     {structure.role === 'active'
-                                        ? tr('Shown: its main active compound, {0}. ', { 0: structure.name })
+                                        ? tr('Shown: its main active compound, {0}. ', { 0: structureName })
                                         : structure.role === 'core'
-                                          ? tr('Shown: the family’s parent structure, {0}. ', { 0: structure.name })
+                                          ? tr('Shown: the family’s parent structure, {0}. ', { 0: structureName })
                                           : structure.role === 'example'
-                                            ? tr('Shown: the family’s best-known member, {0}. ', { 0: structure.name })
+                                            ? tr('Shown: the family’s best-known member, {0}. ', { 0: structureName })
                                             : ''}
                                     <a
                                         href={`https://pubchem.ncbi.nlm.nih.gov/compound/${structure.cid}`}
@@ -1203,7 +1210,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                                 className={`w-full min-h-14 flex items-center gap-3 py-3 text-[var(--text)] no-underline ${rowBleed}`}
                                             >
                                                 <span className="flex-1 min-w-0">
-                                                    <span className="block text-sm font-medium">{l.title}</span>
+                                                    <span className="block text-sm font-medium">{dataText(l.title)}</span>
                                                     <span className={`block text-xs ${muted} mt-0.5`}>{linkSays(l.description)}</span>
                                                 </span>
                                                 <External size={18} className={muted} />

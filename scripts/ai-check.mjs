@@ -20,6 +20,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { toHans } from './lib/hans.mjs';
+import { hansQuotes, mendPairs } from './lib/pairs.mjs';
 
 const DIR = 'scripts/data/ai-check';
 const OUT = 'scripts/data/ai-checked.json';
@@ -27,8 +28,15 @@ const WRITTEN = 'scripts/data/ai-written.json';
 const PASSAGES = ['summary', 'pharmacology', 'uses', 'recreational', 'sideEffects'];
 const SECTIONS = ['pharmacology', 'uses', 'sideEffects'];
 
-/** The first characters of a hash of the English, to know it's the same. */
-export const of = en => crypto.createHash('sha1').update(en.trim()).digest('hex').slice(0, 10);
+/** The first characters of a hash of the English, to know it's the same.
+ *  Brackets, quote marks and spacing don't count, so a passage whose
+ *  punctuation a later script mends keeps its translation. */
+export const of = en =>
+    crypto
+        .createHash('sha1')
+        .update(en.replace(/[()[\]{}"'“”‘’「」]/g, '').replace(/\s+/g, ' ').trim())
+        .digest('hex')
+        .slice(0, 10);
 
 // The words a trait may be: those lib/traits.ts knows.
 const TRAITS = new Set([...fs.readFileSync('src/lib/traits.ts', 'utf8').split('export type Trait =')[1].split(';')[0].matchAll(/\|\s*'(\w+)'/g)].map(m => m[1]));
@@ -58,6 +66,7 @@ const zhNameOf = id => {
 };
 const named = (id, name, zh) => {
     const own = zhNameOf(id);
+    zh = mendPairs(zh);
     if (!own || !name || zh.includes(own)) return zh;
     const re = new RegExp(`(?<![A-Za-z0-9-])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![A-Za-z0-9-])`, 'gi');
     // No space is left between it and the Chinese beside it ("佐沛眠是").
@@ -118,8 +127,9 @@ if (lines.length) {
     console.log();
     lines.forEach((l, k) => hansOf.set(l, out[k]));
 }
-for (const e of Object.values(entries)) for (const t of Object.values(e.tr ?? {})) t.zhHans = hansOf.get(t.zh) ?? t.zhHans ?? t.zh;
-for (const e of Object.values(written.entries)) for (const t of Object.values(e)) if (t?.zh && !t.zhHans) t.zhHans = hansOf.get(t.zh) ?? t.zh;
+const hansFor = (zh, had) => mendPairs(hansQuotes(hansOf.get(zh) ?? had ?? zh));
+for (const e of Object.values(entries)) for (const t of Object.values(e.tr ?? {})) t.zhHans = hansFor(t.zh, t.zhHans);
+for (const e of Object.values(written.entries)) for (const t of Object.values(e)) if (t?.zh && !t.zhHans) t.zhHans = hansFor(t.zh);
 
 const sorted = Object.fromEntries(Object.keys(entries).sort().map(k => [k, entries[k]]));
 fs.writeFileSync(
