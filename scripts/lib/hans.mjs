@@ -123,6 +123,7 @@ async function post(body, tries = 6) {
             continue;
         }
         if (res.status === 429 || res.status >= 500) {
+            console.warn(`\nconverter said ${res.status}, waiting`);
             await sleep(Number(res.headers.get('retry-after')) * 1000 || 5000 * (k + 1));
             continue;
         }
@@ -169,12 +170,12 @@ export async function toHans(lines, log = () => {}) {
     const longest = Object.keys(WORDS).sort((a, b) => b.length - a.length);
     const runs = [...new Set(lines.flatMap(l => l.match(RUN) ?? []).filter(r => HAN.test(r)))];
     const hans = new Map();
-    const parts = chunks(runs, 100);
+    const parts = chunks(runs, 400);
     for (const [i, part] of parts.entries()) {
         const got = await convert(part);
         part.forEach((r, k) => hans.set(r, got[k] || r));
         log(i + 1, parts.length);
-        await sleep(500);
+        await sleep(300);
     }
     return lines.map(l => {
         let t = l.replace(RUN, r => hans.get(r) ?? r);

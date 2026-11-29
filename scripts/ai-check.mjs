@@ -46,7 +46,27 @@ const hansOf = new Map();
 for (const e of Object.values(before.entries)) for (const t of Object.values(e.tr ?? {})) if (t.zhHans) hansOf.set(t.zh, t.zhHans);
 for (const e of Object.values(written.entries)) for (const t of Object.values(e)) if (t?.zh && t.zhHans) hansOf.set(t.zh, t.zhHans);
 
+/** The substance by its Chinese name where the AI left its English one
+ *  standing ("Zolpidem 是…"), unless the Chinese name is already there
+ *  and the English only glosses it. */
+const zhNameOf = id => {
+    try {
+        return JSON.parse(fs.readFileSync(`public/data/substances/${id}.json`, 'utf8')).zh;
+    } catch {
+        return undefined;
+    }
+};
+const named = (id, name, zh) => {
+    const own = zhNameOf(id);
+    if (!own || !name || zh.includes(own)) return zh;
+    const re = new RegExp(`(?<![A-Za-z0-9-])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![A-Za-z0-9-])`, 'gi');
+    // No space is left between it and the Chinese beside it ("佐沛眠是").
+    return zh.replace(re, own).replace(/(?<=[\u3400-\u9fff])[ \u00a0]+(?=[\u3400-\u9fff])/g, '');
+};
+
 const entries = { ...before.entries };
+/** The sections of ai-written.json this script put there, by id/section. */
+const wrote = new Set(before.wrote ?? []);
 const count = { substances: 0, translated: 0, written: 0, traits: 0, dropped: 0, flags: 0 };
 const fresh = [];
 for (const [id, r] of Object.entries(got)) {
@@ -59,7 +79,7 @@ for (const [id, r] of Object.entries(got)) {
     const e = {};
     for (const k of PASSAGES) {
         const en = src.translate?.[k];
-        const zh = r.tr?.[k]?.trim();
+        const zh = r.tr?.[k] && named(id, src.name, r.tr[k].trim());
         if (!en || !zh) continue;
         e.tr ??= {};
         e.tr[k] = { of: of(en), zh };
@@ -78,10 +98,14 @@ for (const [id, r] of Object.entries(got)) {
         const w = r.write?.[k];
         if (!src.write?.includes(k) || !w?.en || !w?.zh) continue;
         written.entries[id] ??= {};
-        if (written.entries[id][k]) continue;
-        written.entries[id][k] = { en: w.en.trim(), zh: w.zh.trim() };
+        const zh = named(id, src.name, w.zh.trim());
+        const had = written.entries[id][k];
+        // One this script wrote before is written again; one from elsewhere stays.
+        if (had && !wrote.has(`${id}/${k}`)) continue;
+        wrote.add(`${id}/${k}`);
+        written.entries[id][k] = { en: w.en.trim(), zh, ...(had?.zh === zh && had.zhHans ? { zhHans: had.zhHans } : {}) };
         count.written++;
-        if (!hansOf.has(w.zh.trim())) fresh.push(w.zh.trim());
+        if (!hansOf.has(zh)) fresh.push(zh);
     }
     entries[id] = e;
 }
@@ -106,6 +130,7 @@ fs.writeFileSync(
             date: '2026-11-28',
             rules: 'Each source passage put into 正體中文 faithfully and whole, nothing added; 简体中文 from Wikipedia’s converter. Traits: what each substance does in the body that matters in a mix, from what is well established of it or its close class. See scripts/data/ai-check/RULES.md.',
             entries: sorted,
+            wrote: [...wrote].sort(),
         },
         null,
         1,

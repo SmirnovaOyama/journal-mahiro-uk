@@ -263,10 +263,19 @@ const RESPIRATORY = /benzodiazepine|thienodiazepine|barbiturate|gabapentinoid/i;
 export function traitsOf(e: IndexEntry): Set<Trait> {
     const listed = AI_TRAITS[e.id];
     if (listed) return new Set(listed);
-    // What AI judged of each substance in the catalogue, on top of what its
-    // kind says: a trait either gives counts.
+    // What AI judged of each substance in the catalogue (scripts/ai-check.mjs).
     const out = new Set<Trait>((e.traits ?? []) as Trait[]);
     const groups = e.groups ?? [];
+    // A reference entry's kind is the sync's guess from Wikidata, often
+    // wrong (flecainide filed as a stimulant), so what AI judged of the
+    // compound itself stands in for it; only the groups its interactions
+    // are listed under (an MAOI) still count. Elsewhere a trait either one
+    // gives counts.
+    if (e.src === 'wd' && e.traits) {
+        if (groups.includes('maois')) out.add('maoi');
+        if (groups.includes('ssris')) out.add('serotonin');
+        return out;
+    }
     switch (e.category) {
         case 'Opioid':
             out.add('sedating').add('breathing');

@@ -174,6 +174,8 @@ const ACTS: Record<ActHow, [string, string]> = {
 /** The targets as they read in a line: the receptors together, said once
  *  ("5-HT1A, 5-HT2A, Dopamine D2 receptors"), then the rest. */
 function targetNames(on: string[]): string[] {
+    // In Chinese each is named whole, as the catalogue's words have it.
+    if (isZh()) return on.map(termText);
     const receptors = on.filter(t => / receptor$/.test(t)).map(t => t.replace(/ receptor$/, ''));
     const rest = on.filter(t => !/ receptor$/.test(t));
     if (receptors.length) receptors[receptors.length - 1] += receptors.length > 1 ? ' receptors' : ' receptor';
@@ -1087,7 +1089,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                             </Fold>
                         )}
                         {safety.length > 0 && (
-                            <Fold title={tr('Safety')} icon="shield" hint={safety.map(([k, v]) => tr('{0}: {1}', { 0: k, 1: v })).join(tr('. '))}>
+                            <Fold title={tr('Safety')} icon="shield" hint={safety.map(([k, v]) => tr('{0}: {1}', { 0: k, 1: v.replace(/[.。]\s*$/, '') })).join(tr('. '))}>
                                 <dl>
                                     {safety.map(([k, v]) => (
                                         <div className="fact-row" key={k}>
