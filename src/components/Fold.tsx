@@ -33,7 +33,7 @@ export function Fold({
                 {icon && <Doodle name={icon} size={2} />}
                 <span className="flex-1 min-w-0">
                     <span className="block text-sm font-medium">{title}</span>
-                    {hint && <span className="block text-xs text-[var(--text-muted)] mt-0.5 truncate">{hint}</span>}
+                    {hint && <span className="block text-xs text-[var(--text-muted)] mt-0.5 line-clamp-2">{hint}</span>}
                 </span>
                 <ChevronDown
                     size={20}

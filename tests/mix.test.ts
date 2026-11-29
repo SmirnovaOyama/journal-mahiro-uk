@@ -1,8 +1,8 @@
 import { data } from './setup';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import type { ComboMatrix, Detail, IndexEntry } from '../src/lib/data';
-import { RANK, checkPair, worst, type Verdict } from '../src/lib/mix';
+import { resolveName, type ComboMatrix, type Detail, type IndexEntry } from '../src/lib/data';
+import { RANK, checkPair, mixRows, worst, type Verdict } from '../src/lib/mix';
 
 /* The mix checker, against the catalogue as it is in the repository. A
    wrong answer here is the kind that hurts someone, so each pair below is
@@ -49,6 +49,19 @@ const AT_LEAST: [string, string, Verdict][] = [
     ['sertraline', 'dextromethorphan', 'Unsafe'],
     ['fluoxetine', 'dextromethorphan', 'Unsafe'],
     ['escitalopram', 'tramadol', 'Unsafe'],
+    // SNRIs and tricyclics raise serotonin as SSRIs do. Once they stopped
+    // being filed as SSRIs, TripSit's SSRI row no longer reached them and
+    // these fell to Caution.
+    ['venlafaxine', 'phenelzine', 'Dangerous'],
+    ['venlafaxine', 'moclobemide', 'Dangerous'],
+    ['venlafaxine', 'tramadol', 'Dangerous'],
+    ['desvenlafaxine', 'phenelzine', 'Dangerous'],
+    ['desvenlafaxine', 'tramadol', 'Dangerous'],
+    ['milnacipran', 'phenelzine', 'Dangerous'],
+    ['milnacipran', 'tramadol', 'Dangerous'],
+    ['desipramine', 'phenelzine', 'Dangerous'],
+    ['desipramine', 'tramadol', 'Dangerous'],
+    ['cidoxepin', 'phenelzine', 'Dangerous'],
     ['lithium', 'lsd', 'Dangerous'],
     ['tramadol', 'alcohol', 'Dangerous'],
     ['cocaine', 'alcohol', 'Caution'],
@@ -194,8 +207,40 @@ test('a pair no source covers gets AI’s estimate, labelled as AI’s', () => {
     }
 });
 
+/* Wikidata says two drugs interact, not how badly, and the sync files
+   every such pair as Caution. Where it is the only source, what the two
+   are known to do decides when that says worse: a stimulant or a
+   decongestant with an MAOI. */
+test('Wikidata’s bare “they interact” never makes a pair milder', () => {
+    for (const [a, b] of [['phendimetrazine', 'phenelzine'], ['phenylephrine', 'phenelzine'], ['venlafaxine', 'isocarboxazid']]) {
+        const r = check(a, b);
+        assert.equal(r.verdict, 'Dangerous', `${a} with ${b}`);
+    }
+});
+
 test('AI never stands in for a source', () => {
     for (const [a, b] of AT_LEAST) assert.notEqual(check(a, b).source, 'AI', `${a} with ${b}`);
+});
+
+/* A substance's page names what it does with each row of TripSit's chart,
+   so its Mixing is never empty for want of a list of its own. */
+function mixOf(id: string) {
+    const rows = mixRows(byId.get(id)!, detail(id), matrix, byId, n => resolveName(index, n));
+    return new Map(rows.map(r => [r.entry?.id ?? r.name, r]));
+}
+
+test('a page’s Mixing covers the chart, families read as one', () => {
+    const z = mixOf('zolpidem');
+    for (const k of ['alcohol', 'Opioids', 'Benzodiazepines', 'ghb'])
+        assert.ok(RANK[z.get(k)!.verdict] >= RANK.Dangerous, `zolpidem with ${k}`);
+    assert.ok(z.size >= 30, 'every row of the chart');
+    assert.ok(!z.has('zolpidem'), 'not itself');
+    // A row the chart has an answer for keeps it.
+    const lsd = mixOf('lsd');
+    assert.equal(lsd.get('lithium')!.verdict, 'Dangerous');
+    assert.equal(lsd.get('lithium')!.source, 'TripSit');
+    // What its own list names beyond the chart is there too.
+    assert.ok(mixOf('alprazolam').has('Depressants'));
 });
 
 test('estradiol with an anti-androgen is MtF.wiki’s, whatever the route', () => {

@@ -14,6 +14,7 @@
 // nothing where it didn't know. To take them all out, delete that file and
 // run this again.
 
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { hansQuotes, mendPairs } from './lib/pairs.mjs';
@@ -65,3 +66,100 @@ for (const [id, d] of all) {
     }
 }
 console.log(`AI words in ${changed} files changed:`, count);
+
+/* And what AI made of every substance (scripts/ai-check.mjs): each
+   source's English passage in Chinese, where it was made from the English
+   the file has now, and in the index what each one does in the body that
+   matters in a mix (lib/traits.ts). */
+const CHECKED = 'scripts/data/ai-checked.json';
+const checked = fs.existsSync(CHECKED) ? JSON.parse(fs.readFileSync(CHECKED, 'utf8')).entries : {};
+// As scripts/ai-check.mjs keys it: brackets, quote marks and spacing don't count.
+const of = en =>
+    crypto
+        .createHash('sha1')
+        .update(en.replace(/[()[\]{}"'“”‘’「」]/g, '').replace(/\s+/g, ' ').trim())
+        .digest('hex')
+        .slice(0, 10);
+const pick = (t, en) => (t && en && t.of === of(en) ? { zh: t.zh, zhHans: t.zhHans } : undefined);
+const put = (o, k, v) => (v ? (o[k] = v) : delete o[k]);
+let translated = 0;
+let touched = 0;
+for (const [id, d] of all) {
+    const tr = checked[id]?.tr ?? {};
+    const before = JSON.stringify(d);
+    put(d, 'summaryTr', pick(tr.summary, d.summary));
+    for (const k of ['pharmacology', 'uses', 'sideEffects']) if (d[k]) put(d[k], 'tr', pick(tr[k], d[k].text));
+    if (d.uses) put(d.uses, 'recreationalTr', pick(tr.recreational, d.uses.recreational));
+    translated += [d.summaryTr, d.pharmacology?.tr, d.uses?.tr, d.uses?.recreationalTr, d.sideEffects?.tr].filter(Boolean).length;
+    if (JSON.stringify(d) !== before) {
+        fs.writeFileSync(path.join(DIR, `${id}.json`), JSON.stringify(d));
+        touched++;
+    }
+}
+/* And the corrections made where the AI flagged the catalogue's own data
+   as wrong and a second, more careful AI pass agreed (scripts/data/
+   corrections.json): a kind, a family, the groups the mix checker reads,
+   a Chinese name. Applied here, after every script that writes them, so
+   the next sync keeps them. */
+const CORRECTIONS = 'scripts/data/corrections.json';
+const corrections = fs.existsSync(CORRECTIONS) ? JSON.parse(fs.readFileSync(CORRECTIONS, 'utf8')).entries : {};
+const fixName = (o, k, from, to) => {
+    if (o[k] === undefined) return;
+    const left = o[k]
+        .split(/\s*,\s*/)
+        .filter(n => n && n !== from && n !== to);
+    if (left.length) o[k] = left.join(', ');
+    else delete o[k];
+};
+const correct = (o, c, file) => {
+    if (c.category) o.category = c.category;
+    if (c.chemicalClass !== undefined) o.chemicalClass = c.chemicalClass;
+    if (c.groups) {
+        if (c.groups.length) o.groups = c.groups;
+        else delete o.groups;
+    }
+    for (const [k, other, alias] of [
+        ['zh', 'zhOther', 'zhAliases'],
+        ['zhHans', 'zhHansOther', 'zhAliases'],
+    ]) {
+        if (!c[k] || o[k] === c[k]) continue;
+        const was = o[k];
+        o[k] = c[k];
+        // A name that was another substance's (coca's 古柯鹼, cocaine)
+        // leaves search, and the opening that came with it goes; one only
+        // miswritten (Γ for γ) or one of two in use stays to search by.
+        if (!was || !c.wrongName) continue;
+        fixName(o, other, was, c[k]);
+        fixName(o, alias, was, c[k]);
+        if (file) {
+            delete o.summaryZh;
+            delete o.summaryZhHans;
+            if (o.helpfulLinks) o.helpfulLinks = o.helpfulLinks.filter(l => !l.description?.startsWith('zh:'));
+        }
+    }
+};
+let corrected = 0;
+for (const [id, c] of Object.entries(corrections)) {
+    const d = all.get(id);
+    if (!d) continue;
+    const before = JSON.stringify(d);
+    correct(d, c, true);
+    if (JSON.stringify(d) !== before) {
+        fs.writeFileSync(path.join(DIR, `${id}.json`), JSON.stringify(d));
+        corrected++;
+    }
+}
+
+const INDEX = 'public/data/index.json';
+const index = JSON.parse(fs.readFileSync(INDEX, 'utf8'));
+for (const e of index) if (corrections[e.id]) correct(e, corrections[e.id], false);
+let traited = 0;
+for (const e of index) {
+    const t = checked[e.id]?.traits;
+    if (t?.length) {
+        e.traits = t;
+        traited++;
+    } else delete e.traits;
+}
+fs.writeFileSync(INDEX, JSON.stringify(index));
+console.log(`${translated} passages in Chinese, in ${touched} files changed; traits for ${traited} substances; ${corrected} files corrected`);
