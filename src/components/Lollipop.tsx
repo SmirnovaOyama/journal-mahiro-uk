@@ -7,8 +7,8 @@ import { Odometer } from './Odometer';
 
 /* A lollipop for 寻寻, on her page (pages/Xunxun.tsx): a rounded square
    with the sweet drawn in it, and beside it how many have been given, by
-   everyone (worker/api.ts, /api/lollipop). Light until this device has
-   given one, filled after. A tap gives one at once, here,
+   everyone (worker/api.ts, /api/lollipop). Blank until this device has
+   given one, washed with the accent after. A tap gives one at once, here,
    and the taps of a burst go to the server together a moment after the
    last, which answers the count as it now is. If the server can't be
    reached the taps are kept and tried again with the next. */
@@ -99,7 +99,7 @@ export function Lollipop() {
                 onClick={give}
                 aria-label={tr('Give {0} a lollipop', { 0: xunxunName() })}
                 aria-pressed={given}
-                className={`lollipop-button tap-target grid place-items-center size-[43px] rounded-[9px] border-[1.5px] border-[var(--accent-ink)] transition-[transform,background-color,color] duration-300 active:scale-90 ${given ? 'bg-[var(--accent)] text-[var(--on-accent)]' : 'bg-[var(--accent-subtle)] text-[var(--accent-ink)]'}`}
+                className={`lollipop-button tap-target grid place-items-center size-[43px] rounded-[9px] border-[1.5px] border-[var(--accent-ink)] text-[var(--accent-ink)] transition-[transform,background-color] duration-300 active:scale-90 ${given ? 'bg-[var(--accent-subtle)]' : 'bg-transparent'}`}
             >
                 <span key={pop} className={pop ? 'lollipop-pop' : undefined}>
                     <LollipopIcon size={26} strokeWidth={1.75} />
