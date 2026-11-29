@@ -4,6 +4,7 @@ import { pushRecent, useSaved } from '../lib/store';
 import { PICTURES, XUNXUN_ID, xunxunAliases, xunxunName, xunxunSections, xunxunWhat } from '../lib/xunxun';
 import PageHeader, { PAGE_COLUMN, headerAction, headerActionAccent } from '../components/PageHeader';
 import { Heart } from '../components/icons';
+import { Lollipop } from '../components/Lollipop';
 import { tr } from '../lib/i18n';
 
 /* 寻寻's page, set out as a substance's is (pages/Substance.tsx): the name
@@ -13,7 +14,8 @@ import { tr } from '../lib/i18n';
    (lib/xunxun.ts), in the reader's language. No dose and nothing to log. A second picture closes it:
    asleep under a cherry tree, in the light of dusk (graded into the file).
    Hearts the first time it opens on a visit, and again at a tap on the
-   picture. */
+   picture. Before the last picture, a lollipop to give her, with how many
+   everyone has given (components/Lollipop.tsx). */
 
 let burst = false;
 
@@ -88,6 +90,7 @@ export function Xunxun() {
                         </p>
                     </section>
                 ))}
+                <Lollipop />
                 <img
                     src="/xunxun-dusk.webp"
                     alt=""

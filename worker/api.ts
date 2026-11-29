@@ -603,6 +603,9 @@ export async function handleApi(request: Request, env: ApiEnv): Promise<Response
         // A night shared with a link. Neither side needs an account.
         if (path === '/api/watch' || path.startsWith('/api/watch/')) return await watchRoute(db, env, request, path, method);
 
+        // Lollipops for 寻寻: one count, shared by everyone.
+        if (path === '/api/lollipop') return await lollipopRoute(db, env, request, method);
+
         // Everything after this is for a signed-in device.
         if (!path.startsWith('/api/')) return fail('NOT_FOUND', 'Not found.', 404);
         const me = await signedIn(db, request);
@@ -818,6 +821,38 @@ export async function handleApi(request: Request, env: ApiEnv): Promise<Response
  *  never sent, so all it can do is keep the copy and hand it over. Only the
  *  device with the token can replace or end it; anyone with the id can
  *  read the sealed copy, which says nothing without the key. */
+/* ── lollipops ──────────────────────────────────────────────────────── */
+
+/** Taps sent together, at most (the page sends a burst of taps as one). */
+const MAX_LOLLIPOPS = 30;
+let giftsReady = false;
+
+/** GET is the count; POST { n } adds n and answers the new count. No
+ *  account, nothing about the giver kept; the rate limiter keeps a script
+ *  from running it up. */
+async function lollipopRoute(db: D1Database, env: ApiEnv, request: Request, method: string): Promise<Response> {
+    if (!giftsReady) {
+        await db.prepare('CREATE TABLE IF NOT EXISTS gifts (id TEXT PRIMARY KEY, count INTEGER NOT NULL DEFAULT 0)').run();
+        giftsReady = true;
+    }
+    if (method === 'GET') {
+        const row = await db.prepare("SELECT count FROM gifts WHERE id = 'xunxun'").first<{ count: number }>();
+        return ok({ count: row?.count ?? 0 });
+    }
+    if (method === 'POST') {
+        if (!(await allowed(env.RL_SYNC, `lollipop:${ipOf(request)}`))) return TOO_MANY();
+        const b = await body(request);
+        const n = b && typeof b.n === 'number' && Number.isInteger(b.n) ? b.n : 0;
+        if (n < 1 || n > MAX_LOLLIPOPS) return fail('BAD_REQUEST', 'Invalid request.', 400);
+        const row = await db
+            .prepare("INSERT INTO gifts (id, count) VALUES ('xunxun', ?) ON CONFLICT(id) DO UPDATE SET count = count + excluded.count RETURNING count")
+            .bind(n)
+            .first<{ count: number }>();
+        return ok({ count: row?.count ?? n });
+    }
+    return fail('NOT_FOUND', 'Not found.', 404);
+}
+
 async function watchRoute(db: D1Database, env: ApiEnv, request: Request, path: string, method: string): Promise<Response> {
     const ip = ipOf(request);
     const t = now();
