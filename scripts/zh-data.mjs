@@ -16,6 +16,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { writtenByHand } from './lib/hand.mjs';
+import { mendPairs } from './lib/pairs.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'public/data');
@@ -361,7 +362,9 @@ const searchable = n => n && !WRONG.has(n) && CJK.test(n) && [...n].length <= 40
 /** An opening of up to about 160 characters, cut after a full sentence. */
 function opening(text) {
     if (!text) return '';
-    const para = text.split('\n').map(s => s.trim()).find(s => CJK.test(s)) ?? '';
+    // Wikipedia's plain text can leave a bracket of a template it didn't
+    // print; mended first, so the bracket taken out below takes its pair.
+    const para = mendPairs(text.split('\n').map(s => s.trim()).find(s => CJK.test(s)) ?? '');
     const clean = para
         .replace(/[（(][^（()）]*[）)]/g, m => (CJK.test(m) && m.length < 30 ? m : ''))
         .replace(/\s{2,}/g, ' ')
@@ -372,7 +375,7 @@ function opening(text) {
         if (out && (out + s).length > 160) break;
         out += s;
     }
-    return out.trim();
+    return mendPairs(out.trim());
 }
 
 const index = JSON.parse(await fs.readFile(path.join(DATA, 'index.json'), 'utf8'));
