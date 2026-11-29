@@ -5,6 +5,7 @@ import { HEART_MEDICINES } from './lib/heart-medicines.mjs';
 import { TEAS } from './lib/teas.mjs';
 import { ENERGY_DRINKS } from './lib/energy-drinks.mjs';
 import { SUGARS } from './lib/sugars.mjs';
+import { CAFFEINE_TOLERANCE, TOLERANCE_WARNINGS } from './lib/caffeine-tolerance.mjs';
 import { withExtendedRelease } from './lib/extended-release.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -1828,6 +1829,16 @@ async function main() {
       citations: [],
       _richness: 18,
     });
+  }
+
+  // Caffeine and yerba mate say what caffeine's tolerance is, and what
+  // stopping it does, in the same words as the teas and Monster Energy
+  // (scripts/lib/caffeine-tolerance.mjs), with the studies behind them.
+  for (const id of ['caffeine', 'yerba-mate']) {
+    const e = mergedMap.get(id);
+    if (!e) continue;
+    e.tolerance = CAFFEINE_TOLERANCE;
+    e.warnings = [...(e.warnings ?? []).filter((w) => !TOLERANCE_WARNINGS.some((t) => t.url === w.url)), ...TOLERANCE_WARNINGS];
   }
 
   // 4. And the hand-written ones that fit no group (water, oxygen, air,

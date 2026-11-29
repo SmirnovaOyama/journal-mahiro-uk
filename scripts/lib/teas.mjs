@@ -17,6 +17,8 @@
 // under `passages`. What each one does with other things is AI's (the pairs
 // below, and src/lib/traits.ts `caffeine` and `tea`), and says so.
 
+import { CAFFEINE_TOLERANCE, TOLERANCE_WARNINGS } from './caffeine-tolerance.mjs';
+
 const EFSA = 'https://www.efsa.europa.eu/en/topics/topic/caffeine';
 const NHS_IRON = 'https://www.nhs.uk/conditions/iron-deficiency-anaemia/';
 const NHS_PREGNANCY = 'https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/';
@@ -144,6 +146,7 @@ const common = {
   durationRows: [TIMES('Oral'), TIMES(STRONG)],
   subjectiveEffects: EFFECTS,
   sideEffects: { text: SIDE, source: 'EFSA, NHS' },
+  tolerance: CAFFEINE_TOLERANCE,
 };
 
 export const TEAS = [
@@ -165,7 +168,7 @@ export const TEAS = [
       source: 'USDA',
     },
     advisory: ADVISORY('four mugs of strong black tea'),
-    warnings: [W.iron, W.pregnancy, W.sleep, W.hot, W.medicines],
+    warnings: [W.iron, W.pregnancy, W.sleep, ...TOLERANCE_WARNINGS, W.hot, W.medicines],
     doseBasis:
       'Amounts are for one sitting, in mL of tea. An ordinary mug of black tea, 250 mL, holds about 50 mg of caffeine; strong tea, brewed long with plenty of leaves, about twice that. Heavy starts at about 200 mg of caffeine at once, the most EFSA calls safe for an adult, and 400 mg a day in all, coffee and other drinks included.',
     doseMaxTick: 1500,
@@ -215,6 +218,7 @@ export const TEAS = [
       W.iron,
       W.pregnancy,
       W.sleep,
+      ...TOLERANCE_WARNINGS,
       W.hot,
       W.medicines,
     ],
