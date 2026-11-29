@@ -154,6 +154,19 @@ const BY_AI: [string, string, Verdict][] = [
     // And with what it isn't known to touch, low risk, with what to watch.
     ['metformin', 'cannabis', 'Low risk'],
     ['metformin', 'sertraline', 'Low risk'],
+    // Black and green tea: caffeine from more than one thing adds up, a
+    // stimulant on top strains the heart, and some medicines change with it.
+    ['black-tea', 'caffeine', 'Caution'],
+    ['green-tea', 'black-tea', 'Caution'],
+    ['green-tea', 'yerba-mate', 'Caution'],
+    ['black-tea', 'amphetamine', 'Caution'],
+    ['green-tea', 'mdma', 'Caution'],
+    ['black-tea', 'lithium', 'Caution'],
+    ['green-tea', 'clozapine', 'Caution'],
+    ['green-tea', 'nadolol', 'Caution'],
+    // And with what it isn't known to touch, low risk.
+    ['black-tea', 'sertraline', 'Low risk'],
+    ['green-tea', 'melatonin', 'Low risk'],
     // Estrogen with smoking, and with what speeds up its breakdown.
     ['estradiol-valerate', 'nicotine', 'Caution'],
     ['estradiol-gel', 'carbamazepin', 'Caution'],

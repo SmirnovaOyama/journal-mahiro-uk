@@ -248,6 +248,17 @@ const RULES: { when: (x: Set<Trait>, y: Set<Trait>) => boolean; verdict: ComboSt
     verdict: 'Caution',
     note: () => tr('Both block acetylcholine. Together they can cause confusion, overheating, a racing heart and trouble passing urine.'),
   },
+  // Caffeine from more than one thing at once, and tea's with a stimulant.
+  {
+    when: (x, y) => x.has('caffeine') && y.has('caffeine'),
+    verdict: 'Caution',
+    note: () => tr('Both have caffeine, and it adds up. Count every cup and can: past about 200 mg at once or 400 mg in a day, jitters, a racing heart, sickness and lost sleep are likely. Caffeine pills or powder on top of strong tea are where people get poisoned.'),
+  },
+  {
+    when: (x, y) => (x.has('tea') && y.has('stimulant')) || (y.has('tea') && x.has('stimulant')),
+    verdict: 'Caution',
+    note: () => tr('The caffeine adds to the stimulant’s push on heart rate, blood pressure and body temperature, and to the jitters and lost sleep. Keep the tea weak and the stimulant dose low, and drink water too.'),
+  },
   {
     when: (x, y) => x.has('stimulant') && y.has('stimulant'),
     verdict: 'Caution',
@@ -407,6 +418,12 @@ const RULES: { when: (x: Set<Trait>, y: Set<Trait>) => boolean; verdict: ComboSt
     },
     verdict: 'Low risk',
     note: () => tr('This medicine isn’t known to change how the other one works. If either makes you dizzy, sit or lie down, and get up slowly.'),
+  },
+  // And tea with what it isn't known to touch.
+  {
+    when: (x, y) => x.has('tea') || y.has('tea'),
+    verdict: 'Low risk',
+    note: () => tr('Tea isn’t known to change how this one works. Strong tea’s caffeine can keep you awake and on edge, more so late in the day.'),
   },
 ];
 

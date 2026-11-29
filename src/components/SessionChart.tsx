@@ -92,7 +92,15 @@ export function whereEach(doses: ChartDose[], now: number) {
     return stacks(doses)
         .map(ds => ({ d: ds[ds.length - 1], ds, end: stackEnd(ds) }))
         .filter((s): s is typeof s & { end: number } => s.end != null)
-        .map(s => ({ ...s, over: now >= s.end, phase: stackPhaseAt(s.ds, now) }));
+        .map(s => ({ ...s, over: now >= s.end, phase: stackPhaseAt(s.ds, justTaken(s.ds, now)) }));
+}
+
+/** A dose logged a moment ago can carry a time a little ahead of the page's
+ *  "now", which ticks once a minute, or of this device's clock when it came
+ *  from another one. Within two minutes it counts as taken, not as planned. */
+const SOON = 2 * MIN;
+function justTaken(ds: ChartDose[], now: number) {
+    return ds.reduce((t, d) => (d.time > t && d.time <= now + SOON ? d.time : t), now);
 }
 
 export function SessionChart({ doses, now }: { doses: ChartDose[]; now: number }) {

@@ -16,6 +16,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { hansQuotes, mendPairs } from './lib/pairs.mjs';
 
 const DIR = 'public/data/substances';
 const SOURCE = 'scripts/data/ai-written.json';
@@ -38,7 +39,11 @@ for (const [id, d] of all) {
     const w = written.entries?.[id];
     const ai = {};
     if (w) {
-        for (const k of TEXT) if (w[k]?.en && w[k]?.zh && empty(d, k)) ai[k] = w[k];
+        // OpenCC gives the 简体 its characters but keeps 正體中文's 「」, so
+        // its quotation marks are 简体's here, and every pair is whole.
+        for (const k of TEXT)
+            if (w[k]?.en && w[k]?.zh && empty(d, k))
+                ai[k] = { ...w[k], en: mendPairs(w[k].en), zh: mendPairs(w[k].zh), ...(w[k].zhHans ? { zhHans: mendPairs(hansQuotes(w[k].zhHans)) } : {}) };
         // Each compound's formula is the catalogue's own, from PubChem: none
         // is taken from the AI.
         if (!d.formula && w.contains?.length) {
