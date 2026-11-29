@@ -39,6 +39,7 @@ import { Link } from '../components/Link';
 import { Molecule, useStructure } from '../components/Molecule';
 import PageHeader, { PAGE_COLUMN, headerAction, headerActionAccent, headerActionSolid } from '../components/PageHeader';
 import Segmented from '../components/Segmented';
+import { RouteName } from '../components/RouteName';
 import { rowBleed } from '../components/SettingsListItem';
 import { Timeline } from '../components/Timeline';
 import { Alert, ChevronRight, Clover, External, Heart, Info, Plus, Share } from '../components/icons';
@@ -522,7 +523,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
     const routePicker =
         routes.length > 1 ? (
             <Segmented
-                options={routes.map(r => ({ id: r, label: roaName(r) }))}
+                options={routes.map(r => ({ id: r, label: <RouteName roa={r} swatch={detail.doseRows.find(d => d.roa === r)?.swatch} /> }))}
                 value={roa}
                 onChange={setRoute}
                 aria-label={tr('How it’s taken')}
@@ -593,7 +594,14 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                             type="button"
                             className={`${headerAction} tap-target max-sm:w-9 max-sm:justify-center max-sm:px-0`}
                             aria-label={tr('Share')}
-                            onClick={() => void sharePage(nameOf(detail), `${location.origin}/s/${detail.id}`)}
+                            onClick={() =>
+                                void sharePage(
+                                    nameOf(detail),
+                                    // The link says the language it was shared in, and its preview
+                                    // follows (worker/index.ts): a bare link previews in 简体中文.
+                                    `${location.origin}/s/${detail.id}?lang=${currentLang()}`,
+                                )
+                            }
                         >
                             <Share size={18} />
                             <span className="max-sm:hidden">{tr('Share')}</span>
@@ -803,6 +811,8 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                         </div>
                     </div>
 
+                    {/* What's in this can, where the routes are a drink's cans. */}
+                    {dose?.swatch && dose.note && <p className={`mb-4 text-sm leading-relaxed max-w-prose ${muted}`}>{dataText(dose.note)}</p>}
                     {dose ? (
                         <DoseRuler
                             key={detail.id}

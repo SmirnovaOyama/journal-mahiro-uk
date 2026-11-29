@@ -3,13 +3,14 @@
 // reads covers as a drink. scripts/sync-substances.mjs adds it to the
 // catalogue, beside the teas.
 //
-// A dose is what's drunk in one sitting, in mL. The rows are drawn from the
-// 32 mg of caffeine per 100 mL printed on Monster's cans in the UK (160 mg
-// in a 500 mL can; the 473 mL US can holds the same 160 mg), so that heavy
-// starts at about 200 mg of caffeine, the most EFSA calls safe at once for
-// an adult. The caffeine in a can differs from country to country and line
-// to line, and the doseBasis says to count by the can's own label. Timings
-// are caffeine's, drunk.
+// A dose is what's drunk in one sitting, in mL, of one of the cans below
+// (CANS): the green original, the white Ultra, the Juice ones, Rehab and the
+// coffee ones, each a route with its can's colour. Each row is drawn from
+// that can's caffeine per 100 mL (UK labels, and US figures for Rehab and
+// Java), so that heavy starts at about 200 mg of caffeine, the most EFSA
+// calls safe at once for an adult. The caffeine in a can differs from
+// country to country, and the doseBasis says to count by the can's own
+// label. Timings are caffeine's, drunk.
 //
 // Its words in Chinese are in src/lib/zh-Hant-data.ts and zh-Hans-data.ts,
 // under `passages`. What it does with other things is AI's (the pairs
@@ -49,6 +50,61 @@ function rail({ roa, unit = 'mL', light, common, strong, heavy, source = 'Monste
   };
 }
 
+/* ── the cans, by colour ─────────────────────────────────────────────────
+   Each line is a route of its own (scripts/lib/teas.mjs does the same with
+   strong tea), so a dose is logged against the can it was, and each has its
+   own rail, drawn from that can's caffeine per 100 mL so that heavy starts
+   at about 200 mg. `swatch` is the can's colour, shown beside its name. */
+const TIMES = (roa) => ({ roa, onset: '10–30 min', comeup: '20–45 min', peak: '1–2 h', offset: '2–4 h', afterEffects: '—', total: '4–6 h' });
+const r5 = (n) => Math.round(n / 5) * 5;
+/** A rail from a can's caffeine in 100 mL: light from 32 mg, common from 80,
+ *  strong from 160 (a whole UK can), heavy from 200. */
+const byCaffeine = (roa, perDl, source) =>
+  rail({
+    roa,
+    ...(source ? { source } : {}),
+    light: [r5(3200 / perDl), r5(8000 / perDl)],
+    common: [r5(8000 / perDl), r5(16000 / perDl)],
+    strong: [r5(16000 / perDl), r5(20000 / perDl)],
+    heavy: r5(20000 / perDl),
+  });
+const CANS = [
+  {
+    roa: 'Oral (Original)',
+    swatch: '#78be20',
+    caffeine: 32,
+    note: 'The original, a black can with the green claw: 32 mg of caffeine and about 11 g of sugar in 100 mL, so 160 mg and 54 g in a 500 mL can.',
+  },
+  {
+    roa: 'Oral (Ultra)',
+    swatch: '#f4f4f2',
+    caffeine: 30,
+    source: 'Sainsbury’s, EFSA',
+    note: 'Ultra, the white can and its other colours, all without sugar: about 30 mg of caffeine in 100 mL, 150 mg in a 500 mL can in the UK, and 140 to 150 mg in a 473 mL can in the US.',
+  },
+  {
+    roa: 'Oral (Juice)',
+    swatch: '#ef5ba1',
+    caffeine: 32,
+    source: 'Sainsbury’s, EFSA',
+    note: 'The Juice ones, part fruit juice, such as the pink Pipeline Punch and Mango Loco: 32 mg of caffeine and 7 to 11 g of sugar in 100 mL, so 160 mg and 35 to 55 g in a 500 mL can.',
+  },
+  {
+    roa: 'Oral (Rehab)',
+    swatch: '#f2c84b',
+    caffeine: 35,
+    source: 'Caffeine Informer, EFSA',
+    note: 'Rehab, tea and lemonade, not fizzy, mostly sold in the US: about 35 mg of caffeine and under 1 g of sugar in 100 mL, so 160 mg in a 458 mL can.',
+  },
+  {
+    roa: 'Oral (Java)',
+    swatch: '#7a4a2a',
+    caffeine: 45,
+    source: 'Caffeine Informer, EFSA',
+    note: 'The coffee ones, Java Monster, sold in the US: about 45 mg of caffeine and 8 g of sugar in 100 mL, so 200 mg in a 443 mL can, heavy in one can. Java Monster 300 holds 300 mg.',
+  },
+];
+
 /* ── what it mixes badly with, as lib/mix.ts works it out ────────────────
    AI's, the same words the mix checker gives, so the page can name them. */
 const MIX = {
@@ -74,7 +130,7 @@ export const ENERGY_DRINKS = [
     halfLife: 'About 5 h (3–7 h), longer in pregnancy and on the pill, shorter in smokers',
     summarySources: 'Monster Energy, EFSA',
     durationSources: 'EFSA',
-    durationRows: [{ roa: 'Oral', onset: '10–30 min', comeup: '20–45 min', peak: '1–2 h', offset: '2–4 h', afterEffects: '—', total: '4–6 h' }],
+    durationRows: CANS.map((c) => TIMES(c.roa)),
     subjectiveEffects: [
       { name: 'Stimulation' },
       { name: 'Wakefulness' },
@@ -90,7 +146,7 @@ export const ENERGY_DRINKS = [
       source: 'EFSA, NHS',
     },
     summary:
-      'Monster Energy (魔爪) is a fizzy energy drink, first sold in the US in 2002 and now one of the biggest in the world. A 500 mL can of the original green one holds 160 mg of caffeine, about as much as two cups of coffee, and 54 g of sugar. Ultra and Zero Sugar have the same caffeine sweetened without sugar, and the Juice ones are part fruit juice. It also holds taurine, B vitamins, ginseng, L-carnitine and glucuronolactone. Can sizes and caffeine differ by country: 500 mL in the UK and Europe, 473 mL in the US, 355 mL in Taiwan and 330 mL in mainland China, so read the can.',
+      'Monster Energy (魔爪) is a fizzy energy drink, first sold in the US in 2002 and now one of the biggest in the world. A 500 mL can of the original green one holds 160 mg of caffeine, about as much as two cups of coffee, and 54 g of sugar. Ultra and Zero Sugar have about the same caffeine, sweetened without sugar, and the Juice ones are part fruit juice. It also holds taurine, B vitamins, ginseng, L-carnitine and glucuronolactone. Can sizes and caffeine differ by country: 500 mL in the UK and Europe, 473 mL in the US, 355 mL in Taiwan and 330 mL in mainland China, so read the can.',
     pharmacology: {
       text: 'What it does is its caffeine’s. Caffeine blocks the brain’s adenosine receptors. Adenosine builds up through the waking day and makes you sleepy, so with it blocked you feel more awake and alert, and the heart beats a little faster. The sugar in the original gives a quick lift in blood sugar. Taurine, an amino acid the body makes and gets from meat and fish, is the drink’s other big ingredient, about 2 g in a 500 mL can, but it isn’t a stimulant, and EFSA found that taurine and glucuronolactone, at the levels energy drinks hold, don’t add to the risk of caffeine.',
       source: 'EFSA, Wikipedia',
@@ -146,10 +202,10 @@ export const ENERGY_DRINKS = [
       },
     ],
     doseBasis:
-      'Amounts are for one sitting, in mL of Monster. They’re drawn from 32 mg of caffeine per 100 mL, as printed on cans in the UK and Europe: 160 mg in a 500 mL can, and the 473 mL US can holds the same. Heavy starts at about 200 mg of caffeine at once, the most EFSA calls safe for an adult, and 400 mg a day in all, coffee and tea included. The cans sold in other countries, such as the 330 mL can in mainland China and the 355 mL can in Taiwan, and some lines, the coffee ones above all, hold a different amount: count by the caffeine printed on your can.',
+      'Amounts are for one sitting, in mL of the can picked above. Each can’s amounts are drawn from its own caffeine in 100 mL, so that heavy starts at about 200 mg of caffeine at once, the most EFSA calls safe for an adult, and 400 mg a day in all, coffee and tea included. The figures are from the UK and US cans. The ones sold in mainland China (330 mL) and in Taiwan and Japan (355 mL) may hold a different amount, and not every colour is sold everywhere: count by the caffeine printed on your can.',
     doseMaxTick: 1000,
     doseUnit: 'mL',
-    doseRows: [rail({ roa: 'Oral', light: [100, 250], common: [250, 500], strong: [500, 625], heavy: 625 })],
+    doseRows: CANS.map((c) => ({ ...byCaffeine(c.roa, c.caffeine, c.source), swatch: c.swatch, note: c.note })),
     combinations: [
       ai('Caffeine', 'Caution', MIX.caffeine),
       ai('Black tea', 'Caution', MIX.caffeine),

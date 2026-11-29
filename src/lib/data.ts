@@ -84,6 +84,10 @@ export interface DoseRow {
   absorbed?: { min: number; max: number; source?: string; page?: string; note?: string };
   /** Anything else known about this route ("higher unmetabolized serum P4"). */
   note?: string;
+  /** Where a "route" is one of a drink's cans (Monster Energy's colours,
+   *  scripts/lib/energy-drinks.mjs): the can's colour, as a CSS colour,
+   *  drawn as a dot beside its name. */
+  swatch?: string;
   source?: string;
   unit: string;
   threshold?: string;

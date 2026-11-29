@@ -49,7 +49,13 @@ await fs.writeFile(
         `export { VERDICT } from ${JSON.stringify(path.join(ROOT, 'src/lib/mix.ts'))};`,
         `export { GLYPHS } from ${JSON.stringify(path.join(ROOT, 'src/components/icons/glyphs.ts'))};`,
         `export { molToSvg } from ${JSON.stringify(path.join(ROOT, 'src/lib/molsvg.ts'))};`,
-        `export { speak } from ${JSON.stringify(path.join(ROOT, 'src/lib/i18n.ts'))};`,
+        `export { speak, tr } from ${JSON.stringify(path.join(ROOT, 'src/lib/i18n.ts'))};`,
+        `export { nameOf } from ${JSON.stringify(path.join(ROOT, 'src/lib/data.ts'))};`,
+        // The words of each Chinese writing, for the cards drawn in it.
+        `export { default as zhWords } from ${JSON.stringify(path.join(ROOT, 'src/lib/zh-Hant.ts'))};`,
+        `export { default as zhData, terms as zhTerms } from ${JSON.stringify(path.join(ROOT, 'src/lib/zh-Hant-data.ts'))};`,
+        `export { default as hansWords } from ${JSON.stringify(path.join(ROOT, 'src/lib/zh-Hans.ts'))};`,
+        `export { default as hansData, terms as hansTerms } from ${JSON.stringify(path.join(ROOT, 'src/lib/zh-Hans-data.ts'))};`,
         `export { PICTURES, XUNXUN_ID, xunxunName, xunxunWhat } from ${JSON.stringify(path.join(ROOT, 'src/lib/xunxun.ts'))};`,
         // The doodle of a dosage form, as the site draws it where there is no structure.
         `import { createElement } from 'react';`,
@@ -87,15 +93,17 @@ function moleculeMarkup(id) {
     return /<line|<polygon/.test(svg) ? svg : null;
 }
 
-/** What the drawing is of, when it isn't the substance itself (as the page says it). */
+/** What the drawing is of, when it isn't the substance itself (as the page
+ *  says it), in the language the card is drawn in: in Chinese, under the
+ *  catalogue's Chinese name for the compound where it has one (咖啡因). */
+const byName = new Map(index.map(e => [e.name.toLowerCase(), e]));
 function drawnCaption(id) {
     const s = structures[id];
     if (!s || s.role === 'self') return null;
-    return (
-        { active: `${s.name}, its active compound`, core: `${s.name}, the family’s parent structure`, example: `${s.name}, its best-known member` }[
-            s.role
-        ] ?? null
-    );
+    const known = byName.get(s.name.toLowerCase());
+    const name = known ? lib.nameOf(known) : s.name;
+    const says = { active: '{0}, its active compound', core: '{0}, the family’s parent structure', example: '{0}, its best-known member' }[s.role];
+    return says ? lib.tr(says, { 0: name }) : null;
 }
 
 /** The clover glyph as SVG markup, for the low-risk cards. */
@@ -235,6 +243,38 @@ for (const e of index) {
     );
     if (++n % 50 === 0) process.stdout.write(`${n} substance cards\n`);
 }
+
+// And each one that has a Chinese name, again in each Chinese writing: a
+// link shared in Chinese (?lang=zh-Hans, or a previewer that asks for
+// Chinese) shows its card in Chinese, as `substancePreview` in
+// src/lib/preview.ts picks. Named <id>.zh-Hans.png and <id>.zh-Hant.png.
+for (const [lang, words, data, terms] of [
+    ['zh-Hans', lib.hansWords, lib.hansData, lib.hansTerms],
+    ['zh-Hant', lib.zhWords, lib.zhData, lib.zhTerms],
+]) {
+    lib.speak(lang, words, data, terms);
+    for (const e of index) {
+        if (only.length && !only.includes(e.id)) continue;
+        if (!lib.hasZhCard(e)) continue;
+        const d = await readJson(`public/data/substances/${e.id}.json`).catch(() => null);
+        if (!d) continue;
+        const molecule = moleculeMarkup(e.id);
+        await substance(
+            e.id,
+            {
+                name: lib.nameOf(e),
+                kind: lib.kindLine(d, e),
+                molecule,
+                doodle: molecule ? null : (doodles[d.form] ??= lib.formDoodle(d.form)),
+                drawn: drawnCaption(e.id),
+                lang,
+            },
+            `${e.id}.${lang}.png`,
+        );
+        if (++n % 50 === 0) process.stdout.write(`${n} substance cards\n`);
+    }
+}
+lib.speak('en', null);
 
 // 寻寻, shared as a substance is (src/lib/xunxun.ts): its name, the line
 // that says what it is, a clause to a line, and its picture where a
