@@ -10,9 +10,9 @@ import { isZh, tr } from '../lib/i18n';
 
 /* A substance's structure, on a page of its own reached from its drawing or
    its formula: the molecule in space, to turn with a finger and pinch
-   closer, or the flat drawing large. Drawn as the flat drawing is, in one
-   ink on the page's paper: bonds as lines, every atom but carbon as its
-   letter, the far side fading as a pen drawing gives depth.
+   closer, or the flat drawing large. In space it's balls and rods, lit from
+   the upper left, in the page's own warm colours (carbon in the
+   illustration's clay), over a soft shadow on the ground.
 
    The shape in space is worked out when the data is built
    (scripts/shapes.py, from the same PubChem structure the drawing is made
@@ -106,16 +106,22 @@ function principalAxes(pts: number[][]): Mat {
     return [...x, ...y, ...z];
 }
 
+/** How big each kind of atom is drawn, as a share of a carbon. */
+const SIZE: Record<string, number> = { H: 0.6, C: 1, N: 0.96, O: 0.94, F: 0.9, Cl: 1.14, Br: 1.24, I: 1.38, S: 1.18, P: 1.18 };
+/** The elements with a colour of their own (app.css, .structure-stage); the rest share one. */
+export const INKED = ['C', 'H', 'N', 'O', 'S', 'P', 'F', 'Cl', 'Br', 'I'];
+export const tokenOf = (el: string) => (INKED.includes(el) ? `--el-${el.toLowerCase()}` : '--el-x');
+
 interface Palette {
-    bg: string;
-    ink: string;
-    muted: string;
-    font: string;
+    shadow: string;
+    el: Record<string, string>;
 }
 function readPalette(host: HTMLElement): Palette {
     const cs = getComputedStyle(host);
     const v = (n: string) => cs.getPropertyValue(n).trim();
-    return { bg: v('--bg') || '#fff', ink: v('--illustration-line') || '#c77', muted: v('--text-muted') || '#888', font: v('--font-sans') || 'system-ui, sans-serif' };
+    const el: Record<string, string> = {};
+    for (const e of [...INKED, 'X']) el[e] = v(tokenOf(e)) || '#999';
+    return { shadow: v('--stage-shadow') || 'rgba(0,0,0,.12)', el };
 }
 
 function Stage({ shape, hydrogens, label }: { shape: Shape; hydrogens: boolean; label: string }) {
@@ -192,17 +198,30 @@ function Stage({ shape, hydrogens, label }: { shape: Shape; hydrogens: boolean; 
             return { x: w / 2 + x * scale * f, y: h / 2 - y * scale * f, z, f };
         });
         const R = reach;
-        /** Near is full ink, far fades into the paper, as a pen drawing gives depth. */
-        const ink = (z: number) => 0.42 + 0.58 * Math.min(1, Math.max(0, (z + R) / (2 * R)));
-        const font = Math.max(11, 0.5 * scale);
-        /** An atom written as its letter, as the flat drawing writes it: every
-         *  one but carbon. */
-        const lettered = (i: number) => shape.a[i][0] !== 'C';
-        const gapFor = (i: number) => (lettered(i) ? font * (shape.a[i][0].length > 1 ? 0.62 : 0.5) * P[i].f : 0);
+        /** Nearer is lit, farther sits a little in shadow: depth without fog. */
+        const dim = (z: number) => 0.12 * Math.min(1, Math.max(0, (R - z) / (2 * R)));
+        const atomR = (i: number) => 0.4 * (SIZE[shape.a[i][0]] ?? 1.1) * scale * P[i].f;
+        const colour = (i: number) => pal.el[shape.a[i][0]] || pal.el.X;
+
+        // The molecule's soft shadow on the ground below it.
+        const gw = reach * scale * 0.72;
+        const gy = Math.min(h / 2 + reach * scale * 0.9, h - gw * 0.14 - 2);
+        const ground = ctx.createRadialGradient(w / 2, gy, 0, w / 2, gy, gw);
+        ground.addColorStop(0, pal.shadow);
+        ground.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.save();
+        ctx.translate(w / 2, gy);
+        ctx.scale(1, 0.14);
+        ctx.translate(-w / 2, -gy);
+        ctx.fillStyle = ground;
+        ctx.beginPath();
+        ctx.arc(w / 2, gy, gw, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
 
         type Item = { z: number; paint: () => void };
         const items: Item[] = [];
-        const pen = Math.max(1.5, 0.055 * scale);
+        const stick = Math.max(2, 0.11 * scale);
 
         shape.b.forEach(([i, j, order]) => {
             if (!show[i] || !show[j]) return;
@@ -211,66 +230,85 @@ function Stage({ shape, hydrogens, label }: { shape: Shape; hydrogens: boolean; 
             const dx = b.x - a.x,
                 dy = b.y - a.y;
             const len = Math.hypot(dx, dy) || 1;
-            const ux = dx / len,
-                uy = dy / len;
-            // Stops short of a letter, as in the flat drawing.
-            const ga = Math.min(gapFor(i), len * 0.4),
-                gb = Math.min(gapFor(j), len * 0.4);
-            const x1 = a.x + ux * ga,
-                y1 = a.y + uy * ga,
-                x2 = b.x - ux * gb,
-                y2 = b.y - uy * gb;
+            const nx = -dy / len,
+                ny = dx / len;
             const n = Math.round(order) || 1;
-            const gap = Math.max(3, 0.13 * scale) * ((a.f + b.f) / 2);
+            const width = (n === 1 ? stick : stick * (n === 2 ? 0.58 : 0.46)) * ((a.f + b.f) / 2);
+            const gap = width * 1.45;
             const offsets = n === 1 ? [0] : n === 2 ? [-gap / 2, gap / 2] : [-gap, 0, gap];
-            const z = (a.z + b.z) / 2;
-            const f = (a.f + b.f) / 2;
-            items.push({
-                z,
-                paint: () => {
-                    ctx.lineCap = 'round';
-                    // A ribbon of paper under each bond, so a nearer bond
-                    // passes over a farther one instead of tangling with it.
-                    for (const pass of [0, 1]) {
+            const mx = (a.x + b.x) / 2,
+                my = (a.y + b.y) / 2;
+            // Each half in its own atom's colour, as a lit rod.
+            for (const [from, k] of [
+                [a, i],
+                [b, j],
+            ] as const) {
+                const z = (from.z * 3 + (from === a ? b.z : a.z)) / 4;
+                items.push({
+                    z: z - 0.002,
+                    paint: () => {
+                        ctx.lineCap = 'butt';
                         for (const o of offsets) {
+                            const x1 = from.x + nx * o,
+                                y1 = from.y + ny * o,
+                                x2 = mx + nx * o,
+                                y2 = my + ny * o;
                             ctx.beginPath();
-                            ctx.moveTo(x1 - uy * o, y1 + ux * o);
-                            ctx.lineTo(x2 - uy * o, y2 + ux * o);
-                            if (pass === 0) {
-                                ctx.globalAlpha = 1;
-                                ctx.strokeStyle = pal.bg;
-                                ctx.lineWidth = pen * f + 5;
-                            } else {
-                                ctx.globalAlpha = ink(z);
-                                ctx.strokeStyle = pal.ink;
-                                ctx.lineWidth = pen * f;
+                            ctx.moveTo(x1, y1);
+                            ctx.lineTo(x2, y2);
+                            ctx.lineWidth = width;
+                            ctx.strokeStyle = colour(k);
+                            ctx.stroke();
+                            if (dim(z) > 0) {
+                                ctx.strokeStyle = `rgba(0,0,0,${dim(z)})`;
+                                ctx.stroke();
                             }
+                            // The rod's lit side.
+                            ctx.beginPath();
+                            ctx.moveTo(x1 - Math.abs(nx) * width * 0.18, y1 - Math.abs(ny) * width * 0.18);
+                            ctx.lineTo(x2 - Math.abs(nx) * width * 0.18, y2 - Math.abs(ny) * width * 0.18);
+                            ctx.lineWidth = width * 0.34;
+                            ctx.strokeStyle = 'rgba(255,255,255,0.38)';
                             ctx.stroke();
                         }
-                    }
-                    ctx.globalAlpha = 1;
-                },
-            });
+                    },
+                });
+            }
         });
 
         P.forEach((p, i) => {
             if (!show[i]) return;
-            const el = shape.a[i][0];
-            if (el === 'C') {
-                // A joint: a dot so faint it only rounds the corner.
-                return;
-            }
             items.push({
-                z: p.z + 0.01,
+                z: p.z,
                 paint: () => {
-                    const size = font * p.f * (el === 'H' ? 0.8 : 1);
-                    ctx.globalAlpha = ink(p.z);
-                    ctx.fillStyle = el === 'H' ? pal.muted : pal.ink;
-                    ctx.font = `${el === 'H' ? 400 : 500} ${size}px ${pal.font}`;
-                    ctx.textAlign = 'center';
-                    ctx.textBaseline = 'middle';
-                    ctx.fillText(el, p.x, p.y + size * 0.04);
-                    ctx.globalAlpha = 1;
+                    const r = atomR(i);
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+                    ctx.fillStyle = colour(i);
+                    ctx.fill();
+                    // Lit from the upper left: a broad soft light, a shaded
+                    // underside, and a small glint.
+                    const lx = p.x - r * 0.36,
+                        ly = p.y - r * 0.4;
+                    const light = ctx.createRadialGradient(lx, ly, 0, lx, ly, r * 1.1);
+                    light.addColorStop(0, 'rgba(255,255,255,0.7)');
+                    light.addColorStop(0.5, 'rgba(255,255,255,0.14)');
+                    light.addColorStop(1, 'rgba(255,255,255,0)');
+                    ctx.fillStyle = light;
+                    ctx.fill();
+                    const shade = ctx.createRadialGradient(lx, ly, r * 0.85, p.x, p.y, r * 1.02);
+                    shade.addColorStop(0, 'rgba(0,0,0,0)');
+                    shade.addColorStop(1, `rgba(40,20,10,${0.14 + dim(p.z)})`);
+                    ctx.fillStyle = shade;
+                    ctx.fill();
+                    if (dim(p.z) > 0) {
+                        ctx.fillStyle = `rgba(40,20,10,${dim(p.z) * 0.5})`;
+                        ctx.fill();
+                    }
+                    ctx.beginPath();
+                    ctx.ellipse(p.x - r * 0.38, p.y - r * 0.44, r * 0.16, r * 0.11, -0.6, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(255,255,255,0.7)';
+                    ctx.fill();
                 },
             });
         });
@@ -407,7 +445,7 @@ export function StructurePage({ id, index }: { id: string; index: IndexEntry[] |
     const [shape, setShape] = useState<Shape | null | undefined>(undefined);
     const [markup, setMarkup] = useState<string | null | undefined>(undefined);
     const [view, setView] = useState<View>('3d');
-    const [hydrogens, setHydrogens] = useState(false);
+    const [hydrogens, setHydrogens] = useState(true);
 
     useEffect(() => {
         if (!structure) return;
@@ -498,7 +536,22 @@ export function StructurePage({ id, index }: { id: string; index: IndexEntry[] |
                         <span className="structure-wait" aria-hidden="true" />
                     )}
                 </div>
-                {view === '3d' && shape && <p className="structure-hint">{tr('Drag to turn, pinch to zoom')}</p>}
+                {view === '3d' && shape && (
+                    <div className="structure-stage structure-foot">
+                        <ul className="structure-legend" aria-label={tr('Atoms')}>
+                            {[...new Set(shape.a.map(a => a[0]))]
+                                .filter(e => hydrogens || e !== 'H')
+                                .sort((a, b) => (a === 'C' ? -1 : b === 'C' ? 1 : a === 'H' ? -1 : b === 'H' ? 1 : a.localeCompare(b)))
+                                .map(e => (
+                                    <li key={e}>
+                                        <span className="structure-dot" style={{ background: `var(${tokenOf(e)})` }} />
+                                        {e}
+                                    </li>
+                                ))}
+                        </ul>
+                        <p className="structure-hint">{tr('Drag to turn, pinch to zoom')}</p>
+                    </div>
+                )}
 
                 {structure && (
                     <div className="mt-6 border-t-(length:--hairline) border-[var(--border)] pt-4">

@@ -983,6 +983,7 @@ const zh: Record<string, string> = {
     '3D': '3D',
     'Flat|structure': '平面',
     'Hydrogens': '氫原子',
+    'Atoms': '原子',
     'View': '檢視',
     '{0}, in 3D': '{0} 的立體結構',
     'Drag to turn, pinch to zoom': '拖動旋轉，雙指縮放',
