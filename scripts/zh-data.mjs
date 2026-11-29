@@ -59,6 +59,8 @@ const TAIWAN = {
     air: '空氣',
     metformin: '二甲雙胍',
     'black-tea': '紅茶',
+    // The mood stabiliser, which no Wikidata label gave a Chinese name.
+    lithium: '鋰鹽',
     'green-tea': '綠茶',
     hydroxybupropion: '羥基安非他酮',
     // Medicines for blood pressure and the heart (scripts/lib/heart-medicines.mjs)
@@ -111,6 +113,7 @@ const MAINLAND = {
     air: '空气',
     metformin: '二甲双胍',
     'black-tea': '红茶',
+    lithium: '锂盐',
     'green-tea': '绿茶',
     hydroxybupropion: '羟基安非他酮',
     // Medicines for blood pressure and the heart
