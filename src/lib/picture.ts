@@ -1,67 +1,45 @@
 import { loadStructure } from '../components/Molecule';
-import { chartTop, clockTimes, curvePieces, loads, nightSpan, stackPieces, stacks, type CurveDose, type LoadKind } from './curve';
-import { currentLang } from './i18n';
+import { chartTop, clockTimes, curvePieces, loads, nightSpan, stackEnd, stackPieces, stacks, type CurveDose, type LoadKind } from './curve';
+import { currentLang, dateLocale, tr } from './i18n';
 import { featureOn } from './features';
 import { molToSvg } from './molsvg';
 import { SITE } from './preview';
 
-/* A night in the journal kept as a picture, 1080 × 1440 (3:4), drawn on
-   this device on a canvas: the night never leaves it.
+/* A night in the journal kept as a picture, 1080 wide and as tall as
+   what's on it, drawn on this device on a canvas: the night never leaves it.
 
-   The night drawn on its own dial, in the design system's dark theme: a
-   picture of a night, so it is set as the app is after dark, its tokens
-   and nothing else (oyama-tokens.css, dark), every size a token of the
-   type scale at twice its size.
+   Laid out as the app lays out a page, at twice its size, in the theme the
+   app is in (oyama-tokens.css), its tokens and nothing else:
 
-   - The dial runs through the night alone, from its start at the top,
-     clockwise, to its end, open where the two meet (as the substance
-     page's ClockDial runs round its day). A mark for every hour.
-   - Each dose has its own ring, the first innermost, as a tree's rings
-     go, and along it from the time it was taken a ribbon in its
-     substance's colour, as wide as the effect is strong: a point where it
-     was taken, full at its peak, thinning as it wears off (its level is
-     the session chart's curve, lib/curve.ts). Its name, time and amount
-     sit outside the dial, a hairline from its ring to them.
-   - In the middle, the day of the month as a reading (300, -0.035em),
-     with the month, the weekday and the times.
-   - Under the dial, each substance drawn as its structure, all at one
-     scale, in `brand`, its name in its colour and what it came to; then
-     what didn't mix, each status in its colour and in words; the rating;
-     and at the foot the logo and the host.
-
-   Or, chosen in Settings, the night along a line, as the session chart
-   draws it in the app, and so in the light theme: the date as a reading
-   over it, and under it the same structures, what didn't mix and the
-   rating.
+   - At the top, the day of the month as a reading, and beside it the
+     night's name over the month, the weekday and the times.
+   - The night in a card: along a line, as the session chart draws it (the
+     default), or round a dial (chosen in Settings).
+   - Its substances in a card, a row each: the structure on a tile, the
+     name in its colour with how it was taken in a chip, what it came to,
+     each dose, and when it peaked and was mostly over.
+   - What didn't mix and the rating, as pills in their status colours.
+   - At the foot, the logo and the site's name, and its host.
 
    Flat throughout: no gradient, glow or shadow. The page hands over its
    words already in the reader's language; nothing here translates.
    Loaded only when a picture is first drawn. */
 
-export const SIZE = { w: 1080, h: 1440 };
+/** Its width; its height is what's on it. */
+export const SIZE = { w: 1080 };
 
-/** The dark theme's tokens, as hex: the dial's. */
-const DARK = {
-    bg: '#181714',
-    text: '#fbfbf9',
-    muted: '#a7a49e',
-    border: '#373530',
-    grid: '#2c2a26',
-    brand: '#df8f74',
-    warning: '#f5b75b',
-    danger: '#fb817f',
-    positive: '#64d8a4',
-    info: '#80bdfb',
-};
-
-/** The light theme's (oyama-tokens.css), as the canvas reads them: the
- *  line's, so it is the session chart as the app shows it. */
-const LIGHT: typeof DARK = {
-    bg: '#ffffff',
+/** The light theme's tokens (oyama-tokens.css), as the canvas reads
+ *  them: the page is `bg`, its cards `surface-muted`, a structure's tile
+ *  `bg` again, set into its card. Gridlines inside a card are `border`,
+ *  which shows on `surface-muted` in both themes, as `chart-grid` doesn't
+ *  in the dark. */
+const LIGHT = {
+    bg: colour('oklch(100% 0 0)'),
+    card: colour('oklch(97.3% 0.004 90)'),
     text: colour('oklch(20.5% 0.006 90)'),
     muted: colour('oklch(51.7% 0.013 90)'),
     border: colour('oklch(91% 0.007 89)'),
-    grid: colour('oklch(94.5% 0.004 88)'),
+    grid: colour('oklch(91% 0.007 89)'),
     brand: colour('oklch(65.8% 0.1131 39.15)'),
     warning: colour('oklch(53% 0.13 55)'),
     danger: colour('oklch(53% 0.19 27)'),
@@ -69,8 +47,23 @@ const LIGHT: typeof DARK = {
     info: colour('oklch(52% 0.17 255)'),
 };
 
+/** The dark theme's, from the same file's `.dark`. */
+const DARK: typeof LIGHT = {
+    bg: colour('oklch(20.5% 0.006 90)'),
+    card: colour('oklch(25% 0.007 88)'),
+    text: colour('oklch(98.7% 0.002 89)'),
+    muted: colour('oklch(72% 0.01 88)'),
+    border: colour('oklch(33% 0.009 88)'),
+    grid: colour('oklch(33% 0.009 88)'),
+    brand: colour('oklch(72.5% 0.105 39)'),
+    warning: colour('oklch(82% 0.13 75)'),
+    danger: colour('oklch(74% 0.15 22)'),
+    positive: colour('oklch(80% 0.13 162)'),
+    info: colour('oklch(78% 0.11 250)'),
+};
+
 /** The tokens of the picture being drawn. */
-let C = DARK;
+let C = LIGHT;
 
 export type Status = 'danger' | 'warning' | 'info' | 'positive' | 'muted';
 
@@ -97,13 +90,26 @@ export interface NightPicture {
     weekday: string;
     span: string;
     /** Each substance of the night, in the order first taken, and what it came to. */
-    substances: { id: string; name: string; color: string; total?: string }[];
+    substances: {
+        id: string;
+        name: string;
+        color: string;
+        total?: string;
+        /** How it was taken, in the reader's words ("Oral"), in a chip by its name. */
+        route?: string;
+        /** Each dose of it, its time and amount ("11:58 330 mL"). */
+        doses?: string[];
+    }[];
     doses: ChartDose[];
     now?: { at: number; label: string };
     /** What didn't mix. */
     pairs?: { label: string; word: string; status: Status }[];
     /** The rating, in a muted line. */
     rating?: string;
+    /** Drawn in the theme the app is in. */
+    theme?: 'light' | 'dark';
+    /** The words beside each substance's times, already in the reader's language. */
+    words?: { peak: string; over: string };
     /** What the file is called, without .png. */
     file: string;
 }
@@ -341,7 +347,7 @@ function dial(ctx: CanvasRenderingContext2D, p: NightPicture, cx: number, cy: nu
         const r = radius(k);
         ctx.beginPath();
         ctx.arc(cx + r * Math.cos(a), cy + r * Math.sin(a), 8, 0, Math.PI * 2);
-        ctx.fillStyle = C.bg;
+        ctx.fillStyle = C.card;
         ctx.fill();
         ctx.lineWidth = 4;
         ctx.strokeStyle = colour(d.color);
@@ -445,6 +451,20 @@ function labelWidth(ctx: CanvasRenderingContext2D, doses: ChartDose[]) {
  *  proportion on a phone. */
 const FLAT = 0.4;
 
+/** The chart's height at width `w`: "now" over it, the plot, the times
+ *  under it, and the dates under those on a night past midnight. */
+function timelineBox(p: NightPicture, w: number) {
+    const span = nightSpan(p.doses, p.now?.at ?? null);
+    const now = p.now && p.now.at >= span.start && p.now.at <= span.end;
+    const head = now ? 24 * 1.3 + 4 : 0;
+    const plotH = Math.round(w * FLAT);
+    const days = new Date(span.start).toDateString() !== new Date(span.end).toDateString();
+    return { head, plotH, h: head + 16 + plotH + 56 + (days ? 32 : 0) };
+}
+
+/** A day as short as it is written under a time: "30 Nov", "11月30日". */
+const shortDay = (t: number) => new Date(t).toLocaleDateString(dateLocale(), { month: 'short', day: 'numeric' });
+
 /* ── the line ─────────────────────────────────────────────────────────── */
 
 /** The night along a line, just as the session chart draws it
@@ -453,7 +473,7 @@ const FLAT = 0.4;
  *  hollow ring on the baseline where it was taken, the clock times under,
  *  and "now" a dotted upright with the word over it. Which curve is which
  *  is said under the chart, each substance's name in its colour. */
-function timeline(ctx: CanvasRenderingContext2D, p: NightPicture, x0: number, y0: number, w: number, h: number) {
+function timeline(ctx: CanvasRenderingContext2D, p: NightPicture, x0: number, y0: number, w: number) {
     const span = nightSpan(p.doses, p.now?.at ?? null);
     const x = (t: number) => x0 + ((t - span.start) / (span.end - span.start)) * w;
     const order = [...p.doses].sort((a, b) => a.time - b.time);
@@ -461,10 +481,9 @@ function timeline(ctx: CanvasRenderingContext2D, p: NightPicture, x0: number, y0
 
     // The chart's own measures (TOP, BASE, its times' line) at 2x, and its
     // own proportion, as flat as it is on a phone: the gridlines' height
-    // FLAT of the width. It stands in the middle of the room it is given.
-    const head = now ? 24 * 1.3 + 4 : 0;
-    const plotH = Math.min(w * FLAT, h - head - 16 - 52);
-    const nowTop = y0 + (h - (head + 16 + plotH + 52)) / 2 + head;
+    // FLAT of the width.
+    const { head, plotH } = timelineBox(p, w);
+    const nowTop = y0 + head;
     const base = nowTop + 16 + plotH;
     const y = (level: number) => base - level * plotH;
 
@@ -517,7 +536,7 @@ function timeline(ctx: CanvasRenderingContext2D, p: NightPicture, x0: number, y0
     for (const d of order) {
         ctx.beginPath();
         ctx.arc(x(d.time), y(0), 8, 0, Math.PI * 2);
-        ctx.fillStyle = C.bg;
+        ctx.fillStyle = C.card;
         ctx.fill();
         ctx.lineWidth = 4;
         ctx.strokeStyle = colour(d.color);
@@ -527,10 +546,20 @@ function timeline(ctx: CanvasRenderingContext2D, p: NightPicture, x0: number, y0
     ctx.fillStyle = C.muted;
     ctx.font = font(24);
     ctx.textBaseline = 'alphabetic';
+    // A night that runs past midnight: the first time on each new day has
+    // the date under it, as the substance page's long courses are marked.
+    const dayOf = (t: number) => new Date(t).toDateString();
+    let lastDay = dayOf(span.first);
     for (const t of clockTimes(span, w, x, 150, 120).filter(t => t === span.first || (x(t) > x0 + 36 && x(t) < x0 + w - 36))) {
         const d = new Date(t);
-        ctx.textAlign = t === span.first && x(t) < x0 + 40 ? 'left' : 'center';
+        ctx.textAlign = t === span.first && x(t) < x0 + 40 ? 'left' : x(t) > x0 + w - 60 ? 'right' : 'center';
+        ctx.fillStyle = C.muted;
         ctx.fillText(`${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`, x(t), base + 44);
+        if (dayOf(t) !== lastDay) {
+            lastDay = dayOf(t);
+            ctx.fillStyle = C.text;
+            ctx.fillText(shortDay(t), x(t), base + 44 + 32);
+        }
     }
     if (now) {
         const nx = x(now.at);
@@ -553,167 +582,346 @@ function timeline(ctx: CanvasRenderingContext2D, p: NightPicture, x0: number, y0
 
 /* ── the page ─────────────────────────────────────────────────────────── */
 
-/** The page's margins, as the link preview cards set theirs. */
-const LEFT = 80;
+/* The page as the app lays one out, at twice its size: a 32px gutter
+   (space-8), cards of `surface-muted` with the large radius, 24px between
+   them (space-6), and as tall as what's on it: nothing is spread to fill
+   a frame. */
+const LEFT = 64;
 const ACROSS = SIZE.w - 2 * LEFT;
-const TOP = 80;
-/** The logo at the foot, and how far its bottom edge sits from the page's. */
-const LOGO = 80;
-const BOTTOM = 72;
-/** Room round the dial for what's written at the petals' tips. */
-const MARGIN = 104;
-/** The structures are drawn no taller than this. */
-const SPECIMEN = 104;
+const TOP = 72;
+const BOTTOM = 64;
+const GAP_ = 24;
+const RADIUS = 32;
+/** A card's inner padding. */
+const PAD = 36;
+/** A structure's tile, in its row. */
+const TILE = 124;
+/** The logo at the foot. */
+const LOGO = 64;
+/** Room round the dial for what's written at the doses' tips. */
+const MARGIN = 72;
+
+/** A card: `surface-muted`, the large radius, flat. */
+function card(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number) {
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, RADIUS);
+    ctx.fillStyle = C.card;
+    ctx.fill();
+}
+
+/** A pill, as the app's chips are: a wash of `ink` and its words in it. */
+function pill(ctx: CanvasRenderingContext2D, x: number, cy: number, parts: { text: string; ink: string; weight?: 400 | 500 | 600 }[], wash: string, size = 24) {
+    const padX = size * 0.75;
+    const widths = parts.map(t => ((ctx.font = font(size, t.weight ?? 500)), ctx.measureText(t.text).width));
+    const w = widths.reduce((a, b) => a + b, 0) + (parts.length - 1) * size * 0.5 + 2 * padX;
+    const h = size * 1.75;
+    ctx.beginPath();
+    ctx.roundRect(x, cy - h / 2, w, h, h / 2);
+    ctx.fillStyle = wash;
+    ctx.fill();
+    let tx = x + padX;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    parts.forEach((t, k) => {
+        ctx.font = font(size, t.weight ?? 500);
+        ctx.fillStyle = t.ink;
+        ctx.fillText(t.text, tx, cy + 1);
+        tx += widths[k] + size * 0.5;
+    });
+    return w;
+}
+const pillWidth = (ctx: CanvasRenderingContext2D, parts: { text: string; weight?: 400 | 500 | 600 }[], size = 24) =>
+    parts.reduce((sum, t) => sum + ((ctx.font = font(size, t.weight ?? 500)), ctx.measureText(t.text).width), 0) + (parts.length - 1) * size * 0.5 + 1.5 * size;
+
+/** A colour at `alpha`, as the app washes a chip in its ink. */
+function wash(css: string, alpha: number) {
+    const hex = colour(css);
+    const n = parseInt(hex.slice(1), 16);
+    return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+}
+
+const hhmm = (t: number) => `${String(new Date(t).getHours()).padStart(2, '0')}:${String(new Date(t).getMinutes()).padStart(2, '0')}`;
+/** A time, with its day when it isn't the night's first. */
+const when = (t: number, first: number) => (new Date(t).toDateString() === new Date(first).toDateString() ? hhmm(t) : `${shortDay(t)} ${hhmm(t)}`);
+
+/** A substance's row: its structure on a tile, its name in its colour with
+ *  how it was taken beside it, what it came to at the right, each dose
+ *  under it, and when it peaked and was over. */
+interface Row {
+    s: NightPicture['substances'][number];
+    d: Drawn | null;
+    doses: string;
+    peak?: string;
+    over?: string;
+    h: number;
+}
+
+const NAME = 32;
+const LINE = 26;
+
+function rowsOf(ctx: CanvasRenderingContext2D, p: NightPicture, drawn: (Drawn | null)[], first: number): Row[] {
+    const textW = ACROSS - 2 * PAD - TILE - 28;
+    return p.substances.map((s, k) => {
+        const ds = p.doses.filter(d => (d.group ?? d.name) === s.id);
+        const timed = ds.filter(d => d.course);
+        const peak = timed.length
+            ? `${when(Math.min(...timed.map(d => d.time + d.course!.peakStart * 60_000)), first)}–${when(Math.max(...timed.map(d => d.time + d.course!.peakEnd * 60_000)), first)}`
+            : undefined;
+        const end = stackEnd(ds);
+        ctx.font = font(LINE);
+        const doses = wrap(ctx, (s.doses ?? ds.map(d => d.detail)).join('  ·  '), textW, 1)[0] ?? '';
+        const lines = 1 + (doses ? 1 : 0) + (peak && p.words ? 1 : 0);
+        const text = NAME * 1.3 + (lines - 1) * LINE * 1.55 + 4;
+        return { s, d: drawn[k], doses, peak, over: end ? when(end, first) : undefined, h: Math.max(TILE, text) };
+    });
+}
+
+function drawRow(ctx: CanvasRenderingContext2D, p: NightPicture, r: Row, img: HTMLImageElement | null, x: number, y: number, w: number) {
+    // The tile, `bg` set into the card, the structure in `brand` at its middle.
+    ctx.beginPath();
+    ctx.roundRect(x, y, TILE, TILE, 24);
+    ctx.fillStyle = C.bg;
+    ctx.fill();
+    if (img) ctx.drawImage(img, x + (TILE - img.width) / 2, y + (TILE - img.height) / 2);
+    else {
+        ctx.fillStyle = colour(r.s.color);
+        ctx.font = font(48, 500, true);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText([...r.s.name][0] ?? '', x + TILE / 2, y + TILE / 2 + 2);
+    }
+
+    const tx = x + TILE + 28;
+    const right = x + w;
+    // What it came to, at the right of the name.
+    let totalW = 0;
+    if (r.s.total) {
+        ctx.font = font(NAME, 500);
+        totalW = ctx.measureText(r.s.total).width;
+    }
+    const textH = r.h === TILE ? NAME * 1.3 + (r.doses ? LINE * 1.55 : 0) + (r.peak && p.words ? LINE * 1.55 : 0) : r.h;
+    let ty = y + (r.h - textH) / 2;
+    const mid = ty + (NAME * 1.3) / 2;
+    ctx.textBaseline = 'middle';
+    ctx.font = font(NAME, 600);
+    ctx.fillStyle = colour(r.s.color);
+    ctx.textAlign = 'left';
+    const routeW = r.s.route ? pillWidth(ctx, [{ text: r.s.route }], 22) + 14 : 0;
+    const name = wrap(ctx, r.s.name, Math.max(80, right - tx - totalW - routeW - 24), 1)[0] ?? '';
+    ctx.font = font(NAME, 600);
+    track_(ctx, -0.015, NAME);
+    ctx.fillText(name, tx, mid);
+    const nameW = ctx.measureText(name).width;
+    track_(ctx, 0, 1);
+    if (r.s.route) pill(ctx, tx + nameW + 14, mid, [{ text: r.s.route, ink: colour(r.s.color) }], wash(r.s.color, 0.14), 22);
+    if (r.s.total) {
+        ctx.font = font(NAME, 500);
+        ctx.fillStyle = C.text;
+        ctx.textAlign = 'right';
+        ctx.fillText(r.s.total, right, mid);
+        ctx.textAlign = 'left';
+    }
+    ty += NAME * 1.3;
+    if (r.doses) {
+        ctx.font = font(LINE);
+        ctx.fillStyle = C.muted;
+        ctx.fillText(r.doses, tx, ty + (LINE * 1.55) / 2 + 2);
+        ty += LINE * 1.55;
+    }
+    if (r.peak && p.words) {
+        // "Peak 12:53–14:28   Mostly over by 17:28": the words muted, the times in ink.
+        let lx = tx;
+        const yy = ty + (LINE * 1.55) / 2 + 2;
+        const part = (text: string, ink: string, after: number) => {
+            ctx.font = font(LINE, ink === C.text ? 500 : 400);
+            ctx.fillStyle = ink;
+            ctx.fillText(text, lx, yy);
+            lx += ctx.measureText(text).width + after;
+        };
+        part(p.words.peak, C.muted, 10);
+        part(r.peak, C.text, 32);
+        ctx.font = font(LINE);
+        const overW = r.over ? ctx.measureText(`${p.words.over} `).width + ((ctx.font = font(LINE, 500)), ctx.measureText(r.over).width) : 0;
+        if (r.over && lx + overW <= right) {
+            part(p.words.over, C.muted, 10);
+            part(r.over, C.text, 0);
+        }
+    }
+}
 
 export async function draw(p: NightPicture): Promise<Blob> {
     const canvas = document.createElement('canvas');
     canvas.width = SIZE.w;
-    canvas.height = SIZE.h;
-    const ctx = canvas.getContext('2d');
+    canvas.height = 10;
+    let ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('No canvas');
-    // Both styles on white, as the session chart is drawn.
-    C = LIGHT;
+    C = p.theme === 'dark' ? DARK : LIGHT;
 
     const [logo, drawn] = await Promise.all([loadImage('/logo.png'), Promise.all(p.substances.map(s => structureOf(s.id)))]);
+    const first = Math.min(...p.doses.map(d => d.time));
 
-    ctx.fillStyle = C.bg;
-    ctx.fillRect(0, 0, SIZE.w, SIZE.h);
+    /* ── measure, top to bottom ── */
+    const inner = ACROSS - 2 * PAD;
+    // The head: the day as a reading, and beside it the night's name (if it
+    // has one) over the month, the weekday and the times. On a dial the
+    // date is in the dial's middle, so the head is the name alone.
+    const DAY = 136;
+    ctx.font = font(DAY, 300, true);
+    track_(ctx, -0.035, DAY);
+    const dayW = ctx.measureText(p.day).width;
+    track_(ctx, 0, 1);
+    const sideX = LEFT + dayW + 32;
+    const TITLE = 44;
+    ctx.font = font(TITLE, 600);
+    track_(ctx, -0.02, TITLE);
+    const title = p.title ? wrap(ctx, p.title, p.style === 'dial' ? ACROSS : SIZE.w - LEFT - sideX, 2) : [];
+    track_(ctx, 0, 1);
+    // "Sunday, November 2026"; "2026年11月 星期日".
+    const dateLine = currentLang() === 'en' ? `${p.weekday}, ${p.month}` : `${p.month} ${p.weekday}`;
+    const sideH = title.length * TITLE * 1.2 + (title.length ? 10 : 0) + 2 * 28 * 1.4;
+    const headH = p.style === 'dial' ? title.length * TITLE * 1.2 : Math.max(DAY * 0.96, sideH);
 
-    // The night's name, if it has one, in the display face.
-    let y = TOP;
-    if (p.title) {
-        ctx.font = font(56, 400, true);
-        track_(ctx, -0.03, 56);
-        const title = wrap(ctx, p.title, ACROSS, 2);
-        ctx.fillStyle = C.text;
-        lines(ctx, title, LEFT, y, 56, 1.1);
-        track_(ctx, 0, 1);
-        y += title.length * 56 * 1.1;
-    }
+    let chartH: number;
+    let outer = 0;
+    if (p.style === 'dial') {
+        const sideways = (ACROSS - 2 * 24) / 2 - 64 - labelWidth(ctx, p.doses);
+        outer = Math.max(180, Math.min(300, sideways));
+        chartH = 2 * outer + 2 * MARGIN;
+    } else chartH = timelineBox(p, inner).h + 2 * PAD - 8;
 
-    // From the foot up: the logo; the rating; what didn't mix; the structures.
-    const footTop = SIZE.h - BOTTOM - LOGO;
-    let bottom = footTop - 56;
-    const ratingTop = bottom - (p.rating ? 26 * 1.45 : 0);
-    if (p.rating) bottom = ratingTop - 16;
-    const pairLines: { label: string; word: string; ink: string }[][] = [];
-    if (p.pairs?.length) {
-        // Each pair and its status, side by side, as many to a line as fit.
-        let line: { label: string; word: string; ink: string }[] = [];
+    const rows = rowsOf(ctx, p, drawn, first);
+    const listH = rows.length ? rows.reduce((sum, r) => sum + r.h, 0) + (rows.length - 1) * 2 * 24 + 2 * 28 : 0;
+
+    // What didn't mix and the rating, as pills, as many to a line as fit.
+    const pills: { parts: { text: string; ink: string; weight?: 400 | 500 | 600 }[]; wash: string }[] = [
+        ...(p.pairs ?? []).map(r => ({
+            parts: [
+                { text: r.label, ink: C.text, weight: 400 as const },
+                { text: r.word, ink: C[r.status], weight: 600 as const },
+            ],
+            wash: wash(C[r.status], p.theme === 'dark' ? 0.16 : 0.1),
+        })),
+        ...(p.rating ? [{ parts: [{ text: p.rating, ink: C.muted, weight: 400 as const }], wash: C.card }] : []),
+    ];
+    const pillRows: (typeof pills)[] = [];
+    {
+        let row: typeof pills = [];
         let used = 0;
-        for (const r of p.pairs) {
-            ctx.font = font(26);
-            const w = ctx.measureText(r.label).width + 12 + (ctx.font = font(26, 500), ctx.measureText(r.word).width) + 48;
-            if (line.length && used + w > ACROSS + 48) {
-                pairLines.push(line);
-                line = [];
+        for (const q of pills) {
+            const w = pillWidth(ctx, q.parts, 26);
+            if (row.length && used + w > ACROSS) {
+                pillRows.push(row);
+                row = [];
                 used = 0;
             }
-            line.push({ ...r, ink: C[r.status] });
-            used += w;
+            row.push(q);
+            used += w + 12;
         }
-        if (line.length) pairLines.push(line);
-        pairLines.splice(3);
-        bottom -= pairLines.length * 26 * 1.6 + 8;
+        if (row.length) pillRows.push(row);
+        pillRows.splice(3);
     }
-    const pairsTop = bottom + 8;
+    const PILL_H = 26 * 1.75;
+    const pillsH = pillRows.length ? pillRows.length * PILL_H + (pillRows.length - 1) * 12 : 0;
 
-    const known = p.substances.map((s, k) => ({ ...s, d: drawn[k] })).filter((s): s is NightPicture['substances'][number] & { d: Drawn } => !!s.d);
-    let scale = 0;
-    if (known.length) {
-        const wide = known.reduce((sum, s) => sum + s.d.w, 0);
-        scale = Math.min(0.5, (ACROSS - (known.length - 1) * 64) / wide, SPECIMEN / Math.max(...known.map(s => s.d.h)));
-        // Room over the structures, and under them before what didn't mix.
-        const under = pairLines.length || p.rating ? 28 : 0;
-        bottom -= Math.max(...known.map(s => s.d.h)) * scale + 8 + 12 + 26 * 1.3 + (known.some(s => s.total) ? 24 * 1.3 : 0) + 40 + under;
-    }
-    const rowTop = bottom + 40;
+    const FOOT = LOGO;
+    let h = TOP + headH + (headH ? 40 : 0) + chartH;
+    if (listH) h += GAP_ + listH;
+    if (pillsH) h += GAP_ + pillsH;
+    h += 48 + FOOT + BOTTOM;
 
+    /* ── draw ── */
+    canvas.height = Math.ceil(h);
+    ctx = canvas.getContext('2d')!;
+    ctx.fillStyle = C.bg;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    let y = TOP;
     if (p.style === 'dial') {
-        // The dial, as large as the room between the name and the structures
-        // lets it be, and narrow enough for its columns of words either side.
-        const room = bottom - y;
-        const sideways = (SIZE.w - 2 * 40) / 2 - 64 - labelWidth(ctx, p.doses);
-        const outer = Math.max(180, Math.min(320, (room - 2 * MARGIN) / 2, sideways));
-        dial(ctx, p, SIZE.w / 2, y + room / 2, outer, { top: y + 8, bottom: bottom - 8 });
-    } else {
-        // The date as a reading on the left, the month, the weekday and the
-        // times beside it; then the line over the rest of the room.
-        y += 24;
-        const size = 152;
-        ctx.font = font(size, 300, true);
-        track_(ctx, -0.035, size);
-        const dayW = ctx.measureText(p.day).width;
-        ctx.fillStyle = C.text;
-        lines(ctx, [p.day], LEFT - 6, y, size, 0.96);
-        track_(ctx, 0, 1);
-        const sx = LEFT + dayW + 28;
-        const stackH = 26 * 1.3 * 2 + 24 * 1.3;
-        let sy = y + (size * 0.96 - stackH) / 2;
-        ctx.fillStyle = C.muted;
-        ctx.font = font(26);
-        lines(ctx, [p.month, p.weekday], sx, sy, 26, 1.3);
-        sy += 26 * 1.3 * 2;
-        ctx.font = font(24);
-        lines(ctx, [p.span], sx, sy, 24, 1.3);
-        y += size * 0.96 + 40;
-        timeline(ctx, p, LEFT, y, ACROSS, bottom - y);
-    }
-
-    if (known.length) {
-        const images = await Promise.all(known.map(s => structureImage(s.d, scale, 3, C.brand)));
-        const widths = known.map(s => Math.max(s.d.w * scale, 120));
-        const gap = known.length > 1 ? Math.min(96, (ACROSS - widths.reduce((a, b) => a + b, 0)) / (known.length - 1)) : 0;
-        const drawnH = Math.max(...known.map(s => s.d.h)) * scale + 8;
-        let x = LEFT;
-        known.forEach((s, k) => {
-            const img = images[k];
-            // On one line at their feet, as a row of specimens.
-            if (img) ctx.drawImage(img, x - 4, rowTop + drawnH - img.height);
-            ctx.fillStyle = colour(s.color);
-            ctx.font = font(26, 500);
-            lines(ctx, wrap(ctx, s.name, widths[k] + gap - 16, 1), x, rowTop + drawnH + 12, 26, 1.3);
-            if (s.total) {
-                ctx.fillStyle = C.muted;
-                ctx.font = font(24);
-                lines(ctx, wrap(ctx, s.total, widths[k] + gap - 16, 1), x, rowTop + drawnH + 12 + 26 * 1.3, 24, 1.3);
-            }
-            x += widths[k] + gap;
-        });
-    }
-
-    pairLines.forEach((line, k) => {
-        let x = LEFT;
-        const ty = pairsTop + k * 26 * 1.6;
-        for (const r of line) {
-            ctx.font = font(26);
+        if (title.length) {
             ctx.fillStyle = C.text;
-            lines(ctx, [r.label], x, ty, 26, 1.6);
-            x += ctx.measureText(r.label).width + 12;
-            ctx.font = font(26, 500);
-            ctx.fillStyle = r.ink;
-            lines(ctx, [r.word], x, ty, 26, 1.6);
-            x += ctx.measureText(r.word).width + 48;
+            ctx.font = font(TITLE, 600);
+            track_(ctx, -0.02, TITLE);
+            lines(ctx, title, LEFT, y, TITLE, 1.2);
+            track_(ctx, 0, 1);
+            y += headH + 40;
         }
-    });
-    if (p.rating) {
+        card(ctx, LEFT, y, ACROSS, chartH);
+        dial(ctx, p, SIZE.w / 2, y + chartH / 2, outer, { top: y + 24, bottom: y + chartH - 24 });
+        y += chartH;
+    } else {
+        ctx.fillStyle = C.text;
+        ctx.font = font(DAY, 300, true);
+        track_(ctx, -0.035, DAY);
+        lines(ctx, [p.day], LEFT - 6, y + (headH - DAY * 0.96) / 2, DAY, 0.96);
+        track_(ctx, 0, 1);
+        let sy = y + (headH - sideH) / 2;
+        if (title.length) {
+            ctx.fillStyle = C.text;
+            ctx.font = font(TITLE, 600);
+            track_(ctx, -0.02, TITLE);
+            lines(ctx, title, sideX, sy, TITLE, 1.2);
+            track_(ctx, 0, 1);
+            sy += title.length * TITLE * 1.2 + 10;
+        }
         ctx.fillStyle = C.muted;
-        ctx.font = font(26);
-        lines(ctx, wrap(ctx, p.rating, ACROSS, 1), LEFT, ratingTop, 26, 1.45);
+        ctx.font = font(28);
+        lines(ctx, [dateLine, p.span], sideX, sy, 28, 1.4);
+        y += headH + 40;
+        card(ctx, LEFT, y, ACROSS, chartH);
+        timeline(ctx, p, LEFT + PAD, y + PAD, inner);
+        y += chartH;
     }
 
-    // The foot: the logo, and the host beside it.
+    if (listH) {
+        y += GAP_;
+        card(ctx, LEFT, y, ACROSS, listH);
+        // Each structure as large as its tile lets it be, and no larger than a small one drawn at half size.
+        const images = await Promise.all(
+            rows.map(r => (r.d ? structureImage(r.d, Math.min(0.5, (TILE - 28) / Math.max(r.d.w, r.d.h)), 2.5, C.brand) : Promise.resolve(null))),
+        );
+        let ry = y + 28;
+        rows.forEach((r, k) => {
+            if (k) {
+                ctx!.fillStyle = C.border;
+                ctx!.fillRect(LEFT + PAD + TILE + 28, ry - 24 - 1, ACROSS - 2 * PAD - TILE - 28, 2);
+            }
+            drawRow(ctx!, p, r, images[k], LEFT + PAD - 8, ry, ACROSS - 2 * PAD + 8);
+            ry += r.h + 48;
+        });
+        y += listH;
+    }
+
+    if (pillsH) {
+        y += GAP_;
+        pillRows.forEach((row, k) => {
+            let x = LEFT;
+            const cy = y + k * (PILL_H + 12) + PILL_H / 2;
+            for (const q of row) x += pill(ctx!, x, cy, q.parts, q.wash, 26) + 12;
+        });
+        y += pillsH;
+    }
+
+    // The foot: the logo and the site's name on the left, its host on the right.
+    y += 48;
     if (logo) {
         ctx.save();
         ctx.beginPath();
-        ctx.roundRect(LEFT, footTop, LOGO, LOGO, 18);
+        ctx.roundRect(LEFT, y, LOGO, LOGO, 16);
         ctx.clip();
-        ctx.drawImage(logo, LEFT, footTop, LOGO, LOGO);
+        ctx.drawImage(logo, LEFT, y, LOGO, LOGO);
         ctx.restore();
     }
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = C.text;
+    ctx.font = font(30, 600);
+    track_(ctx, -0.02, 30);
+    ctx.fillText(tr('Oyama Journal'), LEFT + LOGO + 20, y + LOGO / 2 + 1);
+    track_(ctx, 0, 1);
+    ctx.textAlign = 'right';
     ctx.fillStyle = C.muted;
-    ctx.font = font(30);
-    lines(ctx, [SITE.host], LEFT + LOGO + 24, footTop + (LOGO - 30 * 1.3) / 2, 30, 1.3);
+    ctx.font = font(26);
+    ctx.fillText(SITE.host, LEFT + ACROSS, y + LOGO / 2 + 1);
 
     return new Promise((res, rej) => canvas.toBlob(b => (b ? res(b) : rej(new Error('No picture'))), 'image/png'));
 }

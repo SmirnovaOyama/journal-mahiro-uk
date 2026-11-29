@@ -130,6 +130,9 @@ export function useDetails(ingestions: Ingestion[], byId: Map<string, IndexEntry
     return details;
 }
 
+/** Whether the app is in its dark theme just now: a picture is drawn in the theme it's made in. */
+const dark = () => typeof document !== 'undefined' && document.documentElement.classList.contains('dark');
+
 export function chartDoses(s: Session, details: Record<string, Detail>, colors: (id: string) => string): ChartDose[] {
     return s.ingestions.map(i => {
         const d = details[i.substance];
@@ -685,7 +688,16 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
             .filter(i => byId.has(i.substance))
             .map(i => {
                 const t = totals.get(i.substance);
-                return { id: i.substance, name: nameOf(i.substance, i.name), color: color(i.substance), total: t && t.sum && !t.mixed ? `${fmtDose(t.sum)} ${t.unit}` : undefined };
+                const own = doses.filter(x => x.substance === i.substance);
+                const routes = [...new Set(own.map(x => x.route).filter(Boolean))];
+                return {
+                    id: i.substance,
+                    name: nameOf(i.substance, i.name),
+                    color: color(i.substance),
+                    total: t && t.sum && !t.mixed ? `${fmtDose(t.sum)} ${t.unit}` : undefined,
+                    route: routes.length === 1 ? roaName(routes[0]) : undefined,
+                    doses: own.map(x => `${clock(x.time)} ${amountOf(x)}`.trim()),
+                };
             });
         const bad = pairsOf(s, byId, details, matrix).filter(p => RANK[p.verdict] >= RANK.Caution);
         const stamp = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`;
@@ -707,6 +719,8 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
                 ? bad.map(p => ({ label: `${shownName(p.a)} + ${shownName(p.b)}`, word: tr(VERDICT[p.verdict].label), status: toneOf[VERDICT[p.verdict].tone] }))
                 : undefined,
             rating: meta.rating ? tr('{0}: {1}', { 0: tr('Shulgin rating'), 1: `${meta.rating} ${tr(SHULGIN[meta.rating])}` }) : undefined,
+            theme: dark() ? 'dark' : 'light',
+            words: { peak: tr('Peak'), over: tr('Mostly over by') },
             file: `night-${stamp}`,
         };
     };
@@ -719,6 +733,7 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
         Object.keys(details).length,
         !!matrix,
         currentLang(),
+        dark(),
         live ? Math.floor(now / 300_000) : 0,
     ]);
 
