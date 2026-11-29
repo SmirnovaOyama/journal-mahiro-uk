@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { DurationRow } from '../lib/data';
 import {
     clockAt,
@@ -48,10 +48,10 @@ function nowMinutes() {
 }
 
 /** Where it is, so many minutes after taking it. */
-function phaseOf(course: Course, m: number): string {
+function phaseOf(course: Course, m: number, level: boolean): string {
     const { firstEffects: a, peakStart: b, peakEnd: c, over: d, afterEnd } = course;
     if (m < a) return tr('Before it starts');
-    if (m < b) return tr('Coming up');
+    if (m < b) return level ? tr('Rising') : tr('Coming up');
     if (m < c) return tr('Peak');
     if (m < d) return tr('Wearing off');
     if (afterEnd != null && m < afterEnd) return tr('After-effects');
@@ -63,11 +63,13 @@ function Curve({
     start,
     W,
     relative,
+    level,
 }: {
     course: Course;
     start: number;
     W: number;
     relative: boolean;
+    level: boolean;
 }) {
     const scrub = useScrub();
     // Long after-effects (LSD's run to two days) would squash the night into
@@ -105,9 +107,18 @@ function Curve({
     const yAt = (px: number) => yOnPieces(tailPiece ? [...pieces, tailPiece] : pieces, px) ?? y(0.01);
 
     // About one label per 64px: whole hours on the clock, or minutes from
-    // taking it for something that's over within the hour.
-    const room = Math.max(2, Math.floor(plotW / 64));
-    const steps = relative ? [0.5, 1, 2, 5, 10, 15, 30, 60] : [60, 120, 180, 240, 360, 720, 1440];
+    // taking it for something that's over within the hour. A course that
+    // runs for days (an estradiol depot's week and more) is marked at
+    // midnights by the day, as the rows below say it, since every label
+    // would otherwise read 00:00; day words are wider, so they get 76px. A
+    // course of a day or two also gets noons, which keep the clock.
+    const days = !relative && end > 1440 * 1.5;
+    const room = Math.max(2, Math.floor(plotW / (days ? 76 : 64)));
+    const steps = relative
+        ? [0.5, 1, 2, 5, 10, 15, 30, 60]
+        : days
+          ? [720, 1440, 2880, 4320, 5760, 7 * 1440, 14 * 1440, 28 * 1440]
+          : [60, 120, 180, 240, 360, 720, 1440];
     const every = steps.find(m => end / m <= room) ?? steps[steps.length - 1];
     const ticks: number[] = [];
     const first = relative ? every : Math.ceil(start / every) * every - start;
@@ -117,7 +128,9 @@ function Curve({
             ? t < 1
                 ? tr('{0} s', { 0: Math.round(t * 60) })
                 : tr('{0} min', { 0: t })
-            : toClock((((start + t) % 1440) + 1440) % 1440);
+            : days && (start + t) % 1440 === 0
+              ? dayWord((start + t) / 1440)
+              : toClock((((start + t) % 1440) + 1440) % 1440);
 
     // Where "now" falls, if the night drawn includes it.
     let nowAt: number | null = null;
@@ -141,6 +154,42 @@ function Curve({
 
     const grid = [0, 0.5, 1].map(l => y(l));
 
+    // The readout sits beside the moment, at the top or at the foot and to
+    // whichever side, wherever it hides least of the line (none, mostly),
+    // so it never sits on the peak it's describing. Near the middle it
+    // starts on the roomier side, as before.
+    const readout = useRef<HTMLDivElement>(null);
+    const [box, setBox] = useState({ w: 170, h: 52 });
+    useLayoutEffect(() => {
+        const el = readout.current;
+        if (!el) return;
+        const w = el.offsetWidth;
+        const h = el.offsetHeight;
+        if (Math.abs(w - box.w) > 1 || Math.abs(h - box.h) > 1) setBox({ w, h });
+    });
+    let place = { top: 4, right: onRight };
+    if (cx !== null) {
+        const hidden = (top: number, right: boolean) => {
+            const x0 = right ? cx + 10 : cx - 10 - box.w;
+            if (x0 < 0 || x0 + box.w > W) return Infinity;
+            let n = 0;
+            for (let px = Math.max(LEFT, x0); px <= Math.min(LEFT + plotW, x0 + box.w); px += 2) {
+                const py = yAt(px);
+                if (py > top - 3 && py < top + box.h + 3) n++;
+            }
+            return n;
+        };
+        let best = Infinity;
+        for (const right of [onRight, !onRight])
+            for (const top of [4, BASE - 4 - box.h]) {
+                const n = hidden(top, right);
+                if (n < best) {
+                    best = n;
+                    place = { top, right };
+                }
+            }
+    }
+
     return (
         <div className="relative cursor-crosshair" style={{ touchAction: 'pan-y' }} {...scrub.handlers}>
             <svg
@@ -148,7 +197,11 @@ function Curve({
                 height={H}
                 className="block tabular-nums select-none"
                 role="img"
-                aria-label={tr('How strong it feels over time; press and slide along it to read any moment')}
+                aria-label={
+                    level
+                        ? tr('How much is in the body over time; press and slide along it to read any moment')
+                        : tr('How strong it feels over time; press and slide along it to read any moment')
+                }
             >
                 {grid.map((gy, i) => (
                     <line key={i} x1={LEFT} x2={LEFT + plotW} y1={gy} y2={gy} className="tl-grid" />
@@ -187,11 +240,12 @@ function Curve({
             </svg>
             {m !== null && (
                 <div
-                    className="chart-readout pointer-events-none absolute top-1"
-                    style={onRight ? { left: cx! + 10 } : { right: W - cx! + 10 }}
+                    ref={readout}
+                    className="chart-readout pointer-events-none absolute"
+                    style={{ top: place.top, ...(place.right ? { left: cx! + 10 } : { right: W - cx! + 10 }) }}
                     aria-live="polite"
                 >
-                    <p className="font-medium text-[var(--text)]">{phaseOf(course, m)}</p>
+                    <p className="font-medium text-[var(--text)]">{phaseOf(course, m, level)}</p>
                     <p className="tabular-nums text-[var(--text-muted)] whitespace-nowrap">
                         {relative ? when : tr('{0}, {1} after', { 0: when, 1: formatMinutes(Math.max(1, m)) })}
                     </p>
@@ -201,8 +255,11 @@ function Curve({
     );
 }
 
-/** How long: the night drawn out on the clock, from the time it's taken. */
-export function Timeline({ row }: { row: DurationRow }) {
+/** How long: the night drawn out on the clock, from the time it's taken.
+ *  `level` is for a medicine taken on a schedule (a hormone, a blood
+ *  pressure tablet, metformin): its rows speak of how much is in the body
+ *  rather than of feeling it, and its footnote of the next dose. */
+export function Timeline({ row, level = false }: { row: DurationRow; level?: boolean }) {
     const [start, setStart] = useState(nowRounded);
     const [dialOpen, setDialOpen] = useState(false);
     const course = useMemo(() => courseOf(row), [row]);
@@ -291,7 +348,7 @@ export function Timeline({ row }: { row: DurationRow }) {
             )}
 
             <div ref={box} className="-mx-4 md:-mx-6">
-                <Curve course={course} start={relative ? 0 : start} W={W} relative={relative} />
+                <Curve course={course} start={relative ? 0 : start} W={W} relative={relative} level={level} />
             </div>
 
             {relative ? (
@@ -324,7 +381,7 @@ export function Timeline({ row }: { row: DurationRow }) {
             ) : (
                 <div className="settings-section mt-2">
                     <div className="fact-row">
-                        <span>{tr('You’ll start to feel it')}</span>
+                        <span>{level ? tr('Starts acting') : tr('You’ll start to feel it')}</span>
                         <span className="tabular">
                             {tr('around {0}', { 0: at(start, course.firstEffects) })}
                             {s.onset && (
@@ -333,14 +390,14 @@ export function Timeline({ row }: { row: DurationRow }) {
                         </span>
                     </div>
                     <div className="fact-row">
-                        <span>{tr('Strongest')}</span>
+                        <span>{level ? tr('Highest level') : tr('Strongest')}</span>
                         <span className="tabular">
                             {tr('{0} to {1}', { 0: at(start, course.peakStart), 1: at(start, course.peakEnd) })}
                             {s.peak && <span className="fact-sub">{tr('for {0}', { 0: span(s.peak) })}</span>}
                         </span>
                     </div>
                     <div className="fact-row">
-                        <span>{tr('Mostly over by')}</span>
+                        <span>{level ? tr('Mostly worn off by') : tr('Mostly over by')}</span>
                         <span className="tabular">
                             {at(start, course.over)}
                             {total && <span className="fact-sub">{tr('{0} in all', { 0: span(total) })}</span>}
@@ -362,7 +419,9 @@ export function Timeline({ row }: { row: DurationRow }) {
             <p className="footnote">
                 {relative
                     ? tr('It wears off within minutes, which makes it easy to keep redosing. Repeated doses add up, even though each one fades quickly.')
-                    : tr('Times use the middle of each range: about {0} from start to finish. It may be faster or slower for you. Redosing before the peak is a common way to take too much.', { 0: formatMinutes(course.over) })}
+                    : level
+                      ? tr('Times use the middle of each range: about {0} from start to finish. It may be faster or slower for you. Take the next dose at the interval you were given: taken early, doses add up.', { 0: formatMinutes(course.over) })
+                      : tr('Times use the middle of each range: about {0} from start to finish. It may be faster or slower for you. Redosing before the peak is a common way to take too much.', { 0: formatMinutes(course.over) })}
             </p>
         </div>
     );
