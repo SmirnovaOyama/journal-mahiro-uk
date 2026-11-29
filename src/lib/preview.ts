@@ -179,10 +179,14 @@ export function substancePreview(d: Detail, entry?: IndexEntry, index?: IndexEnt
     return {
         title: nameOf(d),
         description: spaced(parts.join(' ')),
-        image: substanceCard(d.id),
-        imageAlt: d.name,
+        image: substanceCard(d.id, hasZhCard(d) && isZh() ? `.${currentLang()}` : ''),
+        imageAlt: nameOf(d),
     };
 }
+
+/** Whether a substance's card is drawn in Chinese as well (scripts/og/
+ *  render.mjs): where the catalogue has a Chinese name for it. */
+export const hasZhCard = (e: { zh?: string; zhHans?: string }) => !!(e.zh || e.zhHans);
 
 /** A substance's card. The number is the cards' drawing: raise it when they
  *  are redrawn, so an app that kept the old picture fetches the new one. */

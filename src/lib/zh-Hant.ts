@@ -391,6 +391,16 @@ const zh: Record<string, string> = {
     'An energy drink isn’t known to change how this one works. Its caffeine can keep you awake and on edge, more so late in the day or from more than one can.': '目前不知道能量飲料會改變另一種的作用。它的咖啡因可能讓你睡不著、心神不寧，越晚喝或喝越多罐越明顯。',
     'Maker': '製造商',
     'Public health agency': '公共衛生機關',
+    // Monster Energy’s cans, as routes (scripts/lib/energy-drinks.mjs)
+    'Oral (Original)': '原味（綠罐）',
+    'Oral (Ultra)': 'Ultra 超越（白罐，無糖）',
+    'Oral (Juice)': '果汁系列（粉罐等）',
+    'Oral (Rehab)': 'Rehab（茶飲）',
+    'Oral (Java)': '咖啡系列（Java）',
+    // Under the drawing on a substance's link card (scripts/og/render.mjs)
+    '{0}, its active compound': '{0}，主要活性成分',
+    '{0}, the family’s parent structure': '{0}，這一族的母體結構',
+    '{0}, its best-known member': '{0}，這一族最知名的成員',
     'for hair loss': '治療掉髮',
     // Medicines for blood pressure and the heart (lib/mix.ts)
     'A beta blocker leaves cocaine free to narrow blood vessels, the heart’s own among them, so blood pressure can climb and chest pain get worse. Doctors avoid giving one for chest pain after cocaine.': 'β 受體阻斷劑會讓古柯鹼繼續收縮血管，包括供應心臟本身的血管，於是血壓可能升高、胸痛可能加重。醫師會避免用 β 受體阻斷劑處理古柯鹼引起的胸痛。',

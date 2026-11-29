@@ -15,7 +15,8 @@ import { isCareSearch } from '../lib/care';
 import { WaitMark } from './Waiting';
 import Switch from './Switch';
 import { Alert, ChevronDown, Clock, Close } from './icons';
-import { dateLocale, phraseList, roaName, tr } from '../lib/i18n';
+import { dateLocale, phraseList, tr } from '../lib/i18n';
+import { RouteName } from './RouteName';
 import { ClockDial } from './ClockDial';
 import { headerAction, headerActionAccent } from './PageHeader';
 import { LINGER_DAYS, PARACETAMOL, PARACETAMOL_DAY_MG, PARACETAMOL_SOURCE, lastNightOf, lastTime, lingering, nightTotal, paracetamolMg, sessionEnd } from '../lib/advice';
@@ -162,8 +163,10 @@ export function IngestionForm({
     const row = detail?.doseRows.find(r => r.roa === route);
     useEffect(() => {
         if (!unit && row?.unit) setUnit(row.unit);
-        if (!unit && !row && detail) setUnit('mg');
-    }, [row, unit, detail]);
+        // Only once a route is chosen: before, no row is found, and a drink
+        // dosed in mL (tea, Monster's cans) was offered in mg.
+        if (!unit && !row && detail && route) setUnit('mg');
+    }, [row, unit, detail, route]);
 
     const dose = doseText.trim() === '' ? null : Number(doseText.replace(',', '.'));
     const doseOk = dose === null || (Number.isFinite(dose) && dose >= 0);
@@ -519,12 +522,12 @@ export function IngestionForm({
                             {routes ? (
                                 routes.map(r => (
                                     <button type="button" key={r} className={chip(route === r)} aria-pressed={route === r} onClick={() => setRoute(r)}>
-                                        {roaName(r)}
+                                        <RouteName roa={r} swatch={detail?.doseRows.find(d => d.roa === r)?.swatch} />
                                     </button>
                                 ))
                             ) : route ? (
                                 <button type="button" className={chip(true)} aria-pressed>
-                                    {roaName(route)}
+                                    <RouteName roa={route} swatch={detail?.doseRows.find(d => d.roa === route)?.swatch} />
                                 </button>
                             ) : (
                                 <WaitMark className="text-[var(--text-muted)]" />

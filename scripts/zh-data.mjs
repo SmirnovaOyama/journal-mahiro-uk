@@ -64,6 +64,8 @@ const TAIWAN = {
     lithium: '鋰鹽',
     'green-tea': '綠茶',
     'monster-energy': '魔爪',
+    // Wikidata's label is in 简体 characters, which 正體中文 doesn't write.
+    'vitamin-b12': '維生素B12',
     hydroxybupropion: '羥基安非他酮',
     // The estradiol family that Wikidata has no item for, or names as plain
     // estradiol (the spray), by what each one is (scripts/sync-substances.mjs)
