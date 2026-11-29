@@ -64,6 +64,13 @@ const TAIWAN = {
     lithium: '鋰鹽',
     'green-tea': '綠茶',
     hydroxybupropion: '羥基安非他酮',
+    // The estradiol family that Wikidata has no item for, or names as plain
+    // estradiol (the spray), by what each one is (scripts/sync-substances.mjs)
+    estradiol: '雌二醇',
+    'estradiol-benzoate': '苯甲酸雌二醇',
+    'estradiol-gel': '雌二醇凝膠',
+    'estradiol-patch': '雌二醇貼片',
+    'estradiol-spray': '雌二醇噴霧',
     // Medicines for blood pressure and the heart (scripts/lib/heart-medicines.mjs)
     metoprolol: '美托洛爾',
     atenolol: '阿替洛爾',
@@ -117,6 +124,12 @@ const MAINLAND = {
     lithium: '锂盐',
     'green-tea': '绿茶',
     hydroxybupropion: '羟基安非他酮',
+    // The estradiol family
+    estradiol: '雌二醇',
+    'estradiol-benzoate': '苯甲酸雌二醇',
+    'estradiol-gel': '雌二醇凝胶',
+    'estradiol-patch': '雌二醇贴片',
+    'estradiol-spray': '雌二醇喷雾',
     // Medicines for blood pressure and the heart
     metoprolol: '美托洛尔',
     atenolol: '阿替洛尔',
@@ -185,6 +198,28 @@ const HAND_OTHER = {
         search: '甲福明, 格華止, 格华止, 庫魯化, 库鲁化, 鹽酸二甲雙胍, 盐酸二甲双胍, 二甲雙胍緩釋片, 二甲双胍缓释片, 降糖藥, 降糖药',
         hant: '甲福明, 庫魯化, 格華止',
         hans: '甲福明, 格华止',
+    // The estradiol family (scripts/sync-substances.mjs): brand names, and
+    // the words a search for hormone therapy uses.
+    estradiol: {
+        search: '雌二醇片, 半水合雌二醇, 諾坤復, 诺坤复, 芬嗎通, 芬吗通, 雌激素, 女性荷爾蒙, 女性激素',
+        hant: '半水合雌二醇, 諾坤復',
+        hans: '诺坤复, 芬吗通',
+    },
+    'estradiol-benzoate': {
+        search: '苯甲雌二醇, 雌激素針劑, 雌激素针剂, 雌激素',
+        hant: '',
+        hans: '',
+    },
+    'estradiol-gel': {
+        search: '愛斯妥, 爱斯妥, 健民雌二醇凝膠, 健民雌二醇凝胶, 雌激素凝膠, 雌激素凝胶, 雌激素',
+        hant: '愛斯妥',
+        hans: '爱斯妥',
+    },
+    'estradiol-patch': {
+        search: '雌二醇貼, 雌二醇贴, 雌激素貼片, 雌激素贴片, 雌激素',
+        hant: '',
+        hans: '',
+    },
     },
     // Medicines for blood pressure and the heart: brand names and the older
     // names people still say (心得安, 速尿, 双氢克尿噻), and the kind of
@@ -357,6 +392,12 @@ const MORE_SEARCH = {
     zolpidem: '思诺思, 思諾思, 使蒂諾斯, 使蒂诺斯, 酒石酸唑吡坦, 酒石酸唑吡坦片',
     // 愈美片 is guaifenesin with DXM; it's the DXM that's the drug here.
     dextromethorphan: '愈美片, 愈美, 氢溴酸右美沙芬, 氫溴酸右美沙芬, 右美沙芬片',
+    // The estradiol family that Wikidata names: brand names, and the words
+    // a search for hormone therapy uses.
+    'estradiol-valerate': '補佳樂, 补佳乐, 仙靜, 仙静, 克齡蒙, 克龄蒙, 戊酸雌二醇片, 富士日雌, 雌激素, 女性荷爾蒙, 女性激素',
+    'estradiol-cypionate': '雌激素針劑, 雌激素针剂, 雌激素',
+    'estradiol-enanthate': '雌激素針劑, 雌激素针剂, 雌激素',
+    'estradiol-spray': '雌激素噴霧, 雌激素喷雾, 雌激素',
     // Medicines for blood pressure and the heart that Wikidata names
     propranolol: '心得安, 恩特來, 恩特来, 鹽酸普萘洛爾, 盐酸普萘洛尔, β受體阻斷劑, β受体阻滞剂, 乙型阻斷劑, β阻滞剂, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药, 降心率藥, 降心率药',
     irbesartan: '安博維, 安博维, 安普諾維, 安普诺维, 血管張力素受體阻斷劑, 血管紧张素受体拮抗剂, ARB, 沙坦類, 沙坦类, 降壓藥, 降压药, 降血壓藥, 降血压药, 高血壓藥, 高血压药',
