@@ -47,6 +47,16 @@ import { Linked } from '../components/Linked';
 import { AiCite, Cite, citeNames, citeSentence, type CiteItem } from '../components/Cite';
 import { currentLang, dataText, dataWhole, dateLocale, isZh, roaName, termText, tr } from '../lib/i18n';
 
+/** A medicine taken on a schedule rather than for how it feels: a hormone,
+ *  a medicine for the heart or blood pressure, an antidepressant or
+ *  antipsychotic, metformin. Its "How long" speaks of how much is in the
+ *  body. */
+function onSchedule(d: { category: string; psychoactiveClass?: string }) {
+    return (
+        ['Endocrine', 'Cardiovascular', 'Antidepressant', 'Antipsychotic'].includes(d.category) ||
+        /antidiabetic|antihypertensive|diuretic|antiarrhythmic|antiandrogen/i.test(d.psychoactiveClass ?? '')
+    );
+}
 
 /** Hands a page's address over, straight from the tap: the share sheet
  *  where there is one, else the address is copied. */
@@ -832,7 +842,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
 
             <main className={`${PAGE_COLUMN} pt-5 pb-10 md:pb-32 flex flex-col gap-10`}>
                 {detail.learn ? null : time ? (
-                    <Timeline key={`${detail.id}-${roa}`} row={time} />
+                    <Timeline key={`${detail.id}-${roa}`} row={time} level={onSchedule(detail)} />
                 ) : (
                     <div>
                         <SectionTitle title={tr('How long')} />
