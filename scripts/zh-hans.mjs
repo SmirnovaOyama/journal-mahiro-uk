@@ -18,6 +18,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { hansQuotes } from './lib/pairs.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LIB = path.join(ROOT, 'src/lib');
@@ -214,8 +215,10 @@ function simplified(run) {
 let changed = 0;
 for (const [i, [from, to]] of PAIRS.entries()) {
     const out = sources[i].replace(RUN, r => {
-        if (!HAN.test(r)) return r;
-        const s = simplified(r);
+        // A placeholder or Latin word can leave a quote in a run with no Han
+        // in it, which the converter isn't asked about: its 」 is changed here
+        // all the same, as the 「 it closes was in the run before.
+        const s = hansQuotes(HAN.test(r) ? simplified(r) : r);
         if (s !== r) changed++;
         return s;
     });
