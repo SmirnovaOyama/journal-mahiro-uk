@@ -16,6 +16,9 @@ trip.mahiro.uk.
 **Look things up.** 3,041 substances, each with its skeletal formula drawn from
 PubChem's own 2D layout, and under its name its chemical formula and molar
 mass (2,949: a plant or a family of drugs has none of its own).
+Tap the drawing or the formula for the structure on a page of its own, and the molecule in
+3D to turn and pinch (2,969 compounds), its shape worked out when the data
+is built (`scripts/shapes.py`, RDKit) and served from this site.
 
 - 702 come from PsychonautWiki and TripSit, with doses by route on a rail from
   light to heavy, how long it lasts drawn on a clock, tolerance, effects, and

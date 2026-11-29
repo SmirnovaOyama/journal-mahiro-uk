@@ -37,6 +37,8 @@ import { SITE } from '../lib/preview';
 import { useFeature } from '../lib/features';
 import { Link } from '../components/Link';
 import { Molecule, useStructure } from '../components/Molecule';
+import { useHasShape } from '../components/StructureViewer';
+import { Formula } from '../components/Formula';
 import PageHeader, { PAGE_COLUMN, headerAction, headerActionAccent, headerActionSolid } from '../components/PageHeader';
 import Segmented from '../components/Segmented';
 import { RouteName } from '../components/RouteName';
@@ -196,19 +198,6 @@ const BODY: Record<BodyStep, [string, string]> = {
 };
 
 const wikipedia = (title: string) => `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}`;
-
-/** A chemical formula as it's written: C8H10N4O2 with its figures set low,
- *  and a charge, if it has one, set high. */
-function Formula({ of }: { of: string }) {
-    const parts = of.match(/[A-Z][a-z]?|\d+|[+-]\d*|./g) ?? [];
-    return (
-        <span className="whitespace-nowrap">
-            {parts.map((p, i) =>
-                /^\d+$/.test(p) || (p === 'n' && parts[i - 1] === ')') ? <sub key={i}>{p}</sub> : /^[+-]/.test(p) ? <sup key={i}>{p}</sup> : p,
-            )}
-        </span>
-    );
-}
 
 /** What a mixture with no one structure is made of (air): each part, its
  *  formula and its share, over a bar of the shares. */
@@ -391,6 +380,20 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
         return shown ? nameOf(shown) : structure.name;
     }, [structure, index]);
     const inkRef = useRef<HTMLSpanElement>(null);
+    /** What the drawing is of, where it isn't the substance itself. */
+    const shownNote =
+        !structure || !structure.role || structure.role === 'self'
+            ? ''
+            : structure.role === 'active'
+              ? tr('Shown: its main active compound, {0}. ', { 0: structureName })
+              : structure.role === 'core'
+                ? tr('Shown: the family’s parent structure, {0}. ', { 0: structureName })
+                : structure.role === 'example'
+                  ? tr('Shown: the family’s best-known member, {0}. ', { 0: structureName })
+                  : structure.role === 'unit'
+                    ? tr('Shown: the unit its chains are built from, {0}. ', { 0: structureName })
+                    : '';
+    const hasShape = useHasShape(structure?.cid);
     const weight = useWeight();
     /** The amount per kilogram of the reader's weight, or a per-kilogram dose
      *  as an amount; nothing for units that aren't a mass. */
@@ -632,6 +635,16 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                             >
                                 <Molecule id={detail.id} form={detail.form} size="lg" />
                             </span>
+                        ) : structure ? (
+                            // Tapped, the structure large, and in 3D where it can be.
+                            <Link
+                                to={{ page: 'substance', id: detail.id, structure: true }}
+                                className="structure-open"
+                                aria-label={tr('View the structure of {0}', { 0: structureName })}
+                            >
+                                <Molecule id={detail.id} form={detail.form} size="lg" />
+                                {hasShape && <span className="structure-badge" aria-hidden="true">3D</span>}
+                            </Link>
                         ) : (
                             <Molecule id={detail.id} form={detail.form} size="lg" />
                         )}
@@ -646,7 +659,13 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                             )}
                             {detail.formula && (
                                 <p className="text-sm text-[var(--text)] mt-1">
-                                    <Formula of={detail.formula} />
+                                    {structure ? (
+                                        <Link to={{ page: 'substance', id: detail.id, structure: true }} className="formula-open" aria-label={tr('View the structure of {0}', { 0: structureName })}>
+                                            <Formula of={detail.formula} />
+                                        </Link>
+                                    ) : (
+                                        <Formula of={detail.formula} />
+                                    )}
                                     {detail.molarMass != null && <span className={`text-xs ${muted}`}>{tr(', {0} g/mol', { 0: detail.molarMass })}</span>}
                                 </p>
                             )}
@@ -668,19 +687,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                             {!detail.formula && !detail.parts && ai?.contains && ai.contains.length > 0 && (
                                 <AiCite className="!mt-2">{tr('Compounds listed by AI; formulas from PubChem.')}</AiCite>
                             )}
-                            {structure && structure.role && structure.role !== 'self' && (
-                                <p className={`text-xs ${muted} mt-1`}>
-                                    {structure.role === 'active'
-                                        ? tr('Shown: its main active compound, {0}. ', { 0: structureName })
-                                        : structure.role === 'core'
-                                          ? tr('Shown: the family’s parent structure, {0}. ', { 0: structureName })
-                                          : structure.role === 'example'
-                                            ? tr('Shown: the family’s best-known member, {0}. ', { 0: structureName })
-                                            : structure.role === 'unit'
-                                              ? tr('Shown: the unit its chains are built from, {0}. ', { 0: structureName })
-                                              : ''}
-                                </p>
-                            )}
+                            {shownNote && <p className={`text-xs ${muted} mt-1`}>{shownNote}</p>}
                             {structure && (
                                 <Cite
                                     className="!mt-2"

@@ -16,6 +16,7 @@ import { Saved } from './pages/Saved';
 import { Onboarding, useOnboarding } from './pages/Onboarding';
 import { Settings } from './pages/Settings';
 import { Substance } from './pages/Substance';
+import { StructurePage } from './components/StructureViewer';
 import { Xunxun } from './pages/Xunxun';
 import { XUNXUN_ID } from './lib/xunxun';
 import { Report } from './pages/Report';
@@ -85,7 +86,7 @@ function AppContent() {
     // the new tab instead of sliding there and the panel never slid in.
     const key =
         route.page === 'substance'
-            ? `s:${route.id}`
+            ? `s:${route.id}${route.structure ? ':structure' : ''}`
             : route.page === 'report'
             ? `r:${route.id}`
             : route.page === 'kind'
@@ -144,6 +145,8 @@ function AppContent() {
                             </div>
                         ) : route.page === 'substance' && route.id === XUNXUN_ID ? (
                             <Xunxun />
+                        ) : route.page === 'substance' && route.structure ? (
+                            <StructurePage id={route.id} index={index} />
                         ) : route.page === 'substance' ? (
                             <Substance id={route.id} index={index} byId={byId} />
                         ) : route.page === 'report' ? (
