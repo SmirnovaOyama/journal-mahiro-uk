@@ -20,6 +20,7 @@ import { StructurePage } from './components/StructureViewer';
 import { Xunxun } from './pages/Xunxun';
 import { XUNXUN_ID } from './lib/xunxun';
 import { Report } from './pages/Report';
+import { StructuresGuide } from './pages/Structures';
 import { Now } from './pages/Now';
 import { Watch } from './pages/Watch';
 import { LogFromAddress } from './components/DoseLink';
@@ -151,6 +152,8 @@ function AppContent() {
                             <Substance id={route.id} index={index} byId={byId} />
                         ) : route.page === 'report' ? (
                             <Report id={route.id} />
+                        ) : route.page === 'structures' ? (
+                            <StructuresGuide />
                         ) : route.page === 'mix' ? (
                             <Mix ids={route.ids} index={index} byId={byId} />
                         ) : route.page === 'kind' ? (

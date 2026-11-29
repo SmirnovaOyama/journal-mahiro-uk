@@ -7,6 +7,8 @@ import { nameOf, type IndexEntry } from '../lib/data';
 import Segmented from './Segmented';
 import { Cite } from './Cite';
 import { isZh, tr } from '../lib/i18n';
+import { Link } from './Link';
+import { ChevronRight } from './icons';
 
 /* A substance's structure, on a page of its own reached from its drawing or
    its formula: the molecule in space, to turn with a finger and pinch
@@ -553,6 +555,15 @@ export function StructurePage({ id, index }: { id: string; index: IndexEntry[] |
                         </ul>
                         <p className="structure-hint">{tr('Drag to turn, pinch to zoom')}</p>
                     </div>
+                )}
+
+                {(markup || shape) && (
+                    <p className="mt-5 text-center">
+                        <Link to={{ page: 'structures' }} className="guide-open">
+                            {tr('How to read a structure')}
+                            <ChevronRight size={16} className="rtl:-scale-x-100" />
+                        </Link>
+                    </p>
                 )}
 
                 {structure && (

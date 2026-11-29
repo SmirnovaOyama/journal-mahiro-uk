@@ -246,6 +246,14 @@ export function essayPreview(count?: number): Preview {
     };
 }
 
+export function structuresPreview(count?: number): Preview {
+    return {
+        ...sitePreview(count),
+        title: tr('How to read a structure'),
+        description: tr('Lines, corners, letters, rings and wedges: how to read the drawing of a molecule, from nothing.'),
+    };
+}
+
 export function pagePreview(page: 'browse' | 'saved' | 'settings' | 'journal' | 'emergency', count?: number): Preview {
     const base = sitePreview(count);
     if (page === 'browse')

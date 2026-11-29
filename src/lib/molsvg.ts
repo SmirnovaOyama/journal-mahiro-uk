@@ -66,7 +66,16 @@ function segDist(px: number, py: number, ax: number, ay: number, bx: number, by:
     return Math.hypot(px - (ax + dx * t), py - (ay + dy * t));
 }
 
-export function molToSvg(mol: Mol): string {
+/** For the guide to reading a drawing (pages/Structures.tsx): every carbon
+ *  written as its letter, hydrogens drawn as atoms left where they are put,
+ *  and atoms marked with a dot and, beside it, a number. */
+export interface DrawOptions {
+    carbons?: boolean;
+    explicitH?: boolean;
+    marks?: { atom: number; text?: string }[];
+}
+
+export function molToSvg(mol: Mol, opts: DrawOptions = {}): string {
     if (!mol.a.length) return '';
 
     // Scale PubChem's layout so the typical bond is BL long, y pointing down.
@@ -98,13 +107,13 @@ export function molToSvg(mol: Mol): string {
     // Not in a molecule with no carbon (water), where every bond is to a hydrogen.
     const organic = atoms.some(a => a.el === 'C');
     for (const a of atoms) {
-        if (!organic || a.el !== 'H' || a.nb.length !== 1) continue;
+        if (opts.explicitH || !organic || a.el !== 'H' || a.nb.length !== 1) continue;
         const o = atoms[a.nb[0]];
         a.x = o.x + (a.x - o.x) * 0.75;
         a.y = o.y + (a.y - o.y) * 0.75;
     }
     for (const a of atoms) {
-        a.label = a.el !== 'C' || a.c !== 0 || a.nb.length === 0;
+        a.label = !!opts.carbons || a.el !== 'C' || a.c !== 0 || a.nb.length === 0;
         if (!a.label) continue;
         a.half = widthOf(a.el) / 2;
         a.hWidth = a.h ? widthOf('H') + (a.h > 1 ? FS * 0.4 : 0) : 0;
@@ -261,7 +270,7 @@ export function molToSvg(mol: Mol): string {
     }
 
     // Labels: the symbol centred on its atom, hydrogens beside it, a charge in a free corner.
-    const texts: string[] = [];
+    const plain: string[] = [];
     let minX = Infinity,
         minY = Infinity,
         maxX = -Infinity,
@@ -284,8 +293,12 @@ export function molToSvg(mol: Mol): string {
         return r;
     };
 
+    // A marked letter is set in the marks' colour, with the marks.
+    const marked = new Set((opts.marks ?? []).map(m => m.atom));
+    const inked: string[] = [];
     for (const a of atoms) {
         if (!a.label) continue;
+        const texts = marked.has(atoms.indexOf(a)) ? inked : plain;
         texts.push(`<text x="${f(a.x)}" y="${f(a.y)}" text-anchor="middle" dy="0.35em">${a.el}</text>`);
         let left = a.x - a.half,
             right = a.x + a.half,
@@ -347,13 +360,40 @@ export function molToSvg(mol: Mol): string {
         grow(right, bottom);
     }
 
+    // Marks: a dot on the atom, its number set off away from its bonds.
+    const marks: string[] = [];
+    for (const { atom, text } of opts.marks ?? []) {
+        const a = atoms[atom];
+        if (!a) continue;
+        // A corner gets a dot; a letter is inked in the marks' colour (above).
+        if (!a.label) marks.push(`<circle cx="${f(a.x)}" cy="${f(a.y)}" r="${f(BL * 0.1)}"/>`);
+        if (!text) continue;
+        let dx = 0,
+            dy = 0;
+        for (const k of a.nb) {
+            const l = Math.hypot(atoms[k].x - a.x, atoms[k].y - a.y) || 1;
+            dx -= (atoms[k].x - a.x) / l;
+            dy -= (atoms[k].y - a.y) / l;
+        }
+        const l = Math.hypot(dx, dy);
+        const [ux, uy] = l > 1e-3 ? [dx / l, dy / l] : [0, -1];
+        const x = a.x + ux * FS * 0.85,
+            y = a.y + uy * FS * 0.85;
+        marks.push(`<text x="${f(x)}" y="${f(y)}" text-anchor="middle" dy="0.35em" font-size="${f(FS * 0.72)}">${text}</text>`);
+        grow(x - FS * 0.4, y - FS * 0.45);
+        grow(x + FS * 0.4, y + FS * 0.45);
+    }
+
     const m = BL * 0.3;
     const vb = `${f(minX - m)} ${f(minY - m)} ${f(maxX - minX + 2 * m)} ${f(maxY - minY + 2 * m)}`;
     return (
         `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" aria-hidden="true" focusable="false">` +
         `<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">${lines.join('')}</g>` +
         `<g fill="currentColor" stroke="none">${fills.join('')}</g>` +
-        `<g fill="currentColor" stroke="none" font-size="${f(FS)}" font-family='${FONT}'>${texts.join('')}</g>` +
+        `<g fill="currentColor" stroke="none" font-size="${f(FS)}" font-family='${FONT}'>${plain.join('')}</g>` +
+        (marks.length || inked.length
+            ? `<g class="mol-marks" stroke="none" font-family='${FONT}'>${marks.join('')}<g font-size="${f(FS)}">${inked.join('')}</g></g>`
+            : '') +
         `</svg>`
     );
 }
