@@ -387,7 +387,7 @@ export function IngestionForm({
 
     const label = 'block text-xs font-medium text-[var(--text-muted)] mb-1.5';
     const chip = (active: boolean) =>
-        `chip ${active ? 'bg-[var(--accent-subtle)] text-[var(--accent-ink)]' : 'chip-static text-[var(--text-muted)] hover:text-[var(--text)]'}`;
+        `chip ${active ? 'chip-on' : 'chip-static'}`;
 
     return (
         <form

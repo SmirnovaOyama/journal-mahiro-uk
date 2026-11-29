@@ -150,14 +150,22 @@ export function phraseList(xs: string[], last: 'and' | 'or' = 'and'): string {
    uses (routes, units of time) are put in the reader's language here. */
 
 /** A route as the data names it ("Insufflated", "Intramuscular / SubQ"). */
-export function roaName(roa: string): string {
+export function roaName(raw: string): string {
+    // A few routes come from the sources as keys ("Oral_ER", "Oral(Pure)"):
+    // read as the rest are, the kind in brackets after the route.
+    const roa = raw
+        .replace(/_(?:ER|XR)$/, ' (extended release)')
+        .replace(/_IR$/, ' (immediate release)')
+        .replace(/(\S)\((\w+)\)$/, (_, a: string, b: string) => `${a} (${b === 'Pure' ? 'pure' : b})`);
     if (lang === 'en' || !roa) return roa;
     if (dict?.[roa]) return dict[roa];
     // "Transdermal (μg/day)", "Intramuscular / SubQ": each part on its own.
     return roa
         .split(/(\s*\/\s*|\s*\(|\)|,\s*)/)
         .map(p => dict?.[p.trim()] ?? p)
-        .join('');
+        .join('')
+        // Chinese brackets its part in full-width parentheses: 口服（缓释）.
+        .replace(/\s*\(([^)]*)\)/g, '（$1）');
 }
 
 /** The units of time, in each writing: 正體中文 first, 简体中文 second. */

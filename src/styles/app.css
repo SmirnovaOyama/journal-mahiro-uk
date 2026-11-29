@@ -314,6 +314,14 @@
   color: var(--c);
   background: color-mix(in oklch, var(--c) 9%, transparent);
 }
+/* A chip that's a choice: the chosen one in the accent on its wash; the
+   others outlined, coming up to full ink under the pointer. */
+.chip-on {
+  --c: var(--accent-ink);
+}
+button.chip-static:hover {
+  --c: var(--text);
+}
 .chip-static {
   background: transparent;
   box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--c) 25%, transparent);

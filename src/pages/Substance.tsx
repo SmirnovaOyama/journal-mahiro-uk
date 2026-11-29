@@ -684,13 +684,15 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
 
                     {!reference && !detail.learn && (
                     <>
-                    <div className="mt-6 flex items-center justify-between gap-3 mb-4">
+                    {/* The routes sit beside the heading while they fit, and take a
+                        line of their own under it when there are too many. */}
+                    <div className="mt-6 flex flex-wrap items-center justify-between gap-x-3 gap-y-3 mb-4">
                         <button
                             type="button"
                             onClick={() => setInfoOpen(o => !o)}
                             aria-expanded={infoOpen}
                             aria-controls="dose-explainer"
-                            className={`tap-target group inline-flex min-w-0 items-center gap-1.5 text-left text-sm ${infoOpen ? 'text-[var(--text)]' : muted} hover:text-[var(--text)]`}
+                            className={`tap-target group inline-flex shrink-0 items-center gap-1.5 text-left text-sm ${infoOpen ? 'text-[var(--text)]' : muted} hover:text-[var(--text)]`}
                         >
                             <span className="truncate">{tr('How much')}</span>
                             <Info size={13} className="shrink-0 opacity-70 transition-opacity group-hover:opacity-100" />
