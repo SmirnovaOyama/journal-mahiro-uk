@@ -361,7 +361,12 @@ export function molToSvg(mol: Mol, opts: DrawOptions = {}): string {
     for (const { atom, text } of opts.marks ?? []) {
         const a = atoms[atom];
         if (!a) continue;
-        marks.push(`<circle cx="${f(a.x)}" cy="${f(a.y)}" r="${f(BL * 0.1)}"/>`);
+        // A letter is ringed; a corner gets a dot.
+        marks.push(
+            a.label
+                ? `<circle cx="${f(a.x)}" cy="${f(a.y)}" r="${f(FS * 0.62)}" fill="none" stroke="currentColor" stroke-width="1.4"/>`
+                : `<circle cx="${f(a.x)}" cy="${f(a.y)}" r="${f(BL * 0.1)}"/>`,
+        );
         if (!text) continue;
         let dx = 0,
             dy = 0;

@@ -558,16 +558,12 @@ export function StructurePage({ id, index }: { id: string; index: IndexEntry[] |
                 )}
 
                 {(markup || shape) && (
-                    <Link to={{ page: 'structures' }} className="guide-open mt-6">
-                        <span className="guide-open-mark" aria-hidden="true">
-                            ?
-                        </span>
-                        <span className="min-w-0 flex-1">
-                            <span className="block text-sm font-medium text-[var(--text)]">{tr('How to read a structure')}</span>
-                            <span className="block text-xs text-[var(--text-muted)]">{tr('Lines, corners, letters and rings, from nothing')}</span>
-                        </span>
-                        <ChevronRight size={18} className="shrink-0 text-[var(--text-muted)] opacity-70 rtl:-scale-x-100" />
-                    </Link>
+                    <p className="mt-5 text-center">
+                        <Link to={{ page: 'structures' }} className="guide-open">
+                            {tr('How to read a structure')}
+                            <ChevronRight size={16} className="rtl:-scale-x-100" />
+                        </Link>
+                    </p>
                 )}
 
                 {structure && (

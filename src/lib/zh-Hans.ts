@@ -1634,7 +1634,6 @@ const zh: Record<string, string> = {
     'Timeline': '时间轴',
     // pages/Structures.tsx, how to read a structure
     'How to read a structure': '如何读懂化学式',
-    'Lines, corners, letters and rings, from nothing': '线、转角、字母和环，从零开始',
     'Lines, corners, letters, rings and wedges: how to read the drawing of a molecule, from nothing.': '线、转角、字母、环和楔形：从零开始看懂分子的结构图。',
     'Guide': '指南',
     'As drawn': '画出来的样子',
@@ -1681,7 +1680,6 @@ const zh: Record<string, string> = {
     'Dimethyl ether': '二甲醚',
     'The figure after it in g/mol is how heavy the molecule is: 194 for caffeine. It is how a chemist turns a count of molecules into milligrams.': '后面以 g/mol 为单位的数字，是分子有多重，咖啡因是 194。化学家靠它把分子的个数换算成毫克。',
     'Try it: caffeine': '试试看：咖啡因',
-    'Here is caffeine as this site draws it. Read it with the rules above:': '这是本站画的咖啡因，用上面的规则读读看：',
     'Two rings sharing one side: a hexagon and a pentagon.': '两个环共用一条边：一个六边形和一个五边形。',
     'Four N: four nitrogens, two in each ring.': '四个 N：四个氮，每个环里各两个。',
     'Two O, each on a double line: two oxygens held by double bonds.': '两个 O，各用双线连着：两个以双键相连的氧。',
@@ -1710,6 +1708,9 @@ const zh: Record<string, string> = {
     'Chlorine|element': '氯',
     'Bromine|element': '溴',
     'Iodine|element': '碘',
+    '1 bond': '1 个键',
+    '{0} bonds': '{0} 个键',
+    'Here is caffeine as this site draws it. Tap each step to see it marked:': '这是本站画的咖啡因。点一下每一步，图上会标出来：',
 };
 
 export default zh;

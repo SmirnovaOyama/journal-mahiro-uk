@@ -1217,70 +1217,69 @@ a.cite-pill {
 }
 
 /* ── how to read a structure (pages/Structures.tsx) ──
-   Each picture on the page's own paper, in the illustration's ink, at one
-   scale; marks and numbers in the accent, the way a teacher's pen would. */
-.guide-open {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
-  border-radius: var(--radius-lg);
-  background: var(--surface-muted);
-  text-decoration: none;
-  transition: background-color var(--duration-quick) var(--ease-standard);
-}
-.guide-open:hover {
-  background: var(--surface-hover);
-}
-.guide-open-mark {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
+   Read like the case reports: one column on the page's own paper, each
+   step under a hairline, drawings in the illustration's clay ink with no
+   card behind them, and the teacher's marks (dots, rings, numbers) in the
+   accent. */
+.guide {
+  --guide-scale: 1;
   font-size: 15px;
+  line-height: 1.75;
+}
+@media (min-width: 768px) {
+  .guide {
+    --guide-scale: 1.35;
+  }
+}
+.guide p {
+  max-width: 65ch;
+}
+.guide-hero {
+  padding: 4px 0 26px;
+  font-size: 16px;
+}
+.guide-step {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px 0 28px;
+  border-top: var(--hairline) solid var(--border);
+}
+.guide-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 17px;
   font-weight: 600;
-  color: var(--on-accent-subtle);
-  background: var(--accent-subtle);
+  line-height: 1.4;
 }
 .guide-number {
-  flex: none;
-  display: inline-grid;
-  place-items: center;
-  min-width: 1.5rem;
-  height: 1.5rem;
-  border-radius: var(--radius-full);
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: var(--on-accent-subtle);
-  background: var(--accent-subtle);
-  translate: 0 -1px;
+  letter-spacing: 0.02em;
+  color: var(--accent-ink);
 }
 .guide-figure {
-  margin: 0;
-  padding: 18px 12px 14px;
-  border-radius: var(--radius-lg);
-  background: var(--surface-muted);
+  margin: 4px 0;
 }
 .guide-row {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: center;
-  gap: 10px 18px;
+  gap: 14px 20px;
 }
 .guide-pane {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   max-width: 100%;
 }
 .guide-pane-art {
   display: grid;
   place-items: center;
-  min-height: 96px;
   max-width: 100%;
 }
 .guide-mol {
@@ -1297,175 +1296,200 @@ a.cite-pill {
   stroke-width: 1.6px;
 }
 .mol-marks {
-  fill: var(--accent-ink);
+  color: var(--accent-ink);
+  fill: currentColor;
 }
 .mol-marks text {
   font-weight: 600;
 }
 .guide-arrow {
-  color: var(--text-muted);
-  font-size: 18px;
   align-self: center;
-  margin-bottom: 18px;
+  margin-bottom: 26px;
+  color: var(--text-muted);
+  font-size: 16px;
 }
 .guide-caption {
   font-size: 12px;
+  line-height: 1.4;
   color: var(--text-muted);
   text-align: center;
 }
 .guide-note {
-  margin-top: 10px;
+  margin-top: 12px;
   font-size: 13px;
   color: var(--text-muted);
   text-align: center;
 }
-.guide-caffeine {
-  display: block;
-  width: min(220px, 70vw);
-  aspect-ratio: 1;
-  color: var(--illustration-line);
+.guide-rows {
+  margin-top: 4px;
 }
-.guide-caffeine line {
-  stroke-width: 1.6px;
-}
-.guide-bonds {
-  display: grid;
-  gap: 2px;
-  padding: 12px 14px;
-  border-radius: var(--radius-lg);
-  border: var(--hairline) solid var(--border);
-}
-.guide-bonds-title {
-  font-size: 12px;
-  color: var(--text-muted);
-  margin-bottom: 4px;
-}
-.guide-bond {
-  display: grid;
-  grid-template-columns: 2rem 1fr auto;
+.guide-rows li {
+  display: flex;
   align-items: center;
-  min-height: 34px;
+  gap: 12px;
+  min-height: 52px;
+  font-size: 14px;
 }
-.guide-bond + .guide-bond {
+.guide-rows li + li {
   border-top: var(--hairline) solid var(--border);
 }
-.guide-bond-el {
-  font-weight: 600;
-}
-.guide-bond-name {
-  font-size: 14px;
+.guide-rows-value {
+  font-size: 13px;
   color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
 }
-.guide-bond-lines {
-  display: flex;
-  gap: 5px;
+.guide-valence {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  color: var(--illustration-line);
 }
-.guide-bond-lines i {
-  display: block;
-  width: 18px;
-  height: 2px;
-  border-radius: 1px;
-  background: var(--illustration-line);
+.guide-valence line {
+  stroke: currentColor;
+  stroke-width: 1.6px;
+  stroke-linecap: round;
 }
-.guide-elements.structure-stage {
-  justify-content: flex-start;
-  align-items: stretch;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
-  gap: 6px 12px;
+.guide-valence text {
+  fill: currentColor;
   font-size: 14px;
-  font-weight: 400;
+  font-family: var(--font-sans);
 }
-.guide-elements li {
-  display: flex;
+.guide-chips.structure-stage {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
   align-items: center;
   gap: 8px;
+  font-size: 13px;
 }
-.guide-elements .structure-dot {
-  width: 12px;
-  height: 12px;
+.guide-chips .chip {
+  gap: 6px;
+  --c: var(--text);
 }
-.guide-elements b {
-  min-width: 1.25rem;
+.guide-chips b {
   font-weight: 600;
 }
-.guide-elements li > span:last-child {
-  color: var(--text-muted);
+.guide-chips .structure-dot {
+  width: 10px;
+  height: 10px;
 }
-.guide-count {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
+.guide-formula {
+  display: flex;
+  justify-content: center;
+  gap: 6px 22px;
+  flex-wrap: wrap;
+  padding: 6px 0 2px;
 }
-.guide-count-cell {
+.guide-formula-part {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  padding: 10px 4px;
-  border-radius: var(--radius-md);
-  background: var(--surface-muted);
 }
-.guide-count-el {
-  font-size: 20px;
-  font-weight: 600;
+.guide-formula-el {
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 500;
+  color: var(--illustration-line);
 }
-.guide-count-says {
+.guide-formula-el sub {
+  font-size: 0.55em;
+}
+.guide-formula-says {
   font-size: 12px;
   color: var(--text-muted);
-  text-align: center;
+}
+.guide-try {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.guide-caffeine-wait {
+  display: block;
+  width: 220px;
+  aspect-ratio: 1;
 }
 .guide-read {
-  list-style: decimal;
-  padding-inline-start: 1.4rem;
+  list-style: none;
+  padding: 0;
 }
-.guide-read li + li {
-  margin-top: 6px;
+.guide-read-step {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  margin-inline: -12px;
+  box-sizing: content-box;
+  max-width: 100%;
+  border-radius: var(--radius-md);
+  text-align: start;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  transition:
+    background-color var(--duration-quick) var(--ease-standard),
+    color var(--duration-quick) var(--ease-standard);
 }
-.guide-read li::marker {
-  color: var(--accent-ink);
+.guide-read-step:hover {
+  background: var(--surface-hover);
+}
+.guide-read-step.is-on {
+  color: var(--text);
+  background: color-mix(in oklch, var(--accent-ink) 7%, transparent);
+}
+.guide-read-n {
+  flex: none;
+  min-width: 1rem;
+  font-size: 13px;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-ink);
 }
 .guide-link {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
-  padding: 0 16px;
-  border-radius: var(--radius-full);
+  gap: 2px;
+  align-self: flex-start;
   font-size: 14px;
   font-weight: 500;
+  color: var(--accent-ink);
   text-decoration: none;
-  color: var(--on-accent-subtle);
-  background: var(--accent-subtle);
 }
 .guide-link:hover {
-  background: var(--accent-subtle-hover);
-}
-.guide-sum {
-  padding: 16px 18px;
-  border-radius: var(--radius-lg);
-  background: var(--surface-muted);
-}
-.guide-sum ul {
-  margin-top: 8px;
-  list-style: none;
-  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .guide-sum li {
   position: relative;
-  padding-inline-start: 1rem;
+  padding: 8px 0 8px 18px;
   font-size: 15px;
 }
 .guide-sum li + li {
-  margin-top: 4px;
+  border-top: var(--hairline) solid var(--border);
 }
 .guide-sum li::before {
   content: '';
   position: absolute;
-  inset-inline-start: 0;
-  top: 0.7em;
+  inset-inline-start: 2px;
+  top: calc(8px + 0.75em);
   width: 5px;
   height: 5px;
   border-radius: 50%;
   background: var(--accent-ink);
+}
+/* On a structure's page, under the drawing: a quiet way in, as the
+   substance page's own "see the mixing risks" link is. */
+.guide-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent-ink);
+  text-decoration: none;
+}
+.guide-open:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
