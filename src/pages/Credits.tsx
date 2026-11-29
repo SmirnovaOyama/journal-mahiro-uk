@@ -106,6 +106,7 @@ export function CreditsPage() {
         { name: 'PubChem', href: 'https://pubchem.ncbi.nlm.nih.gov', desc: tr('Chemical structures, formulas') },
         { name: 'Guide to Pharmacology', href: 'https://www.guidetopharmacology.org', desc: tr('What a substance binds to') },
         { name: 'FreeODwiki', href: 'https://freeodwiki.org', desc: tr('Doses that other sources lack') },
+        { name: 'MtF.wiki', href: 'https://mtf.wiki', desc: tr('Hormone therapy medicines, in Chinese') },
     ];
     return (
         <div className="relative md:pb-32">

@@ -163,6 +163,8 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
               ? tr('Documented by TripSit')
               : s === 'Wikidata'
                 ? tr('Listed as a drug interaction on Wikidata')
+                : s === 'MtF.wiki'
+                  ? tr('Documented by MtF.wiki')
                 : s === 'Guess'
                   ? tr('No data on this exact combination. This is a cautious estimate based on each drug’s class')
                   : tr('No source covers this pair');

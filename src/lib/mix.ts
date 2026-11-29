@@ -134,7 +134,7 @@ function isBoilerplate(note?: string) {
   return !note || /^(documented .* interaction on|tripsit classification|listed as a significant drug interaction on wikidata)/i.test(note);
 }
 
-export type Source = 'PsychonautWiki' | 'TripSit' | 'Wikidata' | 'Guess' | 'AI';
+export type Source = 'PsychonautWiki' | 'TripSit' | 'Wikidata' | 'MtF.wiki' | 'Guess' | 'AI';
 
 export interface PairResult {
   a: IndexEntry;
@@ -437,7 +437,7 @@ export function checkPair(
           b,
           verdict: c.status,
           note: isBoilerplate(c.note) ? undefined : c.note,
-          source: c.ai ? 'AI' : c.note?.startsWith('TripSit') ? 'TripSit' : c.note?.includes('on Wikidata') ? 'Wikidata' : 'PsychonautWiki',
+          source: c.ai ? 'AI' : c.from ? c.from : c.note?.startsWith('TripSit') ? 'TripSit' : c.note?.includes('on Wikidata') ? 'Wikidata' : 'PsychonautWiki',
         });
     }
   };
