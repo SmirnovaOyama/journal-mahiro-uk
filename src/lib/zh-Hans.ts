@@ -381,6 +381,11 @@ const zh: Record<string, string> = {
     'A long night on it, in the heat with little water, dries the body out and strains the kidneys, and metformin builds up when they slow. Eat, sip water steadily, and if you’re vomiting, ask a pharmacist whether to pause metformin.': '用了它玩一整晚，又热又没喝多少水，身体会脱水、加重肾脏负担，而肾脏一慢下来，二甲双胍就会蓄积。记得吃东西、稳定地小口喝水；呕吐的话，问药师要不要先暂停二甲双胍。',
     'Metformin doesn’t act on the brain and isn’t broken down by the liver, so it isn’t known to change how this one works. If either makes you vomit or stop eating and drinking, ask a pharmacist whether to pause metformin until you’re eating again.': '二甲双胍不作用于大脑，也不经肝脏代谢，所以目前不知道它会改变另一种的作用。如果任何一种让你呕吐或吃不下、喝不下，问药师要不要先暂停二甲双胍，等能正常吃东西再恢复。',
     'extended release': '缓释',
+    'Both have caffeine, and it adds up. Count every cup and can: past about 200 mg at once or 400 mg in a day, jitters, a racing heart, sickness and lost sleep are likely. Caffeine pills or powder on top of strong tea are where people get poisoned.': '两者都含咖啡因，会加在一起。每一杯每一罐都要算进去：一次超过约 200 mg 或一天超过 400 mg，很可能会紧绷、心跳飞快、想吐、睡不着。在浓茶之外再吃咖啡因片或咖啡因粉，才是真正会中毒的情况。',
+    'The caffeine adds to the stimulant’s push on heart rate, blood pressure and body temperature, and to the jitters and lost sleep. Keep the tea weak and the stimulant dose low, and drink water too.': '咖啡因会加重兴奋剂让心跳、血压和体温上升的作用，也让紧绷和失眠更严重。茶泡淡一点、兴奋剂用少一点，也要喝水。',
+    'Tea isn’t known to change how this one works. Strong tea’s caffeine can keep you awake and on edge, more so late in the day.': '目前不知道茶会改变另一种的作用。浓茶的咖啡因可能让你睡不着、心神不宁，越晚喝越明显。',
+    'strong brew': '浓茶',
+    'Food safety authority': '食品安全机构',
     'for hair loss': '治疗掉发',
     // Medicines for blood pressure and the heart (lib/mix.ts)
     'A beta blocker leaves cocaine free to narrow blood vessels, the heart’s own among them, so blood pressure can climb and chest pain get worse. Doctors avoid giving one for chest pain after cocaine.': 'β 受体阻滞剂会让可卡因继续收缩血管，包括供应心脏本身的血管，于是血压可能升高、胸痛可能加重。医师会避免用 β 受体阻滞剂处理可卡因引起的胸痛。',
