@@ -259,6 +259,17 @@ const RULES: { when: (x: Set<Trait>, y: Set<Trait>) => boolean; verdict: ComboSt
     verdict: 'Caution',
     note: () => tr('The caffeine adds to the stimulant’s push on heart rate, blood pressure and body temperature, and to the jitters and lost sleep. Keep the tea weak and the stimulant dose low, and drink water too.'),
   },
+  // An energy drink with a stimulant, or with alcohol.
+  {
+    when: (x, y) => (x.has('energy') && y.has('stimulant')) || (y.has('energy') && x.has('stimulant')),
+    verdict: 'Caution',
+    note: () => tr('An energy drink’s caffeine adds to the stimulant’s push on heart rate, blood pressure and body temperature, and to the jitters and lost sleep. Energy drinks on top of a stimulant, more than one can, or with dancing in the heat, are how the heart gets pushed too far: skip the can, or keep to one, and drink water.'),
+  },
+  {
+    when: (x, y) => (x.has('energy') && y.has('ethanol')) || (y.has('energy') && x.has('ethanol')),
+    verdict: 'Caution',
+    note: () => tr('Caffeine doesn’t sober you up: alcohol affects your body just as much, but you can feel less drunk than you are, so people mixing the two tend to drink more, binge and take risks, such as driving. Don’t mix them; if you do, count every drink, and drink water between them.'),
+  },
   {
     when: (x, y) => x.has('stimulant') && y.has('stimulant'),
     verdict: 'Caution',
@@ -418,6 +429,12 @@ const RULES: { when: (x: Set<Trait>, y: Set<Trait>) => boolean; verdict: ComboSt
     },
     verdict: 'Low risk',
     note: () => tr('This medicine isn’t known to change how the other one works. If either makes you dizzy, sit or lie down, and get up slowly.'),
+  },
+  // And an energy drink with what it isn't known to touch.
+  {
+    when: (x, y) => x.has('energy') || y.has('energy'),
+    verdict: 'Low risk',
+    note: () => tr('An energy drink isn’t known to change how this one works. Its caffeine can keep you awake and on edge, more so late in the day or from more than one can.'),
   },
   // And tea with what it isn't known to touch.
   {

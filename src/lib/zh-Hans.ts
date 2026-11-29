@@ -388,6 +388,12 @@ const zh: Record<string, string> = {
     'Tea isn’t known to change how this one works. Strong tea’s caffeine can keep you awake and on edge, more so late in the day.': '目前不知道茶会改变另一种的作用。浓茶的咖啡因可能让你睡不着、心神不宁，越晚喝越明显。',
     'strong brew': '浓茶',
     'Food safety authority': '食品安全机构',
+    // An energy drink in the mix checker (lib/mix.ts) and its links
+    'An energy drink’s caffeine adds to the stimulant’s push on heart rate, blood pressure and body temperature, and to the jitters and lost sleep. Energy drinks on top of a stimulant, more than one can, or with dancing in the heat, are how the heart gets pushed too far: skip the can, or keep to one, and drink water.': '能量饮料的咖啡因会加重兴奋剂让心跳、血压和体温上升的作用，也让紧绷和失眠更严重。在兴奋剂之上再喝能量饮料、喝不只一罐，或在高温下跳舞，就是心脏被逼过头的方式：别喝，或最多一罐，也要喝水。',
+    'Caffeine doesn’t sober you up: alcohol affects your body just as much, but you can feel less drunk than you are, so people mixing the two tend to drink more, binge and take risks, such as driving. Don’t mix them; if you do, count every drink, and drink water between them.': '咖啡因不会让你醒酒：酒精对身体的影响一点也没少，你却可能觉得自己没那么醉，所以混着喝的人往往喝得更多、更容易狂饮，也更敢冒险，例如开车。不要混着喝；如果还是要喝，每一杯都要算进去，杯与杯之间喝水。',
+    'An energy drink isn’t known to change how this one works. Its caffeine can keep you awake and on edge, more so late in the day or from more than one can.': '目前不知道能量饮料会改变另一种的作用。它的咖啡因可能让你睡不着、心神不宁，越晚喝或喝越多罐越明显。',
+    'Maker': '制造商',
+    'Public health agency': '公共卫生机构',
     'for hair loss': '治疗掉发',
     // Medicines for blood pressure and the heart (lib/mix.ts)
     'A beta blocker leaves cocaine free to narrow blood vessels, the heart’s own among them, so blood pressure can climb and chest pain get worse. Doctors avoid giving one for chest pain after cocaine.': 'β 受体阻滞剂会让可卡因继续收缩血管，包括供应心脏本身的血管，于是血压可能升高、胸痛可能加重。医师会避免用 β 受体阻滞剂处理可卡因引起的胸痛。',
