@@ -379,7 +379,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
         const shown = isZh() ? index?.find(e => e.name.toLowerCase() === structure.name.toLowerCase()) : undefined;
         return shown ? nameOf(shown) : structure.name;
     }, [structure, index]);
-    const inkRef = useRef<HTMLSpanElement>(null);
+    const inkRef = useRef<HTMLParagraphElement>(null);
     /** What the drawing is of, where it isn't the substance itself. */
     const shownNote =
         !structure || !structure.role || structure.role === 'self'
@@ -620,21 +620,18 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
             <header className="pt-2 pb-5 border-b-(length:--hairline) border-[var(--border)]">
                 <div className={PAGE_COLUMN}>
                     <div className="flex items-center gap-4">
-                        {hrt ? (
-                            // A hormone: its structure in the flag's colours, and five taps for a burst.
-                            <span
-                                ref={inkRef}
-                                className="trans-ink"
-                                onClick={() => {
-                                    taps.current += 1;
-                                    if (taps.current % 5 === 0) {
-                                        sparkleFrom(inkRef.current);
-                                        toast(tr('You found it.'));
-                                    }
-                                }}
+                        {hrt && structure ? (
+                            // A hormone: its structure in the flag's colours, opening
+                            // its structure page like any other. (Five taps on the
+                            // line under its name still make a burst.)
+                            <Link
+                                to={{ page: 'substance', id: detail.id, structure: true }}
+                                className="structure-open trans-ink"
+                                aria-label={tr('View the structure of {0}', { 0: structureName })}
                             >
                                 <Molecule id={detail.id} form={detail.form} size="lg" />
-                            </span>
+                                {hasShape && <span className="structure-badge" aria-hidden="true">3D</span>}
+                            </Link>
                         ) : structure ? (
                             // Tapped, the structure large, and in 3D where it can be.
                             <Link
@@ -650,7 +647,21 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                         )}
                         <div className="min-w-0">
                             <p className="text-sm text-[var(--text)]">{whatItIs}</p>
-                            {hrt && hrtLine(detail.id) && <p className="trans-text mt-1 text-xs font-semibold">{hrtLine(detail.id)}</p>}
+                            {hrt && hrtLine(detail.id) && (
+                                <p
+                                    ref={inkRef}
+                                    className="trans-text mt-1 text-xs font-semibold"
+                                    onClick={() => {
+                                        taps.current += 1;
+                                        if (taps.current % 5 === 0) {
+                                            sparkleFrom(inkRef.current);
+                                            toast(tr('You found it.'));
+                                        }
+                                    }}
+                                >
+                                    {hrtLine(detail.id)}
+                                </p>
+                            )}
                             {aliases.length > 0 && (
                                 <p className={`text-xs ${muted} mt-1`}>
                                     {tr('Also called ')}

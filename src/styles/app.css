@@ -1493,3 +1493,44 @@ a.cite-pill {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.guide-wait {
+  display: block;
+  width: 200px;
+  aspect-ratio: 1;
+}
+.guide-parts li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+}
+.guide-parts li + li {
+  border-top: var(--hairline) solid var(--border);
+}
+.guide-part-art {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(108px * var(--guide-scale, 1));
+}
+.guide-words div {
+  padding: 10px 0;
+}
+.guide-words div + div {
+  border-top: var(--hairline) solid var(--border);
+}
+.guide-words dt {
+  font-weight: 600;
+  font-size: 15px;
+}
+.guide-words dd {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+/* Reading a step: the rest of the drawing steps back so the marked part reads. */
+.guide-dim svg > g:not(.mol-marks) {
+  opacity: 0.38;
+  transition: opacity var(--duration-base) var(--ease-standard);
+}
