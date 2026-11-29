@@ -12,6 +12,7 @@ import { rowBleed } from '../components/SettingsListItem';
 import { SubstanceRow } from '../components/SubstanceRow';
 import { ChevronRight, Clover, Close, Plus } from '../components/icons';
 import { Linked } from '../components/Linked';
+import { AiCite, Cite } from '../components/Cite';
 import { dataText, phraseList, tr } from '../lib/i18n';
 import { sessionsOf, useJournal } from '../lib/journal';
 import { courseFor } from '../lib/time';
@@ -156,16 +157,15 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
     const top: Checked | undefined = worst(pairs);
     const namesOf = (es: IndexEntry[]) => phraseList(es.map(e => nameOf(e)));
 
-    const sourceWords = (s?: string) =>
-        s === 'PsychonautWiki'
-            ? tr('Documented by PsychonautWiki')
-            : s === 'TripSit'
-              ? tr('Documented by TripSit')
-              : s === 'Wikidata'
-                ? tr('Listed as a drug interaction on Wikidata')
-                : s === 'Guess'
-                  ? tr('No data on this exact combination. This is a cautious estimate based on each drug’s class')
-                  : tr('No source covers this pair');
+    /** A pair a source speaks to shows where it's from; one none does says so in words. */
+    const sourceLine = (s?: string) =>
+        s === 'Guess' ? (
+            <p className="text-xs text-[var(--text-muted)] mt-1">{tr('No data on this exact combination. This is a cautious estimate based on each drug’s class')}</p>
+        ) : s ? (
+            <Cite className="!mt-2" items={[{ name: s, what: s === 'Wikidata' ? tr('Drug interaction') : undefined }]} />
+        ) : (
+            <p className="text-xs text-[var(--text-muted)] mt-1">{tr('No source covers this pair')}</p>
+        );
 
     return (
         <>
@@ -370,12 +370,11 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
                                             <p className="text-sm mt-1">{tr(v.meaning)}</p>
                                         )}
                                         {!p.unchecked && p.source === 'AI' && (
-                                            <p className="text-xs text-[var(--text-muted)] mt-1">
-                                                <span className="ai-tag">AI</span>
+                                            <AiCite className="!mt-2">
                                                 {tr('No source covers this pair, so AI worked this out from what each one does in the body. It may be wrong: ask a pharmacist before relying on it.')}
-                                            </p>
+                                            </AiCite>
                                         )}
-                                        {!p.unchecked && p.source !== 'AI' && <p className="text-xs text-[var(--text-muted)] mt-1">{sourceWords(p.source)}</p>}
+                                        {!p.unchecked && p.source !== 'AI' && sourceLine(p.source)}
                                         {p.without && (
                                             <p className="text-xs text-[var(--text-muted)] mt-1">
                                                 {p.unchecked

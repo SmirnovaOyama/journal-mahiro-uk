@@ -134,7 +134,7 @@ function isBoilerplate(note?: string) {
   return !note || /^(documented .* interaction on|tripsit classification|listed as a significant drug interaction on wikidata)/i.test(note);
 }
 
-export type Source = 'PsychonautWiki' | 'TripSit' | 'Wikidata' | 'Guess' | 'AI';
+export type Source = 'PsychonautWiki' | 'TripSit' | 'Wikidata' | 'MtF.wiki' | 'Guess' | 'AI';
 
 export interface PairResult {
   a: IndexEntry;
@@ -454,7 +454,7 @@ export function checkPair(
           b,
           verdict: c.status,
           note: isBoilerplate(c.note) ? undefined : c.note,
-          source: c.ai ? 'AI' : c.note?.startsWith('TripSit') ? 'TripSit' : c.note?.includes('on Wikidata') ? 'Wikidata' : 'PsychonautWiki',
+          source: c.ai ? 'AI' : c.from ? c.from : c.note?.startsWith('TripSit') ? 'TripSit' : c.note?.includes('on Wikidata') ? 'Wikidata' : 'PsychonautWiki',
         });
     }
   };
@@ -570,7 +570,7 @@ export function mixRows(
   for (const c of detail.combinations) {
     const other = resolve(c.substance);
     if (other?.id === self.id) continue;
-    const source: Source | undefined = c.ai ? 'AI' : undefined;
+    const source: Source | undefined = c.ai ? 'AI' : (c.from as Source | undefined);
     const at = named.get(squash(c.substance)) ?? (other && named.get(squash(other.id)));
     if (at) {
       // Named already (the chart's row read this list too): a more serious
