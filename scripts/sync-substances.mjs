@@ -522,31 +522,221 @@ function prettyLabel(key) {
   return low.charAt(0).toUpperCase() + low.slice(1);
 }
 
+/* ── the estradiol family ───────────────────────────────────────────────
+   Estradiol by every route, retold from MtF.wiki (its pages on each
+   medicine, on monitoring and on risk, read on 2026-11-29), with the
+   Transfeminine Science figures MtF.wiki cites. What every estradiol says
+   alike is said once, here, so it is translated once. Pairs marked `from`
+   are MtF.wiki's; pairs marked `ai` are AI's. */
+const MTF = (p) => `https://mtf.wiki/zh-cn/docs/medicine/${p}`;
+
+const E2_ADVISORY =
+  'Doses here are ranges, not a prescription. Levels are checked with blood drawn just before the next dose, and not from an arm with gel or a patch on it. Except on injections, estradiol (E2) is usually kept at 100–200 pg/mL on average, with a trough of at least 55 and better over 100 pg/mL; on injections, a trough over 200 pg/mL. On cyproterone acetate, testosterone under 0.55 ng/mL (the female range) is enough. Spironolactone and bicalutamide block testosterone rather than lower it, so on them its level says little.';
+
+const E2_WARN = {
+  clots: {
+    text: 'Estrogen makes blood clot more easily. A clot in a deep vein (VTE) can travel to the lungs, and clots can cause a heart attack or stroke. Swallowed estradiol carries more of this than a patch or gel: about 1.2 times the usual risk at 1 mg a day or less and 1.4 times above it, against 0.9 to 1.1 times through the skin, and 4 times or more for the ethinylestradiol in birth control pills. High-dose cyproterone acetate on its own raises it 3 to 5 times. A swollen, painful calf on one side, sudden breathlessness, chest pain, or a face, arm or leg suddenly weak on one side needs an ambulance.',
+    source: 'From MtF.wiki and Transfeminine Science.',
+    url: MTF('risk'),
+  },
+  surgery: {
+    text: 'Before an operation, tell the team you take estrogen. MtF.wiki suggests stopping estrogen and progestogens a month before surgery and while you’re in bed after it, and asking a doctor about cyproterone acetate. A clot in the past is a reason not to take estrogen at all.',
+    source: 'From MtF.wiki.',
+    url: MTF('monitoring'),
+  },
+  breast: {
+    text: 'Over years, estrogen raises the chance of breast cancer: for trans women on hormones about 46 times that of cis men, but still below cis women’s. Follow the screening cis women get, and with breast cancer in the family (BRCA1 or BRCA2 above all), the screening your close female relatives get.',
+    source: 'From MtF.wiki.',
+    url: MTF('risk'),
+  },
+  liver: {
+    text: 'The liver deals with estrogen and the anti-androgens, and severe liver disease is a reason not to take them. Have liver function checked before starting and every three months; on cyproterone acetate or bicalutamide, every month for the first six months, since both have caused liver failure.',
+    source: 'From MtF.wiki.',
+    url: MTF('monitoring'),
+  },
+  prolactin: {
+    text: 'Estrogen raises prolactin, and cyproterone acetate raises it much more. At three times the upper limit or more (the female range is about 4.8 to 23 ng/mL), a doctor may lower the dose, change the medicine, or look for a pituitary tumour (prolactinoma) with an MRI.',
+    source: 'From MtF.wiki.',
+    url: MTF('monitoring'),
+  },
+  injecting: {
+    text: 'Don’t inject if you haven’t been shown how. Use a new sterile needle every time and never share one; change sites each time; keep clear of blood vessels and nerves, in the outer thigh or the upper arm where vaccines go. Oil is thick, so a wider needle (18G) draws it up and a fresh thinner one (23–25G) goes in. Severe pain or a lot of blood as the needle goes in means pull it out, change the needle and choose another site.',
+    source: 'From MtF.wiki.',
+    url: MTF('estrogen/injection/estrogen-injection'),
+  },
+  skin: {
+    text: 'Never put it on or around the breasts. Keep it off broken skin and mucous membranes, and away from flames until it’s dry, since it holds alcohol. Let it dry before dressing, keep water and sunscreen off the spot for an hour, and keep others, children above all, from touching it.',
+    source: 'From MtF.wiki.',
+    url: MTF('estrogen/gel'),
+  },
+  patch: {
+    text: 'Never put a patch on the breasts. Stick it on the inner thigh, buttock or belly (the buttock takes it up a little better), on unbroken skin out of direct sun, and use a new spot each time, coming back to one no sooner than a month later. Swimming and showers are fine with it on.',
+    source: 'From MtF.wiki.',
+    url: MTF('estrogen/estradiol-patch'),
+  },
+};
+const E2_WARNINGS = [E2_WARN.clots, E2_WARN.surgery, E2_WARN.breast, E2_WARN.liver, E2_WARN.prolactin];
+
+const E2_SLOWER = 'It speeds up how fast the liver breaks estradiol down, so levels can fall. Have them checked after starting or stopping it.';
+const E2_PAIRS = [
+  { substance: 'Cyproterone acetate', status: 'Low risk', from: 'MtF.wiki', note: 'The usual pairing. With estradiol, 10 mg a day suppresses testosterone as fully as more, and many need only 5–6.25 mg; more adds to the risk of liver damage, high prolactin and, over years, meningioma. Both add to the chance of clots.' },
+  { substance: 'Spironolactone', status: 'Low risk', from: 'MtF.wiki', note: 'A common pairing. It blocks testosterone rather than lowering it, so it takes 100–300 mg a day, split. Don’t add potassium supplements or low-sodium salt, and have potassium and the kidneys checked.' },
+  { substance: 'Bicalutamide', status: 'Caution', from: 'MtF.wiki', note: 'Blocks testosterone strongly at 25–50 mg a day, but the WPATH Standards of Care (SOC-8) don’t yet recommend it. It has caused severe, even fatal, liver damage, mostly in the first six months, and rarely lung damage, more often in Asian people. Have liver tests before and through the first six months, and stop and see a doctor with yellow skin or eyes, dark urine, or breathlessness.' },
+  { substance: 'Nicotine', status: 'Caution', ai: true, note: 'Smoking and estrogen each make clots, heart attack and stroke more likely, and together they add up. If you smoke, think about stopping, and tell whoever checks your hormones.' },
+  { substance: 'Carbamazepin', status: 'Caution', ai: true, note: E2_SLOWER },
+  { substance: 'Phenytoin', status: 'Caution', ai: true, note: E2_SLOWER },
+  { substance: 'Modafinil', status: 'Caution', ai: true, note: E2_SLOWER },
+];
+
+const E2_SIDE =
+  'The most common are sore or tender breasts, stomach pain, bloating or nausea, swelling from held water, headache and a change in weight. Some people feel low or anxious, or more or less interested in sex. Erections and sperm fade, and fertility may not come back in full after stopping, so bank sperm first if you may want children. The serious ones are blood clots and, over years, a higher chance of breast cancer. Too much makes all of these more likely, which is why levels are checked and the dose fitted to them.';
+
+const E2_LINKS = {
+  monitoring: { title: 'MtF.wiki: 治疗期间的监测', description: 'Blood tests and target levels', url: MTF('monitoring') },
+  risk: { title: 'MtF.wiki: 用药风险', description: 'Risks of estrogen and anti-androgens', url: MTF('risk') },
+  injection: { title: 'MtF.wiki: 雌激素针剂', description: 'Injections and injecting', url: MTF('estrogen/injection/estrogen-injection') },
+  simulator: { title: 'Transfeminine Science Injectable Simulator', description: 'Compartmental PK model for estradiol esters', url: 'https://transfemscience.org/misc/injectable-e2-simulator/' },
+};
+
 // Curated clinical Endocrine / HRT entries to keep alongside TripSit + PsychonautWiki
 const ENDOCRINE_ENTRIES = [
   {
     id: 'estradiol-valerate',
     name: 'Estradiol valerate',
-    aliases: 'Progynova, Delestrogen, EV',
+    aliases: 'Progynova, Climen, Delestrogen, Progynon Depot, EV',
     category: 'Endocrine',
     form: 'tablet',
     chemicalClass: 'Estrogen ester (17β-estradiol 17-valerate)',
     psychoactiveClass: 'Endocrine / Hormone therapy',
-    halfLife: '12–20 h (oral) · 4–5 d (IM depot)',
-    summarySources: 'Transfeminine Science, Endocrine Society, UCSF Guidelines',
+    halfLife: '12–20 h (oral) · 8–18 h (sublingual) · about 3.5 d (injected)',
+    summarySources: 'MtF.wiki, Transfeminine Science',
     summary:
-      'Prodrug ester cleaved rapidly into bioidentical 17β-estradiol in plasma and liver, used widely in oral, sublingual, and injectable depot hormone therapy.',
-    advisory:
-      'Estimates are reference ranges only; confirm serum estradiol (E2) and testosterone at trough with laboratory blood work.',
+      'Estradiol valerate (EV) is estradiol with a valerate ester attached. Soon after it’s absorbed, enzymes in the liver and blood cut the ester off and leave estradiol, the body’s own main estrogen. It’s one of the estrogens most used in feminising hormone therapy, and in mainland China the usual tablet: Bayer’s Progynova (补佳乐), and since 2024 Xianju’s 仙静. It’s also used for menopause and low estrogen and, injected, for prostate cancer. It comes as tablets swallowed or held under the tongue, and as an oil injected into a muscle or under the skin. It’s a prescription medicine.',
+    pharmacology: {
+      text: 'Estradiol valerate does nothing by itself: esterases, mostly in the liver but also in the blood and other tissues, split it into estradiol and valeric acid, and the estradiol acts on the body’s estrogen receptors. Swallowed, most of it is changed in the gut wall and liver before it reaches the blood, much of it into the weaker estrone, so only about 3 to 5% arrives as estradiol: Bayer’s label puts the peak from 1 mg of Progynova at about 15 pg/mL. Held under the tongue, more skips the liver, though how much is less certain. Injected in oil, it forms a depot that lets it out over about a week. Enough estradiol tells the brain to stop signalling the testes, so testosterone falls; an anti-androgen is often added to bring it lower.',
+      source: 'MtF.wiki, Transfeminine Science',
+      kind: 'Estrogen; Estrogen ester (prodrug of estradiol)',
+      body: [
+        { what: 'absorbed', says: 'Swallowed about 3–5%; under the tongue about 6–25% (estimated); injected 100%' },
+        { what: 'halfLife', says: 'Swallowed 12–20 h; under the tongue 8–18 h; injected about 3.5 days (1.2–7.2)' },
+        { what: 'brokenDown', says: 'Split by esterases in the liver, blood and tissues' },
+        { what: 'turnsInto', says: 'Estradiol and valeric acid, then estrone and the other metabolites of estradiol' },
+        { what: 'leaves', says: 'Urine (about 80%)' },
+      ],
+    },
+    uses: {
+      text: 'Feminising hormone therapy for trans women and transfeminine people, usually with an anti-androgen such as cyproterone acetate or spironolactone; menopause symptoms and low estrogen; and, injected, prostate cancer. In mainland China the tablets are Bayer’s Progynova (补佳乐), 1 mg, pale yellow and sugar-coated, so they taste sweet, 21 to a box, in a pink box since mid-2025; Climen (克龄蒙), whose 10 pink tablets add 1 mg of cyproterone acetate each, far too little to work as an anti-androgen; and Xianju’s 仙静, 1 mg, film-coated, 21 to a box, new, and not yet known to work under the tongue. Thailand’s Progynova is 2 mg, white-coated since late 2021 where older ones were blue. Injections include Progynon Depot (10 mg in 1 mL) and, in the US, Delestrogen and its generics (20 or 40 mg/mL).',
+      source: 'MtF.wiki',
+      brands: 'Progynova, Climen, 仙静, Progynon Depot, Delestrogen',
+      routes: 'By mouth, under the tongue, intramuscular injection, subcutaneous injection',
+    },
+    sideEffects: { text: E2_SIDE, source: 'MtF.wiki, Progynova label' },
+    advisory: E2_ADVISORY,
+    warnings: [...E2_WARNINGS, E2_WARN.injecting],
     doseBasis:
-      'Oral dosing undergoes extensive hepatic first-pass conversion to estrone (E1). Sublingual administration bypasses initial first-pass metabolism, yielding higher transient E2 peaks and a shorter half-life.',
+      'Amounts are for one dose. Swallowed, MtF.wiki gives 2–6 mg a day, at once or split. Under the tongue, take one tablet at a time and spread more than one through the day; the day’s total can be a little lower than swallowed, though there’s less evidence for it. Injected, 5 mg every 5 to 7 days or 10 mg every 1 to 2 weeks. Fit the dose to blood tests: more than needed only adds to the risks.',
     doseMaxTick: 10,
     doseUnit: 'mg',
     doseRows: [
       {
         roa: 'Oral',
-        bioavailability: 'Bioavailability ~3–5%',
-        source: 'Clinical Pharmacokinetics',
+        source: 'MtF.wiki',
+        unit: 'mg',
+        absorbed: { min: 3, max: 5, source: 'MtF.wiki' },
+        light: '1–2 mg',
+        common: '2–6 mg',
+        strong: '6–8 mg',
+        heavy: '8 mg+',
+        commonEstimate: 4,
+        band: { low: 2, high: 6 },
+        domain: [0.5, 10],
+        segments: { light: [1, 2], common: [2, 6], strong: [6, 8], heavy: [8, 9.6] },
+      },
+      {
+        roa: 'Sublingual',
+        source: 'MtF.wiki',
+        unit: 'mg',
+        absorbed: { min: 6, max: 25, source: 'MtF.wiki (estimated)' },
+        light: '0.5–1 mg',
+        common: '1–2 mg',
+        strong: '2–4 mg',
+        heavy: '4 mg+',
+        commonEstimate: 1.5,
+        band: { low: 1, high: 2 },
+        domain: [0.25, 6],
+        segments: { light: [0.5, 1], common: [1, 2], strong: [2, 4], heavy: [4, 5.8] },
+      },
+      {
+        roa: 'Intramuscular / SubQ',
+        source: 'MtF.wiki',
+        unit: 'mg',
+        absorbed: { min: 100, max: 100, source: 'MtF.wiki' },
+        light: '3–5 mg',
+        common: '5–10 mg',
+        strong: '10–20 mg',
+        heavy: '20 mg+',
+        commonEstimate: 7.5,
+        band: { low: 5, high: 10 },
+        domain: [2, 30],
+        segments: { light: [3, 5], common: [5, 10], strong: [10, 20], heavy: [20, 28.8] },
+      },
+    ],
+    durationSources: 'MtF.wiki, Transfeminine Science',
+    durationRows: [
+      { roa: 'Oral', onset: '1–2 h', comeup: '1–3 h', peak: '3–6 h', offset: '8–14 h', afterEffects: '—', total: '12–24 h' },
+      { roa: 'Sublingual', onset: '15–30 min', comeup: '30–60 min', peak: '1–2 h', offset: '4–8 h', afterEffects: '—', total: '6–12 h' },
+      { roa: 'Intramuscular / SubQ', onset: '6–12 h', comeup: '1–2 d', peak: '2–3 d', offset: '3–6 d', afterEffects: '—', total: '5–10 d' },
+    ],
+    combinations: E2_PAIRS,
+    helpfulLinks: [
+      { title: 'MtF.wiki: 戊酸雌二醇片', description: 'Tablets, brands and doses', url: MTF('estrogen/estradiol-valerate') },
+      E2_LINKS.injection,
+      E2_LINKS.monitoring,
+      E2_LINKS.risk,
+      { title: 'Transfeminine Science', description: 'Estradiol pharmacokinetics and injectable simulator', url: 'https://transfemscience.org/' },
+      { title: 'UCSF Transgender Care', description: 'Clinical hormone monitoring protocols', url: 'https://transcare.ucsf.edu/' },
+      { title: 'Wikipedia', description: 'Encyclopedia article', url: 'https://en.wikipedia.org/wiki/Estradiol_valerate' },
+    ],
+  },
+  {
+    id: 'estradiol',
+    name: 'Estradiol',
+    aliases: 'Estradiol hemihydrate, E2, Estrofem, Femoston, Estrace',
+    category: 'Endocrine',
+    form: 'tablet',
+    chemicalClass: 'Bioidentical 17β-estradiol',
+    psychoactiveClass: 'Endocrine / Hormone therapy',
+    halfLife: '13–20 h (oral) · 8–18 h (sublingual)',
+    summarySources: 'MtF.wiki, Transfeminine Science',
+    summary:
+      'Estradiol is the body’s own main estrogen. As a tablet it’s usually estradiol hemihydrate, which is estradiol itself with water in its crystal, so a milligram does what a milligram of the body’s own does, a little more than a milligram of estradiol valerate. It’s used in feminising hormone therapy and for menopause, swallowed or held under the tongue. Novo Nordisk’s Estrofem (诺坤复) isn’t sold in mainland China; Femoston (芬吗通) is, but half its tablets add dydrogesterone. Patches, gel, spray and injected esters have pages of their own. It’s a prescription medicine.',
+    pharmacology: {
+      text: 'Estradiol acts on the estrogen receptors directly. Swallowed, most of it is changed in the gut wall and liver before it reaches the blood, much of it into the weaker estrone; under the tongue more of it skips the liver, so levels rise faster and higher, then fall sooner. Enough estradiol tells the brain to stop signalling the testes, so testosterone falls; an anti-androgen is often added to bring it lower.',
+      source: 'MtF.wiki, Transfeminine Science',
+      kind: 'Estrogen',
+      body: [
+        { what: 'halfLife', says: 'Swallowed 13–20 h; under the tongue 8–18 h' },
+        { what: 'turnsInto', says: 'Estrone and estrone sulfate, and back again' },
+        { what: 'leaves', says: 'Urine, mostly as glucuronides and sulfates' },
+      ],
+    },
+    uses: {
+      text: 'Feminising hormone therapy, usually with an anti-androgen, and menopause symptoms. Estrofem (诺坤复) comes as 2 mg blue and 1 mg red film-coated tablets, 28 to a box, marked NOVO 280 and NOVO 282; it’s sold in Hong Kong, Singapore and Thailand. Femoston (芬吗通) comes in 1 mg and 2 mg boxes of 28, where 14 tablets are estradiol alone and 14 add 10 mg of dydrogesterone, a progestogen with no anti-androgen effect and an unclear place in feminising therapy.',
+      source: 'MtF.wiki',
+      brands: 'Estrofem, Femoston, Estrace',
+      routes: 'By mouth, under the tongue',
+    },
+    sideEffects: { text: E2_SIDE, source: 'MtF.wiki, Estrofem label' },
+    advisory: E2_ADVISORY,
+    warnings: E2_WARNINGS,
+    doseBasis:
+      'Amounts are for one dose. MtF.wiki gives 2–6 mg a day, swallowed or under the tongue. Under the tongue (it tastes of little, a bit dry), take one tablet at a time and spread more than one through the day; the day’s total can be a little lower than swallowed. Fit the dose to blood tests: more than needed only adds to the risks.',
+    doseMaxTick: 10,
+    doseUnit: 'mg',
+    doseRows: [
+      {
+        roa: 'Oral',
+        source: 'MtF.wiki',
         unit: 'mg',
         light: '1–2 mg',
         common: '2–6 mg',
@@ -559,31 +749,29 @@ const ENDOCRINE_ENTRIES = [
       },
       {
         roa: 'Sublingual',
-        bioavailability: 'Bioavailability ~15–25%',
-        source: 'Transfeminine Science',
+        source: 'MtF.wiki',
         unit: 'mg',
         light: '0.5–1 mg',
-        common: '1–4 mg',
-        strong: '4–6 mg',
-        heavy: '6 mg+',
-        commonEstimate: 2,
-        band: { low: 1, high: 4 },
-        domain: [0.25, 8],
-        segments: { light: [0.5, 1], common: [1, 4], strong: [4, 6], heavy: [6, 7.6] },
+        common: '1–2 mg',
+        strong: '2–4 mg',
+        heavy: '4 mg+',
+        commonEstimate: 1.5,
+        band: { low: 1, high: 2 },
+        domain: [0.25, 6],
+        segments: { light: [0.5, 1], common: [1, 2], strong: [2, 4], heavy: [4, 5.8] },
       },
     ],
-    durationSources: 'Transfeminine Science, Clinical Pharmacokinetics',
+    durationSources: 'MtF.wiki, Transfeminine Science',
     durationRows: [
       { roa: 'Oral', onset: '1–2 h', comeup: '1–3 h', peak: '3–6 h', offset: '8–14 h', afterEffects: '—', total: '12–24 h' },
       { roa: 'Sublingual', onset: '15–30 min', comeup: '30–60 min', peak: '1–2 h', offset: '4–8 h', afterEffects: '—', total: '6–12 h' },
     ],
-    combinations: [
-      { substance: 'Cyproterone acetate', status: 'Low risk', tone: 'positive', note: 'Commonly paired at 5–12.5 mg/day for synergistic gonadotropin suppression.' },
-      { substance: 'CYP3A4 inducers (Rifampicin, Carbamazepine, Modafinil)', status: 'Caution', tone: 'warning', note: 'Accelerates hepatic clearance and lowers steady-state serum estradiol.' },
-    ],
+    combinations: E2_PAIRS,
     helpfulLinks: [
-      { title: 'Transfeminine Science', description: 'Estradiol pharmacokinetics and injectable simulator', url: 'https://transfemscience.org/' },
-      { title: 'UCSF Transgender Care', description: 'Clinical hormone monitoring protocols', url: 'https://transcare.ucsf.edu/' },
+      { title: 'MtF.wiki: 雌二醇片', description: 'Tablets, brands and doses', url: MTF('estrogen/estradiol') },
+      E2_LINKS.monitoring,
+      E2_LINKS.risk,
+      { title: 'Wikipedia', description: 'Encyclopedia article', url: 'https://en.wikipedia.org/wiki/Estradiol_(medication)' },
     ],
   },
   {
@@ -594,12 +782,12 @@ const ENDOCRINE_ENTRIES = [
     form: 'injection',
     chemicalClass: 'Estrogen ester (17β-estradiol 17-enanthate)',
     psychoactiveClass: 'Endocrine / Injectable depot',
-    halfLife: '5.5–7 days (in oil depot)',
-    summarySources: 'Transfeminine Science, Clinical Pharmacokinetics',
+    halfLife: '5.6–7.5 days (in oil depot)',
+    summarySources: 'MtF.wiki, Transfeminine Science',
     summary:
-      'Long-acting lipophilic estradiol ester formulated in oil for intramuscular or subcutaneous depot injection, offering notably flat serum curves on 7- to 10-day cycles.',
-    advisory:
-      'Inspect vial for particulate matter; rotate injection sites and confirm steady-state trough E2 levels after 4–5 cycles.',
+      'Estradiol enanthate is a long-acting estradiol ester in oil, injected into a muscle or under the skin, that lets estradiol out over a week or more. MtF.wiki notes it’s rarely used: it’s mostly found in monthly injectable birth control (with a progestogen, as in Perlutan), and there’s no way to get it in mainland China. Where it’s used for feminising therapy, it’s given every 7 to 10 days.',
+    advisory: E2_ADVISORY,
+    warnings: [...E2_WARNINGS, E2_WARN.injecting],
     doseBasis:
       'Weekly 3.5–5 mg subcutaneous or intramuscular dosing typically maintains steady-state trough 17β-estradiol in the monotherapy range without sharp peak-to-trough swings.',
     doseMaxTick: 10,
@@ -607,9 +795,9 @@ const ENDOCRINE_ENTRIES = [
     doseRows: [
       {
         roa: 'Intramuscular / SubQ',
-        bioavailability: 'Bioavailability ~100% (depot)',
         source: 'Transfeminine Science',
         unit: 'mg',
+        absorbed: { min: 100, max: 100, source: 'MtF.wiki' },
         light: '2–3 mg',
         common: '3.5–5 mg',
         strong: '5–7 mg',
@@ -624,12 +812,8 @@ const ENDOCRINE_ENTRIES = [
     durationRows: [
       { roa: 'Intramuscular / SubQ', onset: '12–24 h', comeup: '1–2 d', peak: '2–3 d', offset: '4–7 d', afterEffects: '—', total: '7–10 d' },
     ],
-    combinations: [
-      { substance: 'CYP3A4 inducers', status: 'Caution', tone: 'warning', note: 'May increase systemic clearance of cleaved 17β-estradiol.' },
-    ],
-    helpfulLinks: [
-      { title: 'Transfeminine Science Injectable Simulator', description: 'Compartmental PK model for estradiol esters', url: 'https://transfemscience.org/misc/injectable-e2-simulator/' },
-    ],
+    combinations: E2_PAIRS,
+    helpfulLinks: [E2_LINKS.injection, E2_LINKS.monitoring, E2_LINKS.risk, E2_LINKS.simulator],
   },
   {
     id: 'estradiol-cypionate',
@@ -639,63 +823,115 @@ const ENDOCRINE_ENTRIES = [
     form: 'injection',
     chemicalClass: 'Estrogen ester (17β-estradiol 17-cypionate)',
     psychoactiveClass: 'Endocrine / Injectable depot',
-    halfLife: '5–7 days (in oil depot)',
-    summarySources: 'Transfeminine Science, FDA Prescribing Information',
+    halfLife: '8–10 days (in oil depot)',
+    summarySources: 'MtF.wiki, Transfeminine Science',
     summary:
-      'Intermediate-to-long-acting injectable estradiol ester providing smoother serum levels than estradiol valerate injections.',
-    advisory:
-      'Draw blood at trough immediately before the next scheduled weekly injection to evaluate steady-state levels.',
-    doseMaxTick: 10,
+      'Estradiol cypionate is a long-acting estradiol ester in oil, injected into a muscle or under the skin. It lets estradiol out more slowly than estradiol valerate, so levels swing less and injections can be a week or two apart. Pfizer sells it as Depo-Estradiol (5 mg in 1 mL, 5 mL vials); in Thailand, Depo monat pairs it with medroxyprogesterone as birth control.',
+    advisory: E2_ADVISORY,
+    warnings: [...E2_WARNINGS, E2_WARN.injecting],
+    doseBasis:
+      'Amounts are for one injection. MtF.wiki gives 5–6 mg every 7 days or 10–12 mg every 14 days. Fit the dose to a trough blood test: more than needed only adds to the risks.',
+    doseMaxTick: 14,
     doseUnit: 'mg',
     doseRows: [
       {
         roa: 'Intramuscular / SubQ',
-        bioavailability: 'Bioavailability ~100% (depot)',
-        source: 'Transfeminine Science',
+        source: 'MtF.wiki',
         unit: 'mg',
-        light: '1.5–2.5 mg',
-        common: '2.5–5 mg',
-        strong: '5–7 mg',
-        heavy: '7 mg+',
-        commonEstimate: 4,
-        band: { low: 2.5, high: 5 },
-        domain: [1, 10],
-        segments: { light: [1.5, 2.5], common: [2.5, 5], strong: [5, 7], heavy: [7, 9.5] },
+        absorbed: { min: 100, max: 100, source: 'MtF.wiki' },
+        light: '2.5–5 mg',
+        common: '5–6 mg',
+        strong: '6–12 mg',
+        heavy: '12 mg+',
+        commonEstimate: 5.5,
+        band: { low: 5, high: 6 },
+        domain: [1.5, 16],
+        segments: { light: [2.5, 5], common: [5, 6], strong: [6, 12], heavy: [12, 15.4] },
       },
     ],
-    durationSources: 'Transfeminine Science, Clinical Pharmacokinetics',
+    durationSources: 'MtF.wiki, Transfeminine Science',
     durationRows: [
-      { roa: 'Intramuscular / SubQ', onset: '8–18 h', comeup: '1–1.5 d', peak: '1.5–2.5 d', offset: '4–6 d', afterEffects: '—', total: '7–8 d' },
+      { roa: 'Intramuscular / SubQ', onset: '8–18 h', comeup: '1–2 d', peak: '2–4 d', offset: '5–10 d', afterEffects: '—', total: '7–14 d' },
     ],
-    combinations: [
-      { substance: 'CYP3A4 inducers', status: 'Caution', tone: 'warning', note: 'Accelerates 17β-estradiol metabolism and lowers trough concentrations.' },
+    combinations: E2_PAIRS,
+    helpfulLinks: [E2_LINKS.injection, E2_LINKS.monitoring, E2_LINKS.risk, E2_LINKS.simulator],
+  },
+  {
+    id: 'estradiol-benzoate',
+    name: 'Estradiol benzoate',
+    aliases: 'EB, Progynon B, Benzo-Gynoestryl',
+    category: 'Endocrine',
+    form: 'injection',
+    chemicalClass: 'Estrogen ester (17β-estradiol 3-benzoate)',
+    psychoactiveClass: 'Endocrine / Injectable depot',
+    halfLife: '2–5 days (in oil depot)',
+    summarySources: 'MtF.wiki, Wikipedia',
+    summary:
+      'Estradiol benzoate is a short-acting estradiol ester in oil, injected into a muscle. MtF.wiki advises against it for feminising therapy: it has to be injected every 2 to 3 days, its levels can swing four-fold or more within three days, which can blunt its effect and bring side effects and risk for nothing, and no transgender health guideline recommends it. It’s used more in veterinary medicine.',
+    sideEffects: { text: E2_SIDE, source: 'MtF.wiki' },
+    advisory: E2_ADVISORY,
+    warnings: [...E2_WARNINGS, E2_WARN.injecting],
+    doseBasis:
+      'Amounts are for one injection. Wikipedia gives 0.5–1.5 mg two to three times a week for trans women, and 1.66 mg two to three times a week for low estrogen; one dose of 0.3–1.7 mg lasts 2 to 3 days. MtF.wiki doesn’t give a dose, since it advises against it. Fit the dose to blood tests: more than needed only adds to the risks.',
+    doseMaxTick: 4,
+    doseUnit: 'mg',
+    doseRows: [
+      {
+        roa: 'Intramuscular',
+        source: 'Wikipedia',
+        unit: 'mg',
+        absorbed: { min: 100, max: 100, source: 'MtF.wiki' },
+        light: '0.33–0.5 mg',
+        common: '0.5–1.5 mg',
+        strong: '1.5–2.5 mg',
+        heavy: '2.5 mg+',
+        commonEstimate: 1,
+        band: { low: 0.5, high: 1.5 },
+        domain: [0.25, 3.5],
+        segments: { light: [0.33, 0.5], common: [0.5, 1.5], strong: [1.5, 2.5], heavy: [2.5, 3.36] },
+      },
     ],
+    // A 5 mg dose peaks at about 2 days; 0.3–1.7 mg lasts 2 to 3 days.
+    durationSources: 'Wikipedia',
+    durationRows: [
+      { roa: 'Intramuscular', onset: '6–12 h', comeup: '12–24 h', peak: '1–2 d', offset: '1–2 d', afterEffects: '—', total: '2–3 d' },
+    ],
+    combinations: E2_PAIRS,
     helpfulLinks: [
-      { title: 'Transfeminine Science', description: 'Estradiol ester pharmacokinetic comparisons', url: 'https://transfemscience.org/' },
+      E2_LINKS.injection,
+      E2_LINKS.monitoring,
+      E2_LINKS.risk,
+      { title: 'Wikipedia', description: 'Encyclopedia article', url: 'https://en.wikipedia.org/wiki/Estradiol_benzoate' },
     ],
   },
   {
     id: 'estradiol-gel',
     name: 'Estradiol transdermal gel',
-    aliases: 'Estrogel, Oestrogel, Divigel, Sandrena',
+    aliases: 'Oestrogel, Estrogel, Gynokadin, Divigel, Sandrena, Estreva',
     category: 'Endocrine',
     form: 'gel',
     chemicalClass: 'Bioidentical 17β-estradiol (hydroalcoholic gel)',
     psychoactiveClass: 'Endocrine / Transdermal',
-    halfLife: '24–36 h (stratum corneum reservoir)',
-    summarySources: 'Transfeminine Science, EMA SmPC',
+    halfLife: 'About 36.5 h (through the skin)',
+    summarySources: 'MtF.wiki, Transfeminine Science',
     summary:
-      'Hydroalcoholic 0.06% or 0.1% 17β-estradiol gel forming a skin depot that bypasses hepatic first-pass metabolism and minimizes coagulation factor shifts.',
-    advisory:
-      'Allow gel to dry 5 minutes before dressing; avoid skin-to-skin transfer and never apply directly to breast tissue.',
+      'Estradiol gel is estradiol in an alcohol gel, rubbed on the skin, which takes it straight into the blood past the liver. Of the ways to take estradiol it carries the least risk of clots, and it’s easy to use, but costs more. In mainland China it’s Besins’ Oestrogel (爱斯妥, 0.06%, 30 g or 80 g) and Jianmin’s 雌二醇凝胶 (0.06%, 40 g). Some health products and disinfectants sold as estradiol gel aren’t medicines: in mainland China, look for a 国药准字 approval number.',
+    sideEffects: {
+      text: 'Much the same as other estradiol, but with far less risk of clots than tablets: sore breasts, nausea, stomach pain or bloating, weight change, lower sex drive and fertility, and over years a higher chance of breast cancer, plus rash or itching where it goes on.',
+      source: 'MtF.wiki',
+    },
+    advisory: E2_ADVISORY,
+    warnings: [E2_WARN.skin, ...E2_WARNINGS],
+    doseBasis:
+      'Amounts are of estradiol, a day. MtF.wiki gives 1–2 rulers (2–4 pumps), 2.5–5 g of a 0.06% gel, which is 1.5–3 mg of estradiol; one ruler a day averages about 60–80 pg/mL. About half a ruler can be used beside tablets, to keep levels from dipping. A small patch of skin takes up as much as a large one, or more.',
     doseMaxTick: 6,
     doseUnit: 'mg',
     doseRows: [
       {
         roa: 'Transdermal',
-        bioavailability: 'Bioavailability ~5–10% (site dependent)',
-        source: 'Clinical Pharmacokinetics',
+        source: 'MtF.wiki',
         unit: 'mg',
+        absorbed: { min: 10, max: 10, source: 'MtF.wiki' },
         light: '0.75–1.5 mg',
         common: '1.5–3 mg',
         strong: '3–4.5 mg',
@@ -706,38 +942,47 @@ const ENDOCRINE_ENTRIES = [
         segments: { light: [0.75, 1.5], common: [1.5, 3], strong: [3, 4.5], heavy: [4.5, 5.8] },
       },
     ],
-    durationSources: 'Clinical Pharmacokinetics',
+    durationSources: 'MtF.wiki, Clinical Pharmacokinetics',
     durationRows: [
       { roa: 'Transdermal', onset: '2–4 h', comeup: '2–6 h', peak: '6–10 h', offset: '12–18 h', afterEffects: '—', total: '24 h' },
     ],
     combinations: [
+      ...E2_PAIRS,
       { substance: 'Alcohol-based sunscreens', status: 'Caution', tone: 'warning', note: 'Applying over the same skin area within 1 hour alters transdermal flux.' },
     ],
     helpfulLinks: [
+      { title: 'MtF.wiki: 雌二醇凝胶', description: 'Brands, how to apply, doses', url: MTF('estrogen/gel') },
+      E2_LINKS.monitoring,
+      E2_LINKS.risk,
       { title: 'Transfeminine Science', description: 'Transdermal estradiol absorption review', url: 'https://transfemscience.org/' },
     ],
   },
   {
     id: 'estradiol-patch',
     name: 'Estradiol transdermal patch',
-    aliases: 'Estradot, Vivelle-Dot, Climara',
+    aliases: 'Estradot, Vivelle-Dot, Climara, Estramon, Estrana, Estraderm, Evorel, Progynova TS',
     category: 'Endocrine',
     form: 'patch',
     chemicalClass: 'Bioidentical 17β-estradiol (transdermal matrix)',
     psychoactiveClass: 'Endocrine / Transdermal',
-    halfLife: 'Zero-order release across 3.5–7 days',
-    summarySources: 'Endocrine Society, UCSF Guidelines',
+    halfLife: 'Steady release while worn; 1–2 h once removed',
+    summarySources: 'MtF.wiki, Endocrine Society',
     summary:
-      'Matrix transdermal system delivering continuous zero-order 17β-estradiol across 3.5- or 7-day wear intervals without hepatic first-pass effects.',
-    advisory:
-      'Rotate application sites on lower abdomen or upper buttock; direct heat (saunas, heating pads) transiently accelerates release.',
+      'An estradiol patch lets estradiol through the skin at a steady rate for 3 to 7 days, past the liver, so it carries less risk of clots than tablets. It isn’t approved in mainland China, though imported ones are sold online. One 100 μg/day patch gives about 67–106 pg/mL by its label, which with the body’s own may just reach the low end of the range aimed for; smaller ones may not be enough for an adult.',
+    sideEffects: {
+      text: 'Much the same as other estradiol, with less risk of clots than tablets: redness, irritation or darker skin where it sits, sore or tight breasts, nausea or bloating, weight change, changes in sex drive, low mood or restlessness, headache or poor sleep, and over years a higher chance of breast cancer.',
+      source: 'MtF.wiki',
+    },
+    advisory: E2_ADVISORY,
+    warnings: [E2_WARN.patch, ...E2_WARNINGS],
+    doseBasis:
+      'Amounts are what a patch lets out each day. Most are changed twice a week; Climara once a week, Estrana every other day. Follow the label, and fit the dose to blood tests: what a patch gives differs from person to person.',
     doseMaxTick: 300,
     doseUnit: 'μg',
     doseRows: [
       {
         roa: 'Transdermal (μg/day)',
-        bioavailability: 'Continuous matrix release',
-        source: 'Endocrine Society',
+        source: 'MtF.wiki',
         unit: 'μg',
         light: '37.5–50 μg',
         common: '75–200 μg',
@@ -749,14 +994,18 @@ const ENDOCRINE_ENTRIES = [
         segments: { light: [37.5, 50], common: [75, 200], strong: [200, 250], heavy: [250, 290] },
       },
     ],
-    durationSources: 'Endocrine Society',
+    durationSources: 'MtF.wiki, Endocrine Society',
     durationRows: [
       { roa: 'Transdermal', onset: '4–8 h', comeup: '8–24 h', peak: '24–48 h', offset: '12–24 h', afterEffects: '—', total: '84–168 h' },
     ],
     combinations: [
+      ...E2_PAIRS,
       { substance: 'Direct heat sources', status: 'Caution', tone: 'warning', note: 'Saunas or heating pads over the patch accelerate dermal absorption.' },
     ],
     helpfulLinks: [
+      { title: 'MtF.wiki: 外用雌二醇贴片', description: 'Brands, where to stick it, levels', url: MTF('estrogen/estradiol-patch') },
+      E2_LINKS.monitoring,
+      E2_LINKS.risk,
       { title: 'UCSF Transgender Care', description: 'Transdermal patch dosing guidelines', url: 'https://transcare.ucsf.edu/' },
     ],
   },
@@ -772,14 +1021,14 @@ const ENDOCRINE_ENTRIES = [
     summarySources: 'EMA SmPC, Transfeminine Science',
     summary:
       'Metered transdermal spray delivering 1.53 mg 17β-estradiol per actuation with octisalate penetration enhancer.',
-    advisory:
-      'Apply to dry inner forearm skin without overlapping sprays; allow 2 minutes to dry completely.',
+    sideEffects: { text: E2_SIDE, source: 'MtF.wiki' },
+    advisory: E2_ADVISORY,
+    warnings: [E2_WARN.skin, ...E2_WARNINGS],
     doseMaxTick: 8,
     doseUnit: 'mg',
     doseRows: [
       {
         roa: 'Transdermal spray',
-        bioavailability: 'Metered 1.53 mg / spray',
         source: 'EMA SmPC',
         unit: 'mg',
         light: '1.53 mg',
@@ -796,8 +1045,10 @@ const ENDOCRINE_ENTRIES = [
     durationRows: [
       { roa: 'Transdermal spray', onset: '1–3 h', comeup: '2–4 h', peak: '4–8 h', offset: '12–18 h', afterEffects: '—', total: '24 h' },
     ],
-    combinations: [],
+    combinations: E2_PAIRS,
     helpfulLinks: [
+      E2_LINKS.monitoring,
+      E2_LINKS.risk,
       { title: 'Transfeminine Science', description: 'Transdermal estradiol pharmacokinetics', url: 'https://transfemscience.org/' },
     ],
   },

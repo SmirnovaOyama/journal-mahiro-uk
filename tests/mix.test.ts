@@ -167,6 +167,9 @@ const BY_AI: [string, string, Verdict][] = [
     // And with what it isn't known to touch, low risk.
     ['black-tea', 'sertraline', 'Low risk'],
     ['green-tea', 'melatonin', 'Low risk'],
+    // Estrogen with smoking, and with what speeds up its breakdown.
+    ['estradiol-valerate', 'nicotine', 'Caution'],
+    ['estradiol-gel', 'carbamazepin', 'Caution'],
 ];
 
 test('a pair no source covers gets AI’s estimate, labelled as AI’s', () => {
@@ -180,4 +183,15 @@ test('a pair no source covers gets AI’s estimate, labelled as AI’s', () => {
 
 test('AI never stands in for a source', () => {
     for (const [a, b] of AT_LEAST) assert.notEqual(check(a, b).source, 'AI', `${a} with ${b}`);
+});
+
+test('estradiol with an anti-androgen is MtF.wiki’s, whatever the route', () => {
+    for (const e of ['estradiol-valerate', 'estradiol', 'estradiol-cypionate', 'estradiol-gel', 'estradiol-patch']) {
+        for (const [b, v] of [['cyproterone-acetate', 'Low risk'], ['spironolactone', 'Low risk']] as const) {
+            const r = check(e, b);
+            assert.equal(r.verdict, v, `${e} with ${b}`);
+            assert.equal(r.source, 'MtF.wiki', `${e} with ${b} is MtF.wiki’s`);
+            assert.ok(r.note, `${e} with ${b} says why`);
+        }
+    }
 });

@@ -426,9 +426,10 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
 
     const dose = detail.doseRows.find(r => r.roa === roa);
     const time = detail.durationRows.find(r => r.roa === roa);
-    // A medicine for the heart comes as tablets of a set strength, not as a
-    // powder to weigh: what's said of scales isn't for it.
-    const tablets = detail.category === 'Cardiovascular';
+    // A medicine for the heart, or a hormone, comes as tablets, gel, patches
+    // or vials of a set strength, not as a powder to weigh: what's said of
+    // scales isn't for it.
+    const tablets = detail.category === 'Cardiovascular' || detail.category === 'Endocrine';
     // A dose of this, taken this way, is too small for a milligram scale.
     const tooSmall = !tablets && tooSmallToWeigh(dose);
     const isSaved = saved.ids.includes(detail.id);
@@ -839,6 +840,10 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                     </div>
                                 );
                             })}
+                            {/* Pairs written by hand from a source (estradiol valerate's, MtF.wiki's). */}
+                            {combos.some(c => c.from) && (
+                                <p className="footnote">{tr('From {0}.', { 0: [...new Set(combos.map(c => c.from).filter(Boolean))].join(', ') })}</p>
+                            )}
                             {/* Pairs AI worked out where no source speaks (metformin's). */}
                             {combos.some(c => c.ai) && <AiNote />}
                         </div>
