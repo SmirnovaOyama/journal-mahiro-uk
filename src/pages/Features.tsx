@@ -48,7 +48,7 @@ function PictureStyleRow() {
                             className={`block aspect-[3/4] overflow-hidden rounded-[var(--radius-md)] bg-[var(--surface-muted)] outline-offset-2 ${style === k ? 'outline-2 outline-[var(--accent)]' : 'outline-1 outline-[var(--border)]'}`}
                             style={{ outlineStyle: 'solid' }}
                         >
-                            {examples[k] && <img src={examples[k]} alt="" className="h-full w-full object-cover" />}
+                            {examples[k] && <img src={examples[k]} alt="" className="h-full w-full object-cover object-top" />}
                         </span>
                         <span className={`mt-2.5 block text-sm font-medium ${style === k ? 'text-[var(--accent-ink)]' : 'text-[var(--text)]'}`}>{k === 'lines' ? tr('Timeline') : tr('Clock')}</span>
                         <span className={`mt-0.5 block text-xs ${muted}`}>
@@ -118,6 +118,8 @@ function example(style: PictureStyle): NightPicture {
             { id: 'l-theanine', name: tea.name, color: tea.color, total: '200 mg' },
         ],
         doses: [dose('a', 0, coffee, cafCourse, '100 mg'), dose('b', 20, tea, teaCourse, '200 mg'), dose('c', 150, coffee, cafCourse, '50 mg')],
+        theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
+        words: { peak: tr('Peak'), over: tr('Mostly over by') },
         file: 'example',
     };
 }
