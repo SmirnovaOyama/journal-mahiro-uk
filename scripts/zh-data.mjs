@@ -419,6 +419,9 @@ const HAND_OTHER = {
 /* Names to search an entry by that Wikidata doesn't give, beside the ones
    it does: brand names, mostly. */
 const MORE_SEARCH = {
+    // Concerta, its extended-release tablet: 专注达 on the mainland, 專思達
+    // in Taiwan; and Ritalin, 利他林 and 利他能.
+    methylphenidate: '专注达, 專注達, 專思達, 专思达, 盐酸哌甲酯缓释片, 鹽酸哌甲酯緩釋片, 哌甲酯缓释片, 哌甲酯緩釋片, 盐酸哌甲酯, 鹽酸哌甲酯, 鹽酸派醋甲酯, 派醋甲酯長效錠, 利他林, 利他能',
     zolpidem: '思诺思, 思諾思, 使蒂諾斯, 使蒂诺斯, 酒石酸唑吡坦, 酒石酸唑吡坦片',
     // 愈美片 is guaifenesin with DXM; it's the DXM that's the drug here.
     dextromethorphan: '愈美片, 愈美, 氢溴酸右美沙芬, 氫溴酸右美沙芬, 右美沙芬片',

@@ -5,6 +5,7 @@ import { HEART_MEDICINES } from './lib/heart-medicines.mjs';
 import { TEAS } from './lib/teas.mjs';
 import { ENERGY_DRINKS } from './lib/energy-drinks.mjs';
 import { SUGARS } from './lib/sugars.mjs';
+import { withExtendedRelease } from './lib/extended-release.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -1813,6 +1814,10 @@ async function main() {
       _richness: richness,
     });
   }
+
+  // Extended-release forms of the sourced ones, written by hand
+  // (scripts/lib/extended-release.mjs): methylphenidate's Concerta.
+  for (const [id, entry] of mergedMap) mergedMap.set(id, withExtendedRelease(entry));
 
   // 3. Add curated clinical Endocrine / HRT entries
   for (const endo of ENDOCRINE_ENTRIES) {
