@@ -99,12 +99,19 @@ const fmtDose = (n: number) => (n >= 100 ? String(Math.round(n)) : String(Math.r
 const amountOf = (i: Ingestion) =>
     i.dose == null ? (tr('amount unknown')) : `${i.estimate ? '~' : ''}${fmtDose(i.dose)} ${i.unit}`;
 
-/** Ticks every minute, so "now" and "2 h ago" stay true while the page is open. */
+/** Ticks every minute, so "now" and "2 h ago" stay true while the page is
+ *  open, and catches up at once when the page comes back into view. */
 export function useNow() {
     const [now, setNow] = useState(Date.now());
     useEffect(() => {
-        const t = window.setInterval(() => setNow(Date.now()), 60_000);
-        return () => window.clearInterval(t);
+        const tick = () => setNow(Date.now());
+        const t = window.setInterval(tick, 60_000);
+        const seen = () => document.visibilityState === 'visible' && tick();
+        document.addEventListener('visibilitychange', seen);
+        return () => {
+            window.clearInterval(t);
+            document.removeEventListener('visibilitychange', seen);
+        };
     }, []);
     return now;
 }
