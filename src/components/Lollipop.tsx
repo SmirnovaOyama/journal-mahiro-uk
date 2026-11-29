@@ -67,6 +67,10 @@ export function Lollipop() {
 
     const shown = count ?? 0;
 
+    // Sized by φ from the 112px picture beside it (pages/Xunxun.tsx): the
+    // button 112/φ² (43px) with its corners in the picture's proportion,
+    // the sweet 43/φ (26px), the count 43/φ² (16px).
+
     return (
         <div className="flex flex-none items-center gap-2">
             <button
@@ -74,14 +78,14 @@ export function Lollipop() {
                 type="button"
                 onClick={give}
                 aria-label={tr('Give {0} a lollipop', { 0: xunxunName() })}
-                className="lollipop-button tap-target grid place-items-center size-11 rounded-[14px] border-[1.5px] border-[var(--accent-ink)] bg-[var(--accent-subtle)] text-[var(--accent-ink)] transition-transform active:scale-90"
+                className="lollipop-button tap-target grid place-items-center size-[43px] rounded-[9px] border-[1.5px] border-[var(--accent-ink)] bg-[var(--accent-subtle)] text-[var(--accent-ink)] transition-transform active:scale-90"
             >
                 <span key={pop} className={pop ? 'lollipop-pop' : undefined}>
-                    <LollipopIcon size={24} strokeWidth={1.75} />
+                    <LollipopIcon size={26} strokeWidth={1.75} />
                 </span>
             </button>
             <span
-                className={`text-lg font-medium tabular-nums text-[var(--accent-ink)] min-w-[2ch] transition-opacity ${count === null ? 'opacity-0' : ''}`}
+                className={`text-base font-medium tabular-nums text-[var(--accent-ink)] min-w-[2ch] transition-opacity ${count === null ? 'opacity-0' : ''}`}
                 role="status"
                 aria-label={tr('{0} lollipops', { 0: shown })}
             >
