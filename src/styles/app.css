@@ -936,6 +936,81 @@ input[type='search']::-webkit-search-cancel-button {
 }
 /* The mark on anything an AI wrote (pages/Substance.tsx), ahead of the
    line that says so. */
+/* Where a line is from (components/Cite.tsx): a small label, then each
+   source as a pill, the size a chip would be in a footnote. */
+.cite {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-muted);
+}
+.cite-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin-inline-end: 2px;
+}
+.cite-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 24px;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  background: color-mix(in oklch, var(--text-muted) 7%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--text-muted) 16%, transparent);
+  overflow-wrap: anywhere;
+  transition: background-color var(--duration-quick) var(--ease-standard), color var(--duration-quick) var(--ease-standard);
+}
+a.cite-pill {
+  color: var(--text);
+}
+:where(:root:not([data-input='touch'])) a.cite-pill:hover {
+  background: color-mix(in oklch, var(--text-muted) 14%, transparent);
+}
+.cite-what {
+  font-weight: 400;
+  color: var(--text-muted);
+  padding-inline-end: 5px;
+  border-inline-end: 1px solid color-mix(in oklch, var(--text-muted) 25%, transparent);
+}
+.cite-page {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.cite-page::before {
+  content: '·';
+  margin-inline-end: 5px;
+}
+.cite-arrow {
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+/* What an AI wrote: the same small card everywhere, tinted as the AI tag is. */
+.cite-ai {
+  margin-top: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--text-muted);
+  background: color-mix(in oklch, var(--status-info) 7%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--status-info) 18%, transparent);
+}
+.cite-ai .ai-tag {
+  flex-shrink: 0;
+  margin-top: 0.5px;
+}
 .ai-tag {
   display: inline-block;
   margin-inline-end: 6px;

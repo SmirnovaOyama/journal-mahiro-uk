@@ -42,6 +42,7 @@ import { Timeline } from '../components/Timeline';
 import { Alert, ChevronRight, Clover, External, Heart, Info, Plus, Share } from '../components/icons';
 import { Waiting } from '../components/Waiting';
 import { Linked } from '../components/Linked';
+import { AiCite, Cite, citeNames, citeSentence, type CiteItem } from '../components/Cite';
 import { currentLang, dataText, dataWhole, dateLocale, isZh, roaName, termText, tr } from '../lib/i18n';
 
 
@@ -245,51 +246,25 @@ function aiSays(t?: AiText): string {
 /** The line under anything an AI wrote, so it's never taken for a source. */
 function AiNote({ fact }: { fact?: boolean }) {
     return (
-        <p className="footnote">
-            <span className="ai-tag">AI</span>
+        <AiCite>
             {fact
                 ? tr('Written by AI. It may be wrong.')
                 : tr('Written by AI because no source had this. It may be wrong, so check before relying on it.')}
-        </p>
+        </AiCite>
     );
 }
 
 /** Where a quote is from, linked to the place in the article; and where the
  *  rows beside it are from (`figures`: a Wikipedia article's infobox), if
- *  that's somewhere else. */
-function QuotedFrom({ q, figures, also }: { q: Quoted; figures?: string; also?: React.ReactNode }) {
+ *  that's somewhere else; and `also`, whatever else the section drew on. */
+function QuotedFrom({ q, figures, also = [] }: { q: Quoted; figures?: string; also?: CiteItem[] }) {
     // Words written by hand for the catalogue (oxygen's), from the sources named.
-    if (q.text && q.source && !q.page) return <p className="footnote">{tr('From {0}.', { 0: q.source })}</p>;
-    const what = q.source === 'PsychonautWiki' ? tr('PsychonautWiki’s page on {0}', { 0: q.page ?? '' }) : tr('Wikipedia’s article on {0}', { 0: q.page ?? '' });
+    if (q.text && q.source && !q.page) return <Cite items={citeNames(q.source).map(i => ({ name: dataText(String(i.name)) }))} />;
     const same = !!q.text && q.source === 'Wikipedia' && q.page === figures;
-    if (!q.text && !figures && !also) return null;
-    return (
-        <p className="footnote">
-            {q.text && (
-                <>
-                    {tr('From ')}
-                    {q.url ? (
-                        <a href={q.url} target="_blank" rel="noreferrer">
-                            {what}
-                        </a>
-                    ) : (
-                        what
-                    )}
-                    {tr('. ')}
-                </>
-            )}
-            {figures && !same && (
-                <>
-                    {q.text ? tr('The rows are from ') : tr('From ')}
-                    <a href={wikipedia(figures)} target="_blank" rel="noreferrer">
-                        {tr('Wikipedia’s article on {0}', { 0: figures })}
-                    </a>
-                    {tr('. ')}
-                </>
-            )}
-            {also}
-        </p>
-    );
+    const items: CiteItem[] = [];
+    if (q.text) items.push({ name: q.source === 'PsychonautWiki' ? 'PsychonautWiki' : 'Wikipedia', page: q.page, url: q.url });
+    if (figures && !same) items.push({ what: q.text ? tr('Rows') : undefined, name: 'Wikipedia', page: figures, url: wikipedia(figures) });
+    return <Cite items={[...items, ...also]} />;
 }
 
 /** Up to the first full stop that ends a sentence: not the ones in "e.g.",
@@ -610,13 +585,12 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                             </span>
                                         </React.Fragment>
                                     ))}
-                                    <span className={`block text-xs ${muted}`}>
-                                        <span className="ai-tag">AI</span>
-                                        {tr('Compounds listed by AI; formulas from PubChem.')}
-                                    </span>
                                 </p>
                             )}
-                            {structure && (
+                            {!detail.formula && !detail.parts && ai?.contains && ai.contains.length > 0 && (
+                                <AiCite className="!mt-2">{tr('Compounds listed by AI; formulas from PubChem.')}</AiCite>
+                            )}
+                            {structure && structure.role && structure.role !== 'self' && (
                                 <p className={`text-xs ${muted} mt-1`}>
                                     {structure.role === 'active'
                                         ? tr('Shown: its main active compound, {0}. ', { 0: structureName })
@@ -625,15 +599,19 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                           : structure.role === 'example'
                                             ? tr('Shown: the family’s best-known member, {0}. ', { 0: structureName })
                                             : ''}
-                                    <a
-                                        href={`https://pubchem.ncbi.nlm.nih.gov/compound/${structure.cid}`}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        className="text-[var(--text-muted)]"
-                                    >
-                                        {detail.formula ? tr('Structure and formula from PubChem') : tr('Structure from PubChem')}
-                                    </a>
                                 </p>
+                            )}
+                            {structure && (
+                                <Cite
+                                    className="!mt-2"
+                                    items={[
+                                        {
+                                            what: detail.formula ? tr('Structure and formula') : tr('Structure'),
+                                            name: 'PubChem',
+                                            url: `https://pubchem.ncbi.nlm.nih.gov/compound/${structure.cid}`,
+                                        },
+                                    ]}
+                                />
                             )}
                         </div>
                     </div>
@@ -669,7 +647,8 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                             )}
                             {detail.warnings?.map(w => (
                                 <div key={w.url + w.text.slice(0, 24)}>
-                                    <Advisory><Linked text={dataText(w.text)} /> {dataText(w.source)}</Advisory>
+                                    <Advisory><Linked text={dataText(w.text)} /></Advisory>
+                                    <Cite className="!mt-1.5 ms-6" items={[{ name: citeSentence(dataText(w.source)), url: w.url }]} />
                                     {w.report && (
                                         <Link
                                             to={{ page: 'report', id: w.report }}
@@ -741,10 +720,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                             : tr('Use a milligram scale. Eyeballing powder is how people get hurt. Start with a light dose, especially with a new batch.')}
                                     </p>
                                 )}
-                                <p className="text-xs">
-                                    {tr('Doses from ')}
-                                    {dose?.source ?? 'PsychonautWiki'}
-                                </p>
+                                <Cite className="!mt-0" label={tr('Dose source')} items={citeNames(dose?.source ?? 'PsychonautWiki')} />
                             </div>
                         </div>
                     </div>
@@ -844,7 +820,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                             })}
                             {/* Pairs written by hand from a source (estradiol valerate's, MtF.wiki's). */}
                             {combos.some(c => c.from) && (
-                                <p className="footnote">{tr('From {0}.', { 0: [...new Set(combos.map(c => c.from).filter(Boolean))].join(', ') })}</p>
+                                <Cite items={[...new Set(combos.map(c => c.from).filter(Boolean))].map(name => ({ name: name as string }))} />
                             )}
                             {/* Pairs AI worked out where no source speaks (metformin's). */}
                             {combos.some(c => c.ai) && <AiNote />}
@@ -869,9 +845,9 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                 {aiSummary ? (
                                     <AiNote />
                                 ) : zhSummary ? (
-                                    <p className="footnote">{tr('From {0}.', { 0: tr('the Chinese Wikipedia') })}</p>
+                                    <Cite items={[{ name: tr('Chinese Wikipedia') }]} />
                                 ) : (
-                                    detail.summarySources && <p className="footnote">{tr('From {0}.', { 0: detail.summarySources })}</p>
+                                    <Cite items={citeNames(detail.summarySources).map(i => ({ name: dataText(String(i.name)) }))} />
                                 )}
                             </Fold>
                         )}
@@ -932,19 +908,15 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                     q={how}
                                     figures={how.figures}
                                     also={
-                                        how.acts && (
-                                            <>
-                                                {tr('What it binds to is from ')}
-                                                <a
-                                                    href={`https://www.guidetopharmacology.org/GRAC/LigandDisplayForward?ligandId=${how.guide}`}
-                                                    target="_blank"
-                                                    rel="noreferrer"
-                                                >
-                                                    {tr('the Guide to Pharmacology')}
-                                                </a>
-                                                {tr('. ')}
-                                            </>
-                                        )
+                                        how.acts
+                                            ? [
+                                                  {
+                                                      what: tr('Binding'),
+                                                      name: 'Guide to Pharmacology',
+                                                      url: `https://www.guidetopharmacology.org/GRAC/LigandDisplayForward?ligandId=${how.guide}`,
+                                                  },
+                                              ]
+                                            : undefined
                                     }
                                 />
                                 </>)}
@@ -978,7 +950,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                         {uses.routes && <Fact about={tr('Taken')}>{termText(uses.routes)}</Fact>}
                                     </dl>
                                 )}
-                                <QuotedFrom q={uses} figures={uses.figures} also={uses.treats ? tr('What it treats is from Wikidata.') : undefined} />
+                                <QuotedFrom q={uses} figures={uses.figures} also={uses.treats ? [{ what: tr('Treats'), name: 'Wikidata' }] : undefined} />
                                 </>)}
                                 {aiUses && <AiNote />}
                             </Fold>
@@ -1036,12 +1008,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                         <div key={a.where}>
                                             <h3 className="text-sm font-medium">{dataText(a.where)}</h3>
                                             <p className="text-sm max-w-prose mt-1"><Linked text={dataText(a.rule)} /></p>
-                                            <p className="footnote !mt-1">
-                                                {tr('From ')}
-                                                <a href={a.url} target="_blank" rel="noreferrer" className="underline underline-offset-[3px]">
-                                                    {dataText(a.source)}
-                                                </a>
-                                            </p>
+                                            <Cite className="!mt-2" items={[{ name: dataText(a.source), url: a.url }]} />
                                         </div>
                                     ))}
                                 </div>
