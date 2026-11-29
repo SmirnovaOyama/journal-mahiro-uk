@@ -403,6 +403,7 @@ export function Settings({ sub }: { sub?: SettingsSub }) {
                     <NavRow label={tr('Disclaimer')} onClick={() => open('disclaimer')} />
                     <NavRow label={tr('Show the intro again')} onClick={showOnboardingAgain} />
                     <NavRow label={tr('A Borrowed Spring')} value={tr('Essay')} onClick={() => open('essay')} />
+                    <NavRow label={tr('How to read a structure')} value={tr('Guide')} onClick={() => go({ page: 'structures' })} />
                 </div>
             </div>
             <div>

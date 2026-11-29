@@ -16,7 +16,7 @@ import zhData, { terms as zhTerms } from '../src/lib/zh-Hant-data';
 import hansWords from '../src/lib/zh-Hans';
 import hansData, { terms as hansTerms } from '../src/lib/zh-Hans-data';
 import { checkPair, worst, type PairResult } from '../src/lib/mix';
-import { SITE, essayPreview, kindPreview, mixPreview, pagePreview, sitePreview, substancePreview, xunxunPreview, type Preview } from '../src/lib/preview';
+import { SITE, essayPreview, kindPreview, mixPreview, pagePreview, sitePreview, structuresPreview, substancePreview, xunxunPreview, type Preview } from '../src/lib/preview';
 import { addressLang, parse } from '../src/lib/routes';
 import { XUNXUN_ID } from '../src/lib/xunxun';
 import { handleApi, type ApiEnv } from './api';
@@ -167,6 +167,9 @@ async function pageFor(env: Env, url: URL, lang: Lang): Promise<Page> {
             speakFor(lang);
             return { ...kindPreview(info.id, count), path: `/kind/${info.id}`, found: count > 0 };
         }
+        case 'structures':
+            speakFor(lang);
+            return { ...structuresPreview(index.length || undefined), path: '/structures', found: true };
         case 'browse':
         case 'saved':
         case 'emergency':

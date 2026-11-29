@@ -1105,8 +1105,14 @@ a.cite-pill {
 .structure-canvas:active {
   cursor: grabbing;
 }
+/* Held inside the stage on every side: the stage is square on a phone but
+   wider than tall on a desk (its height is capped), and padding in % is a
+   share of the width alone, so a tall drawing (glucose) spilled out below. */
 .structure-flat {
-  padding: 16%;
+  position: absolute;
+  inset: 14%;
+  width: auto;
+  height: auto;
   color: var(--illustration-line);
   animation: fade-in var(--duration-base) var(--ease-standard) both;
 }
@@ -1208,4 +1214,258 @@ a.cite-pill {
 }
 .formula-open:hover {
   text-decoration-color: var(--accent);
+}
+
+/* ── how to read a structure (pages/Structures.tsx) ──
+   Each picture on the page's own paper, in the illustration's ink, at one
+   scale; marks and numbers in the accent, the way a teacher's pen would. */
+.guide-open {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-muted);
+  text-decoration: none;
+  transition: background-color var(--duration-quick) var(--ease-standard);
+}
+.guide-open:hover {
+  background: var(--surface-hover);
+}
+.guide-open-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--on-accent-subtle);
+  background: var(--accent-subtle);
+}
+.guide-number {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-accent-subtle);
+  background: var(--accent-subtle);
+  translate: 0 -1px;
+}
+.guide-figure {
+  margin: 0;
+  padding: 18px 12px 14px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-muted);
+}
+.guide-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px 18px;
+}
+.guide-pane {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+}
+.guide-pane-art {
+  display: grid;
+  place-items: center;
+  min-height: 96px;
+  max-width: 100%;
+}
+.guide-mol {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  color: var(--illustration-line);
+}
+.guide-mol svg {
+  width: 100%;
+  height: 100%;
+}
+.guide-mol line {
+  stroke-width: 1.6px;
+}
+.mol-marks {
+  fill: var(--accent-ink);
+}
+.mol-marks text {
+  font-weight: 600;
+}
+.guide-arrow {
+  color: var(--text-muted);
+  font-size: 18px;
+  align-self: center;
+  margin-bottom: 18px;
+}
+.guide-caption {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+}
+.guide-note {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+}
+.guide-caffeine {
+  display: block;
+  width: min(220px, 70vw);
+  aspect-ratio: 1;
+  color: var(--illustration-line);
+}
+.guide-caffeine line {
+  stroke-width: 1.6px;
+}
+.guide-bonds {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: var(--radius-lg);
+  border: var(--hairline) solid var(--border);
+}
+.guide-bonds-title {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.guide-bond {
+  display: grid;
+  grid-template-columns: 2rem 1fr auto;
+  align-items: center;
+  min-height: 34px;
+}
+.guide-bond + .guide-bond {
+  border-top: var(--hairline) solid var(--border);
+}
+.guide-bond-el {
+  font-weight: 600;
+}
+.guide-bond-name {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.guide-bond-lines {
+  display: flex;
+  gap: 5px;
+}
+.guide-bond-lines i {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--illustration-line);
+}
+.guide-elements.structure-stage {
+  justify-content: flex-start;
+  align-items: stretch;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: 6px 12px;
+  font-size: 14px;
+  font-weight: 400;
+}
+.guide-elements li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.guide-elements .structure-dot {
+  width: 12px;
+  height: 12px;
+}
+.guide-elements b {
+  min-width: 1.25rem;
+  font-weight: 600;
+}
+.guide-elements li > span:last-child {
+  color: var(--text-muted);
+}
+.guide-count {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.guide-count-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 4px;
+  border-radius: var(--radius-md);
+  background: var(--surface-muted);
+}
+.guide-count-el {
+  font-size: 20px;
+  font-weight: 600;
+}
+.guide-count-says {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+}
+.guide-read {
+  list-style: decimal;
+  padding-inline-start: 1.4rem;
+}
+.guide-read li + li {
+  margin-top: 6px;
+}
+.guide-read li::marker {
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.guide-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: var(--radius-full);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--on-accent-subtle);
+  background: var(--accent-subtle);
+}
+.guide-link:hover {
+  background: var(--accent-subtle-hover);
+}
+.guide-sum {
+  padding: 16px 18px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-muted);
+}
+.guide-sum ul {
+  margin-top: 8px;
+  list-style: none;
+  padding: 0;
+}
+.guide-sum li {
+  position: relative;
+  padding-inline-start: 1rem;
+  font-size: 15px;
+}
+.guide-sum li + li {
+  margin-top: 4px;
+}
+.guide-sum li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.7em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-ink);
 }

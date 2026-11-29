@@ -28,6 +28,8 @@ export type Route =
     | { page: 'browse' }
     | { page: 'saved' }
     | { page: 'emergency' }
+    /** How to read the drawings of molecules, from nothing. */
+    | { page: 'structures' }
     /** The session going on, on one calm screen. */
     | { page: 'now' }
     /** Someone else's session, shared with a link: the key that opens it is
@@ -102,6 +104,7 @@ export function parse(path: string): Route {
     if (parts[0] === 'browse') return { page: 'browse' };
     if (parts[0] === 'saved') return { page: 'saved' };
     if (parts[0] === 'emergency') return { page: 'emergency' };
+    if (parts[0] === 'structures') return { page: 'structures' };
     if (parts[0] === 'now') return { page: 'now' };
     if (parts[0] === 'watch' && parts[1]) return { page: 'watch', id: parts[1] };
     if (parts[0] === 'log') {
@@ -160,6 +163,7 @@ export function href(r: Route): string {
         case 'browse':
         case 'saved':
         case 'emergency':
+        case 'structures':
         case 'now':
             return `/${r.page}`;
         default:
