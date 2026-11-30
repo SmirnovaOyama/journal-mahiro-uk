@@ -26,6 +26,8 @@ const KEY = 'journal.watch.v1';
 const HOUR = 3600_000;
 const BEAT = 2 * 60_000;
 
+export type ShareScope = 'session' | 'day';
+
 /** What this device keeps of the night it is sharing. */
 export interface Share {
     id: string;
@@ -36,6 +38,10 @@ export interface Share {
     expires: number;
     /** Minutes between check-ins; 0 for none. */
     every: number;
+    /** What the watcher sees: only the session going on (the default, and
+     *  what a share made before this was chosen means), or every dose of the
+     *  last 24 hours as well. */
+    scope?: ShareScope;
     /** When a check-in was last answered (or the share was made). */
     checked: number;
     /** What the sharer is called, for the watcher. */
@@ -124,14 +130,15 @@ export const shareLink = (s: Share) => `${window.location.origin}/watch/${s.id}#
 /** When the next check-in is due, or null when none is asked for. */
 export const dueAt = (s: Pick<Share, 'every' | 'checked'>) => (s.every > 0 ? s.checked + s.every * 60_000 : null);
 
-/** What is shared: the night a dose taken now would belong to, and
- *  anything else from the last 24 hours. */
+/** What is shared: the session a dose taken now would belong to, and only
+ *  that unless the sharer chose the whole day: then anything else from the
+ *  last 24 hours too (yesterday's water, a daily medicine's dose). */
 function snapshot(s: Share): Watched {
     const now = Date.now();
     const all = getJournal().ingestions;
     const night = new Map<string, Ingestion>();
     for (const i of nightOf(all, now)) night.set(i.id, i);
-    for (const i of all) if (now - i.time < 24 * HOUR && i.time <= now + HOUR) night.set(i.id, i);
+    if (s.scope === 'day') for (const i of all) if (now - i.time < 24 * HOUR && i.time <= now + HOUR) night.set(i.id, i);
     const weight = getWeight();
     return {
         v: 1,
@@ -180,7 +187,7 @@ async function call(path: string, init: { method?: string; body?: unknown; token
  *  `every` minutes (0: never). The id and the keys are made here, so the
  *  link is ready at once and can be handed over in the same tap, while the
  *  copy goes to the server behind it (pushShare, until it gets there). */
-export function startShare(opts: { hours: number; every: number }): Share {
+export function startShare(opts: { hours: number; every: number; scope?: ShareScope }): Share {
     const now = Date.now();
     const s: Share = {
         id: b64url(random(16)),
@@ -188,12 +195,20 @@ export function startShare(opts: { hours: number; every: number }): Share {
         key: b64url(random(32)),
         expires: now + opts.hours * HOUR,
         every: opts.every,
+        scope: opts.scope ?? 'session',
         checked: now,
         pending: true,
     };
     set(s);
     void pushShare();
     return s;
+}
+
+/** What the watcher sees, changed while sharing: the next copy sent says so. */
+export function setShareScope(scope: ShareScope) {
+    if (!share) return;
+    set({ ...share, scope });
+    void pushShare();
 }
 
 /** How often a check-in is asked for, changed while sharing; counted from now. */
