@@ -106,6 +106,7 @@ export function IngestionForm({
     onCancel,
     onDelete,
     onProduct,
+    joinByDefault,
 }: {
     index: IndexEntry[] | null;
     byId: Map<string, IndexEntry>;
@@ -117,6 +118,9 @@ export function IngestionForm({
     /** Opens the form for a product with several ingredients instead, or
      *  for one kept liquid of this substance, measured in mL. */
     onProduct?: (id?: string) => void;
+    /** Opened from inside a session to add to it: "Start a new session"
+     *  starts off, so the dose joins that session unless it's turned on. */
+    joinByDefault?: boolean;
 }) {
     const { data } = useJournal();
     const start = editing ?? initial;
@@ -219,13 +223,13 @@ export function IngestionForm({
     const still = useMemo(() => (feat.on('lingering') ? lingering(data.ingestions, others, time, editing?.id) : []), [data.ingestions, others, time, editing?.id, feat.on]);
 
     // The session this dose would join (one within SESSION_GAP before it):
-    // it always asks whether this starts a new one instead, on by default,
-    // ended or not, and says so on the dose (`fresh`, lib/journal.ts). Asked
+    // it always asks whether this starts a new one instead, on by default
+    // (off when added from inside that session), ended or not, and says so on the dose (`fresh`, lib/journal.ts). Asked
     // again when the dose is edited, so one logged into the old session can
     // be moved out. Whether that one is over (sessionOver) only changes the
     // words under the switch, once the durations it needs are in.
     const [dialOpen, setDialOpen] = useState(false);
-    const [fresh, setFresh] = useState(editing ? !!editing.fresh : true);
+    const [fresh, setFresh] = useState(editing ? !!editing.fresh : !joinByDefault);
     const joins = useMemo(() => {
         const before = data.ingestions.filter(i => i.id !== editing?.id && i.time <= time);
         if (!before.length) return null;
