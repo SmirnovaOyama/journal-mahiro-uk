@@ -1802,8 +1802,12 @@ const zh: Record<string, string> = {
     'Free base|structure guide': '游离碱',
     'The molecule on its own, as this site draws it.': '分子本身，本站画的就是它。',
     // components/UpdatePrompt.tsx
-    'The site has been updated': '网站已更新',
-    'Reload it to keep going. Your journal is kept on this device, and reloading won’t lose it.': '请重新载入后再继续使用。你的日志存在这台装置上，重新载入不会丢失。',
+    'Update': '更新',
+    'A new version is here.': '有新版本了。',
+    'The site was updated while this page was open. Reload to carry on with the new version.': '这个页面开着的时候网站更新了。重新载入，就能接着用新版本。',
+    'Your journal stays on this device': '日志仍留在这台装置上',
+    'Saved items and settings stay too': '收藏和设置也都保留',
+    'Takes a moment': '只要一下子',
     'Reload': '重新载入',
     'Reloading…': '正在重新载入…',
 };
