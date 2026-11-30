@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import type { IndexEntry } from '../lib/data';
 import { tr } from '../lib/i18n';
-import { checkIn, dueAt, setCheckInEvery, shareLink, startShare, stopShare, useShare, type Share } from '../lib/watch';
+import { checkIn, dueAt, setCheckInEvery, setShareScope, shareLink, startShare, stopShare, useShare, type Share, type ShareScope } from '../lib/watch';
 import Segmented from './Segmented';
 import { useFeature } from '../lib/features';
 import { toast } from '../lib/eggs';
@@ -81,18 +81,46 @@ async function handOver(link: string) {
     }
 }
 
+const SCOPES = [
+    { id: 'session', label: 'This session' },
+    { id: 'day', label: 'Last 24 hours' },
+] as const;
+
 /** Shares tonight, or hands the link over again if it's shared already. */
-export function shareTonight(current: Share | null) {
+export function shareTonight(current: Share | null, scope: ShareScope = 'session') {
     if (!current && !navigator.onLine) {
         toast(tr('Sharing needs an internet connection.'));
         return;
     }
-    void handOver(shareLink(current ?? startShare({ hours: 12, every: 30 })));
+    void handOver(shareLink(current ?? startShare({ hours: 12, every: 30, scope })));
+}
+
+/** Which doses the person watching sees. */
+function ScopePicker({ value, onChange }: { value: ShareScope; onChange: (v: ShareScope) => void }) {
+    return (
+        <div className="mt-4">
+            <div className="flex items-center justify-between gap-3">
+                <span className="text-sm text-[var(--text)]">{tr('What they see')}</span>
+                <Segmented
+                    aria-label={tr('What they see')}
+                    options={SCOPES.map(o => ({ id: o.id, label: tr(o.label) }))}
+                    value={value}
+                    onChange={v => onChange(v as ShareScope)}
+                />
+            </div>
+            <p className={`mt-1.5 text-xs ${muted}`}>
+                {value === 'session'
+                    ? tr('Only the doses in the session going on now.')
+                    : tr('Every dose from the last 24 hours, from other sessions too.')}
+            </p>
+        </div>
+    );
 }
 
 export function ShareNight(_: { byId: Map<string, IndexEntry> }) {
     const share = useShare();
     const wanted = useFeature('watch');
+    const [scope, setScope] = useState<ShareScope>('session');
     useTick(60_000);
 
     if (!wanted) return null;
@@ -105,7 +133,8 @@ export function ShareNight(_: { byId: Map<string, IndexEntry> }) {
                 <p className={`text-sm ${muted}`}>
                     {tr('A link for someone you trust. They’ll see what you log in this session, how far along each dose is, and whether you’ve checked in. It’s encrypted on this device, and the key is in the link: the server keeps a copy it can’t read for 12 hours.')}
                 </p>
-                <button type="button" className="btn-primary mt-4" onClick={() => shareTonight(null)}>
+                <ScopePicker value={scope} onChange={setScope} />
+                <button type="button" className="btn-primary mt-4" onClick={() => shareTonight(null, scope)}>
                     {tr('Share this session')}
                 </button>
             </section>
@@ -120,6 +149,7 @@ export function ShareNight(_: { byId: Map<string, IndexEntry> }) {
             <p className={`text-sm ${muted}`}>
                 {tr('Anyone with this link can see this session’s doses until then, so it’s meant only for the person watching. They’ll see updates while this site is open on your device.')}
             </p>
+            <ScopePicker value={share.scope ?? 'session'} onChange={setShareScope} />
             <div className="mt-4 flex items-center justify-between gap-3">
                 <span className="text-sm text-[var(--text)]">{tr('Ask me to check in')}</span>
                 <Segmented

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { sessionEnd, sessionOver } from '../lib/advice';
 import { loadCombos, loadDetail, type ComboMatrix, type Detail, type IndexEntry, convertAmount, nameOf as shownName } from '../lib/data';
 import { wordingOf } from '../lib/wording';
@@ -26,7 +26,7 @@ import { IngestionForm } from '../components/IngestionForm';
 import { DoseLink } from '../components/DoseLink';
 import { useFeature } from '../lib/features';
 import { useShare } from '../lib/watch';
-import { shareTonight } from '../components/ShareNight';
+import { ShareNight } from '../components/ShareNight';
 import { ProductForm } from '../components/ProductForm';
 import { LimitEditor, ParacetamolLine, PatternNotes } from '../components/JournalNotes';
 import { Link } from '../components/Link';
@@ -572,13 +572,20 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
                                             </Link>
                                         </p>
                                     )}
-                                    {/* Tonight with someone trusted, in one tap: the share sheet opens with the link. */}
+                                    {/* Sharing this session with someone trusted: its own page, where the
+                                        link, the check-ins and stopping all are (ShareNight). */}
                                     {shareOn && (
                                         <p className="mt-1">
-                                            <button type="button" className={`${headerActionAccent} tap-target -ms-2.5`} onClick={() => shareTonight(shared)}>
-                                                {shared ? tr('Shared until {0}: send the link again', { 0: clock(shared.expires) }) : tr('Share this session with someone you trust')}
+                                            <Link
+                                                to={{ page: 'journal', session: live.id }}
+                                                className={`${headerActionAccent} tap-target -ms-2.5 no-underline`}
+                                                onClick={() => {
+                                                    openAtShare = true;
+                                                }}
+                                            >
+                                                {shared ? tr('Shared until {0}: sharing options', { 0: clock(shared.expires) }) : tr('Share this session with someone you trust')}
                                                 <ChevronRight size={15} />
-                                            </button>
+                                            </Link>
                                         </p>
                                     )}
                                     {/* And if it goes wrong tonight, the way there is one tap from here. */}
@@ -618,6 +625,10 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
 
 /* ── one session ────────────────────────────────────────────────────── */
 
+/** Set by the journal's "share this session": the session's page opens
+ *  scrolled to its sharing. */
+let openAtShare = false;
+
 function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | null; byId: Map<string, IndexEntry> }) {
     const { data, add, setMeta } = useJournal();
     const now = useNow();
@@ -637,6 +648,13 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
     const [adding, setAdding] = useState(false);
     const [openRow, setOpenRow] = useState<string | null>(null);
     const picturesOn = usePictures();
+    const shareBox = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        if (!openAtShare) return;
+        openAtShare = false;
+        const t = window.setTimeout(() => shareBox.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 350);
+        return () => window.clearTimeout(t);
+    }, []);
     const pictureStyle = usePictureStyle();
     const pictureLook = usePictureLook();
     useEffect(() => {
@@ -813,6 +831,14 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
                 <SessionChart doses={chartDoses(s, details, color)} now={now} />
                 <AlcoholLine s={s} now={now} />
                 <ParacetamolLine doses={s.ingestions} now={now} />
+
+                {/* The session going on, shared with someone trusted: start, send
+                    the link again, how often to check in, or stop. */}
+                {live && (
+                    <div ref={shareBox} className="scroll-mt-24">
+                        <ShareNight byId={byId} />
+                    </div>
+                )}
 
                 <section className="mt-6">
                     <h2 className="group-heading mb-2">{tr('How was it')}</h2>

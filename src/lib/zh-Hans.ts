@@ -1452,6 +1452,12 @@ const zh: Record<string, string> = {
     // components/ShareNight.tsx, lib/watch.ts: a night shared with someone
     'Share this session': '分享此次日志',
     'Share this session with someone you trust': '分享此次日志给信任的人',
+    'Shared until {0}: sharing options': '已分享至 {0}：分享选项',
+    'This session': '此场次',
+    'Last 24 hours': '过去 24 小时',
+    'What they see': '对方看得到',
+    'Only the doses in the session going on now.': '只有目前这个场次里的用药。',
+    'Every dose from the last 24 hours, from other sessions too.': '过去 24 小时内的所有用药，包括其他场次。',
     'Shared until {0}: send the link again': '已分享至 {0}：再次传送链接',
     'Send again': '再次传送',
     'Link copied.': '链接已复制。',
