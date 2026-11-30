@@ -124,8 +124,9 @@ export interface Combination {
   /** AI's estimate from what each one does (lib/traits.ts), not a source's:
    *  written by hand for an entry no source covers (metformin). */
   ai?: true;
-  /** The source a pair written by hand is from (estradiol valerate's, MtF.wiki). */
-  from?: 'MtF.wiki';
+  /** The source a pair written by hand is from (estradiol valerate's,
+   *  MtF.wiki; avizafone's, the French label it has). */
+  from?: 'MtF.wiki' | 'ANSM';
 }
 
 /** A few sentences quoted from an article, and where they are in it. */
