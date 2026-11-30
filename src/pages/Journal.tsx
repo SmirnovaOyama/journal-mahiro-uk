@@ -856,8 +856,47 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
                     </div>
                 </div>
 
+                {/* What was taken and the tolerance it leaves come first. */}
+                <section>
+                    <h2 className="group-heading mb-1">{tr('Doses')}</h2>
+                    {[...s.ingestions].reverse().map(i => (
+                        <DoseRow
+                            key={i.id}
+                            i={i}
+                            index={index}
+                            byId={byId}
+                            open={openRow === i.id}
+                            onToggle={() => setOpenRow(o => (o === i.id ? null : i.id))}
+                        />
+                    ))}
+                </section>
+
+                <section className="mt-8">
+                    <div className="flex items-center justify-between gap-3 mb-3">
+                        <h2 className="group-heading">{tr('Tolerance')}</h2>
+                        <Segmented
+                            aria-label={tr('Over', undefined, 'range')}
+                            options={[
+                                { id: '30', label: tr('30 days') },
+                                { id: '90', label: tr('90 days') },
+                            ]}
+                            value={tolDays}
+                            onChange={setTolDays}
+                        />
+                    </div>
+                    <ToleranceChart
+                        doses={before}
+                        details={tolDetails}
+                        here={s.end}
+                        now={now}
+                        days={Number(tolDays)}
+                        colors={color}
+                        names={x => nameOf(x, before, byId)}
+                    />
+                </section>
+
                 <input
-                    className={`input-base w-full mb-5 text-base font-medium ${meta.title ? 'is-inked' : ''}`}
+                    className={`input-base w-full mt-8 mb-5 text-base font-medium ${meta.title ? 'is-inked' : ''}`}
                     placeholder={tr('Name this session')}
                     aria-label={tr('Session name')}
                     value={meta.title ?? ''}
@@ -867,14 +906,6 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
                 <SessionChart doses={chartDoses(s, details, color)} now={now} />
                 <AlcoholLine s={s} now={now} />
                 <ParacetamolLine doses={s.ingestions} now={now} />
-
-                {/* The session going on, shared with someone trusted: start, send
-                    the link again, how often to check in, or stop. */}
-                {live && (
-                    <div ref={shareBox} className="scroll-mt-24">
-                        <ShareNight byId={byId} />
-                    </div>
-                )}
 
                 <section className="mt-6">
                     <h2 className="group-heading mb-2">{tr('How was it')}</h2>
@@ -926,43 +957,14 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
                     </section>
                 )}
 
-                <section className="mt-8">
-                    <h2 className="group-heading mb-1">{tr('Doses')}</h2>
-                    {[...s.ingestions].reverse().map(i => (
-                        <DoseRow
-                            key={i.id}
-                            i={i}
-                            index={index}
-                            byId={byId}
-                            open={openRow === i.id}
-                            onToggle={() => setOpenRow(o => (o === i.id ? null : i.id))}
-                        />
-                    ))}
-                </section>
-
-                <section className="mt-8">
-                    <div className="flex items-center justify-between gap-3 mb-3">
-                        <h2 className="group-heading">{tr('Tolerance')}</h2>
-                        <Segmented
-                            aria-label={tr('Over', undefined, 'range')}
-                            options={[
-                                { id: '30', label: tr('30 days') },
-                                { id: '90', label: tr('90 days') },
-                            ]}
-                            value={tolDays}
-                            onChange={setTolDays}
-                        />
+                {/* The session going on, shared with someone trusted: start, send
+                    the link again, how often to check in, or stop. */}
+                {live && (
+                    <div ref={shareBox} className="scroll-mt-24">
+                        <ShareNight byId={byId} />
                     </div>
-                    <ToleranceChart
-                        doses={before}
-                        details={tolDetails}
-                        here={s.end}
-                        now={now}
-                        days={Number(tolDays)}
-                        colors={color}
-                        names={x => nameOf(x, before, byId)}
-                    />
-                </section>
+                )}
+
             </div>
         </div>
     );
