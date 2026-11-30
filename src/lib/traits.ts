@@ -224,6 +224,9 @@ export const AI_TRAITS: Record<string, Trait[]> = {
     naproxen: T('bleeding nsaid'),
     diclofenac: T('bleeding nsaid'),
     apap: T('liver'),
+    // Herbs that slow clotting (scripts/lib/herbs.mjs)
+    ginkgo: T('bleeding'),
+    reishi: T('bleeding'),
     // Alcohol's own
     alcohol: T('ethanol sedating breathing liver'),
     disulfiram: T('antabuse'),
