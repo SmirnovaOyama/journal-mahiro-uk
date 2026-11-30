@@ -109,6 +109,24 @@ for (const [a, b, floor] of HEART)
         assert.ok(r.note, `${a} with ${b} says why`);
     });
 
+/* Avizafone (scripts/lib/avizafone.mjs) is diazepam once in the blood: its
+   own label's pairs, and everything a benzodiazepine gets. */
+test('avizafone is read as the benzodiazepine it becomes', () => {
+    for (const [other, floor] of [
+        ['alcohol', 'Dangerous'],
+        ['heroin', 'Dangerous'],
+        ['buprenorphine', 'Dangerous'],
+        ['ghb', 'Dangerous'],
+        ['clozapine', 'Dangerous'],
+        ['diazepam', 'Dangerous'],
+        ['alprazolam', 'Dangerous'],
+    ] as [string, Verdict][]) {
+        const r = check('avizafone', other);
+        assert.ok(RANK[r.verdict] >= RANK[floor], `avizafone + ${other}: ${r.verdict} (${r.source ?? 'no source'})`);
+        assert.ok(r.note, `avizafone with ${other} says why`);
+    }
+});
+
 test('blood pressure medicines prescribed together read low risk, and say what to watch', () => {
     for (const [a, b] of [['amlodipine', 'losartan'], ['bisoprolol', 'ramipril'], ['indapamide', 'perindopril']]) {
         const r = check(a, b);

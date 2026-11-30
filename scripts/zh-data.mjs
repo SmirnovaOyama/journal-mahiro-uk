@@ -61,6 +61,7 @@ const TAIWAN = {
     glucose: '葡萄糖',
     starch: '澱粉',
     metformin: '二甲雙胍',
+    avizafone: '阿維扎封',
     'black-tea': '紅茶',
     // The mood stabiliser, which no Wikidata label gave a Chinese name.
     lithium: '鋰鹽',
@@ -129,6 +130,7 @@ const MAINLAND = {
     glucose: '葡萄糖',
     starch: '淀粉',
     metformin: '二甲双胍',
+    avizafone: '阿维扎封',
     'black-tea': '红茶',
     lithium: '锂盐',
     'green-tea': '绿茶',
@@ -225,6 +227,11 @@ const HAND_OTHER = {
         search: '魔爪能量飲料, 魔爪能量饮料, 魔爪能量風味飲料, 魔爪能量风味饮料, 魔爪超越, 魔爪無糖, 魔爪无糖, 魔爪果汁, 魔爪咖啡, 怪獸, 怪兽, 怪獸飲料, 怪兽饮料, 能量飲料, 能量饮料, 功能飲料, 功能饮料, 提神飲料, 提神饮料, 牛磺酸',
         hant: '魔爪能量飲料, 魔爪超越, 能量飲料',
         hans: '魔爪能量饮料, 魔爪超越, 能量饮料',
+    },
+    avizafone: {
+        search: '阿維扎封, 阿维扎封, 前藥, 前药, 地西泮前藥, 地西泮前药, 安定前藥, 安定前药, 水溶性地西泮, 賴氨酸地西泮, 赖氨酸地西泮, 神經毒劑, 神经毒剂, 神經性毒劑, 神经性毒剂, 沙林, 索曼, 塔崩, 自動注射器, 自动注射器, 解毒劑, 解毒剂, 阿托平, 阿托品, 氯解磷定, 苯二氮平類, 苯二氮䓬类',
+        hant: '地西泮前藥, 水溶性地西泮',
+        hans: '地西泮前药, 水溶性地西泮',
     },
     metformin: {
         search: '甲福明, 格華止, 格华止, 庫魯化, 库鲁化, 鹽酸二甲雙胍, 盐酸二甲双胍, 二甲雙胍緩釋片, 二甲双胍缓释片, 降糖藥, 降糖药',
