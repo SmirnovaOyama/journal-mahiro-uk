@@ -24,6 +24,7 @@ import { RANK, mixRows, type MixRow, type Verdict } from '../lib/mix';
 import { pushRecent, useSaved, formatWeight, useWeight } from '../lib/store';
 import { courseFor, formatMinutes } from '../lib/time';
 import { useDetail } from '../lib/useIndex';
+import { DOSE_BANDS, reportedRuler } from '../lib/reportedDose';
 import { DoseRuler } from '../components/DoseRuler';
 import { Absorption } from '../components/Absorption';
 import { Volumetric } from '../components/Volumetric';
@@ -44,7 +45,7 @@ import PageHeader, { PAGE_COLUMN, headerAction, headerActionAccent, headerAction
 import Segmented from '../components/Segmented';
 import { RouteName } from '../components/RouteName';
 import { rowBleed } from '../components/SettingsListItem';
-import { Timeline } from '../components/Timeline';
+import { ElapsedTimeline, Timeline } from '../components/Timeline';
 import { Alert, ChevronRight, Clover, External, Heart, Info, Plus, Share } from '../components/icons';
 import { Waiting } from '../components/Waiting';
 import { Linked } from '../components/Linked';
@@ -269,6 +270,11 @@ function said(q?: Quoted): string {
     return dataWhole(q.text) || inZh(q.tr) || q.text;
 }
 
+function effectName(effect: Detail['subjectiveEffects'][number]) {
+    if (currentLang() === 'zh-Hans' && effect.zhHans) return effect.zhHans;
+    return isZh() && effect.zh ? effect.zh : dataText(effect.name);
+}
+
 function EvidenceNote({ passage }: { passage: Quoted }) {
     return (
         <div className="mt-3 max-w-prose">
@@ -482,8 +488,10 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
         );
 
     const evidence = detail.routeEvidence?.find(r => r.roa === roa);
+    const reportedDose = evidence?.reportedDose;
+    const ruler = reportedDose ? reportedRuler(roa, reportedDose) : null;
     const dose = detail.doseRows.find(r => r.roa === roa);
-    const time = detail.durationRows.find(r => r.roa === roa);
+    const time = detail.durationRows.find(r => r.roa === roa) ?? (evidence?.phases && { roa, ...evidence.phases });
     // A medicine for the heart, or a hormone, comes as tablets, gel, patches
     // or vials of a set strength, not as a powder to weigh: what's said of
     // scales isn't for it, nor for anything else that comes ready measured.
@@ -848,9 +856,6 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                         </div>
                     </div>}
 
-                    {evidence && <EvidenceNote passage={evidence.amount} />}
-                    {evidence?.study && <EvidenceNote passage={evidence.study} />}
-
                     {/* What's in this can, where the routes are a drink's cans, or in this tablet (methylphenidate's Concerta). */}
                     {dose?.note && <p className={`mb-4 text-sm leading-relaxed max-w-prose ${muted}`}>{dataText(dose.note)}</p>}
                     {dose ? (
@@ -871,11 +876,30 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                 </Link>
                             }
                         />
-                    ) : evidence ? null : (
+                    ) : ruler ? (
+                        <DoseRuler
+                            key={roa}
+                            row={ruler}
+                            label={tr('Reported amounts in {0}', { 0: ruler.unit })}
+                            reported
+                        />
+                    ) : !evidence && (
                         <p className={`text-sm ${muted}`}>
                             {tr('No dosage is documented for this route.')}
                         </p>
                     )}
+                    {reportedDose && (dose || !ruler) && (
+                        <dl className="settings-section mt-3">
+                            {DOSE_BANDS.map(([key, label]) => reportedDose[key] && (
+                                <div className="fact-row" key={key}>
+                                    <dt>{tr(label)}</dt>
+                                    <dd className="tabular">{reportedDose[key]}</dd>
+                                </div>
+                            ))}
+                        </dl>
+                    )}
+                    {evidence && <EvidenceNote passage={evidence.amount} />}
+                    {evidence?.study && <EvidenceNote passage={evidence.study} />}
                     {dose && tooSmall && volumetricOn && (
                         <Volumetric
                             key={`liquid-${detail.id}`}
@@ -892,17 +916,17 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
             </header>
 
             <main className={`${PAGE_COLUMN} pt-5 pb-10 md:pb-32 flex flex-col gap-10`}>
-                {detail.learn ? null : time ? (
+                {!detail.learn && (
                     <div>
-                        <Timeline key={`${detail.id}-${roa}`} row={time} wording={wordingOf(detail)} />
+                        {time ? (
+                            <Timeline key={`${detail.id}-${roa}`} row={time} wording={wordingOf(detail)} />
+                        ) : evidence?.elapsed ? (
+                            <ElapsedTimeline row={evidence.elapsed} />
+                        ) : (
+                            <SectionTitle title={tr('How long')} />
+                        )}
                         {evidence && <EvidenceNote passage={evidence.timing} />}
-                    </div>
-                ) : (
-                    <div>
-                        <SectionTitle title={tr('How long')} />
-                        {evidence ? <EvidenceNote passage={evidence.timing} /> : <p className={`text-sm ${muted}`}>
-                            {tr('No timing is documented for this route.')}
-                        </p>}
+                        {!evidence && !time && <p className={`text-sm ${muted}`}>{tr('No timing is documented for this route.')}</p>}
                     </div>
                 )}
 
@@ -1166,12 +1190,12 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                 </div>
                             </Fold>
                         )}
-                        {detail.tolerance && (detail.tolerance.buildUp || detail.tolerance.reset) && (
+                        {(detail.toleranceEvidence || detail.tolerance?.buildUp || detail.tolerance?.reset) && (
                             <Fold
                                 title={tr('Tolerance')}
                                 icon="chart"
                                 hint={
-                                    detail.tolerance.reset
+                                    detail.tolerance?.reset
                                         ? /\d/.test(detail.tolerance.reset)
                                             ? tr('Back to normal after about {0}', { 0: dataText(detail.tolerance.reset) })
                                             : dataText(detail.tolerance.reset)
@@ -1179,13 +1203,13 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                 }
                             >
                                 <dl>
-                                    {detail.tolerance.buildUp && (
+                                    {detail.tolerance?.buildUp && (
                                         <div className="fact-row">
                                             <dt>{tr('Builds up')}</dt>
                                             <dd>{cap(dataText(detail.tolerance.buildUp))}</dd>
                                         </div>
                                     )}
-                                    {detail.tolerance.reset && (
+                                    {detail.tolerance?.reset && (
                                         <div className="fact-row">
                                             <dt>{tr('Back to normal')}</dt>
                                             <dd>
@@ -1195,38 +1219,40 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                             </dd>
                                         </div>
                                     )}
-                                    {detail.tolerance.crossTolerances?.map(c => (
+                                    {detail.tolerance?.crossTolerances?.map(c => (
                                         <div className="fact-row" key={c.group}>
                                             <dt>{tr('Also lowers the effect of')}</dt>
                                             <dd>{c.items.map(dataText).join(tr(', '))}</dd>
                                         </div>
                                     ))}
                                 </dl>
+                                {detail.toleranceEvidence && <EvidenceNote passage={detail.toleranceEvidence} />}
                             </Fold>
                         )}
-                        {detail.subjectiveEffects.length > 0 && (
+                        {(detail.subjectiveEffects.length > 0 || detail.effectsEvidence) && (
                             <Fold
                                 title={tr('Effects people report')}
                                 icon="person"
                                 hint={(() => {
-                                    const shown = detail.subjectiveEffects.slice(0, 4).map(e => dataText(e.name)).join(tr(', '));
+                                    const shown = detail.subjectiveEffects.slice(0, 4).map(effectName).join(tr(', '));
                                     const rest = detail.subjectiveEffects.length - 4;
                                     return rest > 0 ? tr('{0} and {1} more', { 0: shown, 1: rest }) : shown;
                                 })()}
                             >
-                                <ul className="effect-list">
+                                {detail.effectsEvidence && <EvidenceNote passage={detail.effectsEvidence} />}
+                                {detail.subjectiveEffects.length > 0 && <ul className="effect-list">
                                     {detail.subjectiveEffects.map(e => (
                                         <li key={e.name}>
                                             {e.url ? (
                                                 <a href={e.url} target="_blank" rel="noreferrer">
-                                                    {dataText(e.name)}
+                                                    {effectName(e)}
                                                 </a>
                                             ) : (
-                                                dataText(e.name)
+                                                effectName(e)
                                             )}
                                         </li>
                                     ))}
-                                </ul>
+                                </ul>}
                             </Fold>
                         )}
                         {(detail.helpfulLinks.length > 0 || detail.citations.length > 0) && (

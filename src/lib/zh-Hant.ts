@@ -11,6 +11,15 @@
    are below. */
 
 const zh: Record<string, string> = {
+    'Reported threshold': '報告起效量',
+    'Reported threshold: {0}': '報告起效量：{0}',
+    'Outside reported bands': '超出已記載分級',
+    'Reported amounts in {0}': '來源記載用量（{0}）',
+    'Effects fading': '消退時段',
+    'Peak window': '高峰時段',
+    'Residual effects window': '殘效時段',
+    'Reported total': '報告總時長',
+    'First effects': '起效',
     /* The handful of substances the introduction names, which it writes
        out itself rather than reading from the catalogue
        (src/pages/Onboarding.tsx). */

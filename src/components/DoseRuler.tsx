@@ -72,10 +72,12 @@ export function DoseRuler({
   onPick,
   aside,
   wording,
+  reported = false,
 }: {
   row: DoseRow;
   /** How its amounts are spoken of (lib/wording.ts): glucose's by blood sugar. */
   wording?: Wording;
+  reported?: boolean;
   /** A line beside the amount, from it: the same dose per kilogram of the
    *  reader's weight, or a per-kilogram dose as an amount. */
   aside?: (value: number) => React.ReactNode;
@@ -126,15 +128,22 @@ export function DoseRuler({
     onPick?.(value);
   }, [value, onPick]);
 
+  const inSegment = (band: Exclude<Band, 'below'>, value: number) => {
+    const range = seg[band];
+    return range && value >= range[0] &&
+      (!reported || value <= range[1] || (band === 'heavy' && row.heavy?.endsWith('+') === true));
+  };
+
   const bandOf = (v: number): Band => {
     if (v < start) return 'below';
     for (let i = ORDER.length - 1; i >= 0; i--) {
-      const s = seg[ORDER[i]];
-      if (s && v >= s[0]) return ORDER[i];
+      if (inSegment(ORDER[i], v)) return ORDER[i];
     }
     return 'light';
   };
   const band = bandOf(value);
+  const inReportedBand = !reported || (band !== 'below' && !!inSegment(band, value));
+  const bandLabel = inReportedBand ? name(band) : tr('Outside reported bands');
   const tone = {
     below: 'text-[var(--text-muted)]',
     light: 'text-[var(--status-info)]',
@@ -176,7 +185,7 @@ export function DoseRuler({
             <Odometer value={value} decimals={model.decimals} places={model.places} instant={follow} />
           </span>
           <span className={`text-sm font-normal tracking-normal ${muted}`}>{row.unit}</span>
-          <span className="sr-only">{name(band)}</span>
+          <span className="sr-only">{bandLabel}</span>
         </span>
         {aside && <span className={`text-xs tabular-nums ${muted}`}>{aside(value)}</span>}
       </div>
@@ -216,7 +225,7 @@ export function DoseRuler({
           setFollow(false);
         }}
       >
-        <LevelRail value={value} band={common} domain={domain} label={name(band)} tone={tone} />
+        <LevelRail value={value} band={common} domain={domain} label={bandLabel} tone={inReportedBand ? tone : muted} />
         <input
           type="range"
           className="sr-only"
@@ -225,14 +234,14 @@ export function DoseRuler({
           step={1}
           value={Math.round(at(value) * 1000)}
           aria-label={tr('Amount in {0}', { 0: row.unit })}
-          aria-valuetext={`${fmt(value)} ${row.unit}, ${name(band)}`}
+          aria-valuetext={`${fmt(value)} ${row.unit}, ${bandLabel}`}
           onChange={(e) => setValue(valueAt(parseFloat(e.target.value) / 1000))}
         />
       </div>
 
-      <p className={`mt-3 text-sm ${muted}`}>
+      {!reported && <p className={`mt-3 text-sm ${muted}`}>
         {row.says?.[band] ? dataText(row.says[band]!) : tr(wording === 'sugar' ? SUGAR_SAYS[band] : BANDS[band].says)}
-      </p>
+      </p>}
 
       <div className="mt-2">
         {ORDER.map((b) => {
@@ -240,7 +249,7 @@ export function DoseRuler({
           const text = rangeText(b);
           if (!s || !text) return null;
           const target = b === 'heavy' ? s[0] : (s[0] + s[1]) / 2;
-          const here = band === b;
+          const here = inReportedBand && band === b;
           return (
             <button
               type="button"
@@ -262,7 +271,7 @@ export function DoseRuler({
         })}
         {row.threshold && (
           <p className={`py-1.5 text-xs ${muted}`}>
-            {tr('Threshold {0}: below it most people feel little.', { 0: row.threshold })}
+            {reported ? tr('Reported threshold: {0}', { 0: row.threshold }) : tr('Threshold {0}: below it most people feel little.', { 0: row.threshold })}
           </p>
         )}
         {footer && <div className="pt-1.5">{footer}</div>}

@@ -105,6 +105,8 @@ export interface DoseRow {
   segments?: Partial<Record<'light' | 'common' | 'strong' | 'heavy', [number, number]>>;
 }
 
+export type ReportedDose = Pick<DoseRow, 'unit' | 'threshold' | 'light' | 'common' | 'strong' | 'heavy'>;
+
 export interface DurationRow {
   roa: string;
   onset?: string;
@@ -251,8 +253,18 @@ export interface Detail {
   doseUnit: string;
   doseRows: DoseRow[];
   durationSources?: string;
-  /** Cited observations shown beside the selected route, separate from dose calculations. */
-  routeEvidence?: { roa: string; amount: Quoted; timing: Quoted; study?: Quoted }[];
+  /** Observations and published estimates for display on the detail page. */
+  routeEvidence?: {
+    roa: string;
+    amount: Quoted;
+    timing: Quoted;
+    study?: Quoted;
+    reportedDose?: ReportedDose;
+    elapsed?: Omit<DurationRow, 'roa'>;
+    phases?: Omit<DurationRow, 'roa'>;
+  }[];
+  toleranceEvidence?: Quoted;
+  effectsEvidence?: Quoted;
   mixEvidence?: Quoted;
   durationRows: DurationRow[];
   tolerance?: {
@@ -262,7 +274,7 @@ export interface Detail {
     milestones?: { label: string; value: string; tone?: string }[];
     crossTolerances?: { group: string; items: string[] }[];
   };
-  subjectiveEffects: { name: string; url?: string }[];
+  subjectiveEffects: { name: string; zh?: string; zhHans?: string; url?: string }[];
   combinations: Combination[];
   citations: { title: string; url?: string }[];
   helpfulLinks: { title: string; description: string; url: string }[];
