@@ -185,6 +185,10 @@ export const AI_TRAITS: Record<string, Trait[]> = {
     diphenhydramine: T('anticholinergic sedating'),
     hydroxyzine: T('anticholinergic sedating qt'),
     promethazine: T('anticholinergic sedating antidopamine'),
+    // The cough syrups' antihistamine (scripts/lib/cough-medicines.mjs): it
+    // also blocks serotonin's reuptake, which DrugBank files among the drugs
+    // that raise the risk of serotonin syndrome.
+    chlorphenamine: T('anticholinergic sedating serotonin'),
     doxylamine: T('anticholinergic sedating'),
     cyclobenzaprine: T('anticholinergic sedating serotonin'),
     orphenadrine: T('anticholinergic sedating'),

@@ -66,6 +66,9 @@ const KEY = 'journal.person.v1';
 
 export const emptyPerson = (): Person => ({ v: 1, medicines: {}, limits: {}, products: {} });
 
+/** Ingredients a product kept by name that the catalogue has since added. */
+const RENAMED: Record<string, string> = { Chlorphenamine: 'chlorphenamine', Guaifenesin: 'guaifenesin' };
+
 const obj = (x: unknown): Record<string, unknown> => (x && typeof x === 'object' && !Array.isArray(x) ? (x as Record<string, unknown>) : {});
 const num = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x);
 
@@ -89,9 +92,10 @@ export function cleanPerson(raw: unknown): Person {
     for (const [id, p] of Object.entries(obj(r.products))) {
         const x = p as Product;
         if (!x || !num(x.at) || typeof x.name !== 'string') continue;
-        const parts = (Array.isArray(x.parts) ? x.parts : []).filter(
-            q => q && typeof q.substance === 'string' && typeof q.name === 'string' && num(q.amount) && q.amount > 0 && typeof q.unit === 'string',
-        );
+        const parts = (Array.isArray(x.parts) ? x.parts : [])
+            .filter(q => q && typeof q.substance === 'string' && typeof q.name === 'string' && num(q.amount) && q.amount > 0 && typeof q.unit === 'string')
+            // Filled in from a known box before the catalogue had them, by name.
+            .map(q => (RENAMED[q.substance] ? { ...q, substance: RENAMED[q.substance] } : q));
         out.products[id] = {
             id,
             name: x.name,

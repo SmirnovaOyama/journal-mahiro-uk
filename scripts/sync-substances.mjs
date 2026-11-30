@@ -9,6 +9,7 @@ import { SUGARS } from './lib/sugars.mjs';
 import { VITAMINS } from './lib/vitamins.mjs';
 import { HERBS } from './lib/herbs.mjs';
 import { AVIZAFONE } from './lib/avizafone.mjs';
+import { COUGH_MEDICINES } from './lib/cough-medicines.mjs';
 import { CAFFEINE_TOLERANCE, TOLERANCE_WARNINGS } from './lib/caffeine-tolerance.mjs';
 import { withExtendedRelease } from './lib/extended-release.mjs';
 
@@ -1850,10 +1851,10 @@ async function main() {
   // (scripts/lib/vitamins.mjs), the herbs and mushrooms (scripts/lib/herbs.mjs),
   // black and green tea (scripts/lib/teas.mjs), coffee (scripts/lib/coffee.mjs), Monster Energy
   // (scripts/lib/energy-drinks.mjs), the medicines for blood pressure and the heart
-  // (scripts/lib/heart-medicines.mjs), and avizafone
-  // (scripts/lib/avizafone.mjs). Propranolol's, written there, takes
+  // (scripts/lib/heart-medicines.mjs), avizafone (scripts/lib/avizafone.mjs),
+  // and chlorphenamine and guaifenesin (scripts/lib/cough-medicines.mjs). Propranolol's, written there, takes
   // the place of TripSit's.
-  for (const entry of [...OTHER_ENTRIES, ...SUGARS, ...VITAMINS, ...HERBS, ...TEAS, ...COFFEE, ...ENERGY_DRINKS, ...HEART_MEDICINES, ...AVIZAFONE]) {
+  for (const entry of [...OTHER_ENTRIES, ...SUGARS, ...VITAMINS, ...HERBS, ...TEAS, ...COFFEE, ...ENERGY_DRINKS, ...HEART_MEDICINES, ...AVIZAFONE, ...COUGH_MEDICINES]) {
     mergedMap.set(entry.id, { ...entry, subjectiveEffects: entry.subjectiveEffects ?? [], citations: [], _richness: 10 });
   }
 

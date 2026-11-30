@@ -162,7 +162,7 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
         s === 'Guess' ? (
             <p className="text-xs text-[var(--text-muted)] mt-1">{tr('No data on this exact combination. This is a cautious estimate based on each drug’s class')}</p>
         ) : s ? (
-            <Cite className="!mt-2" items={[{ name: s, what: s === 'Wikidata' ? tr('Drug interaction') : undefined }]} />
+            <Cite className="!mt-2" items={[{ name: dataText(s), what: s === 'Wikidata' ? tr('Drug interaction') : undefined }]} />
         ) : (
             <p className="text-xs text-[var(--text-muted)] mt-1">{tr('No source covers this pair')}</p>
         );

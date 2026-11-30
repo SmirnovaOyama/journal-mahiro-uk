@@ -14,7 +14,7 @@ test('白兔bron and the box’s own names find エスエスブロン錠 first',
 test('エスエスブロン錠 per tablet adds back up to the label’s 12 tablets', () => {
     const p = knownProduct('ss-bron-tablets')!;
     const day = Object.fromEntries(p.parts.map(q => [q.substance, Math.round(q.amount * 12 * 1000) / 1000]));
-    assert.deepEqual(day, { dihydrocodeine: 30, 'n-methylephedrin': 50, Chlorphenamine: 8, caffeine: 90 });
+    assert.deepEqual(day, { dihydrocodeine: 30, 'n-methylephedrin': 50, chlorphenamine: 8, caffeine: 90 });
 });
 
 test('every known ingredient given by id is in the catalogue', () => {
