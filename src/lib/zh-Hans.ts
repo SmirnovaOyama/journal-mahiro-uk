@@ -14,6 +14,10 @@
    are below. */
 
 const zh: Record<string, string> = {
+    'Estimated effect curve': '估算药效曲线',
+    'Illustrative effect curve without a time scale': '无时间刻度的药效示意曲线',
+    'Illustrative curve. Available timing data are too limited to place the phases on a time scale.': '此曲线为示意。现有时间资料不足以标出各阶段的时间。',
+    'Estimated curve from reported time windows. The line shows an illustrative effect level.': '依据报告时段绘制的估计曲线。线条高度为药效强度示意。',
     'Reported threshold': '报告起效量',
     'Reported threshold: {0}': '报告起效量：{0}',
     'Outside reported bands': '超出已记录分级',

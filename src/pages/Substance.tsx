@@ -45,7 +45,7 @@ import PageHeader, { PAGE_COLUMN, headerAction, headerActionAccent, headerAction
 import Segmented from '../components/Segmented';
 import { RouteName } from '../components/RouteName';
 import { rowBleed } from '../components/SettingsListItem';
-import { ElapsedTimeline, Timeline } from '../components/Timeline';
+import { ReportedTimeline, Timeline } from '../components/Timeline';
 import { Alert, ChevronRight, Clover, External, Heart, Info, Plus, Share } from '../components/icons';
 import { Waiting } from '../components/Waiting';
 import { Linked } from '../components/Linked';
@@ -919,14 +919,14 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                 {!detail.learn && (
                     <div>
                         {time ? (
-                            <Timeline key={`${detail.id}-${roa}`} row={time} wording={wordingOf(detail)} />
-                        ) : evidence?.elapsed ? (
-                            <ElapsedTimeline row={evidence.elapsed} />
+                            <Timeline key={`${detail.id}-${roa}`} row={time} wording={wordingOf(detail)} showIllustration={!!detail.routeEvidence?.length} />
+                        ) : detail.routeEvidence?.length ? (
+                            <ReportedTimeline key={roa} row={evidence?.elapsed} />
                         ) : (
                             <SectionTitle title={tr('How long')} />
                         )}
                         {evidence && <EvidenceNote passage={evidence.timing} />}
-                        {!evidence && !time && <p className={`text-sm ${muted}`}>{tr('No timing is documented for this route.')}</p>}
+                        {!detail.routeEvidence?.length && !time && <p className={`text-sm ${muted}`}>{tr('No timing is documented for this route.')}</p>}
                     </div>
                 )}
 

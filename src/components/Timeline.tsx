@@ -3,6 +3,7 @@ import type { DurationRow } from '../lib/data';
 import {
     clockAt,
     courseOf,
+    courseFromElapsed,
     dayWord,
     formatMinutes,
     formatSpan,
@@ -74,20 +75,35 @@ function phaseOf(course: Course, m: number, wording: Wording): string {
     return tr('Over');
 }
 
+type CurveMode = 'timed' | 'estimated' | 'illustration';
+
+const ILLUSTRATION: Course = {
+    firstEffects: 9,
+    peakStart: 28,
+    peakEnd: 40,
+    over: 80,
+    afterEnd: null,
+    total: null,
+    spans: {},
+};
+
 function Curve({
     course,
     start,
     W,
     relative,
     wording,
+    mode = 'timed',
 }: {
     course: Course;
     start: number;
     W: number;
     relative: boolean;
     wording: Wording;
+    mode?: CurveMode;
 }) {
     const scrub = useScrub();
+    const illustration = mode === 'illustration';
     // Long after-effects (LSD's run to two days) would squash the night into
     // a corner, so the plot shows at most half as long again after it ends and
     // lets the dashed tail run off the edge; the words give the real time.
@@ -138,19 +154,19 @@ function Curve({
     const days = !relative && end > 1440 * 1.5;
     const room = Math.max(2, Math.floor(plotW / (days ? 76 : 64)));
     const steps = relative
-        ? [0.5, 1, 2, 5, 10, 15, 30, 60]
+        ? [0.5, 1, 2, 5, 10, 15, 30, 60, 120, 180, 360, 720, 1440]
         : days
           ? [720, 1440, 2880, 4320, 5760, 7 * 1440, 14 * 1440, 28 * 1440]
           : [60, 120, 180, 240, 360, 720, 1440];
     const every = steps.find(m => end / m <= room) ?? steps[steps.length - 1];
     const ticks: number[] = [];
     const first = relative ? every : Math.ceil(start / every) * every - start;
-    for (let t = first; t <= end; t += every) ticks.push(t);
+    for (let t = first; !illustration && t <= end; t += every) ticks.push(t);
     const label = (t: number) =>
         relative
             ? t < 1
                 ? tr('{0} s', { 0: Math.round(t * 60) })
-                : tr('{0} min', { 0: t })
+                : formatMinutes(t)
             : days && (start + t) % 1440 === 0
               ? dayWord((start + t) / 1440)
               : toClock((((start + t) % 1440) + 1440) % 1440);
@@ -172,7 +188,7 @@ function Curve({
             : relative
               ? m < 1
                   ? tr('{0} s in', { 0: Math.round(m * 60) })
-                  : tr('{0} min in', { 0: Math.round(m) })
+                  : m < 60 ? tr('{0} min in', { 0: Math.round(m) }) : formatMinutes(m)
               : at(start, m);
 
     const grid = [0, 0.5, 1].map(l => y(l));
@@ -214,14 +230,16 @@ function Curve({
     }
 
     return (
-        <div className="relative cursor-crosshair" style={{ touchAction: 'pan-y' }} {...scrub.handlers}>
+        <div className={illustration ? 'relative' : 'relative cursor-crosshair'} style={{ touchAction: 'pan-y' }} {...(illustration ? {} : scrub.handlers)}>
             <svg
                 width={W}
                 height={H}
                 className="block tabular-nums select-none"
                 role="img"
                 aria-label={
-                    wording === 'absorb'
+                    illustration ? tr('Illustrative effect curve without a time scale')
+                    : mode === 'estimated' ? tr('Estimated effect curve')
+                    : wording === 'absorb'
                         ? tr('How much has been absorbed over time; press and slide along it to read any moment')
                         : wording === 'sugar'
                           ? tr('How blood sugar rises and falls over time; press and slide along it to read any moment')
@@ -234,14 +252,14 @@ function Curve({
                     <line key={i} x1={LEFT} x2={LEFT + plotW} y1={gy} y2={gy} className="tl-grid" />
                 ))}
                 {/* The peak, as hrt marks its target band: a quiet wash, dashed edges, its name inside. */}
-                <g className="chart-appear" style={{ animationDelay: '120ms' }}>
+                {(mode === 'timed' || (mode === 'estimated' && !course.guessed)) && <g className="chart-appear" style={{ animationDelay: '120ms' }}>
                     <rect x={x(b)} y={TOP} width={Math.max(x(c) - x(b), 1)} height={BASE - TOP} className="tl-peak" />
                     <line x1={x(b)} x2={x(b)} y1={TOP} y2={BASE} className="tl-peak-edge" />
                     <line x1={x(c)} x2={x(c)} y1={TOP} y2={BASE} className="tl-peak-edge" />
                     <text x={x(b) + 6} y={TOP + 14} className="tl-peak-label">
                         {wording === 'absorb' ? tr('Most absorbed') : wording === 'sugar' ? tr('Highest') : tr('Peak')}
                     </text>
-                </g>
+                </g>}
                 {ticks
                     .filter(t => x(t) > LEFT + 14 && x(t) < LEFT + plotW - 14)
                     .map(t => (
@@ -249,9 +267,13 @@ function Curve({
                             {label(t)}
                         </text>
                     ))}
-                <path d={main} className="tl-line chart-sweep" pathLength={1} />
+                {illustration ? (
+                    <path d={main} className="tl-line" strokeDasharray="5 5" opacity={0.65} />
+                ) : (
+                    <path d={main} className="tl-line chart-sweep" pathLength={1} />
+                )}
                 {tail && <path d={tail} className="tl-tail" />}
-                <circle cx={x(0)} cy={y(0)} r="4" className="tl-dose" />
+                {!illustration && <circle cx={x(0)} cy={y(0)} r="4" className="tl-dose" />}
                 {nowAt != null && cx === null && (
                     <g className="chart-appear" style={{ animationDelay: '300ms' }}>
                         <line x1={x(nowAt)} x2={x(nowAt)} y1={TOP} y2={BASE} className="tl-now" />
@@ -272,7 +294,7 @@ function Curve({
                     style={{ top: place.top, ...(place.right ? { left: cx! + 10 } : { right: W - cx! + 10 }) }}
                     aria-live="polite"
                 >
-                    <p className="font-medium text-[var(--text)]">{phaseOf(course, m, wording)}</p>
+                    {mode === 'timed' && <p className="font-medium text-[var(--text)]">{phaseOf(course, m, wording)}</p>}
                     <p className="tabular-nums text-[var(--text-muted)] whitespace-nowrap">
                         {relative
                             ? when
@@ -286,13 +308,48 @@ function Curve({
     );
 }
 
+function MeasuredCurve(props: Omit<Parameters<typeof Curve>[0], 'W'>) {
+    const box = useRef<HTMLDivElement>(null);
+    const [width, setWidth] = useState(640);
+    useEffect(() => {
+        const el = box.current;
+        if (!el) return;
+        const ro = new ResizeObserver(([entry]) => setWidth(Math.max(240, Math.round(entry.contentRect.width))));
+        ro.observe(el);
+        return () => ro.disconnect();
+    }, []);
+    return (
+        <div ref={box} className="-mx-4 md:-mx-6">
+            <Curve {...props} W={width} />
+        </div>
+    );
+}
+
+function IllustrativeCurve() {
+    return (
+        <>
+            <MeasuredCurve course={ILLUSTRATION} start={0} relative wording="feel" mode="illustration" />
+            <p className="footnote">{tr('Illustrative curve. Available timing data are too limited to place the phases on a time scale.')}</p>
+        </>
+    );
+}
+
+function EstimatedCurve({ course }: { course: Course }) {
+    return (
+        <>
+            <MeasuredCurve course={course} start={0} relative wording="feel" mode="estimated" />
+            <p className="footnote">{tr('Estimated curve from reported time windows. The line shows an illustrative effect level.')}</p>
+        </>
+    );
+}
+
 /** How long: the night drawn out on the clock, from the time it's taken.
  *  `wording` (lib/wording.ts) is how its rows speak: 'level' for a medicine
  *  taken on a schedule (how much is in the body, and a footnote of the next
  *  dose), 'absorb' for water (taken up and passed again, and a footnote of
  *  how much the kidneys can pass), 'sugar' for glucose and sugar (blood sugar rising
  *  and falling, and a footnote of treating a low). */
-export function Timeline({ row, wording = 'feel' }: { row: DurationRow; wording?: Wording }) {
+export function Timeline({ row, wording = 'feel', showIllustration = false }: { row: DurationRow; wording?: Wording; showIllustration?: boolean }) {
     const level = wording === 'level';
     const absorb = wording === 'absorb';
     const sugar = wording === 'sugar';
@@ -300,20 +357,8 @@ export function Timeline({ row, wording = 'feel' }: { row: DurationRow; wording?
     const [dialOpen, setDialOpen] = useState(false);
     // A course with a guessed peak draws a session's curve, but isn't
     // stated here as times: the timings the data does give are listed instead.
-    const course = useMemo(() => {
-        const c = courseOf(row);
-        return c && !c.guessed ? c : null;
-    }, [row]);
-    // Drawn at its real width, so the clock labels stay 13px on any screen.
-    const box = useRef<HTMLDivElement>(null);
-    const [W, setW] = useState(640);
-    useEffect(() => {
-        const el = box.current;
-        if (!el) return;
-        const ro = new ResizeObserver(([e]) => setW(Math.max(240, Math.round(e.contentRect.width))));
-        ro.observe(el);
-        return () => ro.disconnect();
-    }, [course]);
+    const phaseCourse = useMemo(() => courseOf(row), [row]);
+    const course = phaseCourse?.guessed ? null : phaseCourse;
     const total = parseSpan(row.total);
     const span = (x: NonNullable<ReturnType<typeof parseSpan>>) => formatSpan(x);
     const title = <h2 className="text-sm font-medium text-[var(--text)] truncate">{tr('How long')}</h2>;
@@ -332,6 +377,9 @@ export function Timeline({ row, wording = 'feel' }: { row: DurationRow; wording?
         return (
             <div>
                 <div className="flex items-center justify-between gap-3 mb-1">{title}</div>
+                {showIllustration && (
+                    phaseCourse ? <EstimatedCurve course={phaseCourse} /> : <IllustrativeCurve />
+                )}
                 {rows.length ? (
                     <div className="settings-section">
                         {rows.map(([k, v]) => (
@@ -341,7 +389,7 @@ export function Timeline({ row, wording = 'feel' }: { row: DurationRow; wording?
                             </div>
                         ))}
                     </div>
-                ) : (
+                ) : !showIllustration && (
                     <p className="text-sm text-[var(--text-muted)]">
                         {tr('No reliable timing is documented.')}
                     </p>
@@ -388,9 +436,7 @@ export function Timeline({ row, wording = 'feel' }: { row: DurationRow; wording?
                 </div>
             )}
 
-            <div ref={box} className="-mx-4 md:-mx-6">
-                <Curve course={course} start={relative ? 0 : start} W={W} relative={relative} wording={wording} />
-            </div>
+            <MeasuredCurve course={course} start={relative ? 0 : start} relative={relative} wording={wording} />
 
             {relative ? (
                 <div className="settings-section mt-2">
@@ -472,37 +518,32 @@ export function Timeline({ row, wording = 'feel' }: { row: DurationRow; wording?
     );
 }
 
-/** Uncombined time windows measured from exposure. Some references supply
- *  these windows rather than lengths of successive phases. */
-export function ElapsedTimeline({ row }: { row: Omit<DurationRow, 'roa'> }) {
+/** Reported windows share a time origin. Keep their full ranges below the
+ *  illustrative line, whose shape interpolates the reported anchors. */
+export function ReportedTimeline({ row }: { row?: Omit<DurationRow, 'roa'> }) {
+    const course = row && courseFromElapsed(row);
     const windows = [
-        [tr('First effects'), parseSpan(row.onset)],
-        [tr('Peak window'), parseSpan(row.peak)],
-        [tr('Effects fading'), parseSpan(row.offset)],
-        [tr('Residual effects window'), parseSpan(row.afterEffects)],
-        [tr('Reported total'), parseSpan(row.total)],
+        [tr('First effects'), parseSpan(row?.onset)],
+        [tr('Peak window'), parseSpan(row?.peak)],
+        [tr('Effects fading'), parseSpan(row?.offset)],
+        [tr('Residual effects window'), parseSpan(row?.afterEffects)],
+        [tr('Reported total'), parseSpan(row?.total)],
     ] as const;
-    const end = Math.max(1, ...windows.map(([, span]) => span?.max ?? 0));
 
     return (
         <div>
             <h2 className="text-sm font-medium">{tr('How long')}</h2>
-            <div className="settings-section mt-2">
-                {windows.map(([label, span]) => span && (
-                    <div className="py-2" key={label}>
-                        <div className="flex justify-between gap-3 text-sm">
-                            <span>{label}</span>
-                            <span className="tabular">{formatSpan(span)}</span>
+            {course ? <EstimatedCurve course={course} /> : <IllustrativeCurve />}
+            {windows.some(([, span]) => span) && (
+                <dl className="settings-section mt-2">
+                    {windows.map(([label, span]) => span && (
+                        <div className="fact-row" key={label}>
+                            <dt>{label}</dt>
+                            <dd className="tabular">{formatSpan(span)}</dd>
                         </div>
-                        <div aria-hidden="true" className="relative mt-2 h-1.5 rounded-full bg-[var(--border)]">
-                            <div
-                                className="absolute inset-y-0 min-w-1 rounded-full bg-[var(--accent-ink)]"
-                                style={{ insetInlineStart: `min(${100 * span.min / end}%, calc(100% - 4px))`, width: `${100 * (span.max - span.min) / end}%` }}
-                            />
-                        </div>
-                    </div>
-                ))}
-            </div>
+                    ))}
+                </dl>
+            )}
         </div>
     );
 }

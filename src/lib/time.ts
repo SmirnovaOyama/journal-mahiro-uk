@@ -95,6 +95,31 @@ export function courseOf(row: DurationRow | undefined): Course | null {
   };
 }
 
+/** A curve anchored to elapsed windows. These endpoints are measured
+ *  from exposure, so they must not be added as successive phase lengths. */
+export function courseFromElapsed(row: Omit<DurationRow, 'roa'>): Course | null {
+  const onset = parseSpan(row.onset);
+  const total = parseSpan(row.total);
+  if (!onset || !total || onset.min > onset.max || total.min > total.max || onset.max >= mid(total)) return null;
+  const over = mid(total);
+  const peak = parseSpan(row.peak);
+  const after = parseSpan(row.afterEffects);
+  const afterEnd = after && after.max >= after.min && after.max > over ? after.max : null;
+  if (!peak || peak.min <= mid(onset) || peak.min > peak.max || peak.max >= over) {
+    const estimated = courseOf({ roa: '', onset: row.onset, total: row.total });
+    return estimated && { ...estimated, afterEnd };
+  }
+  return {
+    firstEffects: mid(onset),
+    peakStart: peak.min,
+    peakEnd: peak.max,
+    over,
+    afterEnd,
+    total,
+    spans: { onset, peak },
+  };
+}
+
 /** 90 → "1 h 30 min", 20 → "20 min", 2880 → "2 days". */
 export function formatMinutes(m: number): string {
   if (m < 1) {
