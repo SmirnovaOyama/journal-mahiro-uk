@@ -25,6 +25,7 @@ export const Sliders = glyph('sliders', 'Sliders');
 // Actions
 export const Plus = glyph('plus', 'Plus');
 export const Minus = glyph('minus', 'Minus');
+export const Expand = glyph('expand', 'Expand');
 export const Close = glyph('close', 'Close');
 export const Check = glyph('check', 'Check');
 export const Trash = glyph('trash', 'Trash');

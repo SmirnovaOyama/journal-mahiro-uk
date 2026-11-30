@@ -1,4 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
+import { headerAction } from './PageHeader';
+import { Close, Expand } from './icons';
 import { useElementSize } from '../hooks/useElementSize';
 import { DRAW_MS, DrawnCurve } from './DrawnCurve';
 import type { Course } from '../lib/time';
@@ -55,9 +58,9 @@ export interface ChartDose {
 /** What a load's dashed line is called. */
 export const loadName = (kind: LoadKind) => (kind === 'depressant' ? tr('Depressants together') : tr('Stimulants together'));
 
-const H = 196;
+/** How tall it is by default; the clock times sit under its baseline. */
+const H0 = 196;
 const TOP = 14;
-const BASE = 160;
 const LEFT = 0;
 const RIGHT = 0;
 const MIN = 60_000;
@@ -128,7 +131,9 @@ function justTaken(ds: ChartDose[], now: number) {
     return ds.reduce((t, d) => (d.time > t && d.time <= now + SOON ? d.time : t), now);
 }
 
-export function SessionChart({ doses, now }: { doses: ChartDose[]; now: number }) {
+export function SessionChart({ doses, now, height = H0 }: { doses: ChartDose[]; now: number; height?: number }) {
+    const H = Math.max(120, Math.round(height));
+    const BASE = H - 36;
     const [box, setBox] = useState<HTMLDivElement | null>(null);
     const { width } = useElementSize(box);
     const W = Math.round(width);
@@ -301,5 +306,80 @@ export function SessionChart({ doses, now }: { doses: ChartDose[]; now: number }
                 </div>
             )}
         </div>
+    );
+}
+
+/** The session's chart drawn larger, with a way to see it over the whole
+ *  screen: the session page puts it first. Over the screen it fills what
+ *  room there is, upright or turned on its side, and closes from its own
+ *  button, Escape, or leaving the browser's full screen. */
+export function SessionChartLarge({ doses, now, title, children }: { doses: ChartDose[]; now: number; title: string; children?: ReactNode }) {
+    const [full, setFull] = useState(false);
+    if (!doses.length) return null;
+    return (
+        <div>
+            <div className="flex justify-end -mb-1">
+                <button type="button" className={`${headerAction} tap-target -me-2.5`} onClick={() => setFull(true)}>
+                    <Expand size={16} />
+                    {tr('Full screen')}
+                </button>
+            </div>
+            <SessionChart doses={doses} now={now} height={280} />
+            {children}
+            {full && <ChartFullScreen doses={doses} now={now} title={title} onClose={() => setFull(false)} />}
+        </div>
+    );
+}
+
+function ChartFullScreen({ doses, now, title, onClose }: { doses: ChartDose[]; now: number; title: string; onClose: () => void }) {
+    const [root, setRoot] = useState<HTMLDivElement | null>(null);
+    const [area, setArea] = useState<HTMLDivElement | null>(null);
+    const { height } = useElementSize(area);
+    useEffect(() => {
+        if (!root) return;
+        const was = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        const key = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+        window.addEventListener('keydown', key);
+        // The browser's own full screen where there is one (not on an iPhone):
+        // without its bars, and leaving it closes this too.
+        let entered = false;
+        const left = () => {
+            if (entered && !document.fullscreenElement) onClose();
+        };
+        document.addEventListener('fullscreenchange', left);
+        root.requestFullscreen?.()
+            .then(() => (entered = true))
+            .catch(() => {});
+        root.focus();
+        return () => {
+            document.body.style.overflow = was;
+            window.removeEventListener('keydown', key);
+            document.removeEventListener('fullscreenchange', left);
+            if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+        };
+    }, [root]); // eslint-disable-line react-hooks/exhaustive-deps
+    return createPortal(
+        <div
+            ref={setRoot}
+            tabIndex={-1}
+            role="dialog"
+            aria-modal="true"
+            aria-label={title}
+            className="fixed inset-0 z-50 flex h-[100dvh] w-full flex-col bg-[var(--bg)] text-[var(--text)] outline-none"
+            style={{ padding: 'max(env(safe-area-inset-top), 12px) max(env(safe-area-inset-right), 16px) max(env(safe-area-inset-bottom), 12px) max(env(safe-area-inset-left), 16px)' }}
+        >
+            <div className="flex items-center justify-between gap-3 pb-2">
+                <p className="min-w-0 truncate font-medium">{title}</p>
+                <button type="button" className={`${headerAction} tap-target -me-2.5`} onClick={onClose}>
+                    <Close size={16} />
+                    {tr('Close')}
+                </button>
+            </div>
+            <div ref={setArea} className="min-h-0 flex-1 pt-4">
+                {height > 0 && <SessionChart doses={doses} now={now} height={height - 16} />}
+            </div>
+        </div>,
+        document.body,
     );
 }

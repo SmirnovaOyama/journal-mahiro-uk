@@ -36,7 +36,7 @@ import Tabs, { useSwitchAnimation } from '../components/Tabs';
 import { StackedBars, type Bucket } from '../components/StackedBars';
 import { AlcoholLine } from '../components/AlcoholLine';
 import { KeepNote } from '../components/KeepNote';
-import { SessionChart, loadName, whereEach, type ChartDose } from '../components/SessionChart';
+import { SessionChart, SessionChartLarge, loadName, whereEach, type ChartDose } from '../components/SessionChart';
 import { loadKindOf, loads, stacks } from '../lib/curve';
 import { ToleranceChart } from '../components/ToleranceChart';
 import { SessionMark } from '../components/SessionMark';
@@ -865,8 +865,22 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
                     </div>
                 </div>
 
-                {/* What was taken and the tolerance it leaves come first. */}
-                <section>
+                <input
+                    className={`input-base w-full mb-4 text-base font-medium ${meta.title ? 'is-inked' : ''}`}
+                    placeholder={tr('Name this session')}
+                    aria-label={tr('Session name')}
+                    value={meta.title ?? ''}
+                    onChange={e => setMeta(s.id, { title: e.target.value })}
+                />
+
+                {/* The night itself first: drawn large, and over the whole screen on a tap. */}
+                <SessionChartLarge doses={chartDoses(s, details, color)} now={now} title={meta.title || dayLabel(s.start)}>
+                    <AlcoholLine s={s} now={now} />
+                    <ParacetamolLine doses={s.ingestions} now={now} />
+                </SessionChartLarge>
+
+                {/* What was taken and the tolerance it leaves come next. */}
+                <section className="mt-8">
                     <h2 className="group-heading mb-1">{tr('Doses')}</h2>
                     {[...s.ingestions].reverse().map(i => (
                         <DoseRow
@@ -904,19 +918,7 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
                     />
                 </section>
 
-                <input
-                    className={`input-base w-full mt-8 mb-5 text-base font-medium ${meta.title ? 'is-inked' : ''}`}
-                    placeholder={tr('Name this session')}
-                    aria-label={tr('Session name')}
-                    value={meta.title ?? ''}
-                    onChange={e => setMeta(s.id, { title: e.target.value })}
-                />
-
-                <SessionChart doses={chartDoses(s, details, color)} now={now} />
-                <AlcoholLine s={s} now={now} />
-                <ParacetamolLine doses={s.ingestions} now={now} />
-
-                <section className="mt-6">
+                <section className="mt-8">
                     <h2 className="group-heading mb-2">{tr('How was it')}</h2>
                     <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={tr('Shulgin rating')}>
                         {RATINGS.map(r => (
