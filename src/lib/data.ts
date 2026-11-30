@@ -119,6 +119,13 @@ export interface DurationRow {
    *  two to four hours after), as the reference profiles give them, not
    *  lengths of one phase after another. */
   elapsed?: boolean;
+  /** Where a row not from PsychonautWiki or TripSit comes from: the
+   *  Wikipedia infobox (scripts/infobox-durations.mjs) or a manual source. */
+  source?: { name: string; url: string };
+  /** The elimination half-life, where nothing times the effects: the row is
+   *  drawn as the level in the body falling (`halfLifeCourse`), and `peak`,
+   *  if given, is when the level is highest (Tmax). */
+  halfLife?: string;
 }
 
 export type ComboStatus = 'Dangerous' | 'Unsafe' | 'Caution' | 'Synergy' | 'Low risk' | 'Decrease';

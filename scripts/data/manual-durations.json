@@ -1,0 +1,59 @@
+{
+  "rules": "Timings for a substance that PsychonautWiki, TripSit and its Wikipedia infobox don't time, each from a cited page, applied by scripts/infobox-durations.mjs only where nothing else draws a curve. `halfLife` rows draw the level in the body, an estimate (src/lib/time.ts halfLifeCourse).",
+  "entries": {
+    "n-methylephedrin": {
+      "rows": [
+        {
+          "roa": "Oral",
+          "halfLife": "3–6 h",
+          "peak": "2–3 h"
+        }
+      ],
+      "source": {
+        "name": "DrugBank (ephedrine's values)",
+        "url": "https://go.drugbank.com/drugs/DB11278"
+      },
+      "why": "DrugBank gives no measured half-life or Tmax for methylephedrine: it gives ephedrine's (3–6 h; peak 2–3 h) and says methylephedrine's are likely similar."
+    },
+    "aspirin": {
+      "rows": [
+        {
+          "roa": "General",
+          "halfLife": "2–3 h"
+        }
+      ],
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Aspirin"
+      },
+      "why": "Infobox: \"Dose-dependent; 2–3 h for low doses (100 mg or less), 15–30 h for larger doses.\" The low-dose figure is drawn; large doses clear far more slowly."
+    },
+    "lithium": {
+      "rows": [
+        {
+          "roa": "General",
+          "halfLife": "24 h"
+        }
+      ],
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Lithium_(medication)"
+      },
+      "why": "Infobox: \"Elimination half-life: 24 h, 36 h (elderly).\""
+    },
+    "sam-e": {
+      "rows": [
+        {
+          "roa": "Oral",
+          "halfLife": "100 min",
+          "peak": "3–5 h"
+        }
+      ],
+      "source": {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/S-Adenosyl_methionine"
+      },
+      "why": "\"Oral SAM achieves peak plasma concentrations three to five hours after ingestion of an enteric-coated tablet\"; \"The half-life is about 100 minutes.\""
+    }
+  }
+}
