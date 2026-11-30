@@ -28,6 +28,9 @@ const BEAT = 2 * 60_000;
 
 export type ShareScope = 'session' | 'day';
 
+/** What the sharer chose to send, beside the doses' check-ins. */
+export type ShareWhat = Pick<Share, 'scope' | 'withWeight' | 'withMedicines'>;
+
 /** What this device keeps of the night it is sharing. */
 export interface Share {
     id: string;
@@ -42,6 +45,10 @@ export interface Share {
      *  what a share made before this was chosen means), or every dose of the
      *  last 24 hours as well. */
     scope?: ShareScope;
+    /** Also send the body weight, and the medicines taken every day. Off
+     *  unless chosen, as is a share made before these were asked. */
+    withWeight?: boolean;
+    withMedicines?: boolean;
     /** When a check-in was last answered (or the share was made). */
     checked: number;
     /** What the sharer is called, for the watcher. */
@@ -150,8 +157,8 @@ function snapshot(s: Share): Watched {
         doses: [...night.values()]
             .sort((a, b) => a.time - b.time)
             .map(({ id, substance, name, route, dose, unit, estimate, time }) => ({ id, substance, name, route, dose, unit, estimate, time })),
-        medicines: medicinesOf(getPerson()),
-        ...(weight?.kg ? { weightKg: weight.kg } : {}),
+        medicines: s.withMedicines ? medicinesOf(getPerson()) : [],
+        ...(s.withWeight && weight?.kg ? { weightKg: weight.kg } : {}),
     };
 }
 
@@ -187,7 +194,7 @@ async function call(path: string, init: { method?: string; body?: unknown; token
  *  `every` minutes (0: never). The id and the keys are made here, so the
  *  link is ready at once and can be handed over in the same tap, while the
  *  copy goes to the server behind it (pushShare, until it gets there). */
-export function startShare(opts: { hours: number; every: number; scope?: ShareScope }): Share {
+export function startShare(opts: { hours: number; every: number } & ShareWhat): Share {
     const now = Date.now();
     const s: Share = {
         id: b64url(random(16)),
@@ -196,6 +203,8 @@ export function startShare(opts: { hours: number; every: number; scope?: ShareSc
         expires: now + opts.hours * HOUR,
         every: opts.every,
         scope: opts.scope ?? 'session',
+        withWeight: !!opts.withWeight,
+        withMedicines: !!opts.withMedicines,
         checked: now,
         pending: true,
     };
@@ -205,9 +214,9 @@ export function startShare(opts: { hours: number; every: number; scope?: ShareSc
 }
 
 /** What the watcher sees, changed while sharing: the next copy sent says so. */
-export function setShareScope(scope: ShareScope) {
+export function setShareWhat(what: ShareWhat) {
     if (!share) return;
-    set({ ...share, scope });
+    set({ ...share, scope: what.scope, withWeight: what.withWeight, withMedicines: what.withMedicines });
     void pushShare();
 }
 
