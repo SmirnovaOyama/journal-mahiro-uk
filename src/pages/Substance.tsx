@@ -409,7 +409,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                   : structure.role === 'unit'
                     ? tr('Shown: the unit its chains are built from, {0}. ', { 0: structureName })
                     : '';
-    const hasShape = useHasShape(structure?.cid);
+    const hasShape = useHasShape(structure ? structure.cid ?? id : undefined);
     const weight = useWeight();
     /** The amount per kilogram of the reader's weight, or a per-kilogram dose
      *  as an amount; nothing for units that aren't a mass. */

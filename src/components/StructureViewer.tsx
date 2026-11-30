@@ -29,8 +29,10 @@ interface Shape {
     b: [number, number, number][];
 }
 
-const shapes = new Map<number, Promise<Shape | null>>();
-function loadShape(cid: number): Promise<Shape | null> {
+const shapes = new Map<number | string, Promise<Shape | null>>();
+/** By the compound's CID, or by the substance's id for one drawn here that
+ *  PubChem doesn't list (scripts/shapes.py). */
+function loadShape(cid: number | string): Promise<Shape | null> {
     let p = shapes.get(cid);
     if (!p) {
         p = fetch(`/data/shapes/${cid}.json`)
@@ -43,7 +45,7 @@ function loadShape(cid: number): Promise<Shape | null> {
 }
 
 /** Whether a compound has a shape in space, for the badge that says so. */
-export function useHasShape(cid: number | null | undefined): boolean {
+export function useHasShape(cid: number | string | null | undefined): boolean {
     const [has, setHas] = useState(false);
     useEffect(() => {
         setHas(false);
@@ -454,7 +456,7 @@ export function StructurePage({ id, index }: { id: string; index: IndexEntry[] |
     useEffect(() => {
         if (!structure) return;
         let live = true;
-        (structure.cid ? loadShape(structure.cid) : Promise.resolve(null)).then(s => {
+        loadShape(structure.cid ?? id).then(s => {
             if (!live) return;
             setShape(s);
             if (!s) setView('2d');
