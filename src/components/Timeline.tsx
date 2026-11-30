@@ -298,7 +298,12 @@ export function Timeline({ row, wording = 'feel' }: { row: DurationRow; wording?
     const sugar = wording === 'sugar';
     const [start, setStart] = useState(nowRounded);
     const [dialOpen, setDialOpen] = useState(false);
-    const course = useMemo(() => courseOf(row), [row]);
+    // A course with a guessed peak draws a session's curve, but isn't
+    // stated here as times: the timings the data does give are listed instead.
+    const course = useMemo(() => {
+        const c = courseOf(row);
+        return c && !c.guessed ? c : null;
+    }, [row]);
     // Drawn at its real width, so the clock labels stay 13px on any screen.
     const box = useRef<HTMLDivElement>(null);
     const [W, setW] = useState(640);
