@@ -59,6 +59,7 @@ const TAIWAN = {
     oxygen: '氧氣',
     air: '空氣',
     glucose: '葡萄糖',
+    sugar: '白砂糖',
     starch: '澱粉',
     // The vitamins, written by hand (scripts/lib/vitamins.mjs).
     'vitamin-a': '維生素A',
@@ -144,6 +145,7 @@ const MAINLAND = {
     oxygen: '氧气',
     air: '空气',
     glucose: '葡萄糖',
+    sugar: '白砂糖',
     starch: '淀粉',
     'vitamin-a': '维生素A',
     'vitamin-b1': '维生素B1',
@@ -316,6 +318,11 @@ const HAND_OTHER = {
         search: '右旋糖, 血糖, 葡萄糖片, 葡萄糖粉, 葡萄糖水, 葡萄糖凝膠, 葡萄糖凝胶, 口服葡萄糖, 低血糖, 糖, 單糖, 单糖, 玉米糖',
         hant: '右旋糖, 血糖, 葡萄糖片',
         hans: '右旋糖, 血糖, 葡萄糖片',
+    },
+    sugar: {
+        search: '蔗糖, 砂糖, 白糖, 白砂糖, 細砂糖, 细砂糖, 幼砂糖, 綿白糖, 绵白糖, 糖粉, 方糖, 冰糖, 紅糖, 红糖, 黑糖, 赤砂糖, 黃糖, 黄糖, 食糖, 糖, 雙醣, 双糖, 二糖',
+        hant: '蔗糖, 砂糖, 方糖',
+        hans: '蔗糖, 白糖, 方糖',
     },
     starch: {
         search: '澱粉, 淀粉, 玉米澱粉, 玉米淀粉, 太白粉, 生粉, 地瓜粉, 木薯粉, 馬鈴薯澱粉, 马铃薯淀粉, 直鏈澱粉, 直链淀粉, 支鏈澱粉, 支链淀粉, 抗性澱粉, 抗性淀粉, 碳水, 碳水化合物, 米飯, 米饭, 主食',

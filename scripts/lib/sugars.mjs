@@ -1,11 +1,16 @@
-// Glucose and starch, written by hand: the sugar the blood carries and the
-// food most of it comes from, which nothing the sync reads covers.
+// Glucose, sugar and starch, written by hand: the sugar the blood carries,
+// the white sugar in the kitchen, and the food most of it comes from, which
+// nothing the sync reads covers.
 // scripts/sync-substances.mjs adds them to the catalogue, beside water.
 //
 // Glucose is logged in grams, of glucose itself (tablets, gel, powder, a
 // drink), and its curve is blood sugar's in someone without diabetes: up
 // within minutes, highest in half an hour to an hour, back down in about
-// two (lib/wording.ts speaks of it in those words). Starch is to read about
+// two (lib/wording.ts speaks of it in those words). Sugar, white sugar
+// (sucrose, 白砂糖), is logged the same way, in grams, with its own words for
+// each band (`says`, in teaspoons and cans): half of it is fructose, which
+// hardly moves blood sugar, so its curve is glucose's, lower and a little
+// shorter. Starch is to read about
 // (`learn`), as oxygen and air are: a meal's starch is weighed by nobody,
 // and its curve is the meal's.
 //
@@ -27,6 +32,9 @@ const MIX = {
   metformin: 'Glucose doesn’t change how metformin works, and metformin on its own seldom drops blood sugar too low. With insulin or a sulfonylurea such as gliclazide, after hard exercise or after drinking without eating, it can: 15 to 20 g of glucose is what treats it.',
   alcohol: 'Alcohol stops the liver topping up blood sugar, so it can fall hours after drinking, overnight above all, and a low looks a lot like being drunk. Glucose lifts it for a while: then eat something starchy, and don’t go to sleep on an empty stomach.',
   energy: 'A 500 mL can of the original Monster already holds about 54 g of sugar, as much as 13 to 18 glucose tablets, so the sugar adds up. Ultra and Zero Sugar have none, and won’t treat a low.',
+  sugarMetformin: 'Sugar doesn’t change how metformin works, and metformin on its own seldom drops blood sugar too low. With insulin or a sulfonylurea such as gliclazide it can, and 15 to 20 g of sugar in water treats it, as glucose does.',
+  sugarAlcohol: 'Sweet mixers and cocktails hide a lot of sugar, and alcohol stops the liver topping up blood sugar, so it can fall hours later, overnight above all. Sugar lifts it for a while: then eat something starchy before sleeping.',
+  sugarEnergy: 'A 500 mL can of the original Monster is sweetened with sugar and glucose, about 54 g in all, nearly two days of the NHS’s 30 g of free sugars, so a spoonful more adds to it. Ultra and Zero Sugar have none.',
   glp1: 'Liraglutide on its own seldom drops blood sugar too low, but with insulin or a sulfonylurea it can. It also slows the stomach, so glucose taken by mouth may take a little longer to work: check again after 15 minutes.',
 };
 const ai = (substance, status, note) => ({ substance, status, ai: true, note });
@@ -132,6 +140,112 @@ export const SUGARS = [
       { title: 'Wikipedia: Glucose tolerance test', description: 'Encyclopedia article', url: 'https://en.wikipedia.org/wiki/Glucose_tolerance_test' },
       { title: '維基百科', description: 'zh:Encyclopedia article', url: 'https://zh.wikipedia.org/zh-tw/葡萄糖' },
       { title: '维基百科', description: 'zh:Encyclopedia article', url: 'https://zh.wikipedia.org/zh-cn/葡萄糖' },
+    ],
+  },
+  {
+    id: 'sugar',
+    name: 'Sugar',
+    aliases: 'sucrose, table sugar, white sugar, granulated sugar, caster sugar, icing sugar, powdered sugar, sugar cubes, cane sugar, beet sugar, brown sugar, rock sugar, saccharose',
+    category: 'Other',
+    form: 'tablet',
+    status: 'Documented',
+    summarySources: 'NHS, Wikipedia',
+    summary:
+      'Sugar, the white kind in a bag or a cube, is sucrose: one glucose and one fructose joined together, refined from sugar cane or sugar beet until it’s more than 99.7% pure. Brown sugar is the same with a little molasses left in, and rock sugar, icing sugar and caster sugar differ only in the size of the crystal. The gut splits it in two within minutes, so it raises blood sugar nearly as fast as glucose, though less for each gram, since the fructose half hardly moves it. It treats a low blood sugar about as well as glucose tablets do. A level teaspoon holds about 4 g, and the NHS says adults should have no more than 30 g of free sugars a day.',
+    pharmacology: {
+      text: 'Sucrose can’t be absorbed whole. Sucrase, an enzyme on the lining of the small intestine, splits it into glucose and fructose, quickly enough that it reaches the blood almost as fast as glucose on its own. The glucose is taken up through SGLT1 and goes on to the body as glucose does; the fructose is taken up through GLUT5 and goes mostly to the liver, which turns it into glucose, glycogen, lactate or, in large amounts, fat. So blood sugar rises less than after the same weight of glucose: sucrose’s glycaemic index is about 65, against glucose’s 100. In someone without diabetes it’s highest within half an hour or so and back near where it started in about two hours.',
+      source: 'Wikipedia',
+      kind: 'Double sugar (glucose and fructose)',
+      body: [
+        { what: 'brokenDown', says: 'Split by sucrase in the small intestine, into glucose and fructose' },
+        { what: 'absorbed', says: 'Nearly all of it, as glucose and fructose' },
+        { what: 'leaves', says: 'Burnt for energy as carbon dioxide and water, or stored as glycogen and fat' },
+      ],
+    },
+    uses: {
+      text: 'To sweeten food and drink, and to make jam, cakes, sweets and soft drinks, where it also keeps food moist and stops microbes growing. For a low blood sugar, 15 to 20 g of it, about a tablespoon or 4 to 5 cubes, dissolved in water, works as well as glucose for most people. Sugar is also what syrups for medicines are made of, and on a long night it’s fuel: a sweet drink or a few sweets when you haven’t eaten.',
+      source: 'NHS, CDC, Wikipedia',
+      routes: 'Oral',
+    },
+    sideEffects: {
+      text: 'An ordinary amount does nothing you’d notice in a healthy person. A lot at once, in sweet drinks above all, can leave some people shaky and hungry a couple of hours later as blood sugar dips back. Over years, a diet high in free sugars adds to weight gain, type 2 diabetes and tooth decay: sucrose is the sugar the bacteria in plaque use best, and how often it touches the teeth matters more than how much.',
+      source: 'NHS',
+    },
+    advisory:
+      'For a low blood sugar, under 4 mmol/L (70 mg/dL), with shaking, sweating, hunger or confusion, take 15 to 20 g of sugar: a tablespoon, or 4 to 5 cubes, stirred into water, or 150 to 200 mL of a sugary drink, not a diet one. Check again after 15 minutes, take the same again if it’s still low, then eat something starchy. On acarbose, sugar doesn’t work for this: take glucose. Someone too drowsy to swallow safely, passed out or fitting mustn’t be given anything by mouth: put them on their side and call an ambulance.',
+    warnings: [
+      {
+        text: 'A tablespoon of sugar, honey or syrup counts as about 15 g of fast carbohydrate, enough for one round of the rule of 15. Chocolate, biscuits and other fatty sweets raise blood sugar more slowly, because the fat holds it back: keep them for after.',
+        source: 'From the CDC.',
+        url: CDC_LOW,
+      },
+      {
+        text: 'Acarbose, a diabetes medicine, blocks the enzyme that splits sucrose, so sugar works slowly or not at all for a low in someone who takes it. With acarbose, treat a low with glucose tablets, gel or a glucose drink.',
+        source: 'From Wikipedia.',
+        url: 'https://en.wikipedia.org/wiki/Acarbose',
+      },
+      {
+        text: 'The NHS says adults should have no more than 30 g of free sugars a day, about 7 cubes. A 330 mL can of cola holds about 35 g, and a 500 mL can of the original Monster about 54 g: sugar in drinks is the easiest to go over with. Sugar in milk, and in whole fruit and vegetables, doesn’t count towards it.',
+        source: 'From the NHS.',
+        url: NHS_SUGAR,
+      },
+      {
+        text: 'Hereditary fructose intolerance, a rare inherited condition, turns the fructose half of sugar into a poison for the liver and kidneys: vomiting and low blood sugar after eating it. Anyone who has it lives without sugar, honey and most fruit, and medicines sweetened with sucrose count too.',
+        source: 'From Wikipedia.',
+        url: 'https://en.wikipedia.org/wiki/Hereditary_fructose_intolerance',
+      },
+    ],
+    doseBasis:
+      'Amounts are for one sitting, in grams of sugar itself: spooned into a drink, in cubes, or what a label lists as sugars. A level teaspoon holds about 4 g, a cube 3 to 5 g, a tablespoon about 12 g. The curve is blood sugar’s in someone without diabetes, and rough: it rises less than after the same weight of glucose, and with diabetes higher and for longer.',
+    // Spooned, in cubes or read off a label: nothing about weighing a powder
+    // on a milligram scale is said of it.
+    preMeasured: true,
+    doseMaxTick: 100,
+    doseUnit: 'g',
+    doseRows: [
+      {
+        roa: 'Oral',
+        source: 'NHS, CDC',
+        unit: 'g',
+        light: '4–10 g',
+        common: '10–25 g',
+        strong: '25–50 g',
+        heavy: '50 g+',
+        commonEstimate: 15,
+        band: { low: 10, high: 25 },
+        domain: [2, 80],
+        segments: { light: [4, 10], common: [10, 25], strong: [25, 50], heavy: [50, 77] },
+        says: {
+          below: 'Less than a teaspoon: too little to lift blood sugar much.',
+          light: 'A teaspoon or two, as in a cup of tea or coffee: a small lift in blood sugar.',
+          common: 'About a tablespoon, or 4 to 5 cubes: what treats a low blood sugar, with a check again after 15 minutes.',
+          strong: 'As much as a can of cola holds, about 35 g: past the NHS’s 30 g of free sugars for a day, in one go.',
+          heavy: 'As much as a 500 mL can of the original Monster or more: blood sugar climbs high, more so with diabetes.',
+        },
+      },
+    ],
+    // Blood sugar, in someone without diabetes, after sucrose in water:
+    // glucose's course, lower and a little shorter, since half of it is
+    // fructose.
+    durationSources: 'Wikipedia',
+    durationRows: [
+      { roa: 'Oral', onset: '5–15 min', comeup: '15–30 min', peak: '15–30 min', offset: '1–1.5 h', afterEffects: '—', total: '1.5–2.5 h' },
+    ],
+    subjectiveEffects: [],
+    combinations: [
+      ai('Metformin', 'Low risk', MIX.sugarMetformin),
+      ai('Alcohol', 'Low risk', MIX.sugarAlcohol),
+      ai('Monster Energy', 'Low risk', MIX.sugarEnergy),
+    ],
+    formula: 'C12H22O11',
+    molarMass: 342.3,
+    helpfulLinks: [
+      { title: 'Wikipedia', description: 'Encyclopedia article', url: 'https://en.wikipedia.org/wiki/Sucrose' },
+      { title: 'NHS: Sugar in our diet', description: 'Health service guide', url: NHS_SUGAR },
+      { title: 'CDC: Treating low blood sugar', description: 'Public health agency', url: CDC_LOW },
+      { title: 'Wikipedia: Glycemic index', description: 'Encyclopedia article', url: 'https://en.wikipedia.org/wiki/Glycemic_index' },
+      { title: '維基百科', description: 'zh:Encyclopedia article', url: 'https://zh.wikipedia.org/zh-tw/蔗糖' },
+      { title: '维基百科', description: 'zh:Encyclopedia article', url: 'https://zh.wikipedia.org/zh-cn/蔗糖' },
     ],
   },
   {

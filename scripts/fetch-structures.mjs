@@ -39,6 +39,7 @@ const DRAW = {
     // The substance itself, under a name or structure PubChem knows.
     alcohol: { name: 'ethanol' },
     nitrous: { name: 'nitrous oxide' },
+    sugar: { name: 'sucrose' },
     'nitrous-oxide': { name: 'nitrous oxide' },
     'amphetamine-disambiguation': { name: 'amphetamine' },
     doc: { name: '4-chloro-2,5-dimethoxyamphetamine' },
