@@ -211,12 +211,13 @@ const zh: Record<string, string> = {
 
     // components/ToleranceChart.tsx
     'here': '此處',
-    'fully tolerant': '完全耐受',
-    'half tolerant': '半耐受',
+    'tolerance above half': '耐受在一半以上',
+    'some tolerance left': '還有一些耐受',
+    'from {0}': '來自{0}',
     'back to normal': '已恢復正常',
     '90 days': '90 天',
     'Tolerance from the doses up to this session; press and slide along it to read any day': '截至此場次的劑量所留下的耐受性；按住並沿線滑動可讀取任一天',
-    'For each dose up to this session: darker while tolerance is above half, lighter until it’s back to normal.': '截至此場次的每一劑：顏色深表示耐受性還在一半以上，顏色淺表示還沒完全恢復。',
+    'For each dose up to this session: lighter until tolerance is back to normal, darker while it’s above half, which for caffeine and many others takes several days in a row of use. Things with the same active ingredient share a row.': '截至此場次的每一劑：顏色淺表示還有一些耐受，直到恢復正常；顏色深表示耐受在一半以上，咖啡因和很多東西都要連著用好幾天才會到這一步。活性成分相同的東西合成一行。',
     'No tolerance is documented for {0}.': '{0} 沒有耐受性的資料。',
 
     // components/StackedBars.tsx
