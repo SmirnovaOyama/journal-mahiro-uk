@@ -34,6 +34,9 @@
     --status-neutral: oklch(51.7% 0.013 90);
     --warning: oklch(53% 0.13 55);
     --danger: oklch(53% 0.19 27);
+    /* The session chart's dashed sums (SessionChart): depressants a deep violet, stimulants a red, apart from any substance's colour. */
+    --load-depressant: oklch(45% 0.15 280);
+    --load-stimulant: oklch(55% 0.2 32);
     --danger-fill: oklch(55% 0.2 27);
     --danger-fill-hover: oklch(49% 0.18 27);
     --on-danger: oklch(100% 0 0);
@@ -285,6 +288,8 @@
     --status-neutral: oklch(72% 0.01 88);
     --warning: oklch(82% 0.13 75);
     --danger: oklch(74% 0.15 22);
+    --load-depressant: oklch(74% 0.12 280);
+    --load-stimulant: oklch(73% 0.16 32);
     --chart-line: oklch(72.5% 0.105 39);
     --chart-second: oklch(60% 0.012 89);
     --chart-grid: oklch(28.5% 0.008 87);

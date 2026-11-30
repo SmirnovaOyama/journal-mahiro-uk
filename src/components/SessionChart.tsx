@@ -58,6 +58,18 @@ export interface ChartDose {
 /** What a load's dashed line is called. */
 export const loadName = (kind: LoadKind) => (kind === 'depressant' ? tr('Depressants together') : tr('Stimulants together'));
 
+/** A load's dashed line's colour: its own, apart from any substance's. */
+export const loadColor = (kind: LoadKind) => (kind === 'depressant' ? 'var(--load-depressant)' : 'var(--load-stimulant)');
+
+/** A short stretch of a load's dashed line, to name it by in words. */
+export function LoadSwatch({ kind }: { kind: LoadKind }) {
+    return (
+        <svg width="22" height="8" className="inline-block shrink-0 align-middle" aria-hidden="true">
+            <line x1="1" x2="21" y1="4" y2="4" stroke={loadColor(kind)} strokeWidth={2} strokeDasharray="5 3" strokeLinecap="round" />
+        </svg>
+    );
+}
+
 /** How tall it is by default; the clock times sit under its baseline. */
 const H0 = 196;
 const TOP = 14;
@@ -235,10 +247,10 @@ export function SessionChart({ doses, now, height = H0 }: { doses: ChartDose[]; 
                             key={l.kind}
                             d={path(pieces(l.ds))}
                             fill="none"
-                            stroke="var(--text)"
-                            strokeWidth={1.5}
+                            stroke={loadColor(l.kind)}
+                            strokeWidth={2}
                             strokeDasharray="5 4"
-                            opacity={0.6}
+                            opacity={0.9}
                             className="chart-appear"
                             style={{ animationDelay: `${landed}ms` }}
                         />
@@ -274,7 +286,7 @@ export function SessionChart({ doses, now, height = H0 }: { doses: ChartDose[]; 
                             r.y !== null ? <circle key={r.d.id} cx={cx} cy={r.y} r={5} fill={r.d.color} stroke="var(--bg)" strokeWidth={2} /> : null,
                         )}
                         {loadReading.map(r => (
-                            <circle key={r.kind} cx={cx} cy={r.y!} r={4} fill="var(--bg)" stroke="var(--text)" strokeWidth={1.5} />
+                            <circle key={r.kind} cx={cx} cy={r.y!} r={4} fill="var(--bg)" stroke={loadColor(r.kind)} strokeWidth={1.5} />
                         ))}
                     </g>
                 )}
@@ -299,7 +311,8 @@ export function SessionChart({ doses, now, height = H0 }: { doses: ChartDose[]; 
                         </p>
                     ))}
                     {loadReading.map(r => (
-                        <p key={r.kind} className="whitespace-nowrap text-[var(--text-muted)]">
+                        <p key={r.kind} className="flex items-center gap-1.5 whitespace-nowrap font-medium" style={{ color: loadColor(r.kind) }}>
+                            <LoadSwatch kind={r.kind} />
                             {loadName(r.kind)}
                         </p>
                     ))}

@@ -45,6 +45,8 @@ const LIGHT = {
     danger: colour('oklch(53% 0.19 27)'),
     positive: colour('oklch(52% 0.11 162)'),
     info: colour('oklch(52% 0.17 255)'),
+    depressant: colour('oklch(45% 0.15 280)'),
+    stimulant: colour('oklch(55% 0.2 32)'),
 };
 
 /** The dark theme's, from the same file's `.dark`. */
@@ -60,6 +62,8 @@ const DARK: typeof LIGHT = {
     danger: colour('oklch(74% 0.15 22)'),
     positive: colour('oklch(80% 0.13 162)'),
     info: colour('oklch(78% 0.11 250)'),
+    depressant: colour('oklch(74% 0.12 280)'),
+    stimulant: colour('oklch(73% 0.16 32)'),
 };
 
 /** The tokens of the picture being drawn. */
@@ -532,10 +536,10 @@ function timeline(ctx: CanvasRenderingContext2D, p: NightPicture, x0: number, y0
     // Different drugs of one kind at work together: their sum, dashed.
     ctx.lineWidth = 3;
     ctx.setLineDash([10, 8]);
-    ctx.strokeStyle = C.text;
-    ctx.globalAlpha = 0.6;
+    ctx.globalAlpha = 0.85;
     for (const l of withLoads ? loads(p.doses) : []) {
         trace(l.ds);
+        ctx.strokeStyle = l.kind === 'depressant' ? C.depressant : C.stimulant;
         ctx.stroke();
     }
     ctx.setLineDash([]);

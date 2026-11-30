@@ -37,7 +37,7 @@ import { StackedBars, type Bucket } from '../components/StackedBars';
 import { AlcoholLine } from '../components/AlcoholLine';
 import { ShowMore } from '../components/ShowMore';
 import { KeepNote } from '../components/KeepNote';
-import { SessionChart, SessionChartLarge, loadName, whereEach, type ChartDose } from '../components/SessionChart';
+import { LoadSwatch, SessionChart, SessionChartLarge, loadColor, loadName, whereEach, type ChartDose } from '../components/SessionChart';
 import { loadKindOf, loads, stacks } from '../lib/curve';
 import { ToleranceChart } from '../components/ToleranceChart';
 import { SessionMark } from '../components/SessionMark';
@@ -461,7 +461,10 @@ export function ChartCaption({ doses, now }: { doses: ChartDose[]; now: number }
             ))}
             {together && loads(doses).map(l => (
                 <p key={l.kind} className={`text-sm ${on} mt-1`}>
-                    {tr('{0}, dashed: ', { 0: loadName(l.kind) })}
+                    <LoadSwatch kind={l.kind} />{' '}
+                    <span className="font-medium" style={{ color: loadColor(l.kind) }}>
+                        {tr('{0}, dashed: ', { 0: loadName(l.kind) })}
+                    </span>
                     {l.kind === 'depressant'
                         ? tr('each against its own common dose, added up. Together they slow breathing more than any one curve shows.')
                         : tr('each against its own common dose, added up. Together they push the heart harder than any one curve shows.')}
