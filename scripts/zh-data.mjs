@@ -60,6 +60,22 @@ const TAIWAN = {
     air: '空氣',
     glucose: '葡萄糖',
     starch: '澱粉',
+    // The vitamins, written by hand (scripts/lib/vitamins.mjs).
+    'vitamin-a': '維生素A',
+    'vitamin-b1': '維生素B1',
+    'vitamin-b3': '維生素B3',
+    'vitamin-b6': '維生素B6',
+    'vitamin-c': '維生素C',
+    'vitamin-d3': '維生素D3',
+    'vitamin-e': '維生素E',
+    'vitamin-k2': '維生素K2',
+    folate: '葉酸',
+    ginkgo: '銀杏',
+    ginseng: '人參',
+    rhodiola: '紅景天',
+    reishi: '靈芝',
+    'lions-mane': '猴頭菇',
+    'holy-basil': '聖羅勒',
     metformin: '二甲雙胍',
     'black-tea': '紅茶',
     // The mood stabiliser, which no Wikidata label gave a Chinese name.
@@ -128,6 +144,22 @@ const MAINLAND = {
     air: '空气',
     glucose: '葡萄糖',
     starch: '淀粉',
+    'vitamin-a': '维生素A',
+    'vitamin-b1': '维生素B1',
+    'vitamin-b3': '维生素B3',
+    'vitamin-b6': '维生素B6',
+    'vitamin-b12': '维生素B12',
+    'vitamin-c': '维生素C',
+    'vitamin-d3': '维生素D3',
+    'vitamin-e': '维生素E',
+    'vitamin-k2': '维生素K2',
+    folate: '叶酸',
+    ginkgo: '银杏',
+    ginseng: '人参',
+    rhodiola: '红景天',
+    reishi: '灵芝',
+    'lions-mane': '猴头菇',
+    'holy-basil': '圣罗勒',
     metformin: '二甲双胍',
     'black-tea': '红茶',
     lithium: '锂盐',
@@ -186,6 +218,88 @@ const WRONG = new Set(['枪机安非他酮', '槍機安非他酮']);
    written by hand in scripts/sync-substances.mjs): what a search finds it
    by, and what its page names under the one it leads with. */
 const HAND_OTHER = {
+    // The vitamins (scripts/lib/vitamins.mjs): what each is called on a
+    // bottle, in Taiwan (維他命) and on the mainland (维生素) alike.
+    ginkgo: {
+        search: '銀杏, 银杏, 銀杏葉, 银杏叶, 白果, 公孫樹, 公孙树, 銀杏葉萃取物, 银杏叶提取物, 金納多, 金纳多',
+        hant: '銀杏葉, 白果',
+        hans: '银杏叶, 白果',
+    },
+    ginseng: {
+        search: '人參, 人参, 高麗參, 高丽参, 紅參, 红参, 白參, 白参, 亞洲人參, 亚洲人参, 人參皂苷, 人参皂苷',
+        hant: '高麗參, 紅參',
+        hans: '高丽参, 红参',
+    },
+    rhodiola: {
+        search: '紅景天, 红景天, 玫瑰紅景天, 玫瑰红景天, 黃金根, 黄金根, 北極根, 北极根, 大花紅景天, 大花红景天, 紅景天苷, 红景天苷',
+        hant: '玫瑰紅景天, 黃金根',
+        hans: '玫瑰红景天, 黄金根',
+    },
+    reishi: {
+        search: '靈芝, 灵芝, 赤芝, 靈芝孢子粉, 灵芝孢子粉, 破壁孢子粉, 靈芝多醣, 灵芝多糖',
+        hant: '赤芝, 靈芝孢子粉',
+        hans: '赤芝, 灵芝孢子粉',
+    },
+    'lions-mane': {
+        search: '猴頭菇, 猴头菇, 猴頭菌, 猴头菌, 山伏茸, 獅鬃菇, 狮鬃菇',
+        hant: '猴頭菌, 獅鬃菇',
+        hans: '猴头菌, 狮鬃菇',
+    },
+    'holy-basil': {
+        search: '聖羅勒, 圣罗勒, 圖爾西, 图尔西, 打拋葉, 打抛叶, 嘎拋, 嘎抛, 神聖羅勒, 神圣罗勒, 九層塔, 九层塔',
+        hant: '圖爾西, 打拋葉',
+        hans: '图尔西, 打抛叶',
+    },
+    'vitamin-a': {
+        search: '維他命A, 维他命A, 維生素A, 维生素A, 視黃醇, 视黄醇, 視網醇, 维A, 維A, 胡蘿蔔素, 胡萝卜素, β-胡蘿蔔素, β-胡萝卜素, 魚肝油, 鱼肝油, 夜盲',
+        hant: '維他命A, 視黃醇',
+        hans: '维A, 视黄醇',
+    },
+    'vitamin-b1': {
+        search: '維他命B1, 维他命B1, 維生素B1, 维生素B1, 硫胺, 硫胺素, 噻胺, 苯磷硫胺, 腳氣病, 脚气病, 韋尼克腦病, 韦尼克脑病, B群, B族',
+        hant: '維他命B1, 硫胺',
+        hans: '硫胺素',
+    },
+    'vitamin-b3': {
+        search: '維他命B3, 维他命B3, 維生素B3, 维生素B3, 菸鹼酸, 烟酸, 菸鹼醯胺, 烟酰胺, 尼克酸, 維生素PP, 维生素PP, 癩皮病, 糙皮病, B群, B族',
+        hant: '維他命B3, 菸鹼酸, 菸鹼醯胺',
+        hans: '烟酸, 烟酰胺',
+    },
+    'vitamin-b6': {
+        search: '維他命B6, 维他命B6, 維生素B6, 维生素B6, 吡哆醇, 吡哆醛, 吡哆胺, 磷酸吡哆醛, P5P, B群, B族',
+        hant: '維他命B6, 吡哆醇',
+        hans: '吡哆醇',
+    },
+    'vitamin-b12': {
+        search: '維他命B12, 维他命B12, 維生素B12, 维生素B12, 鈷胺素, 钴胺素, 氰鈷胺, 氰钴胺, 甲鈷胺, 甲钴胺, 羥鈷胺, 羟钴胺, 腺苷鈷胺, 腺苷钴胺, 彌可保, 弥可保, 惡性貧血, 恶性贫血, B群, B族',
+        hant: '維他命B12, 鈷胺素, 甲鈷胺',
+        hans: '钴胺素, 甲钴胺',
+    },
+    'vitamin-c': {
+        search: '維他命C, 维他命C, 維生素C, 维生素C, 抗壞血酸, 抗坏血酸, 维C, 維C, VC, 泡騰片, 泡腾片, 壞血病, 坏血病',
+        hant: '維他命C, 抗壞血酸',
+        hans: '维C, 抗坏血酸',
+    },
+    'vitamin-d3': {
+        search: '維他命D3, 维他命D3, 維生素D3, 维生素D3, 維他命D, 维他命D, 維生素D, 维生素D, 膽鈣化醇, 胆钙化醇, 膽促鈣醇, 维D, 維D, 陽光維生素, 阳光维生素, 佝僂病, 佝偻病, 軟骨症, 软骨病',
+        hant: '維他命D3, 膽鈣化醇',
+        hans: '维D, 胆钙化醇',
+    },
+    'vitamin-e': {
+        search: '維他命E, 维他命E, 維生素E, 维生素E, 生育酚, 生育醇, α-生育酚, 三烯生育酚, 生育三烯酚, 维E, 維E',
+        hant: '維他命E, 生育醇',
+        hans: '维E, 生育酚',
+    },
+    'vitamin-k2': {
+        search: '維他命K2, 维他命K2, 維生素K2, 维生素K2, 維他命K, 维他命K, 維生素K, 维生素K, 甲萘醌, 甲基萘醌, 四烯甲萘醌, MK-7, MK-4, 納豆, 纳豆',
+        hant: '維他命K2, 甲萘醌',
+        hans: '甲萘醌, MK-7',
+    },
+    folate: {
+        search: '葉酸, 叶酸, 維生素B9, 维生素B9, 維他命B9, 维他命B9, 葉酸片, 叶酸片, 斯利安, 甲基葉酸, 甲基叶酸, 活性葉酸, 活性叶酸, 備孕, 备孕, 神經管缺陷, 神经管缺陷',
+        hant: '維他命B9, 葉酸片',
+        hans: '维生素B9, 叶酸片',
+    },
     oxygen: {
         search: '氧, 醫用氧, 医用氧, 罐裝氧氣, 罐装氧气, 氧氣瓶, 氧气瓶, 製氧機, 制氧机, 吸氧, 氧吧',
         hant: '氧, 醫用氧, 罐裝氧氣',

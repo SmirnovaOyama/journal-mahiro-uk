@@ -8,11 +8,11 @@ export type Wording = 'feel' | 'level' | 'absorb' | 'sugar';
 
 /** A medicine taken on a schedule rather than for how it feels: a hormone,
  *  a medicine for the heart or blood pressure, an antidepressant or
- *  antipsychotic, metformin. */
+ *  antipsychotic, metformin, a vitamin (scripts/lib/vitamins.mjs). */
 export function onSchedule(d: { category?: string; psychoactiveClass?: string }) {
     return (
         ['Endocrine', 'Cardiovascular', 'Antidepressant', 'Antipsychotic'].includes(d.category ?? '') ||
-        /antidiabetic|antihypertensive|diuretic|antiarrhythmic|antiandrogen/i.test(d.psychoactiveClass ?? '')
+        /antidiabetic|antihypertensive|diuretic|antiarrhythmic|antiandrogen|vitamin/i.test(d.psychoactiveClass ?? '')
     );
 }
 
