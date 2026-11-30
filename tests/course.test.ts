@@ -78,3 +78,14 @@ test('windows with only a total still draw a guessed course', () => {
     assert.equal(c.guessed, true);
     assert.equal(c.over, 720);
 });
+
+test('a half-life alone draws the level in the body, guessed and marked as from the half-life', () => {
+    const c = courseOf({ roa: 'Oral', halfLife: '3–6 h', peak: '2–3 h' })!;
+    assert.equal(c.guessed, true);
+    assert.equal(c.fromHalfLife, true);
+    assert.equal(c.peakStart, 150);
+    assert.equal(c.over, 150 + 4 * 270);
+    const quick = courseOf({ roa: 'General', halfLife: '30 min' })!;
+    assert.equal(quick.peakStart, 15);
+    assert.equal(quick.over, 135);
+});

@@ -19,7 +19,7 @@ import { RANK, VERDICT, checkPair, type PairResult } from '../lib/mix';
 import { go, useOpenedFromLink } from '../lib/router';
 import { useAccount } from '../lib/account';
 import { isHrt, sparkleFrom, toast } from '../lib/eggs';
-import { courseOf, formatMinutes } from '../lib/time';
+import { courseFor, formatMinutes } from '../lib/time';
 import Doodle from '../components/Doodle';
 import { WeightLog } from '../components/WeightLog';
 import { IngestionForm } from '../components/IngestionForm';
@@ -134,10 +134,15 @@ export function useDetails(ingestions: Ingestion[], byId: Map<string, IndexEntry
 /** Whether the app is in its dark theme just now: a picture is drawn in the theme it's made in. */
 const dark = () => typeof document !== 'undefined' && document.documentElement.classList.contains('dark');
 
+/** Timed only by its half-life: its times are the level's, estimated. */
+const halfLifeOnly = (d?: Detail) => !!d?.durationRows.length && d.durationRows.every(r => r.halfLife);
+
 export function chartDoses(s: Session, details: Record<string, Detail>, colors: (id: string) => string): ChartDose[] {
     return s.ingestions.map(i => {
         const d = details[i.substance];
-        const course = courseOf(d?.durationRows.find(r => r.roa === i.route) ?? (d?.durationRows.length === 1 ? d.durationRows[0] : undefined));
+        // Its own route's, or the longest any route lasts (a General row, or
+        // the infobox's Oral row for a dose logged another way).
+        const course = courseFor(d?.durationRows, i.route)?.course ?? null;
         const row = d?.doseRows.find(r => r.roa === i.route);
         const common = row?.segments?.common;
         // In the row's own unit: 0.1 mg of LSD is 100 µg against its µg doses.
@@ -725,7 +730,9 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
                             ? { peak: tr('Most absorbed'), over: tr('Mostly passed by') }
                             : wordingOf(details[i.substance]) === 'sugar'
                               ? { peak: tr('Blood sugar highest'), over: tr('Mostly back down by') }
-                              : undefined,
+                              : halfLifeOnly(details[i.substance])
+                                ? { peak: tr('Highest level (from half-life)'), over: tr('Mostly cleared by (from half-life)') }
+                                : undefined,
                 };
             });
         const bad = pairsOf(s, byId, details, matrix).filter(p => RANK[p.verdict] >= RANK.Caution);

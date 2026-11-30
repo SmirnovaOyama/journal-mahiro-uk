@@ -320,6 +320,28 @@ export function Timeline({ row, wording = 'feel' }: { row: DurationRow; wording?
 
     // Windows timed from the dose with no peak to draw are listed as windows.
     if (!course && row.elapsed) return <ElapsedTimeline row={row} />;
+    // Only a half-life: said as that, not as how long it's felt.
+    if (!course && row.halfLife) {
+        const tmax = parseSpan(row.peak);
+        return (
+            <div>
+                <div className="flex items-center justify-between gap-3 mb-1">{title}</div>
+                <div className="settings-section">
+                    {tmax && (
+                        <div className="fact-row">
+                            <span>{tr('Highest level after')}</span>
+                            <span className="tabular">{span(tmax)}</span>
+                        </div>
+                    )}
+                    <div className="fact-row">
+                        <span>{tr('Half-life')}</span>
+                        <span className="tabular">{span(parseSpan(row.halfLife)!)}</span>
+                    </div>
+                </div>
+                <p className="footnote">{tr('No source times how long it’s felt. A session’s chart draws the level in the body from the half-life instead, as an estimate.')}</p>
+            </div>
+        );
+    }
     if (!course) {
         const rows = (
             [

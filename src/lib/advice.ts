@@ -243,7 +243,11 @@ export function sessionEnd(s: Session, details: Record<string, Detail>) {
             // By its own route, or the longest any route lasts: never another
             // route's shorter timing.
             const c = courseFor(d?.durationRows, i.route);
-            return i.time + (c ? c.course.over : 360) * 60_000;
+            // A level worked out from the half-life can run for days (lithium's
+            // 24 h): it doesn't hold a session open past 12 hours, or a
+            // medicine taken daily would make one session of every day.
+            const over = c ? (c.course.fromHalfLife ? Math.min(c.course.over, 720) : c.course.over) : 360;
+            return i.time + over * 60_000;
         }),
     );
 }

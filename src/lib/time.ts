@@ -36,6 +36,9 @@ export interface Course {
    *  (TripSit gives only an onset and a total): a shape to draw, not
    *  times to state. */
   guessed?: boolean;
+  /** Worked out from the half-life alone: the level in the body, not how
+   *  long it's felt. Always `guessed` too. */
+  fromHalfLife?: boolean;
   /** Spans as the data gives them, for the words beside the drawing. */
   spans: Partial<Record<'onset' | 'comeup' | 'peak' | 'offset' | 'afterEffects', Span>>;
 }
@@ -53,6 +56,7 @@ export interface Course {
  *  of phases) are read by `elapsedCourse`. */
 export function courseOf(row: DurationRow | undefined): Course | null {
   if (!row) return null;
+  if (row.halfLife) return halfLifeCourse(row);
   if (row.elapsed) return elapsedCourse(row);
   const onset = parseSpan(row.onset);
   const comeup = parseSpan(row.comeup);
@@ -111,6 +115,31 @@ export function courseOf(row: DurationRow | undefined): Course | null {
     return lay(firstEffects, peakStart, peakStart + mid(peak), offset ? mid(offset) : mid(peak), true);
   }
   return null;
+}
+
+/** The level in the body from the half-life alone (t½), for a substance
+ *  nothing else times. Highest at the Tmax where it's given, otherwise at
+ *  half a half-life (an hour at most); held for a quarter of one; mostly
+ *  cleared after four more (a sixteenth left). A shape to draw, marked
+ *  guessed and `fromHalfLife`, never times stated as the effects'. */
+export function halfLifeCourse(row: Omit<DurationRow, 'roa'>): Course | null {
+  const half = parseSpan(row.halfLife);
+  if (!half) return null;
+  const t = mid(half);
+  const tmax = parseSpan(row.peak);
+  const peakStart = tmax ? mid(tmax) : Math.min(60, t / 2);
+  const peakEnd = peakStart + t / 4;
+  return {
+    firstEffects: peakStart / 4,
+    peakStart,
+    peakEnd,
+    over: peakStart + 4 * t,
+    afterEnd: null,
+    total: null,
+    guessed: true,
+    fromHalfLife: true,
+    spans: {},
+  };
 }
 
 /** A course from windows timed from the dose (the cannabinoid and

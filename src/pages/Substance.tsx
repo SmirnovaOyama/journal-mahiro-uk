@@ -761,7 +761,9 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                         >
                             <span>
                                 {stillOn
-                                    ? lastC!.exact
+                                    ? lastCourse!.fromHalfLife
+                                        ? tr('Probably still in your body: you took {0} {1} ago. By its half-life, it takes about {2} to mostly clear, an estimate.', { 0: lastAmount, 1: formatMinutes(sinceLast), 2: formatMinutes(lastCourse!.over) })
+                                        : lastC!.exact
                                         ? tr('Still active: you took {0} {1} ago, and it lasts about {2}.', { 0: lastAmount, 1: formatMinutes(sinceLast), 2: formatMinutes(lastCourse!.over) })
                                         : tr('May still be active: you took {0} {1} ago. There’s no timing data for this route; by other routes, it lasts up to {2}.', { 0: lastAmount, 1: formatMinutes(sinceLast), 2: formatMinutes(lastCourse!.over) })
                                     : tr('You last logged {0} {1}.', { 0: lastAmount, 1: sinceLast < 2880 ? tr('{0} ago', { 0: formatMinutes(sinceLast) }) : tr('on {0}', { 0: new Date(last.time).toLocaleDateString(dateLocale(), { day: 'numeric', month: 'short' }) }) })}
@@ -930,6 +932,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                         ) : (
                             <SectionTitle title={tr('How long')} />
                         )}
+                        {time?.source && <Cite items={[{ name: time.source.name, url: time.source.url }]} />}
                         {evidence && <EvidenceNote passage={evidence.timing} />}
                         {!evidence && !time && <p className={`text-sm ${muted}`}>{tr('No timing is documented for this route.')}</p>}
                     </div>
