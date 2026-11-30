@@ -1267,6 +1267,7 @@ const zh: Record<string, string> = {
     'Got it': '知道了',
     'Started {0}, {1} in': '{0} 开始，已 {1}',
     '{0} is over': '{0} 已结束',
+    'until about {0}': '约 {0} 结束',
     '{0}: {1}, ends around {2}': '{0} {1}，预计 {2} 左右结束',
     'Curve height shows strength relative to the peak. Times are estimates based on typical durations and may differ for you.': '曲线高度表示相对于高峰的强度。时间是依常见持续时间估计的，实际可能不同。',
     'See the risks of mixing with {0}': '查看与 {0} 的交互风险',

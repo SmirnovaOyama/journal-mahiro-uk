@@ -187,6 +187,7 @@ function DoseRow({
     onToggle,
     color,
     inProduct = false,
+    status,
 }: {
     i: Ingestion;
     index: IndexEntry[] | null;
@@ -196,6 +197,8 @@ function DoseRow({
     color: string;
     /** One ingredient of a product: the product's header says how, when and what. */
     inProduct?: boolean;
+    /** Where this substance is now, in a session still going. */
+    status?: { phase: string; end: number; over: boolean };
 }) {
     const { update, remove } = useJournal();
     const entry = byId.get(i.substance);
@@ -205,14 +208,23 @@ function DoseRow({
                 type="button"
                 onClick={onToggle}
                 aria-expanded={open}
-                className={`${rowBleed} ${inProduct ? 'min-h-10 py-1.5' : 'min-h-14 py-3'} flex items-center gap-3 text-start ${open ? 'bg-[var(--surface-hover)]' : ''}`}
+                className={`${rowBleed} ${inProduct ? 'min-h-10 py-2' : 'min-h-14 py-3'} flex items-start gap-3 text-start ${open ? 'bg-[var(--surface-hover)]' : ''}`}
             >
                 {/* Its curve's colour: which line on the chart above is this one. */}
-                <span className="size-2.5 shrink-0 rounded-full" style={{ background: color }} aria-hidden="true" />
+                <span className="mt-[0.4375rem] size-2.5 shrink-0 rounded-full" style={{ background: color }} aria-hidden="true" />
                 <span className="flex-1 min-w-0">
                     <span className={`block text-sm ${inProduct ? '' : 'font-medium'} ${on} [overflow-wrap:anywhere]`}>{(entry && shownName(entry)) || i.name}</span>
+                    {/* Where it is now, in its curve's colour: the chart's reading, in words. */}
+                    {status && (
+                        <span
+                            className={`mt-1 inline-block rounded-full px-2 py-px text-xs tabular-nums ${status.over ? muted : on}`}
+                            style={{ background: status.over ? 'var(--surface-muted)' : `color-mix(in oklch, ${color} 16%, transparent)` }}
+                        >
+                            {status.over ? tr('over') : `${status.phase} · ${tr('until about {0}', { 0: clock(status.end) })}`}
+                        </span>
+                    )}
                     {!inProduct && (
-                        <span className={`mt-0.5 flex flex-wrap items-baseline gap-x-1.5 text-xs tabular-nums ${muted}`}>
+                        <span className={`mt-1 flex flex-wrap items-baseline gap-x-1.5 text-xs tabular-nums ${muted}`}>
                             <span>{clock(i.time)}</span>
                             <span aria-hidden="true">·</span>
                             <span>{roaName(i.route)}</span>
@@ -226,7 +238,7 @@ function DoseRow({
                     )}
                 </span>
                 <span className={`shrink-0 text-sm tabular-nums ${i.dose != null ? `${on} font-medium` : muted}`}>{amountOf(i)}</span>
-                <ChevronDown size={16} className={`chev ${muted} shrink-0 ${open ? 'rotate-180' : ''}`} />
+                <ChevronDown size={16} className={`chev ${muted} mt-0.5 shrink-0 ${open ? 'rotate-180' : ''}`} />
             </button>
             <div className="disclosure disclosure-bleed" data-open={open} {...(open ? {} : { inert: '' })}>
                 <div className="disclosure-inner">
@@ -272,6 +284,7 @@ function DoseList({
     openRow,
     setOpenRow,
     color,
+    statuses,
 }: {
     doses: Ingestion[];
     index: IndexEntry[] | null;
@@ -279,6 +292,8 @@ function DoseList({
     openRow: string | null;
     setOpenRow: (f: (o: string | null) => string | null) => void;
     color: (x: string) => string;
+    /** Each substance's place on its course, by id: given while the session is going. */
+    statuses?: Map<string, { phase: string; end: number; over: boolean }>;
 }) {
     const groups: Ingestion[][] = [];
     for (const i of [...doses].sort((a, b) => b.time - a.time)) {
@@ -295,6 +310,7 @@ function DoseList({
             byId={byId}
             color={color(i.substance)}
             inProduct={inProduct}
+            status={statuses?.get(i.substance)}
             open={openRow === i.id}
             onToggle={() => setOpenRow(o => (o === i.id ? null : i.id))}
         />
@@ -961,7 +977,15 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
                 {/* What was taken and the tolerance it leaves come next. */}
                 <section className="mt-8">
                     <h2 className="group-heading mb-1">{tr('Doses')}</h2>
-                    <DoseList doses={s.ingestions} index={index} byId={byId} openRow={openRow} setOpenRow={setOpenRow} color={color} />
+                    <DoseList
+                        doses={s.ingestions}
+                        index={index}
+                        byId={byId}
+                        openRow={openRow}
+                        setOpenRow={setOpenRow}
+                        color={color}
+                        statuses={live ? new Map(whereEach(chartDoses(s, details, color), now).map(w => [w.d.group ?? w.d.id, w])) : undefined}
+                    />
                 </section>
 
                 <section className="mt-8">
