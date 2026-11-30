@@ -394,8 +394,11 @@ export function IngestionForm({
             unit: unit || row?.unit || 'mg',
             estimate,
             time,
-            ...(note.trim() ? { note: note.trim() } : {}),
-            ...((joins ? fresh : editing?.fresh) ? { fresh: true } : {}),
+            // Written out even when empty, so an edit that clears the note or
+            // moves the dose back into the session before takes: the journal
+            // lays the edit over the old dose, which would keep both.
+            note: note.trim() || undefined,
+            fresh: (joins ? fresh : editing?.fresh) ? true : undefined,
         });
     };
 

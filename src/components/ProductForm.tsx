@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { PARACETAMOL, PARACETAMOL_DAY_MG, PARACETAMOL_SOURCE, paracetamolMg } from '../lib/advice';
 import { convertAmount, fmtAmount, nameOf, search, type IndexEntry } from '../lib/data';
-import { tr } from '../lib/i18n';
-import { newId, useJournal, type Ingestion } from '../lib/journal';
+import { phraseList, tr } from '../lib/i18n';
+import { SESSION_GAP, newId, sessionsOf, useJournal, type Ingestion } from '../lib/journal';
 import { productsOf, usePerson, type Product, type ProductPart } from '../lib/person';
 import { useNavHeldAway } from './BottomNav';
 import { useUpdateHeld } from '../lib/update';
@@ -13,6 +13,7 @@ import { useFeature } from '../lib/features';
 import { Link } from './Link';
 import { Molecule } from './Molecule';
 import { SearchField } from './SearchField';
+import Switch from './Switch';
 
 /* Logging a product with more than one ingredient: a cold medicine, taken
    for one thing in it, that carries others with it. Its ingredients are
@@ -48,6 +49,8 @@ export function ProductForm({
     index,
     byId,
     initial,
+    initialTime,
+    joinByDefault,
     onLog,
     onCancel,
 }: {
@@ -55,6 +58,11 @@ export function ProductForm({
     byId: Map<string, IndexEntry>;
     /** The product to open on: a liquid the dose form offered. */
     initial?: string;
+    /** When it was taken, to begin with: now unless given. */
+    initialTime?: number;
+    /** Added from inside a session: joins it unless told otherwise, as the
+     *  dose form does (IngestionForm). */
+    joinByDefault?: boolean;
     onLog: (doses: Omit<Ingestion, 'id'>[]) => void;
     onCancel: () => void;
 }) {
@@ -72,7 +80,21 @@ export function ProductForm({
     const [draft, setDraft] = useState<Draft | null>(products.length ? null : { id: newId(), name: '', per: 'tablet', parts: [] });
     const [q, setQ] = useState('');
     const [countText, setCountText] = useState('');
-    const [time, setTime] = useState(Date.now());
+    const [time, setTime] = useState(() => initialTime ?? Date.now());
+    // The session these doses would join (one within SESSION_GAP before
+    // them): asked, as the dose form asks, whether they start a new one,
+    // on by default.
+    const [fresh, setFresh] = useState(!joinByDefault);
+    const joins = useMemo(() => {
+        const before = data.ingestions.filter(i => i.time <= time);
+        if (!before.length) return null;
+        const prev = sessionsOf(before)[0];
+        return time - prev.end > SESSION_GAP ? null : prev;
+    }, [data.ingestions, time]);
+    const joinsName = joins
+        ? data.meta?.[joins.id]?.title ||
+          phraseList([...new Set(joins.ingestions.map(i => i.substance))].map(x => (byId.get(x) && nameOf(byId.get(x)!)) || joins.ingestions.find(i => i.substance === x)!.name))
+        : '';
 
     const product = chosen ? person.products[chosen] : undefined;
     const hits = useMemo(() => (index && q.trim() ? search(index, q, 7).filter(h => !h.entry.learn).slice(0, 5) : []), [index, q]);
@@ -235,16 +257,21 @@ export function ProductForm({
                 e.preventDefault();
                 if (!product || !countOk) return;
                 const note = byMl ? tr('{0} mL of {1}', { 0: fmtAmount(count!), 1: product.name }) : `${fmtAmount(count!)} × ${product.name}`;
+                // A new session starts at the first ingredient; the rest follow
+                // it a millisecond later, so they join it and not the old one
+                // whatever order the journal keeps them in.
+                const startsNew = !!joins && fresh;
                 onLog(
-                    taken.map(p => ({
+                    taken.map((p, k) => ({
                         substance: p.substance,
                         name: byId.get(p.substance)?.name ?? p.name,
                         route: product.route ?? 'Oral',
                         dose: Number(p.total.toPrecision(6)),
                         unit: p.unit,
                         estimate: false,
-                        time,
+                        time: startsNew && k > 0 ? time + 1 : time,
                         note,
+                        ...(startsNew && k === 0 ? { fresh: true } : {}),
                     })),
                 );
             }}
@@ -344,6 +371,17 @@ export function ProductForm({
                                 {tr('Now')}
                             </button>
                         </div>
+                        {joins && (
+                            <div className="mt-4">
+                                <label className="flex items-center justify-between gap-3 text-sm text-[var(--text)]">
+                                    <span>{tr('Start a new session')}</span>
+                                    <Switch checked={fresh} onChange={setFresh} label={tr('Start a new session')} />
+                                </label>
+                                <p className="mt-1.5 text-xs text-[var(--text-muted)]">
+                                    {fresh ? tr('This starts a new one, apart from {0}.', { 0: joinsName }) : tr('Added to {0}.', { 0: joinsName })}
+                                </p>
+                            </div>
+                        )}
                     </div>
 
                     {apapTotal != null && paracetamolOn && (
