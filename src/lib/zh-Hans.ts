@@ -292,6 +292,7 @@ const zh: Record<string, string> = {
     'Weighed at': '测量时间',
     'Morning, after a run…': '早上、跑步后…',
     'Body weight over time; press and slide along it to read each weighing': '体重随时间的变化；按住并沿线滑动可读取每次测量',
+    'Full screen': '全屏',
     'Close': '关闭',
     'Log weight': '记录体重',
     'No weight logged yet': '尚无体重记录',
