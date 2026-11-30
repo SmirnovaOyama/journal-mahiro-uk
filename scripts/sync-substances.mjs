@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { HEART_MEDICINES } from './lib/heart-medicines.mjs';
 import { TEAS } from './lib/teas.mjs';
 import { ENERGY_DRINKS } from './lib/energy-drinks.mjs';
+import { COFFEE } from './lib/coffee.mjs';
 import { SUGARS } from './lib/sugars.mjs';
 import { CAFFEINE_TOLERANCE, TOLERANCE_WARNINGS } from './lib/caffeine-tolerance.mjs';
 import { withExtendedRelease } from './lib/extended-release.mjs';
@@ -1842,11 +1843,11 @@ async function main() {
   }
 
   // 4. And the hand-written ones that fit no group (water, oxygen, air,
-  // metformin), glucose and starch (scripts/lib/sugars.mjs), black and green tea (scripts/lib/teas.mjs), Monster Energy
+  // metformin), glucose and starch (scripts/lib/sugars.mjs), black and green tea (scripts/lib/teas.mjs), coffee (scripts/lib/coffee.mjs), Monster Energy
   // (scripts/lib/energy-drinks.mjs), and the medicines for blood pressure and the heart
   // (scripts/lib/heart-medicines.mjs). Propranolol's, written there, takes
   // the place of TripSit's.
-  for (const entry of [...OTHER_ENTRIES, ...SUGARS, ...TEAS, ...ENERGY_DRINKS, ...HEART_MEDICINES]) {
+  for (const entry of [...OTHER_ENTRIES, ...SUGARS, ...TEAS, ...COFFEE, ...ENERGY_DRINKS, ...HEART_MEDICINES]) {
     mergedMap.set(entry.id, { ...entry, subjectiveEffects: entry.subjectiveEffects ?? [], citations: [], _richness: 10 });
   }
 

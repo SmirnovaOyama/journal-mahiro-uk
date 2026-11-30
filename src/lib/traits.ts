@@ -91,12 +91,14 @@ export type Trait =
      *  itself changed a lot by that (ivabradine): no blanket "low risk". */
     | 'cyp3a4'
     /** Has caffeine in it (caffeine, yerba mate, black and green tea,
-     *  Monster Energy). */
+     *  Monster Energy, coffee). */
     | 'caffeine'
     /** Black or green tea (scripts/lib/teas.mjs): caffeine in a drink. */
     | 'tea'
     /** An energy drink (scripts/lib/energy-drinks.mjs): a lot of caffeine in a can. */
     | 'energy'
+    /** Coffee (scripts/lib/coffee.mjs): caffeine in a cup or an espresso. */
+    | 'coffee'
     /** What kind of drug it is, for the pairs nothing above covers. */
     | 'psychedelic'
     | 'dissociative'
@@ -207,6 +209,8 @@ export const AI_TRAITS: Record<string, Trait[]> = {
     // An energy drink, like tea not a stimulant here, though its caffeine
     // with alcohol or a stimulant is Caution (lib/mix.ts).
     'monster-energy': T('caffeine energy'),
+    // Coffee, like tea not a stimulant here.
+    coffee: T('caffeine coffee'),
     // The heart
     amiodarone: T('qt'),
     clonidine: T('sedating lowbp bpmed slowheart'),

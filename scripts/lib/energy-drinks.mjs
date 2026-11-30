@@ -215,6 +215,7 @@ export const ENERGY_DRINKS = [
       ai('Black tea', 'Caution', MIX.caffeine),
       ai('Green tea', 'Caution', MIX.caffeine),
       ai('Yerba mate', 'Caution', MIX.caffeine),
+      ai('Coffee', 'Caution', MIX.caffeine),
       ai('Alcohol', 'Caution', MIX.alcohol),
       ai('Amphetamines', 'Caution', MIX.stimulant),
       ai('MDMA', 'Caution', MIX.stimulant),

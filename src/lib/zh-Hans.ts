@@ -411,6 +411,9 @@ const zh: Record<string, string> = {
     'The caffeine adds to the stimulant’s push on heart rate, blood pressure and body temperature, and to the jitters and lost sleep. Keep the tea weak and the stimulant dose low, and drink water too.': '咖啡因会加重兴奋剂让心跳、血压和体温上升的作用，也让紧绷和失眠更严重。茶泡淡一点、兴奋剂用少一点，也要喝水。',
     'Tea isn’t known to change how this one works. Strong tea’s caffeine can keep you awake and on edge, more so late in the day.': '目前不知道茶会改变另一种的作用。浓茶的咖啡因可能让你睡不着、心神不宁，越晚喝越明显。',
     'strong brew': '浓茶',
+    'espresso': '浓缩咖啡',
+    'Coffee isn’t known to change how this one works. Its caffeine can keep you awake and on edge, more so late in the day or from espresso.': '目前不知道咖啡会改变另一种的作用。它的咖啡因可能让你睡不着、心神不宁，越晚喝或喝浓缩越明显。',
+    'Coffee’s caffeine adds to the stimulant’s push on heart rate, blood pressure and body temperature, and to the jitters and lost sleep. Keep to one ordinary cup, skip the espresso, and drink water too.': '咖啡的咖啡因会加重兴奋剂让心跳、血压和体温上升的作用，也让紧绷和失眠更严重。最多喝一杯普通的咖啡，别喝浓缩，也要喝水。',
     'Food safety authority': '食品安全机构',
     // Glucose, in the words of blood sugar (lib/wording.ts)
     'Too little to lift blood sugar much.': '还不足以让血糖明显上升。',

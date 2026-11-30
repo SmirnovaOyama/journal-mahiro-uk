@@ -34168,6 +34168,16 @@
     "zh": "碘會讓澱粉變成藍黑色，因為碘分子會鑽進直鏈澱粉捲曲的鏈中。商店用來驗鈔的筆也是同一個原理：一般紙張含有澱粉，一畫就會變深，真鈔的紙張則不含澱粉。",
     "zhHans": "碘会让淀粉变成蓝黑色，因为碘分子会钻进直链淀粉卷曲的链中。商店用来验钞的笔也是同一个原理：一般纸张含有淀粉，一画就会变深，真钞的纸张则不含淀粉。"
    }
+  },
+  "coffee": {
+   "fact": {
+    "en": "Coffee beans are the seeds of a red, cherry-like fruit. The plant makes caffeine in its seeds and leaves partly as a defence: it is bitter and poisonous to many insects that would eat them.",
+    "zh": "咖啡豆其實是一種像櫻桃的紅色果實的種子。咖啡樹在種子和葉子裡製造咖啡因，部分是為了自保：咖啡因很苦，對許多會啃食它們的昆蟲有毒。",
+    "zhHans": "咖啡豆其实是一种像樱桃的红色果实的种子。咖啡树在种子和叶子里制造咖啡因，部分是为了自保：咖啡因很苦，对许多会啃食它们的昆虫有毒。"
+   },
+   "contains": [
+    "caffeine"
+   ]
   }
  }
 }
