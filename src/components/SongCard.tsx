@@ -16,6 +16,7 @@ export const SONGS: Record<string, { video: string; line: string; scene: Scene; 
     water: { video: 'hMmZF3oz4LQ', line: 'Water', raw: true, scene: 'water', image: '/songs/water.jpg' },
     zolpidem: { video: 'iIgngiAgA_Y', line: 'Took it? Then off to sleep.', scene: 'night', image: '/songs/take-it-and-sleep.jpg', top: true },
     'estradiol-valerate': { video: 'o1WXFxHXieM', line: 'Wanting to be cute.', scene: 'flag', image: '/songs/wanting-to-be-cute.jpg' },
+    alcohol: { video: 'hvhY4bIK7X8', line: 'A friend’s wine.', scene: 'night', image: '/songs/friends-wine.jpg' },
 };
 
 function Art({ scene }: { scene: Scene }) {
