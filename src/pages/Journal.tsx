@@ -35,6 +35,7 @@ import Segmented from '../components/Segmented';
 import Tabs, { useSwitchAnimation } from '../components/Tabs';
 import { StackedBars, type Bucket } from '../components/StackedBars';
 import { AlcoholLine } from '../components/AlcoholLine';
+import { ShowMore } from '../components/ShowMore';
 import { KeepNote } from '../components/KeepNote';
 import { SessionChart, SessionChartLarge, loadName, whereEach, type ChartDose } from '../components/SessionChart';
 import { loadKindOf, loads, stacks } from '../lib/curve';
@@ -336,7 +337,10 @@ function DoseList({
 export function Interactions({ pairs }: { pairs: PairResult[] }) {
     const shown = pairs.filter(p => p.verdict !== 'Unknown' || pairs.length <= 3);
     if (!shown.length) return null;
-    return (
+    // What each verdict means, said once under the list, not on every row.
+    const verdicts = [...new Set(shown.map(p => p.verdict))];
+    const worst = VERDICT[shown[0].verdict];
+    const list = (
         <div className="settings-section">
             {shown.map(p => {
                 const v = VERDICT[p.verdict];
@@ -344,21 +348,45 @@ export function Interactions({ pairs }: { pairs: PairResult[] }) {
                     <Link
                         key={`${p.a.id}+${p.b.id}`}
                         to={{ page: 'mix', ids: [p.a.id, p.b.id] }}
-                        className={`w-full min-h-12 flex items-center gap-3 py-2.5 text-start no-underline ${rowBleed}`}
+                        className={`w-full min-h-11 flex items-center gap-3 py-2 text-start no-underline ${rowBleed}`}
                     >
-                        <span className="flex-1 min-w-0">
-                            <span className={`block text-sm ${on}`}>
-                                {shownName(p.a)} + {shownName(p.b)}
-                            </span>
-                            <span className={`block text-xs ${muted} mt-0.5`}>{tr(v.meaning)}</span>
+                        <span className={`flex-1 min-w-0 text-sm ${on}`}>
+                            {shownName(p.a)} + {shownName(p.b)}
                         </span>
                         <span className={`text-sm font-semibold shrink-0 ${TONE_TEXT[v.tone]}`}>{tr(v.label)}</span>
                         <ChevronRight size={16} className={`${muted} shrink-0 opacity-70`} />
                     </Link>
                 );
             })}
-            <p className={`pt-2 text-xs ${muted}`}>{tr('Every combination in this session, most serious first.')}</p>
+            <div className={`pt-2 space-y-1 text-xs ${muted}`}>
+                {verdicts.map(k => (
+                    <p key={k}>
+                        <span className={`font-medium ${TONE_TEXT[VERDICT[k].tone]}`}>{tr(VERDICT[k].label)}</span>
+                        {tr(': ')}
+                        {tr(VERDICT[k].meaning)}
+                    </p>
+                ))}
+                <p>{tr('Every combination in this session, most serious first.')}</p>
+            </div>
         </div>
+    );
+    // Two at most read at a glance; more fold into one line.
+    if (shown.length <= 2) return list;
+    const names = [...new Map(shown.flatMap(p => [p.a, p.b]).map(e => [e.id, shownName(e)])).values()];
+    return (
+        <ShowMore
+            summary={
+                <>
+                    <span className="flex-1 min-w-0">
+                        <span className={`block text-sm ${on}`}>{tr('{0} combinations', { 0: shown.length })}</span>
+                        <span className={`block text-xs ${muted} mt-0.5 truncate`}>{andList(names)}</span>
+                    </span>
+                    <span className={`text-sm font-semibold shrink-0 ${TONE_TEXT[worst.tone]}`}>{tr(worst.label)}</span>
+                </>
+            }
+        >
+            <div className="pb-2">{list}</div>
+        </ShowMore>
     );
 }
 
@@ -415,8 +443,17 @@ export function ChartCaption({ doses, now }: { doses: ChartDose[]; now: number }
         d,
         text: over ? tr('{0} is over', { 0: d.label ?? '' }) : tr('{0}: {1}, ends around {2}', { 0: d.label ?? '', 1: phase, 2: clock(end) }),
     }));
+    const going = whereEach(doses, now).filter(w => !w.over);
+    const last = going.length ? Math.max(...going.map(w => w.end)) : null;
     return (
-        <div className="mt-1">
+        <ShowMore
+            summary={
+                <span className={`flex-1 min-w-0 text-sm ${on}`}>
+                    {last != null ? tr('{0} at work, the last until about {1}', { 0: going.length, 1: clock(last) }) : tr('All of it is over')}
+                </span>
+            }
+        >
+        <div className="pb-3">
             {lines.map(({ d, text }) => (
                 <p key={d.id} className={`text-sm ${on}`}>
                     {text}
@@ -444,6 +481,7 @@ export function ChartCaption({ doses, now }: { doses: ChartDose[]; now: number }
                 {tr('Curve height shows strength relative to the peak. Times are estimates based on typical durations and may differ for you.')}
             </p>
         </div>
+        </ShowMore>
     );
 }
 
@@ -652,7 +690,7 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
                                     {/* Thinking of adding something: check it against what's already in. */}
                                     <Link
                                         to={{ page: 'mix', ids: substancesOf(live).filter(x => byId.has(x)) }}
-                                        className={`${headerActionAccent} tap-target -ms-2.5 mt-2 no-underline`}
+                                        className={`${headerActionAccent} tap-target -ms-2.5 !h-auto min-h-8 py-1 mt-2 no-underline`}
                                     >
                                         {tr('See the risks of mixing with {0}', { 0: andList(substancesOf(live).map(x => nameOf(x, live, byId))) })}
                                         <ChevronRight size={15} />
@@ -660,7 +698,7 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
                                     {/* The same night on one calm screen, large, for the hours it lasts. */}
                                     {nowOn && (
                                         <p className="mt-1">
-                                            <Link to={{ page: 'now' }} className={`${headerActionAccent} tap-target -ms-2.5 no-underline`}>
+                                            <Link to={{ page: 'now' }} className={`${headerActionAccent} tap-target -ms-2.5 !h-auto min-h-8 py-1 no-underline`}>
                                                 {tr('Show this session full screen, for others to see or to do more')}
                                                 <ChevronRight size={15} />
                                             </Link>
@@ -672,7 +710,7 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
                                         <p className="mt-1">
                                             <Link
                                                 to={{ page: 'journal', session: live.id }}
-                                                className={`${headerActionAccent} tap-target -ms-2.5 no-underline`}
+                                                className={`${headerActionAccent} tap-target -ms-2.5 !h-auto min-h-8 py-1 no-underline`}
                                                 onClick={() => {
                                                     openAtShare = true;
                                                 }}
