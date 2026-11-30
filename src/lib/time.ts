@@ -32,14 +32,21 @@ export interface Course {
   /** End of after-effects, when the data has them. */
   afterEnd: number | null;
   total: Span | null;
+  /** The peak isn't documented and was worked out from the total
+   *  (TripSit gives only an onset and a total): a shape to draw, not
+   *  times to state. */
+  guessed?: boolean;
   /** Spans as the data gives them, for the words beside the drawing. */
   spans: Partial<Record<'onset' | 'comeup' | 'peak' | 'offset' | 'afterEffects', Span>>;
 }
 
-/** Lays the phases end to end. Needs at least a peak, and an offset or a
- *  total; a missing onset counts as no time at all. With no
- *  offset, wearing off fills what's left of the total after the peak (the
- *  sources often give a total but no offset, as for gabapentin). */
+/** Lays the phases end to end. Needs an onset or a come-up, and a peak
+ *  with an offset or a total; a missing onset counts as no time at all.
+ *  With no offset, wearing off fills what's left of the total after the
+ *  peak (the sources often give a total but no offset, as for gabapentin).
+ *  With no peak but a total (all TripSit gives, as for paracetamol), the
+ *  time after the onset is shared out, a fifth coming up, then a third of
+ *  the rest at its peak, and the course is marked `guessed`. */
 export function courseOf(row: DurationRow | undefined): Course | null {
   if (!row) return null;
   const onset = parseSpan(row.onset);
@@ -48,14 +55,27 @@ export function courseOf(row: DurationRow | undefined): Course | null {
   const offset = parseSpan(row.offset);
   const after = parseSpan(row.afterEffects);
   const total = parseSpan(row.total);
-  if (!peak || (!onset && !comeup)) return null;
+  if (!onset && !comeup) return null;
+  if (!peak && !total) return null;
   // With no come-up given, it comes up across the onset range instead of
   // jumping straight to the peak: felt from its early end, full by its late end.
   const firstEffects = onset ? (comeup ? mid(onset) : onset.min) : 0;
-  const peakStart = comeup ? firstEffects + mid(comeup) : onset!.max;
-  const peakEnd = peakStart + mid(peak);
-  const wearOff = offset ? mid(offset) : total ? mid(total) - peakEnd : 0;
-  if (wearOff <= 0) return null;
+  let peakStart = comeup ? firstEffects + mid(comeup) : onset!.max;
+  let peakEnd: number;
+  let wearOff: number;
+  if (peak) {
+    peakEnd = peakStart + mid(peak);
+    wearOff = offset ? mid(offset) : total ? mid(total) - peakEnd : 0;
+  } else {
+    const end = mid(total!);
+    // Coming up over at least a fifth of it, so it doesn't stand straight
+    // up when the onset is one number ("60 min").
+    peakStart = Math.max(peakStart, firstEffects + (end - firstEffects) * 0.2);
+    const rest = end - peakStart;
+    wearOff = offset ? Math.min(mid(offset), rest * 0.8) : rest * (2 / 3);
+    peakEnd = end - wearOff;
+  }
+  if (wearOff <= 0 || peakEnd < peakStart) return null;
   const over = peakEnd + wearOff;
   return {
     firstEffects,
@@ -64,6 +84,7 @@ export function courseOf(row: DurationRow | undefined): Course | null {
     over,
     afterEnd: after ? over + mid(after) : null,
     total,
+    ...(!peak && { guessed: true }),
     spans: {
       ...(onset && { onset }),
       ...(comeup && { comeup }),
