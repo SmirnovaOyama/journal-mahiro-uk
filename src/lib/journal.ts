@@ -207,9 +207,9 @@ export function useJournal() {
             colors: withColor(data, i.substance),
         });
     }, []);
-    const remove = useCallback((id: string) => {
-        commit({ ...data, ingestions: data.ingestions.filter(x => x.id !== id), gone: { ...(data.gone ?? {}), [id]: Date.now() } });
-    }, []);
+    const remove = useCallback((id: string) => commit(withoutDoses(data, [id])), []);
+    /** A whole session: every dose in it, and what was said of it. */
+    const removeSession = useCallback((ids: string[]) => commit(withoutDoses(data, ids)), []);
     const setColor = useCallback((substance: string, color: string) => {
         commit({ ...data, colors: { ...data.colors, [substance]: color } });
     }, []);
@@ -231,7 +231,7 @@ export function useJournal() {
         commit({ ...empty(), weights: data.weights, meta, gone });
     }, []);
     const replace = useCallback((next: JournalData) => commit(next), []);
-    return { data: snapshot, add, update, remove, setColor, setMeta, clear, replace };
+    return { data: snapshot, add, update, remove, removeSession, setColor, setMeta, clear, replace };
 }
 
 const byTime = <T extends { time: number; id: string }>(a: T, b: T) => a.time - b.time || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
@@ -334,6 +334,34 @@ export function sessionsOf(list: Ingestion[]): Session[] {
         } else out.push({ id: i.id, start: i.time, end: i.time, ingestions: [i] });
     }
     return out.reverse();
+}
+
+/** The journal without these doses, each left in `gone` so a merge doesn't
+ *  bring it back. The doses left in a session stay one session: when its
+ *  first dose goes, the next one takes over what made it start (`fresh`, so
+ *  it doesn't join the session before) and its name, notes and rating (kept
+ *  by the first dose's id). A session left with nothing has those cleared. */
+export function withoutDoses(d: JournalData, ids: string[], t = Date.now()): JournalData {
+    const drop = new Set(ids);
+    const gone = { ...(d.gone ?? {}) };
+    for (const id of drop) gone[id] = t;
+    let meta = d.meta ?? {};
+    const heads = new Map<string, Ingestion>();
+    for (const s of sessionsOf(d.ingestions)) {
+        const left = s.ingestions.filter(i => !drop.has(i.id));
+        if (left.length === s.ingestions.length) continue;
+        const said = meta[s.id];
+        if (!left.length) {
+            if (said) meta = { ...meta, [s.id]: { at: t } };
+            continue;
+        }
+        const head = left[0];
+        if (head.id === s.id) continue;
+        if (s.ingestions[0].fresh && !head.fresh) heads.set(head.id, { ...head, fresh: true, at: t });
+        if (said) meta = { ...meta, [head.id]: { ...said, at: t }, [s.id]: { at: t } };
+    }
+    const ingestions = d.ingestions.filter(i => !drop.has(i.id)).map(i => heads.get(i.id) ?? i);
+    return { ...d, ingestions, meta, gone };
 }
 
 /** The doses of one substance, newest first. */

@@ -1,7 +1,7 @@
 import './setup';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { SESSION_GAP, emptyJournal, merge, parseImport, sessionsOf, syncMerge, type Ingestion, type JournalData } from '../src/lib/journal';
+import { SESSION_GAP, emptyJournal, merge, parseImport, sessionsOf, syncMerge, withoutDoses, type Ingestion, type JournalData } from '../src/lib/journal';
 import { cleanPerson, emptyPerson, medicinesOf, mergePerson, productsOf } from '../src/lib/person';
 import { href, parse } from '../src/lib/routes';
 
@@ -76,6 +76,33 @@ test('doses within twelve hours of the one before are one session', () => {
     assert.deepEqual(s[0].ingestions.map(i => i.id), ['d']);
     assert.deepEqual(s[1].ingestions.map(i => i.id), ['a', 'b', 'c']);
     assert.equal(s[1].id, 'a');
+});
+
+test('deleting one of a product’s doses leaves the rest in their own session', () => {
+    // A session, then a product logged as a new one an hour later: four doses at once.
+    const t = Date.UTC(2026, 10, 30, 20);
+    const product = ['p1', 'p2', 'p3', 'p4'].map((id, k) => dose(id, t + HOUR, { substance: `x${k}`, ...(k === 0 ? { fresh: true } : {}) }));
+    const d = journal([dose('a', t), ...product], { meta: { p1: { title: 'Bron', at: 1 } } });
+    const after = withoutDoses(d, ['p1'], 99);
+    const s = sessionsOf(after.ingestions);
+    assert.deepEqual(s.map(x => x.ingestions.map(i => i.id)), [['p2', 'p3', 'p4'], ['a']]);
+    assert.equal(after.meta?.p2?.title, 'Bron');
+    assert.equal(after.meta?.p1?.title, undefined);
+    assert.equal(after.gone?.p1, 99);
+    // A dose that isn't the first changes nothing else.
+    const mid = withoutDoses(d, ['p3'], 99);
+    assert.deepEqual(sessionsOf(mid.ingestions).map(x => x.id), ['p1', 'a']);
+    assert.equal(mid.meta?.p1?.title, 'Bron');
+});
+
+test('deleting a whole session takes every dose and what was said of it', () => {
+    const t = Date.UTC(2026, 10, 30, 20);
+    const d = journal([dose('a', t), dose('b', t + HOUR), dose('c', t + 2 * HOUR, { fresh: true })], { meta: { c: { note: 'x', at: 1 } } });
+    const after = withoutDoses(d, ['c'], 99);
+    assert.deepEqual(after.ingestions.map(i => i.id), ['a', 'b']);
+    assert.deepEqual(after.meta?.c, { at: 99 });
+    const all = withoutDoses(d, ['a', 'b'], 99);
+    assert.deepEqual(sessionsOf(all.ingestions).map(x => x.id), ['c']);
 });
 
 test('an import skips what is already there and renames what was deleted', () => {

@@ -638,7 +638,16 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
     const { data, add, setMeta } = useJournal();
     const now = useNow();
     const sessions = useMemo(() => sessionsOf(data.ingestions), [data.ingestions]);
-    const s = sessions.find(x => x.id === id || x.ingestions.some(i => i.id === id));
+    // Its doses as last seen: when the dose its address names is deleted, the
+    // page follows the rest of them rather than saying the session is gone.
+    const seen = useRef<string[]>([]);
+    const s =
+        sessions.find(x => x.id === id || x.ingestions.some(i => i.id === id)) ??
+        sessions.find(x => x.ingestions.some(i => seen.current.includes(i.id)));
+    if (s) seen.current = s.ingestions.map(i => i.id);
+    useEffect(() => {
+        if (s && !s.ingestions.some(i => i.id === id)) go({ page: 'journal', session: s.id }, { replace: true });
+    }, [s, id]);
     const meta = (s && data.meta?.[s.id]) || {};
     const details = useDetails(s ? s.ingestions : [], byId);
     // Every dose that may still leave tolerance at the session: up to its
@@ -965,8 +974,50 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
                     </div>
                 )}
 
+                <DeleteSession s={s} />
             </div>
         </div>
+    );
+}
+
+/** The whole session at once, asked first: every dose in it, its name,
+ *  notes and rating. */
+function DeleteSession({ s }: { s: Session }) {
+    const { removeSession } = useJournal();
+    const [asking, setAsking] = useState(false);
+    const n = s.ingestions.length;
+    return (
+        <section className="mt-10">
+            <button
+                type="button"
+                className="inline-flex h-9 items-center gap-1 -ms-3 px-3 text-sm font-medium rounded-full text-[var(--danger)] hover:bg-[var(--surface-hover)]"
+                aria-expanded={asking}
+                onClick={() => setAsking(a => !a)}
+            >
+                <Close size={15} />
+                {tr('Delete this session')}
+            </button>
+            {asking && (
+                <div className="m-appear mt-2 flex flex-wrap items-center justify-between gap-3">
+                    <span className="text-sm">{n === 1 ? tr('Its one dose goes with it. This can’t be undone.') : tr('All {0} doses in it go with it. This can’t be undone.', { 0: n })}</span>
+                    <span className="flex gap-2">
+                        <button type="button" className="btn-secondary btn-sm" onClick={() => setAsking(false)} autoFocus>
+                            {tr('Keep it')}
+                        </button>
+                        <button
+                            type="button"
+                            className="btn-danger btn-sm"
+                            onClick={() => {
+                                removeSession(s.ingestions.map(i => i.id));
+                                go({ page: 'journal' }, { replace: true });
+                            }}
+                        >
+                            {tr('Delete')}
+                        </button>
+                    </span>
+                </div>
+            )}
+        </section>
     );
 }
 

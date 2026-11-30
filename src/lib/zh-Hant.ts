@@ -886,6 +886,9 @@ const zh: Record<string, string> = {
     // pages/Settings.tsx
     'This action can’t be undone.': '此操作無法復原。',
     'Keep it': '保留',
+    'Delete this session': '刪除這個場次',
+    'Its one dose goes with it. This can’t be undone.': '其中的 1 筆劑量會一併刪除，無法復原。',
+    'All {0} doses in it go with it. This can’t be undone.': '其中的 {0} 筆劑量會一併刪除，無法復原。',
     'This file isn’t a journal exported from here or from PsychonautWiki Journal.': '此檔案不是從這裡或 PsychonautWiki Journal 匯出的日誌。',
     '1 weight': '1 筆體重',
     '{0} weights': '{0} 筆體重',
