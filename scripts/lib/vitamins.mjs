@@ -120,6 +120,9 @@ function vitamin(v) {
     combinations: v.combinations ?? [],
     formula: v.formula,
     molarMass: v.molarMass,
+    // Tablets, capsules or drops of a set strength, not a powder to weigh:
+    // what the page says of scales isn't for them (src/pages/Substance.tsx).
+    preMeasured: true,
     helpfulLinks: v.helpfulLinks,
   };
 }

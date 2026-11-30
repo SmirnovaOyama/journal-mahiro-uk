@@ -76,14 +76,14 @@
   <url><loc>https://journal.mahiro.uk/s/bk-2c-b</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://journal.mahiro.uk/s/cyproterone-acetate</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://journal.mahiro.uk/s/dom</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/estradiol</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/estradiol-benzoate</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://journal.mahiro.uk/s/estradiol-cypionate</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://journal.mahiro.uk/s/estradiol-enanthate</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://journal.mahiro.uk/s/estradiol-gel</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://journal.mahiro.uk/s/estradiol-patch</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://journal.mahiro.uk/s/estradiol-spray</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://journal.mahiro.uk/s/estradiol-valerate</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/estradiol-benzoate</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/estradiol</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://journal.mahiro.uk/s/mushrooms</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://journal.mahiro.uk/s/progesterone</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2-dpmp</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
@@ -360,20 +360,22 @@
   <url><loc>https://journal.mahiro.uk/s/5-ppdi</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://journal.mahiro.uk/s/6-eapb</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://journal.mahiro.uk/s/6-mapb</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/air</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://journal.mahiro.uk/s/amfonelicacid</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://journal.mahiro.uk/s/amlodipine</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://journal.mahiro.uk/s/arotinolol</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://journal.mahiro.uk/s/atenolol</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/avizafone</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://journal.mahiro.uk/s/ayahuasca</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://journal.mahiro.uk/s/benazepril</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://journal.mahiro.uk/s/bisoprolol</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://journal.mahiro.uk/s/black-tea</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://journal.mahiro.uk/s/bod</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/coffee</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://journal.mahiro.uk/s/candesartan</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://journal.mahiro.uk/s/captopril</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://journal.mahiro.uk/s/carvedilol</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://journal.mahiro.uk/s/chlortalidone</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/coffee</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://journal.mahiro.uk/s/dalt</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://journal.mahiro.uk/s/datura</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://journal.mahiro.uk/s/digoxin</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
@@ -389,6 +391,7 @@
   <url><loc>https://journal.mahiro.uk/s/furosemide</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://journal.mahiro.uk/s/ginkgo</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://journal.mahiro.uk/s/ginseng</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/glucose</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://journal.mahiro.uk/s/green-tea</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://journal.mahiro.uk/s/guanfacine</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://journal.mahiro.uk/s/holy-basil</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
@@ -407,9 +410,17 @@
   <url><loc>https://journal.mahiro.uk/s/losartan</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://journal.mahiro.uk/s/mdphp</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://journal.mahiro.uk/s/mem</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/metformin</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/methyldopa</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/metoprolol</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/minoxidil</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://journal.mahiro.uk/s/monster-energy</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/nebivolol</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/nifedipine</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://journal.mahiro.uk/s/noopept</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://journal.mahiro.uk/s/olmesartan</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/oxygen</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/perindopril</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://journal.mahiro.uk/s/pipt</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://journal.mahiro.uk/s/prazosin</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://journal.mahiro.uk/s/propranolol</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
@@ -417,6 +428,7 @@
   <url><loc>https://journal.mahiro.uk/s/reishi</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://journal.mahiro.uk/s/rhodiola</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://journal.mahiro.uk/s/spironolactone</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/starch</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://journal.mahiro.uk/s/telmisartan</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://journal.mahiro.uk/s/valsartan</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://journal.mahiro.uk/s/verapamil</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
@@ -430,17 +442,6 @@
   <url><loc>https://journal.mahiro.uk/s/vitamin-e</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://journal.mahiro.uk/s/vitamin-k2</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://journal.mahiro.uk/s/water</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/air</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/glucose</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/starch</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/oxygen</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/perindopril</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/metformin</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/methyldopa</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/metoprolol</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/minoxidil</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/nebivolol</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/nifedipine</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://journal.mahiro.uk/s/aet</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://journal.mahiro.uk/s/citalopram</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://journal.mahiro.uk/s/parafluorobutyrfentanyl</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
@@ -749,44 +750,6 @@
   <url><loc>https://journal.mahiro.uk/s/sinicuichi</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://journal.mahiro.uk/s/thiopental</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://journal.mahiro.uk/s/a-pvt</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/2-nmc</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/25i-nbf</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/3-6-dmpm</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/4-chlorodiazepam</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/4-cic</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/4-cma</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/4-fluoropentedrone</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/4-mpd</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/4-mta</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/benzodioxole-fentanyl</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/c30-nbome</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/coronaridine</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/cyclopentyl-fentanyl</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/db-mdbp</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/dibutylone</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/dimethylone</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/eflea</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/escitalopram</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/etodesnitazene</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/fluoxetine</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/fluvoxamine</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/g-130</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/halothane</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/homomazindol</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/jenkem</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/mephtetramine</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/methedrone</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/methylmorphenate</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/pagoclone</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/paroxetine</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/pv-10</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/pv-9</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/sertraline</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/tetrahydrofuran-fentanyl</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/tolibut</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/u-49900</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/yopo</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/8-hydroxy-2-di-n-propylamino-tetralin</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/adb-chminaca</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/am-2233</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/gepefrine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -794,37 +757,25 @@
   <url><loc>https://journal.mahiro.uk/s/tetrahydroharmine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/a-methyldopamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/1s-2r-nortilidine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/q7118739</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/q76150474</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/6s-rotigotine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/6a-6-naloxol</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/e-monocrotophos</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/q7864654</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/z-thiothixene</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/q76085034</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/1-2-4-morpholinyl-ethyl-3-1-naphthoyl-indole</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/q4545722</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/q4545725</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/q82875455</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/q27294456</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/q82958745</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/1-hexanol</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/1-iodomorphine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/1-methyl-3-propyl-4-p-chlorophenyl-piperidine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/1-methyl-4-phenylpiperidine-4-carbonitrile</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/1-methyl-dmt</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/1-methylpsilocin</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/2-1-methyl-3-indolyl-ethanamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/1-phenylpiperazine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/1-pp</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/1-propanone-1-3-bromophenyl-2-methylamino</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/1-propyl-5-meo-amt</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/1-2-methylenedioxy-benzene</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/1-2-3-4-tetrahydronaphthalen-2-amine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/1-3-benzodioxolyl-n-ethylbutanamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/1-3-benzodioxolyl-n-ethylpentanamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/1-4-benzdiazepin-2-one-5-26f-ph-7cl</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/1-4-dibenzylpiperazine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/12-hydroxy-lsd</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/q76150474</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/14-cinnamoyloxycodeinone</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/14-ethoxymetopon</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/14-hydroxycodeine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -834,17 +785,15 @@
   <url><loc>https://journal.mahiro.uk/s/18-methoxycoronaridine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/1d-lsd</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/1dd-lsd</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/1h-indole-3-ethanamine-5-nitro</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/1h-lsd</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/1p-al-lad</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/1p-mipla</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/1s-lsd</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/1t-lsd</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/2-1-methyl-3-indolyl-ethanamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/q19595735</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2-3-4-5-trimethoxyphenyl-cyclopropan-1-amine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2-ethylamino-1-2-diphenylethanone</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2-amino-1-2-dihydronaphthalene</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/1-2-3-4-tetrahydronaphthalen-2-amine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2-apb</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2-benzylpiperidine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2-br-4-5-dmpea</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -853,11 +802,10 @@
   <url><loc>https://journal.mahiro.uk/s/2-dm-dom</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2-fmc</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2-ho-nmt</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/2-hydroxydesipramine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/q82938801</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2-mapb</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2-me-det</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2-me-pvp</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/q12470028</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2-methyl-5-ht</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2-methyl-ipalt</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2-methyl-mda</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -875,16 +823,12 @@
   <url><loc>https://journal.mahiro.uk/s/2-3-methylenedioxyamphetamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2-3-methylenedioxymethamphetamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2-3-4-5-tetramethoxyamphetamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/q6553318</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2-4-dinitrophenylmorphine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2-4-dma</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2-4-6-tmpea-nbome</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2-5-dimethoxy-4-2-fluoroethyl-amphetamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/2-5-dimethoxy-4-trifluoromethyl-phenethylamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2-5-dimethoxy-4-butylamphetamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/2-5-dimethoxy-4-cyanophenethylamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2-5-dimethoxy-4-fluoroamphetamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/2-5-dimethoxy-4-trifluoromethylamphetamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2-acetoxycocaine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2-oxo-pce</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2-bromonordazepam</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -896,9 +840,11 @@
   <url><loc>https://journal.mahiro.uk/s/2c-b-3pip</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2c-b-3pip-pome</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2c-b-aminorex</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/n-4-bromo-2-5-dimethoxybenzyl-piperazine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2c-b-dragonfly</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2c-b-pp</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2c-bu</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/2-5-dimethoxy-4-cyanophenethylamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2c-cp</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2c-e-fly</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2c-ef</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -914,6 +860,7 @@
   <url><loc>https://journal.mahiro.uk/s/2c-se</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2c-t-13</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2c-t-15</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/q19595735</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2c-t-17</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2c-t-19</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2c-t-21-5</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -923,6 +870,7 @@
   <url><loc>https://journal.mahiro.uk/s/2c-t-8</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2c-t-9</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2c-tfe</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/2-5-dimethoxy-4-trifluoromethyl-phenethylamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2c-tfm-nbome</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2c-v</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2c-yn</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -934,7 +882,6 @@
   <url><loc>https://journal.mahiro.uk/s/2f-viminol</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2t-mmda-3a</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/2b-propanoyl-3b-4-tolyl-tropane</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/q7276696</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/3-acetyloxymorphone</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/3-aminochroman</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/3-amtbi</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -942,20 +889,18 @@
   <url><loc>https://journal.mahiro.uk/s/3-apbt</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/3-benzhydrylmorpholine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/3-br-mph</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/1-propanone-1-3-bromophenyl-2-methylamino</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/3-chlorocathinone</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/3-chlorophenmetrazine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/q27077242</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/3-dfmc</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/3-f-bpap</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/3-fluoro-pcp</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/3-fluoromethamphetamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/3-hydroxyindolin-2-one</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/3-ma</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/3-me-pce</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/3-me-pvp</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/3-methoxy-4-methylamphetamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/3-methoxy-n-methylamphetamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/q5012653</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/3-methyl-pcp</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://journal.mahiro.uk/s/3-methyl-pcpy</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://journal.mahiro.uk/s/3-methylamphetamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -1014,6 +959,7 @@
   <url><loc>https://journal.mahiro.uk/s/4-fluoroselegiline</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/4-fluorotryptamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/4-fpo</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/n-n-diallyl-4-hydroxytryptamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/4-ho-dsbt</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/4-ho-eibt</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/4-ho-malt</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -1033,6 +979,7 @@
   <url><loc>https://journal.mahiro.uk/s/4-me-amt</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/4-meap</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/4-meo-det</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/n-n-diisopropyl-4-methoxytryptamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/4-mes-dmt</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/4-methoxytryptamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/4-methyl-a-ethyltryptamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -1042,17 +989,17 @@
   <url><loc>https://journal.mahiro.uk/s/4-methylphenethylacetylfentanyl</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/4-methylpregabalin</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/4-phenylfentanyl</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/4-pro-met</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/4-propionoxy-n-n-dimethyltryptamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/4-pro-met</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/4-t-tris</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/4-tasb</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/4-thioescaline</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/4-thioisomescaline</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/4-thiomescaline</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/4-tme</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/q4545722</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/4-5-mdo-dipt</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/4-5-mdo-dmt</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/q82949971</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/4-chlorodeschloroalprazolam</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/4-fluoro-a-pyrrolidinooctanophenone</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/4-fluorococaine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -1065,14 +1012,14 @@
   <url><loc>https://journal.mahiro.uk/s/4f-mdmb-binaca</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/4t-mmda-2</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5-2-aminopropyl-2-methoxyphenol</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/q82900522</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5-nonyloxy-tryptamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/q27294456</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5-bromotryptamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5-bt</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/5-chloro-1h-indole-3-ethanamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5-chloro-dmt</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5-chloro-aet</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5-chloro-amt</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/5-chloro-1h-indole-3-ethanamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5-cl-bk-mpa</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5-ct</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5-dm-dom</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -1087,6 +1034,7 @@
   <url><loc>https://journal.mahiro.uk/s/5-fluoro-met</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5-fluoro-mn-24</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5-fluorotryptamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/indole-3-2-diethylamino-ethyl-5-hydroxy</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5-ho-dipt</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5-ho-met</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5-mabb</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -1100,6 +1048,7 @@
   <url><loc>https://journal.mahiro.uk/s/5-meo-isoqt</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5-meo-mpmi</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5-meo-msbt</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/q4639627</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5-meo-net</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5-meo-nsbt</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5-meo-pip-t</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -1108,10 +1057,10 @@
   <url><loc>https://journal.mahiro.uk/s/5-methoxy-7-n-n-trimethyltryptamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5-methoxy-mdma</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5-methoxy-n-methyltryptamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/5-methoxytryptophol</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5-methyl-mda</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5-mmpa</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5-nitro-dmt</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/1h-indole-3-ethanamine-5-nitro</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5-tasb</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5-tfmo-dmt</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5-toet</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -1122,13 +1071,13 @@
   <url><loc>https://journal.mahiro.uk/s/5-6-mdo-dmt</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5-6-mdo-mipt</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5-6-meo-mipt</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/5-6-methylenedioxy-n-methyl-2-aminoindane</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5-n-n-tmt</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5-guanidinonaltrindole</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5f-ab-fuppyca</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5f-ab-pinaca</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5f-adb</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5f-adb-pinaca</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/q20707127</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5f-amb</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5f-cumyl-p7aica</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/5f-cumyl-pinaca</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -1145,13 +1094,13 @@
   <url><loc>https://journal.mahiro.uk/s/6-fluoro-amt</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/6-fluoro-det</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/6-fluorotryptamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/indol-6-ol-3-2-dimethylamino-ethyl</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/6-hydroxytryptamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/6-iodopravadoline</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/6-mapdb</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/6-meo-isodmt</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/6-meo-thh</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/6-methoxytryptamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/q7119897</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/6-methyl-mda</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/6-methyltryptamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/6-monoacetylcodeine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -1160,8 +1109,6 @@
   <url><loc>https://journal.mahiro.uk/s/6a-oxycodol</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/6b-naltrexol</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/7-2-aminopropyl-benzofuran</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/q76614076</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/q111170088</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/7-acetoxymitragynine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/7-chloro-amt</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/7-chlorolorcaserin</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -1174,14 +1121,15 @@
   <url><loc>https://journal.mahiro.uk/s/7-nitroindazole</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/7-pet</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/7-spiroindanyloxymorphone</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/7-8-dichloro-1-2-3-4-tetrahydroisoquinoline</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/7-8-dihydroxyflavone</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/7-n-n-tmt</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/70</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/8-carboxamidocyclazocine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/8-hydroxy-2-di-n-propylamino-tetralin</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/8a-pdhq</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/q83071274</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/n-n-diethyl-6-methylergoline-8-carboxamide</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/a-349821</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/q82958745</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/a-796260</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/a-834735</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/a-836-339</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -1254,7 +1202,6 @@
   <url><loc>https://journal.mahiro.uk/s/alosetron</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/alpertine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/alpha</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/alpha-6-10a-dimethylheptyl-tetrahydrocannabinol</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/alpha-endorphin</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/alpha-methyltryptophan</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/alpha-n-n-trimethyltryptamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -1280,7 +1227,6 @@
   <url><loc>https://journal.mahiro.uk/s/amda</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/amdiglurax</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/amesergide</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/amezinium</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/amfepramone</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/amfetaminil</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/amibegron</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -1323,7 +1269,6 @@
   <url><loc>https://journal.mahiro.uk/s/ariadne</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://journal.mahiro.uk/s/aripiprazole</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/aripiprazole-lauroxil</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/asenapine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/asimadoline</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/asr-2001</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/asymbescaline</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -1455,7 +1400,6 @@
   <url><loc>https://journal.mahiro.uk/s/butorphanol</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/butriptyline</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/butylamphetamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/butylcathinone</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/butyltolylquinuclidine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/bw373u86</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/bw723c86</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -1475,7 +1419,6 @@
   <url><loc>https://journal.mahiro.uk/s/carbamazepin</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/carbazocine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/carbenoxolone</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/carbidine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/carbinoxamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/carbromal</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/carburazepam</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -1521,6 +1464,7 @@
   <url><loc>https://journal.mahiro.uk/s/cibinetide</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/ciclotizolam</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/cidoxepin</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/q76614076</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/cimoxatone</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/cinazepam</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/cinfenine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -1531,6 +1475,7 @@
   <url><loc>https://journal.mahiro.uk/s/ciramadol</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/cis-3-allylfentanyl</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/cis-metazocine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/q5012653</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/clavulanic-acid</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/clazolam</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/clemastine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -1539,11 +1484,9 @@
   <url><loc>https://journal.mahiro.uk/s/clocapramine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/clocinnamox</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/clofenciclan</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/clomethiazole-edisylate</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/clomipramine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/clopenthixol</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/clopimozide</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/clorazepate-dipotassium</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/clorgiline</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/clorotepine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/clortermine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -1560,7 +1503,6 @@
   <url><loc>https://journal.mahiro.uk/s/codoxime</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/cogazocine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/conorfone</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/corticotropin-4-10</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/cotriptyline</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/cp-47-497</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/cp-55-244</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -1568,7 +1510,6 @@
   <url><loc>https://journal.mahiro.uk/s/cp-132-484</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/cp-135-807</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/cp-1414s</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/cp-96345</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/cpca</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/cpd-1</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/cpx</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -1581,7 +1522,6 @@
   <url><loc>https://journal.mahiro.uk/s/cumyl-pica</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/cumyl-pinaca</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/cumyl-thpinaca</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/cuprizone</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/curcumin</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/cx516</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/cx614</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -1660,7 +1600,6 @@
   <url><loc>https://journal.mahiro.uk/s/diclofenac</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/dicyclomine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/didiavalo</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/diethyl-glutamate</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/diethylthiambutene</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/dieticyclidine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/difemetorex</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -1685,6 +1624,7 @@
   <url><loc>https://journal.mahiro.uk/s/dimethyl</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/dimethyl-methylphosphonate</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/dimethylaminopivalophenone</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/alpha-6-10a-dimethylheptyl-tetrahydrocannabinol</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/dimethyllysergamide</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/dimethylpentylone</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/dimethylthiambutene</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -1710,18 +1650,19 @@
   <url><loc>https://journal.mahiro.uk/s/dl-eutylone</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://journal.mahiro.uk/s/dl-lysine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/dmba</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/q5205608</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/dmcpa</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/dme</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/dmmda</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/dmmda-2</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/dmpvp</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/dn-1417</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/doam</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/dob-2-dragonfly-5-butterfly</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/dob-fly</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/docosahexaenoic-acid</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/dodc</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/doh-5-hemifly</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/q82949971</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/dom-at</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/dom-cr</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/dom-oh</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -1730,6 +1671,7 @@
   <url><loc>https://journal.mahiro.uk/s/doramectin</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/dosergoside</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/dotarizine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/2-5-dimethoxy-4-trifluoromethylamphetamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/dothiepin</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/doxapram</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/doxefazepam</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -1745,7 +1687,6 @@
   <url><loc>https://journal.mahiro.uk/s/droxidopa</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/droxypropine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/duloxetine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/dup-734</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/dynorphin-b</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/ea-3167</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/eam-2201</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -1823,9 +1764,9 @@
   <url><loc>https://journal.mahiro.uk/s/ethylketazocine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/ethylmethylthiambutene</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/etifoxine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/etimizol</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/etiracetam</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/etisulergine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/q83026738</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/etocyanazene</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/etomethazene</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/etomidate</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -1905,11 +1846,8 @@
   <url><loc>https://journal.mahiro.uk/s/fluoxymesterone</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/fluparoxan</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/flupentixol</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/flupentixol-decanoate</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/fluperlapine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/fluphenazine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/fluphenazine-decanoate</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/fluphenazine-enanthate</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/fluprazine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/fluspirilene</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/flutemazepam</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -1968,7 +1906,6 @@
   <url><loc>https://journal.mahiro.uk/s/hexapropymate</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/hexylcaine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/hie-124</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/hla-20</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/hmda</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/hmdma</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/hodgkinsine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -2021,9 +1958,6 @@
   <url><loc>https://journal.mahiro.uk/s/indalpine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/indeloxazine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/indiplon</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/indol-6-ol-3-2-dimethylamino-ethyl</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/indole-3-pyruvic-acid</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/indole-3-2-diethylamino-ethyl-5-hydroxy</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/indolylpropylaminopentane</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/indoramin</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/indorenate</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -2043,12 +1977,10 @@
   <url><loc>https://journal.mahiro.uk/s/isocarboxazid</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/isodmt</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/isofentanyl</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/isofloxythepin</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/isoflurane</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/isohexylone</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/isomescaline</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/isomethadol</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/isopral</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/isoprenaline</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/isopropylamphetamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/isothipendyl</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -2089,6 +2021,7 @@
   <url><loc>https://journal.mahiro.uk/s/jwh-176</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/jwh-193</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/jwh-198</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/1-2-4-morpholinyl-ethyl-3-1-naphthoyl-indole</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/jwh-203</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/jwh-210</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/jwh-249</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -2103,7 +2036,6 @@
   <url><loc>https://journal.mahiro.uk/s/kavain</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/ketanserin</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/ketazocine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/q83026738</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/ketorfanol</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/ketotifen</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/knx-100</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -2188,6 +2120,7 @@
   <url><loc>https://journal.mahiro.uk/s/lysergic-acid-3-pentyl-amide</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/lysergic-acid-dipropylamide</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/lysergic-acid-hydroxyethylamide</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/q83071274</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/lysergine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/lysergol</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/m-alpha</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -2209,6 +2142,7 @@
   <url><loc>https://journal.mahiro.uk/s/mdcpm</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/mdip</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/mdm1ea</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/5-6-methylenedioxy-n-methyl-2-aminoindane</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/mdmar</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/mdmat</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/mdmb-chmica</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -2257,6 +2191,7 @@
   <url><loc>https://journal.mahiro.uk/s/mesoridazine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/mesterolone</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/meta-dob</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/q6553318</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/metabutoxycaine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/metadoxine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/metaescaline</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -2277,7 +2212,6 @@
   <url><loc>https://journal.mahiro.uk/s/methoxamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/methoxpropamine</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://journal.mahiro.uk/s/methsuximide</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/q5205608</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/methyl-eugenol</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/methyl-dma</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/methyl-dob</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -2305,7 +2239,6 @@
   <url><loc>https://journal.mahiro.uk/s/metitepine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/metkephamid</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/metodesnitazene</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/metofenazate</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/metofoline</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/metomidate</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/metonitazene</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -2348,6 +2281,7 @@
   <url><loc>https://journal.mahiro.uk/s/moperone</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/moppp</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/mopvp</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/q12470028</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/morphiceptin</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/morphinan</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/morphine-methylbromide</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -2357,6 +2291,7 @@
   <url><loc>https://journal.mahiro.uk/s/mosapramine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/motrazepam</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/moxazocine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/q76085034</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/mpep</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/mphp</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/mpm</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -2367,15 +2302,12 @@
   <url><loc>https://journal.mahiro.uk/s/mthpi</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/muscimol</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/myrophine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/q20707127</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/n-4-bromo-2-5-dimethoxybenzyl-piperazine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/q4639627</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/n-acetylserotonin</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/n-acetyltryptamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/n-benzoyl-gaba</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/n-benzyl-1h-indole-3-ethylamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/n-benzyl-2c-b</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/n-benzyl-5-methoxytryptamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/n-benzyl-1h-indole-3-ethylamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/n-cyclohexylmethylone</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/n-demethyllysergic-acid-diethylamide</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/n-desethyletonitazene</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -2407,11 +2339,7 @@
   <url><loc>https://journal.mahiro.uk/s/n-t-butyltryptamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/n-alpha-dimethyltryptamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/n-n-di-n-propylserotonin</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/n-n-diallyl-4-hydroxytryptamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/q82938801</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/n-n-diethyl-6-methylergoline-8-carboxamide</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/n-n-diformylmescaline</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/n-n-diisopropyl-4-methoxytryptamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/n-n-dimethyl-2-phenethylamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/n-n-dimethylamphetamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/n-n-dimethyletonitazene</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -2466,12 +2394,12 @@
   <url><loc>https://journal.mahiro.uk/s/nicocodine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/nicodicodine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/nikethamide</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/nitazene</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/nitrazepate</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/nitromethaqualone</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/nitroxazepine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/nizofenone</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/nm-2201</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/q82900522</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/nnc-63-0532</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/nomifensine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/nooglutil</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -2590,6 +2518,7 @@
   <url><loc>https://journal.mahiro.uk/s/pb-22</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/pcpep</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/pcpr</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/q7118739</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/pd-137889</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/pd-217014</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/pdm-35</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -2606,6 +2535,7 @@
   <url><loc>https://journal.mahiro.uk/s/perospirone</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/perphenazine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/perphenazine-enantate</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/1-methyl-4-phenylpiperidine-4-carbonitrile</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/petrichloral</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/pexacerfont</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/pf-03654746</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -2645,7 +2575,6 @@
   <url><loc>https://journal.mahiro.uk/s/pholedrine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/picenadol</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/picrotoxin</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/piflutixol</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/pilocarpine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/pimavanserin</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/piminodine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -2675,6 +2604,7 @@
   <url><loc>https://journal.mahiro.uk/s/pivhydrazine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/pivoxazepam</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/pkr-inhibitor</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/q7119897</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/pnu-282-987</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/pomaglumetad</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/pomaglumetad-methionil</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -2765,6 +2695,7 @@
   <url><loc>https://journal.mahiro.uk/s/reposal</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/reserpine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/rgpu-95</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/q7276696</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/riluzole</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/rimcazole</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/rimiterol</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -2777,8 +2708,8 @@
   <url><loc>https://journal.mahiro.uk/s/rivastigmine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/ro-04-6790</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/ro-7-9749</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/ro-41-1049</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/ro-5-3335</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/1-4-benzdiazepin-2-one-5-26f-ph-7cl</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/ro20-8065</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/ro20-8552</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/ro4-1539</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -2797,7 +2728,6 @@
   <url><loc>https://journal.mahiro.uk/s/ropanicant</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/ropinirol</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/roxindole</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/rs-8359</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/rti-112</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/rti-113</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/rti-120</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -2824,7 +2754,6 @@
   <url><loc>https://journal.mahiro.uk/s/s-14506</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/s-17092</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/s-dmt</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/s-ethylisothiourea</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/sa-4503</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/sabcomeline</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/safinamide</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -2849,6 +2778,7 @@
   <url><loc>https://journal.mahiro.uk/s/sb-649-915</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/sb236057</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/sc-17599</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/q111170088</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/sda</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/sdb-005-naphthyl</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/sdb-006</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -2919,7 +2849,6 @@
   <url><loc>https://journal.mahiro.uk/s/tabernanthine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/tacrine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/tafamidis</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/taglutimide</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/tak-653</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/talbutal</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/talipexole</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -3000,7 +2929,6 @@
   <url><loc>https://journal.mahiro.uk/s/trecadrine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/trefentanil</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/tribromoethanol</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/tricaine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/trichloroethene</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/trichocereine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/triclofos</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -3037,6 +2965,7 @@
   <url><loc>https://journal.mahiro.uk/s/u-69593</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/u-77891</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/u50488</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/q7864654</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/uldazepam</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/ulotaront</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/umespirone</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -3070,6 +2999,7 @@
   <url><loc>https://journal.mahiro.uk/s/volinanserin</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/vornorexant</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/vortioxetine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/q4545725</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/way-317538</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/xaliproden</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/xanomeline</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -3090,7 +3020,6 @@
   <url><loc>https://journal.mahiro.uk/s/zelatriazin</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/zelquistinel</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/zenazocine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
-  <url><loc>https://journal.mahiro.uk/s/zetidoline</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/zicronapine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/zimelidine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/zipeprol</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -3111,6 +3040,7 @@
   <url><loc>https://journal.mahiro.uk/s/a-propyltryptamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/a-pyrrolidinopropiophenone</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/a-streptozocin</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/q82875455</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/b-funaltrexamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/b-hydroxyfentanyl</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/b-hydroxythiofentanyl</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
@@ -3120,4 +3050,75 @@
   <url><loc>https://journal.mahiro.uk/s/b-methylfentanyl</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/bk-methamnetamine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
   <url><loc>https://journal.mahiro.uk/s/q123577394</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/2-hydroxydesipramine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/2-nmc</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/25i-nbf</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/q27077242</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/3-hydroxyindolin-2-one</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/3-6-dmpm</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/4-chlorodiazepam</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/4-cic</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/4-cma</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/4-fluoropentedrone</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/4-mpd</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/4-mta</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/5-methoxytryptophol</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/7-8-dichloro-1-2-3-4-tetrahydroisoquinoline</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/amezinium</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/asenapine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/benzodioxole-fentanyl</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/butylcathinone</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/c30-nbome</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/carbidine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/clomethiazole-edisylate</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/clorazepate-dipotassium</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/coronaridine</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/corticotropin-4-10</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/cp-96345</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/cuprizone</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/cyclopentyl-fentanyl</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/db-mdbp</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/dibutylone</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/diethyl-glutamate</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/dimethylone</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/dn-1417</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/dup-734</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/eflea</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/escitalopram</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/etimizol</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/etodesnitazene</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/fluoxetine</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/flupentixol-decanoate</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/fluphenazine-decanoate</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/fluphenazine-enanthate</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/fluvoxamine</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/g-130</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/halothane</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/hla-20</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/homomazindol</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/indole-3-pyruvic-acid</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/isofloxythepin</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/isopral</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/jenkem</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/mephtetramine</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/methedrone</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/methylmorphenate</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/metofenazate</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/nitazene</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/pagoclone</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/paroxetine</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/piflutixol</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/pv-10</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/pv-9</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/ro-41-1049</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/rs-8359</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/s-ethylisothiourea</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/sertraline</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/taglutimide</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/tetrahydrofuran-fentanyl</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/tolibut</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/tricaine</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/u-49900</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/yopo</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://journal.mahiro.uk/s/zetidoline</loc><lastmod>2026-11-30</lastmod><priority>0.4</priority></url>
 </urlset>

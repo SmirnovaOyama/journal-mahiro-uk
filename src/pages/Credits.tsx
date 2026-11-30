@@ -1,4 +1,4 @@
-import { SONGS, songName } from '../components/SongCard';
+import { ALL_SONGS, songName } from '../components/SongCard';
 import React from 'react';
 import PageHeader, { PAGE_COLUMN } from '../components/PageHeader';
 import { rowBleed, settingsSection } from '../components/SettingsListItem';
@@ -138,7 +138,7 @@ export function CreditsPage() {
                 <div>
                     <Heading>{tr('Songs')}</Heading>
                     <div className={settingsSection}>
-                        {Object.values(SONGS).map(x => (
+                        {ALL_SONGS.map(x => (
                             <EntryRow
                                 key={x.video}
                                 entry={{

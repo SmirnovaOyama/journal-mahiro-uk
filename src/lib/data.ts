@@ -124,8 +124,9 @@ export interface Combination {
   /** AI's estimate from what each one does (lib/traits.ts), not a source's:
    *  written by hand for an entry no source covers (metformin). */
   ai?: true;
-  /** The source a pair written by hand is from (estradiol valerate's, MtF.wiki). */
-  from?: 'MtF.wiki';
+  /** The source a pair written by hand is from (estradiol valerate's,
+   *  MtF.wiki; avizafone's, the French label it has). */
+  from?: 'MtF.wiki' | 'ANSM';
 }
 
 /** A few sentences quoted from an article, and where they are in it. */
@@ -264,6 +265,9 @@ export interface Detail {
   helpfulLinks: { title: string; description: string; url: string }[];
   /** To read about, not to log (oxygen, air): no doses, timing or mixing. */
   learn?: true;
+  /** It comes ready measured, at a set strength (avizafone's injector), so
+   *  nothing about weighing a powder is said of it. */
+  preMeasured?: true;
   /** For a mixture with no one structure (air): what it's made of, by
    *  volume, in percent, written by hand. `id` where the part has a page. */
   parts?: { id?: string; name: string; zh?: string; zhHans?: string; formula: string; share: number }[];

@@ -12,11 +12,21 @@ type Scene = 'water' | 'night' | 'flag';
 /** `image`: a picture of the song's own, kept on this site, in place of the
  *  drawn one; `top`: cropped from its top, where its title is; `raw`: the
  *  song's own name, the same in every language. */
-export const SONGS: Record<string, { video: string; line: string; scene: Scene; image?: string; top?: boolean; raw?: boolean }> = {
+type Song = { video: string; line: string; scene: Scene; image?: string; top?: boolean; raw?: boolean };
+
+export const SONGS: Record<string, Song> = {
     water: { video: 'hMmZF3oz4LQ', line: 'Water', raw: true, scene: 'water', image: '/songs/water.jpg' },
     zolpidem: { video: 'iIgngiAgA_Y', line: 'Took it? Then off to sleep.', scene: 'night', image: '/songs/take-it-and-sleep.jpg', top: true },
     'estradiol-valerate': { video: 'o1WXFxHXieM', line: 'Wanting to be cute.', scene: 'flag', image: '/songs/wanting-to-be-cute.jpg' },
+    alcohol: { video: 'hvhY4bIK7X8', line: 'A friend’s wine.', scene: 'night', image: '/songs/friends-wine.jpg' },
 };
+
+/** A song on every entry of a category, one picture shared by all of them. */
+export const CATEGORY_SONGS: Record<string, Song> = {
+    Opioid: { video: 'dKSqw-yVCo4', line: 'can’t be waiting anymore?', raw: true, scene: 'night', image: '/songs/cant-be-waiting-anymore.jpg' },
+};
+
+export const ALL_SONGS = [...Object.values(SONGS), ...Object.values(CATEGORY_SONGS)];
 
 function Art({ scene }: { scene: Scene }) {
     if (scene === 'night')
@@ -73,8 +83,8 @@ function Art({ scene }: { scene: Scene }) {
 
 export const songName = (x: { line: string; raw?: boolean }) => (x.raw ? x.line : tr(x.line));
 
-export function SongCard({ id }: { id: string }) {
-    const song = SONGS[id];
+export function SongCard({ id, category }: { id: string; category?: string }) {
+    const song = SONGS[id] ?? (category ? CATEGORY_SONGS[category] : undefined);
     if (!song) return null;
     return (
         <a href={`https://www.youtube.com/watch?v=${song.video}`} target="_blank" rel="noreferrer" className="song-card m-appear mt-5 block no-underline">
