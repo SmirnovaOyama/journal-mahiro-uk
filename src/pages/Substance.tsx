@@ -764,7 +764,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
 
                     {entry && <WithMedicines entry={entry} byId={byId} />}
 
-                    <SongCard id={detail.id} />
+                    <SongCard id={detail.id} category={detail.category} />
 
                     {reference && (
                         <p className={`mt-5 text-sm leading-relaxed ${muted} max-w-prose`}>
