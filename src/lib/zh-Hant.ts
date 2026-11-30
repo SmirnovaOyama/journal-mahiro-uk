@@ -731,6 +731,7 @@ const zh: Record<string, string> = {
     'From YouTube': '來自 YouTube',
     'Took it? Then off to sleep.': '吃完藥就入睡吧',
     'Wanting to be cute.': '想要變得可愛',
+    'A friend’s wine.': '朋友的酒',
     'Each dose’s curve along the hours.': '每一劑的曲線沿著時間排開。',
     'The night round a 24-hour dial.': '整晚繞著 24 小時錶盤畫一圈。',
     'Today {0}': '今天 {0}',
