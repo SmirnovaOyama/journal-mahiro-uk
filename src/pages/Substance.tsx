@@ -117,7 +117,7 @@ const MIX_GROUPS: {
 
 function routesOf(d: Detail): string[] {
     const seen: string[] = [];
-    for (const r of [...d.doseRows, ...d.durationRows]) if (!seen.includes(r.roa)) seen.push(r.roa);
+    for (const r of [...(d.routeEvidence ?? []), ...d.doseRows, ...d.durationRows]) if (!seen.includes(r.roa)) seen.push(r.roa);
     return seen;
 }
 
@@ -267,6 +267,15 @@ function inZh(t?: Translated): string {
 function said(q?: Quoted): string {
     if (!q?.text) return '';
     return dataWhole(q.text) || inZh(q.tr) || q.text;
+}
+
+function EvidenceNote({ passage }: { passage: Quoted }) {
+    return (
+        <div className="mt-3 max-w-prose">
+            <p className="text-sm leading-relaxed">{said(passage)}</p>
+            <Cite items={[{ name: passage.source, url: passage.url }]} />
+        </div>
+    );
 }
 
 /** The line under a source's words that AI put into Chinese. */
@@ -472,6 +481,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
             </>
         );
 
+    const evidence = detail.routeEvidence?.find(r => r.roa === roa);
     const dose = detail.doseRows.find(r => r.roa === roa);
     const time = detail.durationRows.find(r => r.roa === roa);
     // A medicine for the heart, or a hormone, comes as tablets, gel, patches
@@ -514,12 +524,16 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
         detail.marquis && [tr('Marquis reagent'), dataText(detail.marquis)],
     ].filter(Boolean) as [string, string][];
 
+    const selectRoute = (next: string) => {
+        setPicked(null);
+        setRoute(next);
+    };
     const routePicker =
         routes.length > 1 ? (
             <Segmented
                 options={routes.map(r => ({ id: r, label: <RouteName roa={r} swatch={detail.doseRows.find(d => d.roa === r)?.swatch} /> }))}
                 value={roa}
-                onChange={setRoute}
+                onChange={selectRoute}
                 aria-label={tr('How it’s taken')}
             />
         ) : null;
@@ -528,7 +542,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
     // A reference entry (from Wikidata) has no doses, unless FreeODwiki gave it some
     // (scripts/freeodwiki.mjs): then it's read as any other, with a word on where they're from.
     const dosed = detail.doseRows.length > 0;
-    const reference = (detail.source === 'Wikidata' || detail.status === 'Reference') && !dosed;
+    const reference = (detail.source === 'Wikidata' || detail.status === 'Reference') && !dosed && !detail.routeEvidence?.length;
     const unchecked = detail.doseRows.some(r => r.source === 'FreeODwiki');
     const how = detail.pharmacology;
     const uses = detail.uses;
@@ -794,7 +808,9 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                     {/* The routes sit beside the heading while they fit, and take a
                         line of their own under it when there are too many. */}
                     <div className="mt-6 flex flex-wrap items-center justify-between gap-x-3 gap-y-3 mb-4">
-                        <button
+                        {evidence && !dose ? (
+                            <h2 className="text-sm font-semibold">{tr('How much')}</h2>
+                        ) : <button
                             type="button"
                             onClick={() => setInfoOpen(o => !o)}
                             aria-expanded={infoOpen}
@@ -803,10 +819,10 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                         >
                             <span className="truncate">{tr('How much')}</span>
                             <Info size={13} className="shrink-0 opacity-70 transition-opacity group-hover:opacity-100" />
-                        </button>
-                        {routePicker}
+                        </button>}
+                        {routePicker ?? (evidence && roa !== 'General' && <span className={muted}>{roaName(roa)}</span>)}
                     </div>
-                    <div
+                    {(!evidence || dose) && <div
                         id="dose-explainer"
                         className="disclosure"
                         data-open={infoOpen}
@@ -830,7 +846,10 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                 <Cite className="!mt-0" label={tr('Dose source')} items={citeNames(dose?.source ?? 'PsychonautWiki')} />
                             </div>
                         </div>
-                    </div>
+                    </div>}
+
+                    {evidence && <EvidenceNote passage={evidence.amount} />}
+                    {evidence?.study && <EvidenceNote passage={evidence.study} />}
 
                     {/* What's in this can, where the routes are a drink's cans, or in this tablet (methylphenidate's Concerta). */}
                     {dose?.note && <p className={`mb-4 text-sm leading-relaxed max-w-prose ${muted}`}>{dataText(dose.note)}</p>}
@@ -852,7 +871,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                 </Link>
                             }
                         />
-                    ) : (
+                    ) : evidence ? null : (
                         <p className={`text-sm ${muted}`}>
                             {tr('No dosage is documented for this route.')}
                         </p>
@@ -866,7 +885,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                             benzo={/benzodiazepine/i.test(detail.chemicalClass ?? '')}
                         />
                     )}
-                    <Absorption rows={detail.doseRows} roa={roa} onPick={setRoute} />
+                    <Absorption rows={detail.doseRows} roa={roa} onPick={selectRoute} />
                     </>
                     )}
                 </div>
@@ -874,24 +893,29 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
 
             <main className={`${PAGE_COLUMN} pt-5 pb-10 md:pb-32 flex flex-col gap-10`}>
                 {detail.learn ? null : time ? (
-                    <Timeline key={`${detail.id}-${roa}`} row={time} wording={wordingOf(detail)} />
+                    <div>
+                        <Timeline key={`${detail.id}-${roa}`} row={time} wording={wordingOf(detail)} />
+                        {evidence && <EvidenceNote passage={evidence.timing} />}
+                    </div>
                 ) : (
                     <div>
                         <SectionTitle title={tr('How long')} />
-                        <p className={`text-sm ${muted}`}>
+                        {evidence ? <EvidenceNote passage={evidence.timing} /> : <p className={`text-sm ${muted}`}>
                             {tr('No timing is documented for this route.')}
-                        </p>
+                        </p>}
                     </div>
                 )}
 
                 {!detail.learn && (
                 <section>
                     <SectionTitle title={tr('Mixing')} />
-                    {mix.length === 0 ? (
+                    {detail.mixEvidence && <EvidenceNote passage={detail.mixEvidence} />}
+                    {mix.length === 0 && !detail.mixEvidence && (
                         <p className={`text-sm ${muted}`}>
                             {tr('No combinations are documented. That doesn’t mean any are safe.')}
                         </p>
-                    ) : (
+                    )}
+                    {mix.length > 0 && (
                         <div className="grid gap-5 mt-3">
                             {MIX_GROUPS.map(g => {
                                 const items = mix

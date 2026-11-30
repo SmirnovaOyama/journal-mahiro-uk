@@ -251,6 +251,9 @@ export interface Detail {
   doseUnit: string;
   doseRows: DoseRow[];
   durationSources?: string;
+  /** Cited observations shown beside the selected route, separate from dose calculations. */
+  routeEvidence?: { roa: string; amount: Quoted; timing: Quoted; study?: Quoted }[];
+  mixEvidence?: Quoted;
   durationRows: DurationRow[];
   tolerance?: {
     buildUp?: string;

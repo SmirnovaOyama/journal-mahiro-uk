@@ -10,7 +10,66 @@
       "url": "https://academic.oup.com/jat/article/47/4/324/7003375"
     },
     "aliases": "Hidazepam, Hydazepam, Gidazepam IC",
-    "profileUrl": "https://substance.wiki/drug/gidazepam"
+    "profileUrl": "https://substance.wiki/drug/gidazepam",
+    "pharmacology": {
+      "text": "The active metabolite persists after the parent drug has cleared. Repeated exposure can accumulate even when daytime sedation feels mild.",
+      "tr": {
+        "zh": "母藥清除後，活性代謝物仍可能留在體內。即使白天感覺不太睏，反覆使用仍可能蓄積。",
+        "zhHans": "母药清除后，活性代谢物仍可能留在体内。即使白天感觉不太困，反复使用仍可能蓄积。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/gidazepam"
+    },
+    "uses": {
+      "text": "Prescribed for anxiety in parts of Eastern Europe. A product labelled bromonordiazepam contains the active metabolite itself.",
+      "tr": {
+        "zh": "東歐部分地區用於治療焦慮。標為 bromonordiazepam 的產品指活性代謝物本身。",
+        "zhHans": "东欧部分地区用于治疗焦虑。标为 bromonordiazepam 的产品指活性代谢物本身。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/gidazepam"
+    },
+    "routeEvidence": [
+      {
+        "roa": "Oral",
+        "amount": {
+          "text": "A small pharmacokinetic study examined a single 50 mg oral dose of gidazepam. This amount refers to the parent medicine.",
+          "tr": {
+            "zh": "一項小型藥代動力學研究觀察單次口服 50 mg 的情況。該數值指母藥 gidazepam。",
+            "zhHans": "一项小型药代动力学研究观察单次口服 50 mg 的情况。该数值指母药 gidazepam。"
+          },
+          "source": "Journal of Analytical Toxicology",
+          "url": "https://academic.oup.com/jat/article/47/9/858/7270447"
+        },
+        "timing": {
+          "text": "In five participants the active metabolite peaked in blood at about 4.8 hours on average; its mean elimination half-life was about 87 hours. Neither measurement gives the duration of sedation.",
+          "tr": {
+            "zh": "五名受試者的活性代謝物血中濃度平均約在 4.8 小時達峰，平均消除半衰期約 87 小時。兩者都不能直接代表鎮靜持續時間。",
+            "zhHans": "五名受试者的活性代谢物血中浓度平均约在 4.8 小时达峰，平均消除半衰期约 87 小时。两者都不能直接代表镇静持续时间。"
+          },
+          "source": "Journal of Analytical Toxicology",
+          "url": "https://academic.oup.com/jat/article/47/9/858/7270447"
+        }
+      }
+    ],
+    "mixEvidence": {
+      "text": "Benzodiazepine-class risk: alcohol and opioids can deepen sedation and suppress breathing. Inability to wake or slow, irregular breathing is an emergency. After regular use, abrupt withdrawal can cause seizures.",
+      "tr": {
+        "zh": "苯二氮平類風險：酒精和鴉片類藥物會加重鎮靜並抑制呼吸。無法喚醒、呼吸緩慢或不規則屬急症。規律使用後突然停用可能引發痙攣。",
+        "zhHans": "苯二氮平类风险：酒精和鸦片类药物会加重镇静并抑制呼吸。无法唤醒、呼吸缓慢或不规则属急症。规律使用后突然停用可能引发痉挛。"
+      },
+      "source": "FDA benzodiazepine safety communication",
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-requiring-boxed-warning-updated-improve-safe-use-benzodiazepine-drug-class"
+    },
+    "sideEffects": {
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/gidazepam",
+      "text": "Daytime drowsiness, poor balance and memory gaps are possible even when anxiety improves. Its long-lived active metabolite can contribute to impairment on subsequent days.",
+      "tr": {
+        "zh": "即使焦慮減輕，白天仍可能嗜睡、平衡不佳或出現記憶空白。活性代謝物清除緩慢，隔天仍可能影響活動能力。",
+        "zhHans": "即使焦虑减轻，白天仍可能嗜睡、平衡不佳或出现记忆空白。活性代谢物清除缓慢，隔天仍可能影响活动能力。"
+      }
+    }
   },
   "flubrotizolam": {
     "summary": "A brominated thienotriazolodiazepine encountered as a designer sedative. Researchers have identified breakdown products in isolated human liver cells. These experiments help toxicologists recognize exposure but cannot tell a patient when sedation or impaired coordination will resolve.",
@@ -23,7 +82,87 @@
       "url": "https://iris.univpm.it/handle/11566/335173"
     },
     "aliases": "Flurotizolam, LS-152574, LS-152,574",
-    "profileUrl": "https://substance.wiki/drug/flubrotizolam"
+    "profileUrl": "https://substance.wiki/drug/flubrotizolam",
+    "pharmacology": {
+      "text": "As a thienotriazolodiazepine it can enhance inhibitory GABA signalling. Liver-cell experiments identified hydroxylated metabolites relevant to forensic testing.",
+      "tr": {
+        "zh": "它屬於噻吩三唑二氮平類，可增強 GABA 的抑制訊號。肝細胞實驗發現羥基化代謝物，可作為毒理檢測的線索。",
+        "zhHans": "它属于噻吩三唑二氮平类，可增强 GABA 的抑制讯号。肝细胞实验发现羟基化代谢物，可作为毒理检测的线索。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/flubrotizolam"
+    },
+    "uses": {
+      "text": "Documented in forensic toxicology as a designer sedative. Detection studies have different endpoints from treatment trials.",
+      "tr": {
+        "zh": "法醫毒理學將其記錄為新興鎮靜物質。檢測研究的目標是辨識暴露，與臨床治療試驗的目標不同。",
+        "zhHans": "法医毒理学将其记录为新兴镇静物质。检测研究的目标是辨识暴露，与临床治疗试验的目标不同。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/flubrotizolam"
+    },
+    "routeEvidence": [
+      {
+        "roa": "Oral",
+        "amount": {
+          "text": "SubstanceWiki lists 0.4–0.6 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "tr": {
+            "zh": "SubstanceWiki 將 0.4–0.6 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "SubstanceWiki 将 0.4–0.6 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/flubrotizolam"
+        },
+        "timing": {
+          "text": "The source estimates onset at 20 min–60 min and a total of 6 h–12 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 20 分鐘–60 分鐘，總時長約 6 小時–12 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 20 分钟–60 分钟，总时长约 6 小时–12 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/flubrotizolam"
+        }
+      },
+      {
+        "roa": "Sublingual",
+        "amount": {
+          "text": "SubstanceWiki lists 0.3–0.6 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "tr": {
+            "zh": "SubstanceWiki 將 0.3–0.6 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "SubstanceWiki 将 0.3–0.6 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/flubrotizolam"
+        },
+        "timing": {
+          "text": "The cited material does not establish onset, peak and recovery for this compound by this route. Timing from a related compound cannot resolve that gap.",
+          "tr": {
+            "zh": "所引資料沒有確定此物質以本途徑暴露後的起效、高峰與恢復時間；其他類似物的時間無法直接套用。",
+            "zhHans": "所引资料没有确定此物质以本途径暴露后的起效、高峰与恢复时间；其他类似物的时间无法直接套用。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/flubrotizolam"
+        }
+      }
+    ],
+    "mixEvidence": {
+      "text": "Benzodiazepine-class risk: alcohol and opioids can deepen sedation and suppress breathing. Inability to wake or slow, irregular breathing is an emergency. After regular use, abrupt withdrawal can cause seizures.",
+      "tr": {
+        "zh": "苯二氮平類風險：酒精和鴉片類藥物會加重鎮靜並抑制呼吸。無法喚醒、呼吸緩慢或不規則屬急症。規律使用後突然停用可能引發痙攣。",
+        "zhHans": "苯二氮平类风险：酒精和鸦片类药物会加重镇静并抑制呼吸。无法唤醒、呼吸缓慢或不规则属急症。规律使用后突然停用可能引发痉挛。"
+      },
+      "source": "FDA benzodiazepine safety communication",
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-requiring-boxed-warning-updated-improve-safe-use-benzodiazepine-drug-class"
+    },
+    "sideEffects": {
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/flubrotizolam",
+      "text": "Reports describe deep sedation, unsteady movements and failure to remember events. Memory gaps make it difficult to reconstruct the amount already taken after the event.",
+      "tr": {
+        "zh": "報告提到深度鎮靜、步態不穩和事後失憶。記憶空白也會使當事人難以回想先前的實際暴露量。",
+        "zhHans": "报告提到深度镇静、步态不稳和事后失忆。记忆空白也会使当事人难以回想先前的实际暴露量。"
+      }
+    }
   },
   "fluetizolam": {
     "summary": "Fluetizolam is a fluorinated relative of etizolam. Forensic laboratories distinguish it by its chemical signature. Identification in a sample establishes its presence, while the degree of sedation, memory impairment and interaction with other sedatives in a particular person remains uncertain.",
@@ -36,7 +175,87 @@
       "url": "https://www.cfsre.org/nps-discovery/monographs/fluetizolam"
     },
     "aliases": "Flu-E",
-    "profileUrl": "https://substance.wiki/drug/fluetizolam"
+    "profileUrl": "https://substance.wiki/drug/fluetizolam",
+    "pharmacology": {
+      "text": "A fluorinated etizolam relative with benzodiazepine-like sedative effects. Its chemical identification is better characterised than the relationship between blood concentration and impairment.",
+      "tr": {
+        "zh": "它是依替唑侖的含氟類似物，具有類似苯二氮平的鎮靜作用。化學鑑定資料較完整，血中濃度與功能受損程度的關聯仍不明確。",
+        "zhHans": "它是依替唑仑的含氟类似物，具有类似苯二氮平的镇静作用。化学鉴定资料较完整，血中浓度与功能受损程度的关联仍不明确。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/fluetizolam"
+    },
+    "uses": {
+      "text": "CFSRE documents the compound for forensic identification. The monograph establishes analytical identity and does not establish a treatment regimen.",
+      "tr": {
+        "zh": "CFSRE 收錄此物質供法醫鑑定。該專論提供分析特徵，未建立臨床治療方案。",
+        "zhHans": "CFSRE 收录此物质供法医鉴定。该专论提供分析特征，未建立临床治疗方案。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/fluetizolam"
+    },
+    "routeEvidence": [
+      {
+        "roa": "Oral",
+        "amount": {
+          "text": "SubstanceWiki lists 0.3 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "tr": {
+            "zh": "SubstanceWiki 將 0.3 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "SubstanceWiki 将 0.3 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/fluetizolam"
+        },
+        "timing": {
+          "text": "The source estimates onset at 15 min–30 min and a total of 6 h–12 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 15 分鐘–30 分鐘，總時長約 6 小時–12 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 15 分钟–30 分钟，总时长约 6 小时–12 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/fluetizolam"
+        }
+      },
+      {
+        "roa": "Sublingual",
+        "amount": {
+          "text": "SubstanceWiki lists 0.3 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "tr": {
+            "zh": "SubstanceWiki 將 0.3 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "SubstanceWiki 将 0.3 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/fluetizolam"
+        },
+        "timing": {
+          "text": "The source estimates onset at 10 min–30 min and a total of 6 h–12 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 10 分鐘–30 分鐘，總時長約 6 小時–12 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 10 分钟–30 分钟，总时长约 6 小时–12 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/fluetizolam"
+        }
+      }
+    ],
+    "mixEvidence": {
+      "text": "Benzodiazepine-class risk: alcohol and opioids can deepen sedation and suppress breathing. Inability to wake or slow, irregular breathing is an emergency. After regular use, abrupt withdrawal can cause seizures.",
+      "tr": {
+        "zh": "苯二氮平類風險：酒精和鴉片類藥物會加重鎮靜並抑制呼吸。無法喚醒、呼吸緩慢或不規則屬急症。規律使用後突然停用可能引發痙攣。",
+        "zhHans": "苯二氮平类风险：酒精和鸦片类药物会加重镇静并抑制呼吸。无法唤醒、呼吸缓慢或不规则属急症。规律使用后突然停用可能引发痉挛。"
+      },
+      "source": "FDA benzodiazepine safety communication",
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-requiring-boxed-warning-updated-improve-safe-use-benzodiazepine-drug-class"
+    },
+    "sideEffects": {
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/fluetizolam",
+      "text": "Drowsiness, slowed reactions and poor coordination are reported. A person who can still speak or walk may nevertheless have impaired memory and judgement.",
+      "tr": {
+        "zh": "報告提到嗜睡、反應遲緩和協調不良。即使仍能說話或走路，記憶與判斷也可能已受影響。",
+        "zhHans": "报告提到嗜睡、反应迟缓和协调不良。即使仍能说话或走路，记忆与判断也可能已受影响。"
+      }
+    }
   },
   "fosazepam": {
     "summary": "A water-soluble diazepam derivative studied as a hypnotic. Sleep recordings showed longer, less interrupted sleep alongside reductions in deep slow-wave and REM sleep. Some effects persisted for days after discontinuation, consistent with a longer-lived active metabolite.",
@@ -48,7 +267,48 @@
       "title": "Anxiety and sleep after fosazepam",
       "url": "https://pubmed.ncbi.nlm.nih.gov/184806/"
     },
-    "profileUrl": "https://substance.wiki/drug/fosazepam"
+    "profileUrl": "https://substance.wiki/drug/fosazepam",
+    "routeEvidence": [
+      {
+        "roa": "Oral",
+        "amount": {
+          "text": "A sleep laboratory compared 60 and 80 mg with diazepam in six healthy men. These were experimental doses in a monitored study.",
+          "tr": {
+            "zh": "一項睡眠實驗室研究在六名健康男性中比較了 60、80 mg 與地西泮的效果。這是受監護研究中的實驗用量。",
+            "zhHans": "一项睡眠实验室研究在六名健康男性中比较了 60、80 mg 与地西泮的效果。这是受监护研究中的实验用量。"
+          },
+          "source": "Sleep laboratory study",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22216491/"
+        },
+        "timing": {
+          "text": "Sleep stages were measured overnight. Other sleep research found residual effects for several days after discontinuation. The measured sleep period and recovery of alertness are separate outcomes.",
+          "tr": {
+            "zh": "研究以整夜睡眠記錄評估睡眠階段。另一項睡眠研究發現部分效應在停藥後持續數天；睡眠時段與警覺性恢復是不同的觀察指標。",
+            "zhHans": "研究以整夜睡眠记录评估睡眠阶段。另一项睡眠研究发现部分效应在停药后持续数天；睡眠时段与警觉性恢复是不同的观察指标。"
+          },
+          "source": "Anxiety and sleep after fosazepam",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/184806/"
+        }
+      }
+    ],
+    "mixEvidence": {
+      "text": "Benzodiazepine-class risk: alcohol and opioids can deepen sedation and suppress breathing. Inability to wake or slow, irregular breathing is an emergency. After regular use, abrupt withdrawal can cause seizures.",
+      "tr": {
+        "zh": "苯二氮平類風險：酒精和鴉片類藥物會加重鎮靜並抑制呼吸。無法喚醒、呼吸緩慢或不規則屬急症。規律使用後突然停用可能引發痙攣。",
+        "zhHans": "苯二氮平类风险：酒精和鸦片类药物会加重镇静并抑制呼吸。无法唤醒、呼吸缓慢或不规则属急症。规律使用后突然停用可能引发痉挛。"
+      },
+      "source": "FDA benzodiazepine safety communication",
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-requiring-boxed-warning-updated-improve-safe-use-benzodiazepine-drug-class"
+    },
+    "sideEffects": {
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/fosazepam",
+      "text": "Sleep recordings found less deep sleep despite longer sleep duration. Sedation and impaired balance can continue into the waking period; subjective sleep quality and measured sleep stages may differ.",
+      "tr": {
+        "zh": "睡眠記錄顯示，睡眠時間延長的同時深度睡眠減少。醒來後仍可能鎮靜或平衡不穩；主觀睡眠品質和測得的睡眠階段可能不一致。",
+        "zhHans": "睡眠记录显示，睡眠时间延长的同时深度睡眠减少。醒来后仍可能镇静或平衡不稳；主观睡眠品质和测得的睡眠阶段可能不一致。"
+      }
+    }
   },
   "mirogabalin": {
     "summary": "Mirogabalin (Tarlige) is a gabapentinoid used in Japan for neuropathic pain. It binds to α2δ subunits of voltage-gated calcium channels. Dizziness and sleepiness can impair balance. Japan’s medicines regulator also identified renal impairment as a risk in post-marketing surveillance.",
@@ -74,6 +334,47 @@
       },
       "source": "Tarlige regulatory assessment",
       "url": "https://registrasiobat.pom.go.id/files/assesment-reports/01751356411.pdf"
+    },
+    "routeEvidence": [
+      {
+        "roa": "Oral",
+        "amount": {
+          "text": "For adult neuropathic pain, the Tarlige label lists 5 mg twice daily initially and 10 or 15 mg twice daily as effective doses. Renal impairment changes the prescribed amount or interval.",
+          "tr": {
+            "zh": "Tarlige 仿單列出的成人神經病理性疼痛起始用量是每次 5 mg、每日兩次，有效用量為每次 10 或 15 mg、每日兩次。腎功能不全時，處方劑量或間隔須調整。",
+            "zhHans": "Tarlige 仿单列出的成人神经病理性疼痛起始用量是每次 5 mg、每日两次，有效用量为每次 10 或 15 mg、每日两次。肾功能不全时，处方剂量或间隔须调整。"
+          },
+          "source": "Singapore National Drug Formulary",
+          "url": "https://www.ndf.gov.sg/about-drugs/product-information/sin17574p/"
+        },
+        "timing": {
+          "text": "The label separates dose increases by at least a week so tolerability can be assessed. Twice-daily dosing describes the prescription schedule; the duration of pain relief varies.",
+          "tr": {
+            "zh": "仿單規定加量至少間隔一週，以便評估耐受性。每日兩次是處方頻率，單次止痛持續時間因人而異。",
+            "zhHans": "仿单规定加量至少间隔一周，以便评估耐受性。每日两次是处方频率，单次止痛持续时间因人而异。"
+          },
+          "source": "Singapore National Drug Formulary",
+          "url": "https://www.ndf.gov.sg/about-drugs/product-information/sin17574p/"
+        }
+      }
+    ],
+    "mixEvidence": {
+      "text": "Alcohol and lorazepam can increase impairment of attention and balance. Drowsiness or dizziness raises the risk of falls, especially when kidney function is reduced.",
+      "tr": {
+        "zh": "酒精及 lorazepam 可加重注意力與平衡障礙。嗜睡、頭暈會增加跌倒風險，腎功能下降時尤須留意。",
+        "zhHans": "酒精及 lorazepam 可加重注意力与平衡障碍。嗜睡、头晕会增加跌倒风险，肾功能下降时尤须留意。"
+      },
+      "source": "Tarlige product information",
+      "url": "https://registrasiobat.pom.go.id/files/assesment-reports/01751356411.pdf"
+    },
+    "sideEffects": {
+      "source": "Tarlige regulatory assessment",
+      "url": "https://registrasiobat.pom.go.id/files/assesment-reports/01751356411.pdf",
+      "text": "Dizziness and somnolence were observed in neuropathic pain trials. Patients also reported weight gain or peripheral swelling. Kidney function affects exposure and is relevant when symptoms change.",
+      "tr": {
+        "zh": "神經病理性疼痛試驗中觀察到頭暈、嗜睡，也有體重增加或周邊水腫的報告。腎功能會影響藥物暴露，症狀改變時亦須考慮這一因素。",
+        "zhHans": "神经病理性疼痛试验中观察到头晕、嗜睡，也有体重增加或周边水肿的报告。肾功能会影响药物暴露，症状改变时亦须考虑这一因素。"
+      }
     }
   },
   "1s-lsd": {
@@ -86,7 +387,78 @@
       "title": "SubstanceWiki",
       "url": "https://substance.wiki/drug/1s-lsd"
     },
-    "aliases": "1-(3-(trimethylsilyl)propionyl)-LSD"
+    "aliases": "1-(3-(trimethylsilyl)propionyl)-LSD",
+    "uses": {
+      "text": "It has appeared as a novel lysergamide. Much of the discussion concerns possible conversion to LSD; clinical outcomes from LSD trials cannot establish efficacy for 1S-LSD.",
+      "tr": {
+        "zh": "它以新興麥角醯胺的形式出現。研究討論集中在它可能轉化為 LSD；LSD 的臨床試驗無法證實 1S-LSD 的療效。",
+        "zhHans": "它以新兴麦角醯胺的形式出现。研究讨论集中在它可能转化为 LSD；LSD 的临床试验无法证实 1S-LSD 的疗效。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/1s-lsd"
+    },
+    "routeEvidence": [
+      {
+        "roa": "Oral",
+        "amount": {
+          "text": "SubstanceWiki lists 50–170 µg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "tr": {
+            "zh": "SubstanceWiki 將 50–170 µg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "SubstanceWiki 将 50–170 µg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/1s-lsd"
+        },
+        "timing": {
+          "text": "The source estimates onset at 45 min–3 h and a total of 9 h–12 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 45 分鐘–3 小時，總時長約 9 小時–12 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 45 分钟–3 小时，总时长约 9 小时–12 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/1s-lsd"
+        }
+      },
+      {
+        "roa": "Sublingual",
+        "amount": {
+          "text": "SubstanceWiki lists 50–170 µg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "tr": {
+            "zh": "SubstanceWiki 將 50–170 µg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "SubstanceWiki 将 50–170 µg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/1s-lsd"
+        },
+        "timing": {
+          "text": "The source estimates onset at 45 min–3 h and a total of 9 h–12 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 45 分鐘–3 小時，總時長約 9 小時–12 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 45 分钟–3 小时，总时长约 9 小时–12 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/1s-lsd"
+        }
+      }
+    ],
+    "mixEvidence": {
+      "text": "Combining psychedelics with cannabis can intensify changes in perception and anxiety. Stimulants can add agitation and cardiovascular strain. Human interaction data for this particular analogue are limited.",
+      "tr": {
+        "zh": "迷幻劑與大麻併用可能加重知覺改變和焦慮；興奮劑可能進一步增加躁動及心血管負擔。這一類似物本身的人體交互作用資料有限。",
+        "zhHans": "迷幻剂与大麻并用可能加重知觉改变和焦虑；兴奋剂可能进一步增加躁动及心血管负担。这一类似物本身的人体交互作用资料有限。"
+      },
+      "source": "TripSit class interaction reference",
+      "url": "https://wiki.tripsit.me/wiki/Drug_combinations"
+    },
+    "sideEffects": {
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/1s-lsd",
+      "text": "Reports describe moving patterns, visual trails and changes in time perception. Anxiety or repetitive thoughts can become distressing, especially during a long experience. The frequency is uncertain for 1S-LSD.",
+      "tr": {
+        "zh": "報告描述圖案移動、視覺拖影和時間感改變。焦慮或思緒反覆在經驗持續較久時可能帶來痛苦；這些情況在 1S-LSD 的發生率仍不明。",
+        "zhHans": "报告描述图案移动、视觉拖影和时间感改变。焦虑或思绪反复在经验持续较久时可能带来痛苦；这些情况在 1S-LSD 的发生率仍不明。"
+      }
+    }
   },
   "4-ho-mcpt": {
     "summary": "This 4-hydroxytryptamine carries a methyl and a cyclopropyl group on its side-chain nitrogen. It is structurally related to psilocin. Human evidence is sparse, so comparisons with psilocin cannot establish its intensity, duration or adverse-effect frequency.",
@@ -98,7 +470,78 @@
       "title": "SubstanceWiki",
       "url": "https://substance.wiki/drug/4-ho-mcpt"
     },
-    "aliases": "4-hydroxy-McPT, 4-hydroxy-N-methyl-N-cyclopropyltryptamine"
+    "aliases": "4-hydroxy-McPT, 4-hydroxy-N-methyl-N-cyclopropyltryptamine",
+    "routeEvidence": [
+      {
+        "roa": "Oral",
+        "amount": {
+          "text": "SubstanceWiki lists 15–25 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "tr": {
+            "zh": "SubstanceWiki 將 15–25 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "SubstanceWiki 将 15–25 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/4-ho-mcpt"
+        },
+        "timing": {
+          "text": "The source estimates onset at 20 min–60 min and a total of 1 h30 min–4 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 20 分鐘–60 分鐘，總時長約 1 小時30 分鐘–4 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 20 分钟–60 分钟，总时长约 1 小时30 分钟–4 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/4-ho-mcpt"
+        },
+        "study": {
+          "text": "A community account describes mild, short-lived effects after a reported oral exposure of 25 mg. The account has no control group or standardised measurements.",
+          "tr": {
+            "zh": "社群討論中有個案記載口服 25 mg 後感受較輕、時間較短。該記錄沒有對照組或標準化測量。",
+            "zhHans": "社群讨论中有个案记载口服 25 mg 后感受较轻、时间较短。该记录没有对照组或标准化测量。"
+          },
+          "source": "Bluelight · individual report",
+          "url": "https://www.bluelight.org/community/threads/the-big-dandy-4-ho-mcpt-thread.805927/"
+        }
+      },
+      {
+        "roa": "Insufflated",
+        "amount": {
+          "text": "The source has no independently verified amount for this route.",
+          "tr": {
+            "zh": "來源沒有可獨立核實的本途徑用量。",
+            "zhHans": "来源没有可独立核实的本途径用量。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/4-ho-mcpt"
+        },
+        "timing": {
+          "text": "The source estimates onset at 3 min–15 min and a total of 1 h–2 h30 min. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 3 分鐘–15 分鐘，總時長約 1 小時–2 小時30 分鐘。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 3 分钟–15 分钟，总时长约 1 小时–2 小时30 分钟。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/4-ho-mcpt"
+        }
+      }
+    ],
+    "mixEvidence": {
+      "text": "Combining psychedelics with cannabis can intensify changes in perception and anxiety. Stimulants can add agitation and cardiovascular strain. Human interaction data for this particular analogue are limited.",
+      "tr": {
+        "zh": "迷幻劑與大麻併用可能加重知覺改變和焦慮；興奮劑可能進一步增加躁動及心血管負擔。這一類似物本身的人體交互作用資料有限。",
+        "zhHans": "迷幻剂与大麻并用可能加重知觉改变和焦虑；兴奋剂可能进一步增加躁动及心血管负担。这一类似物本身的人体交互作用资料有限。"
+      },
+      "source": "TripSit class interaction reference",
+      "url": "https://wiki.tripsit.me/wiki/Drug_combinations"
+    },
+    "sideEffects": {
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/4-ho-mcpt",
+      "text": "Reports include enhanced colours and visual changes alongside physical discomfort. Sparse accounts and uncertain sample identity make it difficult to estimate how often an adverse effect occurs.",
+      "tr": {
+        "zh": "記錄中有色彩增強、視覺改變，也有身體不適。個案稀少且樣品成分有時無法確認，因此難以估計不良反應發生率。",
+        "zhHans": "记录中有色彩增强、视觉改变，也有身体不适。个案稀少且样品成分有时无法确认，因此难以估计不良反应发生率。"
+      }
+    }
   },
   "4-ho-pipt": {
     "summary": "Also called piprocin, this substituted tryptamine has one propyl and one isopropyl group. It has been described as psychedelic. Reports of altered perception are limited, and systematic human data on toxicity and interactions are lacking.",
@@ -110,7 +553,57 @@
       "title": "SubstanceWiki",
       "url": "https://substance.wiki/drug/4-ho-pipt"
     },
-    "aliases": "Piprocin, 4-hydroxy-N-propyl-N-isopropyltryptamine"
+    "aliases": "Piprocin, 4-hydroxy-N-propyl-N-isopropyltryptamine",
+    "routeEvidence": [
+      {
+        "roa": "Oral",
+        "amount": {
+          "text": "SubstanceWiki lists 10–20 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "tr": {
+            "zh": "SubstanceWiki 將 10–20 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "SubstanceWiki 将 10–20 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/4-ho-pipt"
+        },
+        "timing": {
+          "text": "The source estimates onset at 15 min–30 min and a total of 2 h–4 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 15 分鐘–30 分鐘，總時長約 2 小時–4 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 15 分钟–30 分钟，总时长约 2 小时–4 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/4-ho-pipt"
+        },
+        "study": {
+          "text": "An individual report describes visual changes and disorientation after a reported oral exposure of 35 mg. A single experience cannot establish a population dose range.",
+          "tr": {
+            "zh": "一則個人報告記載口服 35 mg 後出現視覺改變和定向障礙。單一個案無法提供一般人的用量範圍。",
+            "zhHans": "一则个人报告记载口服 35 mg 后出现视觉改变和定向障碍。单一个案无法提供一般人的用量范围。"
+          },
+          "source": "Bluelight · individual report",
+          "url": "https://www.bluelight.org/community/threads/4-ho-pipt-35-mg-oral-in-gel-cap-first-time-dazzled-and-disoriented.908870/"
+        }
+      }
+    ],
+    "mixEvidence": {
+      "text": "Combining psychedelics with cannabis can intensify changes in perception and anxiety. Stimulants can add agitation and cardiovascular strain. Human interaction data for this particular analogue are limited.",
+      "tr": {
+        "zh": "迷幻劑與大麻併用可能加重知覺改變和焦慮；興奮劑可能進一步增加躁動及心血管負擔。這一類似物本身的人體交互作用資料有限。",
+        "zhHans": "迷幻剂与大麻并用可能加重知觉改变和焦虑；兴奋剂可能进一步增加躁动及心血管负担。这一类似物本身的人体交互作用资料有限。"
+      },
+      "source": "TripSit class interaction reference",
+      "url": "https://wiki.tripsit.me/wiki/Drug_combinations"
+    },
+    "sideEffects": {
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/4-ho-pipt",
+      "text": "Some reports describe rapidly changing visual patterns, altered touch and disorientation. A short reported duration gives little information about the intensity of distress during that interval.",
+      "tr": {
+        "zh": "部分報告描述快速變動的視覺圖案、觸覺改變及定向障礙。記錄的時長較短，仍無法說明期間可能出現的痛苦有多強。",
+        "zhHans": "部分报告描述快速变动的视觉图案、触觉改变及定向障碍。记录的时长较短，仍无法说明期间可能出现的痛苦有多强。"
+      }
+    }
   },
   "4-propionoxy-n-n-dimethyltryptamine": {
     "summary": "The propionyl ester of psilocin. Hydrolysis could release psilocin, the active metabolite of psilocybin. The proposed conversion helps explain the classification as a psychedelic, but does not establish equivalent amounts or timing in people.",
@@ -122,7 +615,90 @@
       "title": "SubstanceWiki",
       "url": "https://substance.wiki/drug/4-pro-dmt"
     },
-    "aliases": "4-propionyloxy-DMT"
+    "aliases": "4-propionyloxy-DMT",
+    "routeEvidence": [
+      {
+        "roa": "Oral",
+        "amount": {
+          "text": "SubstanceWiki lists 15–30 mg in its middle band. This is a community estimate; it has no validated human dose-response curve. The source specifies salt weight.",
+          "tr": {
+            "zh": "SubstanceWiki 將 15–30 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。 來源以鹽的重量表示。",
+            "zhHans": "SubstanceWiki 将 15–30 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。 来源以盐的重量表示。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/4-pro-dmt"
+        },
+        "timing": {
+          "text": "The source estimates onset at 10 min–40 min and a total of 4 h–7 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 10 分鐘–40 分鐘，總時長約 4 小時–7 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 10 分钟–40 分钟，总时长约 4 小时–7 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/4-pro-dmt"
+        }
+      },
+      {
+        "roa": "Insufflated",
+        "amount": {
+          "text": "SubstanceWiki lists 10–20 mg in its middle band. This is a community estimate; it has no validated human dose-response curve. The source specifies salt weight.",
+          "tr": {
+            "zh": "SubstanceWiki 將 10–20 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。 來源以鹽的重量表示。",
+            "zhHans": "SubstanceWiki 将 10–20 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。 来源以盐的重量表示。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/4-pro-dmt"
+        },
+        "timing": {
+          "text": "The source estimates onset at 5 min–15 min and a total of 4 h–6 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 5 分鐘–15 分鐘，總時長約 4 小時–6 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 5 分钟–15 分钟，总时长约 4 小时–6 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/4-pro-dmt"
+        }
+      },
+      {
+        "roa": "Vaporized",
+        "amount": {
+          "text": "The source has no independently verified amount for this route.",
+          "tr": {
+            "zh": "來源沒有可獨立核實的本途徑用量。",
+            "zhHans": "来源没有可独立核实的本途径用量。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/4-pro-dmt"
+        },
+        "timing": {
+          "text": "The cited material does not establish onset, peak and recovery for this compound by this route. Timing from a related compound cannot resolve that gap.",
+          "tr": {
+            "zh": "所引資料沒有確定此物質以本途徑暴露後的起效、高峰與恢復時間；其他類似物的時間無法直接套用。",
+            "zhHans": "所引资料没有确定此物质以本途径暴露后的起效、高峰与恢复时间；其他类似物的时间无法直接套用。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/4-pro-dmt"
+        }
+      }
+    ],
+    "mixEvidence": {
+      "text": "Combining psychedelics with cannabis can intensify changes in perception and anxiety. Stimulants can add agitation and cardiovascular strain. Human interaction data for this particular analogue are limited.",
+      "tr": {
+        "zh": "迷幻劑與大麻併用可能加重知覺改變和焦慮；興奮劑可能進一步增加躁動及心血管負擔。這一類似物本身的人體交互作用資料有限。",
+        "zhHans": "迷幻剂与大麻并用可能加重知觉改变和焦虑；兴奋剂可能进一步增加躁动及心血管负担。这一类似物本身的人体交互作用资料有限。"
+      },
+      "source": "TripSit class interaction reference",
+      "url": "https://wiki.tripsit.me/wiki/Drug_combinations"
+    },
+    "sideEffects": {
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/4-pro-dmt",
+      "text": "Visual changes and shifts in mood are reported. Uncertainty about the identity and salt form of a product complicates comparison of nausea, anxiety or intensity between reports.",
+      "tr": {
+        "zh": "有視覺與情緒改變的報告。產品成分及鹽型不確定，使不同個案的噁心、焦慮或感受強度難以比較。",
+        "zhHans": "有视觉与情绪改变的报告。产品成分及盐型不确定，使不同个案的恶心、焦虑或感受强度难以比较。"
+      }
+    }
   },
   "4-pro-met": {
     "summary": "A propionyl ester related to metocin (4-HO-MET). Hydrolysis is expected to release metocin. Its side-chain substituents differ from those of 4-PrO-DMT, so the two esters would yield different active compounds.",
@@ -134,7 +710,69 @@
       "title": "SubstanceWiki",
       "url": "https://substance.wiki/drug/4-pro-met-4-propionoxy-4-ho-met-prodrug"
     },
-    "aliases": "O-propionyl-metocin, O-propionyl-4-HO-MET"
+    "aliases": "O-propionyl-metocin, O-propionyl-4-HO-MET",
+    "routeEvidence": [
+      {
+        "roa": "Oral",
+        "amount": {
+          "text": "SubstanceWiki lists 7–15 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "tr": {
+            "zh": "SubstanceWiki 將 7–15 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "SubstanceWiki 将 7–15 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/4-pro-met-4-propionoxy-4-ho-met-prodrug"
+        },
+        "timing": {
+          "text": "The source estimates onset at 20 min–60 min and a total of 4 h–6 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 20 分鐘–60 分鐘，總時長約 4 小時–6 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 20 分钟–60 分钟，总时长约 4 小时–6 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/4-pro-met-4-propionoxy-4-ho-met-prodrug"
+        }
+      },
+      {
+        "roa": "Insufflated",
+        "amount": {
+          "text": "SubstanceWiki lists 8–15 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "tr": {
+            "zh": "SubstanceWiki 將 8–15 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "SubstanceWiki 将 8–15 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/4-pro-met-4-propionoxy-4-ho-met-prodrug"
+        },
+        "timing": {
+          "text": "The cited material does not establish onset, peak and recovery for this compound by this route. Timing from a related compound cannot resolve that gap.",
+          "tr": {
+            "zh": "所引資料沒有確定此物質以本途徑暴露後的起效、高峰與恢復時間；其他類似物的時間無法直接套用。",
+            "zhHans": "所引资料没有确定此物质以本途径暴露后的起效、高峰与恢复时间；其他类似物的时间无法直接套用。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/4-pro-met-4-propionoxy-4-ho-met-prodrug"
+        }
+      }
+    ],
+    "mixEvidence": {
+      "text": "Combining psychedelics with cannabis can intensify changes in perception and anxiety. Stimulants can add agitation and cardiovascular strain. Human interaction data for this particular analogue are limited.",
+      "tr": {
+        "zh": "迷幻劑與大麻併用可能加重知覺改變和焦慮；興奮劑可能進一步增加躁動及心血管負擔。這一類似物本身的人體交互作用資料有限。",
+        "zhHans": "迷幻剂与大麻并用可能加重知觉改变和焦虑；兴奋剂可能进一步增加躁动及心血管负担。这一类似物本身的人体交互作用资料有限。"
+      },
+      "source": "TripSit class interaction reference",
+      "url": "https://wiki.tripsit.me/wiki/Drug_combinations"
+    },
+    "sideEffects": {
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/4-pro-met-4-propionoxy-4-ho-met-prodrug",
+      "text": "Reports describe vivid colours, altered time perception and changes in emotional intensity. Clinical studies have not quantified how often distress or persistent symptoms occur after 4-PrO-MET itself.",
+      "tr": {
+        "zh": "報告描述色彩強化、時間感改變及情緒強度波動。針對 4-PrO-MET 本身，尚無臨床資料可量化痛苦經驗或持續症狀的發生率。",
+        "zhHans": "报告描述色彩强化、时间感改变及情绪强度波动。针对 4-PrO-MET 本身，尚无临床资料可量化痛苦经验或持续症状的发生率。"
+      }
+    }
   },
   "25i-nbf": {
     "summary": "A fluorobenzyl derivative of 2C-I studied for activity at serotonin 5-HT2A receptors. The letter F identifies a different substituent from the methoxy group in 25I-NBOMe. Receptor results cannot establish a human potency ratio between them.",
@@ -146,7 +784,90 @@
       "title": "SubstanceWiki",
       "url": "https://substance.wiki/drug/25i-nbf"
     },
-    "aliases": "2C-I-NBF, N-(2-fluorobenzyl)-2C-I"
+    "aliases": "2C-I-NBF, N-(2-fluorobenzyl)-2C-I",
+    "routeEvidence": [
+      {
+        "roa": "Sublingual",
+        "amount": {
+          "text": "Human reports are sparse and analytical confirmation is often missing. In-vitro receptor activity cannot establish a human threshold or an equivalent amount of 25I-NBOMe.",
+          "tr": {
+            "zh": "人體報告稀少，且常缺少成分驗證。體外受體活性無法確定人體起效量或與 25I-NBOMe 的等效用量。",
+            "zhHans": "人体报告稀少，且常缺少成分验证。体外受体活性无法确定人体起效量或与 25I-NBOMe 的等效用量。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/25i-nbf"
+        },
+        "timing": {
+          "text": "The source estimates onset at 10 min–30 min and a total of 6 h–10 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 10 分鐘–30 分鐘，總時長約 6 小時–10 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 10 分钟–30 分钟，总时长约 6 小时–10 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/25i-nbf"
+        }
+      },
+      {
+        "roa": "Insufflated",
+        "amount": {
+          "text": "Human reports are sparse and analytical confirmation is often missing. In-vitro receptor activity cannot establish a human threshold or an equivalent amount of 25I-NBOMe.",
+          "tr": {
+            "zh": "人體報告稀少，且常缺少成分驗證。體外受體活性無法確定人體起效量或與 25I-NBOMe 的等效用量。",
+            "zhHans": "人体报告稀少，且常缺少成分验证。体外受体活性无法确定人体起效量或与 25I-NBOMe 的等效用量。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/25i-nbf"
+        },
+        "timing": {
+          "text": "The source estimates onset at 5 min–15 min and a total of 5 h–9 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 5 分鐘–15 分鐘，總時長約 5 小時–9 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 5 分钟–15 分钟，总时长约 5 小时–9 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/25i-nbf"
+        }
+      },
+      {
+        "roa": "Oral",
+        "amount": {
+          "text": "Human reports are sparse and analytical confirmation is often missing. In-vitro receptor activity cannot establish a human threshold or an equivalent amount of 25I-NBOMe.",
+          "tr": {
+            "zh": "人體報告稀少，且常缺少成分驗證。體外受體活性無法確定人體起效量或與 25I-NBOMe 的等效用量。",
+            "zhHans": "人体报告稀少，且常缺少成分验证。体外受体活性无法确定人体起效量或与 25I-NBOMe 的等效用量。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/25i-nbf"
+        },
+        "timing": {
+          "text": "The source estimates onset at 30 min–60 min and a total of 6 h–10 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 30 分鐘–60 分鐘，總時長約 6 小時–10 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 30 分钟–60 分钟，总时长约 6 小时–10 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/25i-nbf"
+        }
+      }
+    ],
+    "mixEvidence": {
+      "text": "Stimulants can compound agitation, a racing pulse and overheating. Serotonergic drugs and monoamine oxidase inhibitors are a particular concern. Severe overheating, chest pain or a seizure needs emergency care. Specific interaction rates have not been measured for this compound.",
+      "tr": {
+        "zh": "興奮劑可能加重躁動、心跳加速和體溫過高。影響血清素的藥物及單胺氧化酶抑制劑尤其值得留意。嚴重高熱、胸痛或痙攣需緊急就醫。此物質各項交互作用的發生率尚未確定。",
+        "zhHans": "兴奋剂可能加重躁动、心跳加速和体温过高。影响血清素的药物及单胺氧化酶抑制剂尤其值得留意。严重高热、胸痛或痉挛需紧急就医。此物质各项交互作用的发生率尚未确定。"
+      },
+      "source": "TripSit class interaction reference",
+      "url": "https://wiki.tripsit.me/wiki/Drug_combinations"
+    },
+    "sideEffects": {
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/25i-nbf",
+      "text": "Visual distortion and stimulation have been described. Human toxicity data are much thinner than receptor data. Severe agitation, overheating or chest pain after a suspected exposure warrants urgent assessment.",
+      "tr": {
+        "zh": "有視覺扭曲與興奮的記錄，人體毒理資料遠少於受體資料。疑似暴露後如嚴重躁動、體溫過高或胸痛，應緊急就醫。",
+        "zhHans": "有视觉扭曲与兴奋的记录，人体毒理资料远少于受体资料。疑似暴露后如严重躁动、体温过高或胸痛，应紧急就医。"
+      }
+    }
   },
   "25h-nbome": {
     "summary": "The N-methoxybenzyl derivative of 2C-H. The H distinguishes it from halogenated relatives such as 25I-NBOMe. Agitation, overheating and seizures have been reported in NBOMe poisonings as a class; the frequency for 25H itself is uncertain.",
@@ -158,7 +879,78 @@
       "title": "SubstanceWiki",
       "url": "https://substance.wiki/drug/25h-nbome"
     },
-    "aliases": "2C-H-NBOMe, NBOMe-2C-H"
+    "aliases": "2C-H-NBOMe, NBOMe-2C-H",
+    "uses": {
+      "text": "Used as a reference compound in the study of N-benzylphenethylamines. The H identifies this particular analogue when comparing receptor data across the series.",
+      "tr": {
+        "zh": "在 N-苄基苯乙胺研究中作為比較化合物；名稱中的 H 可用來辨認受體資料對應的具體成員。",
+        "zhHans": "在 N-苄基苯乙胺研究中作为比较化合物；名称中的 H 可用来辨认受体资料对应的具体成员。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/25h-nbome"
+    },
+    "routeEvidence": [
+      {
+        "roa": "Sublingual",
+        "amount": {
+          "text": "The source compiles reports across the NBOMe family. The identity and strength of individual samples are uncertain, so the reported exposures do not establish a range for 25H.",
+          "tr": {
+            "zh": "來源彙整了 NBOMe 家族的報告。各樣品成分和含量不明，無法據此確定 25H 的用量範圍。",
+            "zhHans": "来源汇整了 NBOMe 家族的报告。各样品成分和含量不明，无法据此确定 25H 的用量范围。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/25h-nbome"
+        },
+        "timing": {
+          "text": "The source estimates onset at 15 min–45 min and a total of 4 h–8 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 15 分鐘–45 分鐘，總時長約 4 小時–8 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 15 分钟–45 分钟，总时长约 4 小时–8 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/25h-nbome"
+        }
+      },
+      {
+        "roa": "Insufflated",
+        "amount": {
+          "text": "The source compiles reports across the NBOMe family. The identity and strength of individual samples are uncertain, so the reported exposures do not establish a range for 25H.",
+          "tr": {
+            "zh": "來源彙整了 NBOMe 家族的報告。各樣品成分和含量不明，無法據此確定 25H 的用量範圍。",
+            "zhHans": "来源汇整了 NBOMe 家族的报告。各样品成分和含量不明，无法据此确定 25H 的用量范围。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/25h-nbome"
+        },
+        "timing": {
+          "text": "The source estimates onset at 0 min–10 min and a total of 3 h–8 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 0 分鐘–10 分鐘，總時長約 3 小時–8 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 0 分钟–10 分钟，总时长约 3 小时–8 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/25h-nbome"
+        }
+      }
+    ],
+    "mixEvidence": {
+      "text": "Stimulants can compound agitation, a racing pulse and overheating. Serotonergic drugs and monoamine oxidase inhibitors are a particular concern. Severe overheating, chest pain or a seizure needs emergency care. Specific interaction rates have not been measured for this compound.",
+      "tr": {
+        "zh": "興奮劑可能加重躁動、心跳加速和體溫過高。影響血清素的藥物及單胺氧化酶抑制劑尤其值得留意。嚴重高熱、胸痛或痙攣需緊急就醫。此物質各項交互作用的發生率尚未確定。",
+        "zhHans": "兴奋剂可能加重躁动、心跳加速和体温过高。影响血清素的药物及单胺氧化酶抑制剂尤其值得留意。严重高热、胸痛或痉挛需紧急就医。此物质各项交互作用的发生率尚未确定。"
+      },
+      "source": "TripSit class interaction reference",
+      "url": "https://wiki.tripsit.me/wiki/Drug_combinations"
+    },
+    "sideEffects": {
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/25h-nbome",
+      "text": "Restlessness, visual changes and anxiety have been reported. Serious NBOMe-class poisonings can involve vasoconstriction, hyperthermia or seizures; how often this occurs with confirmed 25H is uncertain.",
+      "tr": {
+        "zh": "有躁動、視覺改變和焦慮的報告。嚴重 NBOMe 類中毒可能出現血管收縮、高體溫或痙攣；經確認的 25H 暴露中發生率不明。",
+        "zhHans": "有躁动、视觉改变和焦虑的报告。严重 NBOMe 类中毒可能出现血管收缩、高体温或痉挛；经确认的 25H 暴露中发生率不明。"
+      }
+    }
   },
   "25t7-nbome": {
     "summary": "A propylthio-substituted NBOMe derived from 2C-T-7. The additional methoxybenzyl group distinguishes it from its parent phenethylamine. Clinical data on the individual compound are sparse, including its duration and cardiovascular effects.",
@@ -170,7 +962,90 @@
       "title": "SubstanceWiki",
       "url": "https://substance.wiki/drug/2c-t-7-nbome"
     },
-    "aliases": "2C-T-7-NBOMe, NBOMe-2C-T-7"
+    "aliases": "2C-T-7-NBOMe, NBOMe-2C-T-7",
+    "routeEvidence": [
+      {
+        "roa": "Sublingual",
+        "amount": {
+          "text": "The cited bands were extrapolated from other NBOMes. Salt form, product identity and absorption differ. A compound-specific threshold has not been established.",
+          "tr": {
+            "zh": "來源依其他 NBOMe 外推分級。鹽型、產品成分與吸收均會有差異，尚無可靠的本物質起效量。",
+            "zhHans": "来源依其他 NBOMe 外推分级。盐型、产品成分与吸收均会有差异，尚无可靠的本物质起效量。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/2c-t-7-nbome"
+        },
+        "timing": {
+          "text": "The cited material does not establish onset, peak and recovery for this compound by this route. Timing from a related compound cannot resolve that gap.",
+          "tr": {
+            "zh": "所引資料沒有確定此物質以本途徑暴露後的起效、高峰與恢復時間；其他類似物的時間無法直接套用。",
+            "zhHans": "所引资料没有确定此物质以本途径暴露后的起效、高峰与恢复时间；其他类似物的时间无法直接套用。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/2c-t-7-nbome"
+        }
+      },
+      {
+        "roa": "Insufflated",
+        "amount": {
+          "text": "The cited bands were extrapolated from other NBOMes. Salt form, product identity and absorption differ. A compound-specific threshold has not been established.",
+          "tr": {
+            "zh": "來源依其他 NBOMe 外推分級。鹽型、產品成分與吸收均會有差異，尚無可靠的本物質起效量。",
+            "zhHans": "来源依其他 NBOMe 外推分级。盐型、产品成分与吸收均会有差异，尚无可靠的本物质起效量。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/2c-t-7-nbome"
+        },
+        "timing": {
+          "text": "The cited material does not establish onset, peak and recovery for this compound by this route. Timing from a related compound cannot resolve that gap.",
+          "tr": {
+            "zh": "所引資料沒有確定此物質以本途徑暴露後的起效、高峰與恢復時間；其他類似物的時間無法直接套用。",
+            "zhHans": "所引资料没有确定此物质以本途径暴露后的起效、高峰与恢复时间；其他类似物的时间无法直接套用。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/2c-t-7-nbome"
+        }
+      },
+      {
+        "roa": "Oral",
+        "amount": {
+          "text": "The cited bands were extrapolated from other NBOMes. Salt form, product identity and absorption differ. A compound-specific threshold has not been established.",
+          "tr": {
+            "zh": "來源依其他 NBOMe 外推分級。鹽型、產品成分與吸收均會有差異，尚無可靠的本物質起效量。",
+            "zhHans": "来源依其他 NBOMe 外推分级。盐型、产品成分与吸收均会有差异，尚无可靠的本物质起效量。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/2c-t-7-nbome"
+        },
+        "timing": {
+          "text": "The cited material does not establish onset, peak and recovery for this compound by this route. Timing from a related compound cannot resolve that gap.",
+          "tr": {
+            "zh": "所引資料沒有確定此物質以本途徑暴露後的起效、高峰與恢復時間；其他類似物的時間無法直接套用。",
+            "zhHans": "所引资料没有确定此物质以本途径暴露后的起效、高峰与恢复时间；其他类似物的时间无法直接套用。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/2c-t-7-nbome"
+        }
+      }
+    ],
+    "mixEvidence": {
+      "text": "Stimulants can compound agitation, a racing pulse and overheating. Serotonergic drugs and monoamine oxidase inhibitors are a particular concern. Severe overheating, chest pain or a seizure needs emergency care. Specific interaction rates have not been measured for this compound.",
+      "tr": {
+        "zh": "興奮劑可能加重躁動、心跳加速和體溫過高。影響血清素的藥物及單胺氧化酶抑制劑尤其值得留意。嚴重高熱、胸痛或痙攣需緊急就醫。此物質各項交互作用的發生率尚未確定。",
+        "zhHans": "兴奋剂可能加重躁动、心跳加速和体温过高。影响血清素的药物及单胺氧化酶抑制剂尤其值得留意。严重高热、胸痛或痉挛需紧急就医。此物质各项交互作用的发生率尚未确定。"
+      },
+      "source": "TripSit class interaction reference",
+      "url": "https://wiki.tripsit.me/wiki/Drug_combinations"
+    },
+    "sideEffects": {
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/2c-t-7-nbome",
+      "text": "Reports describe marked visual changes and physical stimulation. For a suspected poisoning, a seizure, severe agitation or overheating calls for emergency care regardless of what the product was labelled.",
+      "tr": {
+        "zh": "報告提到顯著視覺改變與身體興奮。疑似中毒時，無論產品標示為何，若有痙攣、嚴重躁動或高熱都應立即呼叫急救。",
+        "zhHans": "报告提到显著视觉改变与身体兴奋。疑似中毒时，无论产品标示为何，若有痉挛、严重躁动或高热都应立即呼叫急救。"
+      }
+    }
   },
   "25t-nbome": {
     "summary": "The methylthio member of the NBOMe series, derived from 2C-T. Its sulfur substituent distinguishes it from the propylthio compound 25T7-NBOMe. Evidence for serotonin-receptor activity is stronger than the evidence for a predictable clinical course in humans.",
@@ -185,6 +1060,98 @@
     "aliases": "2C-T-NBOMe, NBOMe-2C-T",
     "fields": {
       "name": "25T-NBOMe"
+    },
+    "uses": {
+      "text": "Described in serotonin-receptor research. The methylthio compound has to be distinguished from 25T2 and 25T7 when interpreting reports.",
+      "tr": {
+        "zh": "見於血清素受體研究。判讀文獻時要辨認甲硫基成員，避免與 25T2、25T7 的記錄混淆。",
+        "zhHans": "见于血清素受体研究。判读文献时要辨认甲硫基成员，避免与 25T2、25T7 的记录混淆。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/25t-nbome"
+    },
+    "routeEvidence": [
+      {
+        "roa": "Sublingual",
+        "amount": {
+          "text": "The compilation includes several different sulfur-substituted NBOMes. A range combining T, T2 and T7 would misrepresent exposure to 25T itself.",
+          "tr": {
+            "zh": "資料混合多種含硫 NBOMe。合併 T、T2、T7 的範圍會錯誤描述 25T 本身的暴露量。",
+            "zhHans": "资料混合多种含硫 NBOMe。合并 T、T2、T7 的范围会错误描述 25T 本身的暴露量。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/25t-nbome"
+        },
+        "timing": {
+          "text": "The cited material does not establish onset, peak and recovery for this compound by this route. Timing from a related compound cannot resolve that gap.",
+          "tr": {
+            "zh": "所引資料沒有確定此物質以本途徑暴露後的起效、高峰與恢復時間；其他類似物的時間無法直接套用。",
+            "zhHans": "所引资料没有确定此物质以本途径暴露后的起效、高峰与恢复时间；其他类似物的时间无法直接套用。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/25t-nbome"
+        }
+      },
+      {
+        "roa": "Buccal",
+        "amount": {
+          "text": "The compilation includes several different sulfur-substituted NBOMes. A range combining T, T2 and T7 would misrepresent exposure to 25T itself.",
+          "tr": {
+            "zh": "資料混合多種含硫 NBOMe。合併 T、T2、T7 的範圍會錯誤描述 25T 本身的暴露量。",
+            "zhHans": "资料混合多种含硫 NBOMe。合并 T、T2、T7 的范围会错误描述 25T 本身的暴露量。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/25t-nbome"
+        },
+        "timing": {
+          "text": "The cited material does not establish onset, peak and recovery for this compound by this route. Timing from a related compound cannot resolve that gap.",
+          "tr": {
+            "zh": "所引資料沒有確定此物質以本途徑暴露後的起效、高峰與恢復時間；其他類似物的時間無法直接套用。",
+            "zhHans": "所引资料没有确定此物质以本途径暴露后的起效、高峰与恢复时间；其他类似物的时间无法直接套用。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/25t-nbome"
+        }
+      },
+      {
+        "roa": "Insufflated",
+        "amount": {
+          "text": "The compilation includes several different sulfur-substituted NBOMes. A range combining T, T2 and T7 would misrepresent exposure to 25T itself.",
+          "tr": {
+            "zh": "資料混合多種含硫 NBOMe。合併 T、T2、T7 的範圍會錯誤描述 25T 本身的暴露量。",
+            "zhHans": "资料混合多种含硫 NBOMe。合并 T、T2、T7 的范围会错误描述 25T 本身的暴露量。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/25t-nbome"
+        },
+        "timing": {
+          "text": "The cited material does not establish onset, peak and recovery for this compound by this route. Timing from a related compound cannot resolve that gap.",
+          "tr": {
+            "zh": "所引資料沒有確定此物質以本途徑暴露後的起效、高峰與恢復時間；其他類似物的時間無法直接套用。",
+            "zhHans": "所引资料没有确定此物质以本途径暴露后的起效、高峰与恢复时间；其他类似物的时间无法直接套用。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/25t-nbome"
+        }
+      }
+    ],
+    "mixEvidence": {
+      "text": "Stimulants can compound agitation, a racing pulse and overheating. Serotonergic drugs and monoamine oxidase inhibitors are a particular concern. Severe overheating, chest pain or a seizure needs emergency care. Specific interaction rates have not been measured for this compound.",
+      "tr": {
+        "zh": "興奮劑可能加重躁動、心跳加速和體溫過高。影響血清素的藥物及單胺氧化酶抑制劑尤其值得留意。嚴重高熱、胸痛或痙攣需緊急就醫。此物質各項交互作用的發生率尚未確定。",
+        "zhHans": "兴奋剂可能加重躁动、心跳加速和体温过高。影响血清素的药物及单胺氧化酶抑制剂尤其值得留意。严重高热、胸痛或痉挛需紧急就医。此物质各项交互作用的发生率尚未确定。"
+      },
+      "source": "TripSit class interaction reference",
+      "url": "https://wiki.tripsit.me/wiki/Drug_combinations"
+    },
+    "sideEffects": {
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/25t-nbome",
+      "text": "Visual distortions and stimulation are described, but reports involving other 25T homologues cannot establish the incidence of toxicity for this methylthio compound.",
+      "tr": {
+        "zh": "有視覺扭曲及興奮的敘述，但其他 25T 同系物的報告無法用來估計這一甲硫基化合物的中毒發生率。",
+        "zhHans": "有视觉扭曲及兴奋的叙述，但其他 25T 同系物的报告无法用来估计这一甲硫基化合物的中毒发生率。"
+      }
     }
   },
   "5-iai": {
@@ -201,6 +1168,89 @@
     "fields": {
       "category": "Empathogen",
       "chemicalClass": "Aminoindanes"
+    },
+    "routeEvidence": [
+      {
+        "roa": "Oral",
+        "amount": {
+          "text": "SubstanceWiki lists 100–200 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "tr": {
+            "zh": "SubstanceWiki 將 100–200 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "SubstanceWiki 将 100–200 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/5-iai-5-iodo-2-aminoindane"
+        },
+        "timing": {
+          "text": "The source estimates onset at 20 min–60 min and a total of 2 h–6 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 20 分鐘–60 分鐘，總時長約 2 小時–6 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 20 分钟–60 分钟，总时长约 2 小时–6 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/5-iai-5-iodo-2-aminoindane"
+        }
+      },
+      {
+        "roa": "Insufflated",
+        "amount": {
+          "text": "SubstanceWiki lists 60–120 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "tr": {
+            "zh": "SubstanceWiki 將 60–120 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "SubstanceWiki 将 60–120 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/5-iai-5-iodo-2-aminoindane"
+        },
+        "timing": {
+          "text": "The source estimates onset at 5 min–15 min and a total of 2 h–5 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 5 分鐘–15 分鐘，總時長約 2 小時–5 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 5 分钟–15 分钟，总时长约 2 小时–5 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/5-iai-5-iodo-2-aminoindane"
+        }
+      },
+      {
+        "roa": "Rectal",
+        "amount": {
+          "text": "SubstanceWiki lists 80–150 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "tr": {
+            "zh": "SubstanceWiki 將 80–150 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "SubstanceWiki 将 80–150 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/5-iai-5-iodo-2-aminoindane"
+        },
+        "timing": {
+          "text": "The source estimates onset at 5 min–15 min and a total of 2 h30 min–6 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 5 分鐘–15 分鐘，總時長約 2 小時30 分鐘–6 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 5 分钟–15 分钟，总时长约 2 小时30 分钟–6 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/5-iai-5-iodo-2-aminoindane"
+        }
+      }
+    ],
+    "mixEvidence": {
+      "text": "Stimulants can compound agitation, a racing pulse and overheating. Serotonergic drugs and monoamine oxidase inhibitors are a particular concern. Severe overheating, chest pain or a seizure needs emergency care. Specific interaction rates have not been measured for this compound.",
+      "tr": {
+        "zh": "興奮劑可能加重躁動、心跳加速和體溫過高。影響血清素的藥物及單胺氧化酶抑制劑尤其值得留意。嚴重高熱、胸痛或痙攣需緊急就醫。此物質各項交互作用的發生率尚未確定。",
+        "zhHans": "兴奋剂可能加重躁动、心跳加速和体温过高。影响血清素的药物及单胺氧化酶抑制剂尤其值得留意。严重高热、胸痛或痉挛需紧急就医。此物质各项交互作用的发生率尚未确定。"
+      },
+      "source": "TripSit class interaction reference",
+      "url": "https://wiki.tripsit.me/wiki/Drug_combinations"
+    },
+    "sideEffects": {
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/5-iai-5-iodo-2-aminoindane",
+      "text": "Jaw clenching and stimulation are described alongside emotional changes. Excess monoamine activity can produce agitation, sweating and overheating; an unverified product makes attribution particularly difficult.",
+      "tr": {
+        "zh": "除情緒改變外，也有咬緊牙關和興奮的報告。單胺訊號過強可能引起躁動、出汗和高熱；若產品成分未確認，更難判斷症狀來源。",
+        "zhHans": "除情绪改变外，也有咬紧牙关和兴奋的报告。单胺讯号过强可能引起躁动、出汗和高热；若产品成分未确认，更难判断症状来源。"
+      }
     }
   },
   "aleph-2": {
@@ -213,7 +1263,48 @@
       "title": "SubstanceWiki",
       "url": "https://substance.wiki/drug/aleph-2-2-5-dimethoxy-4-ethylthioamphetamine"
     },
-    "aliases": "2,5-dimethoxy-4-ethylthioamphetamine"
+    "aliases": "2,5-dimethoxy-4-ethylthioamphetamine",
+    "routeEvidence": [
+      {
+        "roa": "Oral",
+        "amount": {
+          "text": "PiHKAL records 4–8 mg in historical self-observations. Individual reports cannot define a population dose-response curve.",
+          "tr": {
+            "zh": "PiHKAL 的早期自行觀察記錄列出 4–8 mg。個人紀錄不足以建立人群的劑量反應曲線。",
+            "zhHans": "PiHKAL 的早期自行观察记录列出 4–8 mg。个人纪录不足以建立人群的剂量反应曲线。"
+          },
+          "source": "PiHKAL, entry 4",
+          "url": "https://erowid.org/library/books_online/pihkal/pihkal004.shtml"
+        },
+        "timing": {
+          "text": "The authors recorded 8–16 hours. The range describes those observations; it does not establish when driving or other activities are safe.",
+          "tr": {
+            "zh": "作者記載的持續時間為 8–16 小時。這是觀察到的範圍，無法用來判斷何時可安全駕駛。",
+            "zhHans": "作者记载的持续时间为 8–16 小时。这是观察到的范围，无法用来判断何时可安全驾驶。"
+          },
+          "source": "PiHKAL, entry 4",
+          "url": "https://erowid.org/library/books_online/pihkal/pihkal004.shtml"
+        }
+      }
+    ],
+    "mixEvidence": {
+      "text": "Stimulants can compound agitation, a racing pulse and overheating. Serotonergic drugs and monoamine oxidase inhibitors are a particular concern. Severe overheating, chest pain or a seizure needs emergency care. Specific interaction rates have not been measured for this compound.",
+      "tr": {
+        "zh": "興奮劑可能加重躁動、心跳加速和體溫過高。影響血清素的藥物及單胺氧化酶抑制劑尤其值得留意。嚴重高熱、胸痛或痙攣需緊急就醫。此物質各項交互作用的發生率尚未確定。",
+        "zhHans": "兴奋剂可能加重躁动、心跳加速和体温过高。影响血清素的药物及单胺氧化酶抑制剂尤其值得留意。严重高热、胸痛或痉挛需紧急就医。此物质各项交互作用的发生率尚未确定。"
+      },
+      "source": "TripSit class interaction reference",
+      "url": "https://wiki.tripsit.me/wiki/Drug_combinations"
+    },
+    "sideEffects": {
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/aleph-2-2-5-dimethoxy-4-ethylthioamphetamine",
+      "text": "Historical accounts describe prolonged changes in perception, stimulation and variable physical comfort. A long observation window matters when evaluating persistent insomnia or agitation.",
+      "tr": {
+        "zh": "早期個案描述持久的知覺改變、興奮及程度不一的身體不適。評估持續失眠或躁動時，應留意經驗可能延續較久。",
+        "zhHans": "早期个案描述持久的知觉改变、兴奋及程度不一的身体不适。评估持续失眠或躁动时，应留意经验可能延续较久。"
+      }
+    }
   },
   "aleph-6": {
     "summary": "A phenylthio member of the ALEPH family of psychedelic amphetamines. The phenyl group attached to sulfur distinguishes it from ALEPH-2. Little clinical information is available to characterize its effects, recovery or interactions.",
@@ -224,6 +1315,65 @@
     "reference": {
       "title": "SubstanceWiki",
       "url": "https://substance.wiki/drug/aleph-6-2-5-dimethoxy-4-phenylthioamphetamine"
+    },
+    "pharmacology": {
+      "text": "Its structure suggests serotonergic activity. The few reported human observations cannot establish which receptors account for the effects or how long those receptors are occupied.",
+      "tr": {
+        "zh": "結構提示它可能影響血清素訊號。少量人體觀察不足以確定效應由哪些受體造成，或作用持續多久。",
+        "zhHans": "结构提示它可能影响血清素讯号。少量人体观察不足以确定效应由哪些受体造成，或作用持续多久。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/aleph-6-2-5-dimethoxy-4-phenylthioamphetamine"
+    },
+    "uses": {
+      "text": "Described in historical self-observations in PiHKAL. These accounts document the specific observations and do not constitute a therapeutic trial.",
+      "tr": {
+        "zh": "PiHKAL 收錄了早期自行觀察記錄，記載的是特定暴露經驗，並非治療試驗。",
+        "zhHans": "PiHKAL 收录了早期自行观察记录，记载的是特定暴露经验，并非治疗试验。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/aleph-6-2-5-dimethoxy-4-phenylthioamphetamine"
+    },
+    "routeEvidence": [
+      {
+        "roa": "Oral",
+        "amount": {
+          "text": "PiHKAL describes a 30 mg exposure with mild effects. The entry did not establish a reproducible active range.",
+          "tr": {
+            "zh": "PiHKAL 描述了一次 30 mg 暴露後的輕微效應，未建立可重現的有效範圍。",
+            "zhHans": "PiHKAL 描述了一次 30 mg 暴露后的轻微效应，未建立可重现的有效范围。"
+          },
+          "source": "PiHKAL, entry 6",
+          "url": "https://erowid.org/library/books_online/pihkal/pihkal006.shtml"
+        },
+        "timing": {
+          "text": "One account still described effects twelve hours later. The endpoint was not recorded, so twelve hours is a lower bound for that observation.",
+          "tr": {
+            "zh": "一筆觀察在十二小時後仍有感受，沒有記錄效應終止時間。因此十二小時僅是該個案的下限。",
+            "zhHans": "一笔观察在十二小时后仍有感受，没有记录效应终止时间。因此十二小时仅是该个案的下限。"
+          },
+          "source": "PiHKAL, entry 6",
+          "url": "https://erowid.org/library/books_online/pihkal/pihkal006.shtml"
+        }
+      }
+    ],
+    "mixEvidence": {
+      "text": "Stimulants can compound agitation, a racing pulse and overheating. Serotonergic drugs and monoamine oxidase inhibitors are a particular concern. Severe overheating, chest pain or a seizure needs emergency care. Specific interaction rates have not been measured for this compound.",
+      "tr": {
+        "zh": "興奮劑可能加重躁動、心跳加速和體溫過高。影響血清素的藥物及單胺氧化酶抑制劑尤其值得留意。嚴重高熱、胸痛或痙攣需緊急就醫。此物質各項交互作用的發生率尚未確定。",
+        "zhHans": "兴奋剂可能加重躁动、心跳加速和体温过高。影响血清素的药物及单胺氧化酶抑制剂尤其值得留意。严重高热、胸痛或痉挛需紧急就医。此物质各项交互作用的发生率尚未确定。"
+      },
+      "source": "TripSit class interaction reference",
+      "url": "https://wiki.tripsit.me/wiki/Drug_combinations"
+    },
+    "sideEffects": {
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/aleph-6-2-5-dimethoxy-4-phenylthioamphetamine",
+      "text": "One historical account describes difficulty selecting a single conversation from surrounding voices. There are too few accounts to establish a typical adverse-effect profile.",
+      "tr": {
+        "zh": "一筆早期觀察提到難以從周圍人聲中專注聆聽單一對話。既有記錄太少，尚不足以確定典型的不良反應。",
+        "zhHans": "一笔早期观察提到难以从周围人声中专注聆听单一对话。既有记录太少，尚不足以确定典型的不良反应。"
+      }
     }
   },
   "3-eto-pcp": {
@@ -242,7 +1392,107 @@
       "category": "Dissociative",
       "chemicalClass": "Arylcyclohexylamines"
     },
-    "safety": "dissociatives"
+    "pharmacology": {
+      "text": "Its ethoxy-substituted PCP structure suggests disruption of NMDA-mediated signalling. The strength of that effect in people has not been established by the cited reports.",
+      "tr": {
+        "zh": "帶乙氧基的 PCP 結構提示它可能干擾 NMDA 受體訊號。現有報告未確定這種作用在人體內的強度。",
+        "zhHans": "带乙氧基的 PCP 结构提示它可能干扰 NMDA 受体讯号。现有报告未确定这种作用在人体内的强度。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/3-eto-pcp"
+    },
+    "uses": {
+      "text": "Described in drug identification records and community reports of dissociation. Human treatment data for this analogue are sparse.",
+      "tr": {
+        "zh": "見於物質鑑定記錄和描述解離感的個人報告，該類似物的人體治療資料很少。",
+        "zhHans": "见于物质鉴定记录和描述解离感的个人报告，该类似物的人体治疗资料很少。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/3-eto-pcp"
+    },
+    "routeEvidence": [
+      {
+        "roa": "Oral",
+        "amount": {
+          "text": "SubstanceWiki lists 50–80 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "tr": {
+            "zh": "SubstanceWiki 將 50–80 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "SubstanceWiki 将 50–80 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/3-eto-pcp"
+        },
+        "timing": {
+          "text": "The source estimates onset at 30 min–45 min and a total of 6 h–8 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 30 分鐘–45 分鐘，總時長約 6 小時–8 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 30 分钟–45 分钟，总时长约 6 小时–8 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/3-eto-pcp"
+        }
+      },
+      {
+        "roa": "Insufflated",
+        "amount": {
+          "text": "SubstanceWiki lists 25–50 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "tr": {
+            "zh": "SubstanceWiki 將 25–50 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "SubstanceWiki 将 25–50 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/3-eto-pcp"
+        },
+        "timing": {
+          "text": "The source estimates onset at 10 min–20 min and a total of 6 h–7 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 10 分鐘–20 分鐘，總時長約 6 小時–7 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 10 分钟–20 分钟，总时长约 6 小时–7 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/3-eto-pcp"
+        }
+      },
+      {
+        "roa": "Inhaled",
+        "amount": {
+          "text": "The source has no independently verified amount for this route.",
+          "tr": {
+            "zh": "來源沒有可獨立核實的本途徑用量。",
+            "zhHans": "来源没有可独立核实的本途径用量。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/3-eto-pcp"
+        },
+        "timing": {
+          "text": "The cited material does not establish onset, peak and recovery for this compound by this route. Timing from a related compound cannot resolve that gap.",
+          "tr": {
+            "zh": "所引資料沒有確定此物質以本途徑暴露後的起效、高峰與恢復時間；其他類似物的時間無法直接套用。",
+            "zhHans": "所引资料没有确定此物质以本途径暴露后的起效、高峰与恢复时间；其他类似物的时间无法直接套用。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/3-eto-pcp"
+        }
+      }
+    ],
+    "mixEvidence": {
+      "text": "Class-level concern: alcohol, opioids and other sedatives can worsen loss of consciousness during dissociative intoxication. Vomiting while unresponsive brings a risk of aspiration. If breathing is abnormal or the person cannot be woken, call emergency services.",
+      "tr": {
+        "zh": "解離劑類別的風險：酒精、鴉片類及其他鎮靜劑可能加重意識障礙。失去反應時嘔吐，可能造成誤吸。如果呼吸異常或無法喚醒，應立即呼叫急救。",
+        "zhHans": "解离剂类别的风险：酒精、鸦片类及其他镇静剂可能加重意识障碍。失去反应时呕吐，可能造成误吸。如果呼吸异常或无法唤醒，应立即呼叫急救。"
+      },
+      "source": "NSW Health ketamine analogue alert",
+      "url": "https://www.health.nsw.gov.au/aod/public-drug-alerts/Pages/ketamine-analogues-nov25.aspx"
+    },
+    "sideEffects": {
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/3-eto-pcp",
+      "text": "Reports describe numbness, impaired coordination and irritation of the nose or throat after nasal exposure. A blunted sense of pain can delay recognition of an injury.",
+      "tr": {
+        "zh": "有麻木、協調不良的報告，經鼻暴露者也描述鼻腔或咽喉刺激。痛覺變鈍可能讓人較晚才發現受傷。",
+        "zhHans": "有麻木、协调不良的报告，经鼻暴露者也描述鼻腔或咽喉刺激。痛觉变钝可能让人较晚才发现受伤。"
+      }
+    }
   },
   "3-fluoro-pcp": {
     "summary": "A fluorinated phencyclidine analogue identified in the European drug market. Its position of fluorine distinguishes it from other fluoro-PCP isomers. Dissociation can impair orientation and coordination, while compound-specific human receptor and toxicity data remain limited.",
@@ -254,7 +1504,132 @@
       "title": "SubstanceWiki",
       "url": "https://substance.wiki/drug/3-f-pcp-3-fluoro-pcp"
     },
-    "aliases": "3-F-PCP, 3F-PCP"
+    "aliases": "3-F-PCP, 3F-PCP",
+    "routeEvidence": [
+      {
+        "roa": "Oral",
+        "amount": {
+          "text": "SubstanceWiki lists 20–40 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "tr": {
+            "zh": "SubstanceWiki 將 20–40 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "SubstanceWiki 将 20–40 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/3-f-pcp-3-fluoro-pcp"
+        },
+        "timing": {
+          "text": "The source estimates onset at 20 min–1 h30 min and a total of 5 h–12 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 20 分鐘–1 小時30 分鐘，總時長約 5 小時–12 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 20 分钟–1 小时30 分钟，总时长约 5 小时–12 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/3-f-pcp-3-fluoro-pcp"
+        }
+      },
+      {
+        "roa": "Sublingual",
+        "amount": {
+          "text": "SubstanceWiki lists 20–35 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "tr": {
+            "zh": "SubstanceWiki 將 20–35 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "SubstanceWiki 将 20–35 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/3-f-pcp-3-fluoro-pcp"
+        },
+        "timing": {
+          "text": "The cited material does not establish onset, peak and recovery for this compound by this route. Timing from a related compound cannot resolve that gap.",
+          "tr": {
+            "zh": "所引資料沒有確定此物質以本途徑暴露後的起效、高峰與恢復時間；其他類似物的時間無法直接套用。",
+            "zhHans": "所引资料没有确定此物质以本途径暴露后的起效、高峰与恢复时间；其他类似物的时间无法直接套用。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/3-f-pcp-3-fluoro-pcp"
+        }
+      },
+      {
+        "roa": "Insufflated",
+        "amount": {
+          "text": "SubstanceWiki lists 15–35 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "tr": {
+            "zh": "SubstanceWiki 將 15–35 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "SubstanceWiki 将 15–35 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/3-f-pcp-3-fluoro-pcp"
+        },
+        "timing": {
+          "text": "The source estimates onset at 5 min–30 min and a total of 4 h–10 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 5 分鐘–30 分鐘，總時長約 4 小時–10 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 5 分钟–30 分钟，总时长约 4 小时–10 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/3-f-pcp-3-fluoro-pcp"
+        }
+      },
+      {
+        "roa": "Rectal",
+        "amount": {
+          "text": "SubstanceWiki lists 25–50 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "tr": {
+            "zh": "SubstanceWiki 將 25–50 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "SubstanceWiki 将 25–50 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/3-f-pcp-3-fluoro-pcp"
+        },
+        "timing": {
+          "text": "The source estimates onset at 10 min–30 min and a total of 4 h–10 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 10 分鐘–30 分鐘，總時長約 4 小時–10 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 10 分钟–30 分钟，总时长约 4 小时–10 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/3-f-pcp-3-fluoro-pcp"
+        }
+      },
+      {
+        "roa": "Intramuscular",
+        "amount": {
+          "text": "The source has no independently verified amount for this route.",
+          "tr": {
+            "zh": "來源沒有可獨立核實的本途徑用量。",
+            "zhHans": "来源没有可独立核实的本途径用量。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/3-f-pcp-3-fluoro-pcp"
+        },
+        "timing": {
+          "text": "The cited material does not establish onset, peak and recovery for this compound by this route. Timing from a related compound cannot resolve that gap.",
+          "tr": {
+            "zh": "所引資料沒有確定此物質以本途徑暴露後的起效、高峰與恢復時間；其他類似物的時間無法直接套用。",
+            "zhHans": "所引资料没有确定此物质以本途径暴露后的起效、高峰与恢复时间；其他类似物的时间无法直接套用。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/3-f-pcp-3-fluoro-pcp"
+        }
+      }
+    ],
+    "mixEvidence": {
+      "text": "Class-level concern: alcohol, opioids and other sedatives can worsen loss of consciousness during dissociative intoxication. Vomiting while unresponsive brings a risk of aspiration. If breathing is abnormal or the person cannot be woken, call emergency services.",
+      "tr": {
+        "zh": "解離劑類別的風險：酒精、鴉片類及其他鎮靜劑可能加重意識障礙。失去反應時嘔吐，可能造成誤吸。如果呼吸異常或無法喚醒，應立即呼叫急救。",
+        "zhHans": "解离剂类别的风险：酒精、鸦片类及其他镇静剂可能加重意识障碍。失去反应时呕吐，可能造成误吸。如果呼吸异常或无法唤醒，应立即呼叫急救。"
+      },
+      "source": "NSW Health ketamine analogue alert",
+      "url": "https://www.health.nsw.gov.au/aod/public-drug-alerts/Pages/ketamine-analogues-nov25.aspx"
+    },
+    "sideEffects": {
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/3-f-pcp-3-fluoro-pcp",
+      "text": "Reports describe altered body sensation, visual afterimages and dissociation. A person may feel relatively alert while balance or judgement remains impaired.",
+      "tr": {
+        "zh": "報告描述身體感覺改變、視覺殘像和解離感。當事人可能自覺清醒，但平衡與判斷仍受影響。",
+        "zhHans": "报告描述身体感觉改变、视觉残像和解离感。当事人可能自觉清醒，但平衡与判断仍受影响。"
+      }
+    }
   },
   "3-4-md-pcp": {
     "summary": "A PCP analogue with a methylenedioxy group on its aromatic ring. It is classified with dissociative arylcyclohexylamines. The MD prefix describes a structural feature shared by unrelated drugs and cannot predict an MDMA-like effect.",
@@ -272,7 +1647,86 @@
       "category": "Dissociative",
       "chemicalClass": "Arylcyclohexylamines"
     },
-    "safety": "dissociatives"
+    "pharmacology": {
+      "text": "Its aromatic methylenedioxy group occurs on a PCP scaffold. NMDA antagonism is proposed by comparison with related dissociatives; the substituent alone cannot predict its full receptor profile.",
+      "tr": {
+        "zh": "亞甲二氧基連在 PCP 骨架上。與相關解離劑比較後推測可能拮抗 NMDA 受體，單一取代基無法預測完整受體特性。",
+        "zhHans": "亚甲二氧基连在 PCP 骨架上。与相关解离剂比较后推测可能拮抗 NMDA 受体，单一取代基无法预测完整受体特性。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/3-4-methylenedioxy-phencyclidine-3-4-md-pcp-mdpcp"
+    },
+    "uses": {
+      "text": "Encountered in descriptions of emerging dissociatives. Evidence for subjective effects comes largely from individual reports with uncertain exposure.",
+      "tr": {
+        "zh": "見於新興解離物質資料。主觀效應主要來自個人敘述，實際暴露情況常難確認。",
+        "zhHans": "见于新兴解离物质资料。主观效应主要来自个人叙述，实际暴露情况常难确认。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/3-4-methylenedioxy-phencyclidine-3-4-md-pcp-mdpcp"
+    },
+    "routeEvidence": [
+      {
+        "roa": "Oral",
+        "amount": {
+          "text": "SubstanceWiki lists 8–20 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "tr": {
+            "zh": "SubstanceWiki 將 8–20 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "SubstanceWiki 将 8–20 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/3-4-methylenedioxy-phencyclidine-3-4-md-pcp-mdpcp"
+        },
+        "timing": {
+          "text": "The source estimates onset at 15 min–45 min and a total of 3 h–6 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 15 分鐘–45 分鐘，總時長約 3 小時–6 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 15 分钟–45 分钟，总时长约 3 小时–6 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/3-4-methylenedioxy-phencyclidine-3-4-md-pcp-mdpcp"
+        }
+      },
+      {
+        "roa": "Insufflated",
+        "amount": {
+          "text": "SubstanceWiki lists 5–15 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "tr": {
+            "zh": "SubstanceWiki 將 5–15 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "SubstanceWiki 将 5–15 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/3-4-methylenedioxy-phencyclidine-3-4-md-pcp-mdpcp"
+        },
+        "timing": {
+          "text": "The source estimates onset at 5 min–15 min and a total of 3 h–6 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 5 分鐘–15 分鐘，總時長約 3 小時–6 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 5 分钟–15 分钟，总时长约 3 小时–6 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/3-4-methylenedioxy-phencyclidine-3-4-md-pcp-mdpcp"
+        }
+      }
+    ],
+    "mixEvidence": {
+      "text": "Class-level concern: alcohol, opioids and other sedatives can worsen loss of consciousness during dissociative intoxication. Vomiting while unresponsive brings a risk of aspiration. If breathing is abnormal or the person cannot be woken, call emergency services.",
+      "tr": {
+        "zh": "解離劑類別的風險：酒精、鴉片類及其他鎮靜劑可能加重意識障礙。失去反應時嘔吐，可能造成誤吸。如果呼吸異常或無法喚醒，應立即呼叫急救。",
+        "zhHans": "解离剂类别的风险：酒精、鸦片类及其他镇静剂可能加重意识障碍。失去反应时呕吐，可能造成误吸。如果呼吸异常或无法唤醒，应立即呼叫急救。"
+      },
+      "source": "NSW Health ketamine analogue alert",
+      "url": "https://www.health.nsw.gov.au/aod/public-drug-alerts/Pages/ketamine-analogues-nov25.aspx"
+    },
+    "sideEffects": {
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/3-4-methylenedioxy-phencyclidine-3-4-md-pcp-mdpcp",
+      "text": "Double vision, incoordination, agitation and insomnia appear in early accounts. Residual stimulation can continue after the main dissociative experience; frequency and causation remain uncertain.",
+      "tr": {
+        "zh": "早期報告有複視、協調不良、躁動與失眠。主要解離感消退後仍可能興奮，發生率及因果關係尚不明確。",
+        "zhHans": "早期报告有复视、协调不良、躁动与失眠。主要解离感消退后仍可能兴奋，发生率及因果关系尚不明确。"
+      }
+    }
   },
   "2f-nendck": {
     "summary": "CanKet is the 2-fluoro isomer detected by Australian drug-checking services in samples expected to contain ketamine. The term FXE has also been used for the distinct 3-fluoro isomer. A product label cannot distinguish them or predict how long impairment will last.",
@@ -285,7 +1739,69 @@
       "url": "https://www.health.nsw.gov.au/aod/public-drug-alerts/Pages/ketamine-analogues-nov25.aspx"
     },
     "aliases": "CanKet, 2-FXE, 2′-fluoro-2-oxo-PCE",
-    "profileUrl": "https://substance.wiki/drug/canket-fxe-2-f-2-oxo-pce-2f-nendck"
+    "profileUrl": "https://substance.wiki/drug/canket-fxe-2-f-2-oxo-pce-2f-nendck",
+    "routeEvidence": [
+      {
+        "roa": "Oral",
+        "amount": {
+          "text": "Reports labelled FXE can refer to either the 2-fluoro or 3-fluoro isomer. A product label alone cannot establish which compound a reported amount refers to.",
+          "tr": {
+            "zh": "標為 FXE 的報告可能指 2-氟或 3-氟異構體。僅憑產品標籤，無法確認記錄用量屬於哪種物質。",
+            "zhHans": "标为 FXE 的报告可能指 2-氟或 3-氟异构体。仅凭产品标签，无法确认记录用量属于哪种物质。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/canket-fxe-2-f-2-oxo-pce-2f-nendck"
+        },
+        "timing": {
+          "text": "The source estimates onset at 20 min–45 min and a total of 2 h–4 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 20 分鐘–45 分鐘，總時長約 2 小時–4 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 20 分钟–45 分钟，总时长约 2 小时–4 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/canket-fxe-2-f-2-oxo-pce-2f-nendck"
+        }
+      },
+      {
+        "roa": "Insufflated",
+        "amount": {
+          "text": "Reports labelled FXE can refer to either the 2-fluoro or 3-fluoro isomer. A product label alone cannot establish which compound a reported amount refers to.",
+          "tr": {
+            "zh": "標為 FXE 的報告可能指 2-氟或 3-氟異構體。僅憑產品標籤，無法確認記錄用量屬於哪種物質。",
+            "zhHans": "标为 FXE 的报告可能指 2-氟或 3-氟异构体。仅凭产品标签，无法确认记录用量属于哪种物质。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/canket-fxe-2-f-2-oxo-pce-2f-nendck"
+        },
+        "timing": {
+          "text": "The source estimates onset at 5 min–15 min and a total of 1 h30 min–3 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 5 分鐘–15 分鐘，總時長約 1 小時30 分鐘–3 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 5 分钟–15 分钟，总时长约 1 小时30 分钟–3 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/canket-fxe-2-f-2-oxo-pce-2f-nendck"
+        }
+      }
+    ],
+    "mixEvidence": {
+      "text": "Class-level concern: alcohol, opioids and other sedatives can worsen loss of consciousness during dissociative intoxication. Vomiting while unresponsive brings a risk of aspiration. If breathing is abnormal or the person cannot be woken, call emergency services.",
+      "tr": {
+        "zh": "解離劑類別的風險：酒精、鴉片類及其他鎮靜劑可能加重意識障礙。失去反應時嘔吐，可能造成誤吸。如果呼吸異常或無法喚醒，應立即呼叫急救。",
+        "zhHans": "解离剂类别的风险：酒精、鸦片类及其他镇静剂可能加重意识障碍。失去反应时呕吐，可能造成误吸。如果呼吸异常或无法唤醒，应立即呼叫急救。"
+      },
+      "source": "NSW Health ketamine analogue alert",
+      "url": "https://www.health.nsw.gov.au/aod/public-drug-alerts/Pages/ketamine-analogues-nov25.aspx"
+    },
+    "sideEffects": {
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/canket-fxe-2-f-2-oxo-pce-2f-nendck",
+      "text": "Drug-checking alerts describe ketamine-like products with unexpected contents. Dissociation and reduced awareness of surroundings can lead to falls, vomiting or delayed recognition of an injury.",
+      "tr": {
+        "zh": "藥物檢測警報曾發現外觀似氯胺酮的產品含有非預期成分。解離和對環境覺察降低，可伴隨跌倒、嘔吐或較晚才察覺傷勢。",
+        "zhHans": "药物检测警报曾发现外观似氯胺酮的产品含有非预期成分。解离和对环境觉察降低，可伴随跌倒、呕吐或较晚才察觉伤势。"
+      }
+    }
   },
   "dxme": {
     "summary": "DMXE is an arylcyclohexylamine related to methoxetamine (MXE). It has a methyl group where MXE has a methoxy group. Its dissociative classification is better established than its human pharmacokinetics or long-term safety.",
@@ -297,7 +1813,69 @@
       "title": "SubstanceWiki",
       "url": "https://substance.wiki/drug/deoxymethoxetamine-dmxe"
     },
-    "aliases": "DMXE, 3D-MXE, 3-Me-2′-oxo-PCE"
+    "aliases": "DMXE, 3D-MXE, 3-Me-2′-oxo-PCE",
+    "routeEvidence": [
+      {
+        "roa": "Insufflated",
+        "amount": {
+          "text": "SubstanceWiki lists 40–70 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "tr": {
+            "zh": "SubstanceWiki 將 40–70 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "SubstanceWiki 将 40–70 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/deoxymethoxetamine-dmxe"
+        },
+        "timing": {
+          "text": "The source estimates onset at 5 min–15 min and a total of 4 h–6 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 5 分鐘–15 分鐘，總時長約 4 小時–6 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 5 分钟–15 分钟，总时长约 4 小时–6 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/deoxymethoxetamine-dmxe"
+        }
+      },
+      {
+        "roa": "Oral",
+        "amount": {
+          "text": "SubstanceWiki lists 70–110 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "tr": {
+            "zh": "SubstanceWiki 將 70–110 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "SubstanceWiki 将 70–110 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/deoxymethoxetamine-dmxe"
+        },
+        "timing": {
+          "text": "The source estimates onset at 20 min–40 min and a total of 5 h–7 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 20 分鐘–40 分鐘，總時長約 5 小時–7 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 20 分钟–40 分钟，总时长约 5 小时–7 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/deoxymethoxetamine-dmxe"
+        }
+      }
+    ],
+    "mixEvidence": {
+      "text": "Class-level concern: alcohol, opioids and other sedatives can worsen loss of consciousness during dissociative intoxication. Vomiting while unresponsive brings a risk of aspiration. If breathing is abnormal or the person cannot be woken, call emergency services.",
+      "tr": {
+        "zh": "解離劑類別的風險：酒精、鴉片類及其他鎮靜劑可能加重意識障礙。失去反應時嘔吐，可能造成誤吸。如果呼吸異常或無法喚醒，應立即呼叫急救。",
+        "zhHans": "解离剂类别的风险：酒精、鸦片类及其他镇静剂可能加重意识障碍。失去反应时呕吐，可能造成误吸。如果呼吸异常或无法唤醒，应立即呼叫急救。"
+      },
+      "source": "NSW Health ketamine analogue alert",
+      "url": "https://www.health.nsw.gov.au/aod/public-drug-alerts/Pages/ketamine-analogues-nov25.aspx"
+    },
+    "sideEffects": {
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/deoxymethoxetamine-dmxe",
+      "text": "Altered body position sense, numbness and poor coordination have been reported. These effects make walking or judging the extent of an injury difficult even after the most intense subjective effects ease.",
+      "tr": {
+        "zh": "報告記載身體位置感改變、麻木和協調不良。即使最強烈的主觀感受已減輕，步行或判斷傷勢仍可能有困難。",
+        "zhHans": "报告记载身体位置感改变、麻木和协调不良。即使最强烈的主观感受已减轻，步行或判断伤势仍可能有困难。"
+      }
+    }
   },
   "etoxadrol": {
     "summary": "A dioxolane dissociative investigated as an intravenous anaesthetic. A surgical study documented anaesthesia as well as disturbing dreams during recovery. Those observations came from monitored patients and provide little information on exposure outside clinical care.",
@@ -324,6 +1902,56 @@
       },
       "source": "Clinical investigation of etoxadrol",
       "url": "https://pubmed.ncbi.nlm.nih.gov/5921/"
+    },
+    "pharmacology": {
+      "text": "Etoxadrol is a dioxolane dissociative associated with blockade of NMDA receptor channels. In monitored patients investigators assessed loss and return of responsiveness as anaesthetic endpoints.",
+      "tr": {
+        "zh": "Etoxadrol 是二氧戊環類解離劑，作用與阻斷 NMDA 受體通道相關。臨床研究在監護下觀察病人失去和恢復反應，以評估麻醉效應。",
+        "zhHans": "Etoxadrol 是二氧戊环类解离剂，作用与阻断 NMDA 受体通道相关。临床研究在监护下观察病人失去和恢复反应，以评估麻醉效应。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/etoxadrol"
+    },
+    "routeEvidence": [
+      {
+        "roa": "Intravenous",
+        "amount": {
+          "text": "A historical surgical study evaluated 0.75 mg/kg under anaesthetic monitoring. The endpoint was surgical anaesthesia.",
+          "tr": {
+            "zh": "一項早期外科研究在麻醉監護下觀察每公斤 0.75 mg 的效果，研究指標為手術麻醉。",
+            "zhHans": "一项早期外科研究在麻醉监护下观察每公斤 0.75 mg 的效果，研究指标为手术麻醉。"
+          },
+          "source": "Clinical investigation of etoxadrol",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/5921/"
+        },
+        "timing": {
+          "text": "Anaesthesia averaged 26 minutes (range 14–53 minutes). This measures anaesthesia in the operating theatre; it does not measure time to full cognitive recovery.",
+          "tr": {
+            "zh": "手術麻醉平均持續 26 分鐘，範圍是 14 至 53 分鐘。這是手術室中測得的麻醉時長，不能代表認知功能完全恢復所需時間。",
+            "zhHans": "手术麻醉平均持续 26 分钟，范围是 14 至 53 分钟。这是手术室中测得的麻醉时长，不能代表认知功能完全恢复所需时间。"
+          },
+          "source": "Clinical investigation of etoxadrol",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/5921/"
+        }
+      }
+    ],
+    "mixEvidence": {
+      "text": "Class-level concern: alcohol, opioids and other sedatives can worsen loss of consciousness during dissociative intoxication. Vomiting while unresponsive brings a risk of aspiration. If breathing is abnormal or the person cannot be woken, call emergency services.",
+      "tr": {
+        "zh": "解離劑類別的風險：酒精、鴉片類及其他鎮靜劑可能加重意識障礙。失去反應時嘔吐，可能造成誤吸。如果呼吸異常或無法喚醒，應立即呼叫急救。",
+        "zhHans": "解离剂类别的风险：酒精、鸦片类及其他镇静剂可能加重意识障碍。失去反应时呕吐，可能造成误吸。如果呼吸异常或无法唤醒，应立即呼叫急救。"
+      },
+      "source": "NSW Health ketamine analogue alert",
+      "url": "https://www.health.nsw.gov.au/aod/public-drug-alerts/Pages/ketamine-analogues-nov25.aspx"
+    },
+    "sideEffects": {
+      "source": "Clinical investigation of etoxadrol",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/5921/",
+      "text": "Disturbing dreams were reported during recovery from anaesthesia. The study monitored surgical patients; the risk and duration of symptoms outside that setting are uncertain.",
+      "tr": {
+        "zh": "研究記錄到患者在麻醉恢復期間出現令人不安的夢境。研究對象是受監護的手術患者，在該情境以外的風險及症狀持續時間仍不明確。",
+        "zhHans": "研究记录到患者在麻醉恢复期间出现令人不安的梦境。研究对象是受监护的手术患者，在该情境以外的风险及症状持续时间仍不明确。"
+      }
     }
   },
   "isophenidine": {
@@ -342,7 +1970,86 @@
       "category": "Dissociative",
       "chemicalClass": "Diarylethylamines"
     },
-    "safety": "dissociatives"
+    "pharmacology": {
+      "text": "A diarylethylamine structurally related to ephenidine. Dissociative effects have been reported, but affinity and selectivity cannot be read directly from this resemblance.",
+      "tr": {
+        "zh": "它是與 ephenidine 相近的二芳基乙胺。有人報告解離感，但無法從結構相似性直接推算受體親和力或選擇性。",
+        "zhHans": "它是与 ephenidine 相近的二芳基乙胺。有人报告解离感，但无法从结构相似性直接推算受体亲和力或选择性。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/isophenidine"
+    },
+    "uses": {
+      "text": "Appears in individual reports under the names isophenidine and NPDPA. The reports are observations of exposure rather than evidence of clinical benefit.",
+      "tr": {
+        "zh": "個人記錄中可見 isophenidine 和 NPDPA 兩種名稱。這些記錄描述暴露經驗，尚不足以評估臨床效益。",
+        "zhHans": "个人记录中可见 isophenidine 和 NPDPA 两种名称。这些记录描述暴露经验，尚不足以评估临床效益。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/isophenidine"
+    },
+    "routeEvidence": [
+      {
+        "roa": "Oral",
+        "amount": {
+          "text": "SubstanceWiki lists 125–200 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "tr": {
+            "zh": "SubstanceWiki 將 125–200 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "SubstanceWiki 将 125–200 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/isophenidine"
+        },
+        "timing": {
+          "text": "The source estimates onset at 30 min–1 h and a total of 3 h–6 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 30 分鐘–1 小時，總時長約 3 小時–6 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 30 分钟–1 小时，总时长约 3 小时–6 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/isophenidine"
+        }
+      },
+      {
+        "roa": "Insufflated",
+        "amount": {
+          "text": "SubstanceWiki lists 100–150 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "tr": {
+            "zh": "SubstanceWiki 將 100–150 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "SubstanceWiki 将 100–150 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/isophenidine"
+        },
+        "timing": {
+          "text": "The source estimates onset at 5 min–15 min and a total of 1 h–3 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 5 分鐘–15 分鐘，總時長約 1 小時–3 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 5 分钟–15 分钟，总时长约 1 小时–3 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/isophenidine"
+        }
+      }
+    ],
+    "mixEvidence": {
+      "text": "Class-level concern: alcohol, opioids and other sedatives can worsen loss of consciousness during dissociative intoxication. Vomiting while unresponsive brings a risk of aspiration. If breathing is abnormal or the person cannot be woken, call emergency services.",
+      "tr": {
+        "zh": "解離劑類別的風險：酒精、鴉片類及其他鎮靜劑可能加重意識障礙。失去反應時嘔吐，可能造成誤吸。如果呼吸異常或無法喚醒，應立即呼叫急救。",
+        "zhHans": "解离剂类别的风险：酒精、鸦片类及其他镇静剂可能加重意识障碍。失去反应时呕吐，可能造成误吸。如果呼吸异常或无法唤醒，应立即呼叫急救。"
+      },
+      "source": "NSW Health ketamine analogue alert",
+      "url": "https://www.health.nsw.gov.au/aod/public-drug-alerts/Pages/ketamine-analogues-nov25.aspx"
+    },
+    "sideEffects": {
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/isophenidine",
+      "text": "Reports describe detachment from surroundings, altered body sensation and dizziness. The limited case material cannot distinguish a common effect from an effect specific to one product.",
+      "tr": {
+        "zh": "報告描述與周遭環境疏離、身體感覺改變和頭暈。病例太少，難以區分普遍效應和特定產品造成的反應。",
+        "zhHans": "报告描述与周遭环境疏离、身体感觉改变和头晕。病例太少，难以区分普遍效应和特定产品造成的反应。"
+      }
+    }
   },
   "mxpcp": {
     "summary": "MXPCP has both a methoxy group on its aromatic ring and a ketone on its cyclohexane ring. The latter distinguishes it from 3-MeO-PCP. NMDA-receptor involvement is proposed by analogy; personal reports cannot establish its potency or interactions.",
@@ -360,7 +2067,107 @@
       "category": "Dissociative",
       "chemicalClass": "Arylcyclohexylamines"
     },
-    "safety": "dissociatives"
+    "pharmacology": {
+      "text": "The proposed NMDA-channel action is based on structural similarity. The additional ketone distinguishes it from 3-MeO-PCP, for which separate toxicology reports exist.",
+      "tr": {
+        "zh": "依結構相似性推測可能作用於 NMDA 通道。額外的酮基使它有別於 3-MeO-PCP，兩者的毒理報告應分開解讀。",
+        "zhHans": "依结构相似性推测可能作用于 NMDA 通道。额外的酮基使它有别于 3-MeO-PCP，两者的毒理报告应分开解读。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/mxpcp-3-meo-2-oxo-pcp-2-3-methoxyphenyl-2-piperidin-1-yl-cyclohexan-1-one"
+    },
+    "uses": {
+      "text": "Reported outside clinical settings under the name MXPCP. Accounts of intoxication provide little information on medicinal efficacy or long-term outcomes.",
+      "tr": {
+        "zh": "臨床環境以外有 MXPCP 暴露報告。這些敘述難以評估醫療效益或長期結果。",
+        "zhHans": "临床环境以外有 MXPCP 暴露报告。这些叙述难以评估医疗效益或长期结果。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/mxpcp-3-meo-2-oxo-pcp-2-3-methoxyphenyl-2-piperidin-1-yl-cyclohexan-1-one"
+    },
+    "routeEvidence": [
+      {
+        "roa": "Insufflated",
+        "amount": {
+          "text": "SubstanceWiki lists 30–80 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "tr": {
+            "zh": "SubstanceWiki 將 30–80 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "SubstanceWiki 将 30–80 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/mxpcp-3-meo-2-oxo-pcp-2-3-methoxyphenyl-2-piperidin-1-yl-cyclohexan-1-one"
+        },
+        "timing": {
+          "text": "The source estimates onset at 1 min–5 min and a total of 3 h–6 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 1 分鐘–5 分鐘，總時長約 3 小時–6 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 1 分钟–5 分钟，总时长约 3 小时–6 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/mxpcp-3-meo-2-oxo-pcp-2-3-methoxyphenyl-2-piperidin-1-yl-cyclohexan-1-one"
+        }
+      },
+      {
+        "roa": "Oral",
+        "amount": {
+          "text": "SubstanceWiki lists 50–100 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "tr": {
+            "zh": "SubstanceWiki 將 50–100 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "SubstanceWiki 将 50–100 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/mxpcp-3-meo-2-oxo-pcp-2-3-methoxyphenyl-2-piperidin-1-yl-cyclohexan-1-one"
+        },
+        "timing": {
+          "text": "The source estimates onset at 15 min–45 min and a total of 3 h–6 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 15 分鐘–45 分鐘，總時長約 3 小時–6 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 15 分钟–45 分钟，总时长约 3 小时–6 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/mxpcp-3-meo-2-oxo-pcp-2-3-methoxyphenyl-2-piperidin-1-yl-cyclohexan-1-one"
+        }
+      },
+      {
+        "roa": "Rectal",
+        "amount": {
+          "text": "SubstanceWiki lists 40–90 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "tr": {
+            "zh": "SubstanceWiki 將 40–90 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "SubstanceWiki 将 40–90 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/mxpcp-3-meo-2-oxo-pcp-2-3-methoxyphenyl-2-piperidin-1-yl-cyclohexan-1-one"
+        },
+        "timing": {
+          "text": "The source estimates onset at 5 min–15 min and a total of 3 h–6 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 5 分鐘–15 分鐘，總時長約 3 小時–6 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 5 分钟–15 分钟，总时长约 3 小时–6 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/mxpcp-3-meo-2-oxo-pcp-2-3-methoxyphenyl-2-piperidin-1-yl-cyclohexan-1-one"
+        }
+      }
+    ],
+    "mixEvidence": {
+      "text": "Class-level concern: alcohol, opioids and other sedatives can worsen loss of consciousness during dissociative intoxication. Vomiting while unresponsive brings a risk of aspiration. If breathing is abnormal or the person cannot be woken, call emergency services.",
+      "tr": {
+        "zh": "解離劑類別的風險：酒精、鴉片類及其他鎮靜劑可能加重意識障礙。失去反應時嘔吐，可能造成誤吸。如果呼吸異常或無法喚醒，應立即呼叫急救。",
+        "zhHans": "解离剂类别的风险：酒精、鸦片类及其他镇静剂可能加重意识障碍。失去反应时呕吐，可能造成误吸。如果呼吸异常或无法唤醒，应立即呼叫急救。"
+      },
+      "source": "NSW Health ketamine analogue alert",
+      "url": "https://www.health.nsw.gov.au/aod/public-drug-alerts/Pages/ketamine-analogues-nov25.aspx"
+    },
+    "sideEffects": {
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/mxpcp-3-meo-2-oxo-pcp-2-3-methoxyphenyl-2-piperidin-1-yl-cyclohexan-1-one",
+      "text": "Reports include stimulation, disinhibition and dissociation occurring together. A drive to keep moving can coexist with impaired coordination, increasing the chance of accidental injury.",
+      "tr": {
+        "zh": "報告提到興奮、抑制力下降與解離感可同時發生。想持續活動時，動作協調卻可能已受損，從而增加意外受傷風險。",
+        "zhHans": "报告提到兴奋、抑制力下降与解离感可同时发生。想持续活动时，动作协调却可能已受损，从而增加意外受伤风险。"
+      }
+    }
   },
   "o-pcp": {
     "summary": "A ketone analogue of PCP with a piperidine ring. The position of the ketone distinguishes it from 4-Keto-PCP, a separate catalogue entry. Human toxicology data are limited; findings on other oxo analogues do not establish its time course.",
@@ -378,7 +2185,149 @@
       "category": "Dissociative",
       "chemicalClass": "Arylcyclohexylamines"
     },
-    "safety": "dissociatives"
+    "pharmacology": {
+      "text": "The carbonyl in O-PCP distinguishes it from PCP and from the 4-keto positional isomer. The dissociative classification rests primarily on its structure and reported effects.",
+      "tr": {
+        "zh": "O-PCP 含有羰基，其位置與 4-Keto-PCP 不同。解離劑分類主要根據結構和觀察到的效應。",
+        "zhHans": "O-PCP 含有羰基，其位置与 4-Keto-PCP 不同。解离剂分类主要根据结构和观察到的效应。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/o-pcp-2-keto-pcp"
+    },
+    "uses": {
+      "text": "Described as a novel dissociative. Reports must specify the ketone position to separate it from other substances also called keto-PCP.",
+      "tr": {
+        "zh": "被描述為新興解離物質。報告需指出酮基的位置，才能與其他也稱為 keto-PCP 的化合物區分。",
+        "zhHans": "被描述为新兴解离物质。报告需指出酮基的位置，才能与其他也称为 keto-PCP 的化合物区分。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/o-pcp-2-keto-pcp"
+    },
+    "routeEvidence": [
+      {
+        "roa": "Oral",
+        "amount": {
+          "text": "SubstanceWiki lists 8–18 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "tr": {
+            "zh": "SubstanceWiki 將 8–18 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "SubstanceWiki 将 8–18 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/o-pcp-2-keto-pcp"
+        },
+        "timing": {
+          "text": "The source estimates onset at 20 min–40 min and a total of 3 h–6 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 20 分鐘–40 分鐘，總時長約 3 小時–6 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 20 分钟–40 分钟，总时长约 3 小时–6 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/o-pcp-2-keto-pcp"
+        }
+      },
+      {
+        "roa": "Insufflated",
+        "amount": {
+          "text": "SubstanceWiki lists 6–12 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "tr": {
+            "zh": "SubstanceWiki 將 6–12 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "SubstanceWiki 将 6–12 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/o-pcp-2-keto-pcp"
+        },
+        "timing": {
+          "text": "The source estimates onset at 10 min–20 min and a total of 3 h–5 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 10 分鐘–20 分鐘，總時長約 3 小時–5 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 10 分钟–20 分钟，总时长约 3 小时–5 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/o-pcp-2-keto-pcp"
+        }
+      },
+      {
+        "roa": "Vaporized",
+        "amount": {
+          "text": "The source has no independently verified amount for this route.",
+          "tr": {
+            "zh": "來源沒有可獨立核實的本途徑用量。",
+            "zhHans": "来源没有可独立核实的本途径用量。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/o-pcp-2-keto-pcp"
+        },
+        "timing": {
+          "text": "The source estimates onset at 5 min–20 min and a total of 2 h–4 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 5 分鐘–20 分鐘，總時長約 2 小時–4 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 5 分钟–20 分钟，总时长约 2 小时–4 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/o-pcp-2-keto-pcp"
+        }
+      },
+      {
+        "roa": "Rectal",
+        "amount": {
+          "text": "SubstanceWiki lists 5–15 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "tr": {
+            "zh": "SubstanceWiki 將 5–15 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "SubstanceWiki 将 5–15 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/o-pcp-2-keto-pcp"
+        },
+        "timing": {
+          "text": "The cited material does not establish onset, peak and recovery for this compound by this route. Timing from a related compound cannot resolve that gap.",
+          "tr": {
+            "zh": "所引資料沒有確定此物質以本途徑暴露後的起效、高峰與恢復時間；其他類似物的時間無法直接套用。",
+            "zhHans": "所引资料没有确定此物质以本途径暴露后的起效、高峰与恢复时间；其他类似物的时间无法直接套用。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/o-pcp-2-keto-pcp"
+        }
+      },
+      {
+        "roa": "Intramuscular",
+        "amount": {
+          "text": "The source has no independently verified amount for this route.",
+          "tr": {
+            "zh": "來源沒有可獨立核實的本途徑用量。",
+            "zhHans": "来源没有可独立核实的本途径用量。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/o-pcp-2-keto-pcp"
+        },
+        "timing": {
+          "text": "The cited material does not establish onset, peak and recovery for this compound by this route. Timing from a related compound cannot resolve that gap.",
+          "tr": {
+            "zh": "所引資料沒有確定此物質以本途徑暴露後的起效、高峰與恢復時間；其他類似物的時間無法直接套用。",
+            "zhHans": "所引资料没有确定此物质以本途径暴露后的起效、高峰与恢复时间；其他类似物的时间无法直接套用。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/o-pcp-2-keto-pcp"
+        }
+      }
+    ],
+    "mixEvidence": {
+      "text": "Class-level concern: alcohol, opioids and other sedatives can worsen loss of consciousness during dissociative intoxication. Vomiting while unresponsive brings a risk of aspiration. If breathing is abnormal or the person cannot be woken, call emergency services.",
+      "tr": {
+        "zh": "解離劑類別的風險：酒精、鴉片類及其他鎮靜劑可能加重意識障礙。失去反應時嘔吐，可能造成誤吸。如果呼吸異常或無法喚醒，應立即呼叫急救。",
+        "zhHans": "解离剂类别的风险：酒精、鸦片类及其他镇静剂可能加重意识障碍。失去反应时呕吐，可能造成误吸。如果呼吸异常或无法唤醒，应立即呼叫急救。"
+      },
+      "source": "NSW Health ketamine analogue alert",
+      "url": "https://www.health.nsw.gov.au/aod/public-drug-alerts/Pages/ketamine-analogues-nov25.aspx"
+    },
+    "sideEffects": {
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/o-pcp-2-keto-pcp",
+      "text": "Sedation, body heaviness, numbness and distorted time perception are described. Reduced pain perception may mask an injury, and product names can obscure which oxo compound was present.",
+      "tr": {
+        "zh": "有鎮靜、身體沉重、麻木與時間感扭曲的描述。痛覺下降可能掩蓋傷勢，產品名稱也可能無法辨認實際所含的氧代化合物。",
+        "zhHans": "有镇静、身体沉重、麻木与时间感扭曲的描述。痛觉下降可能掩盖伤势，产品名称也可能无法辨认实际所含的氧代化合物。"
+      }
+    }
   },
   "o-pcpr": {
     "summary": "O-PCPr is an N-propyl ketamine analogue without ketamine’s chlorine substituent. The final letters distinguish it from O-PCE and O-PCP. Descriptions of dissociation and impaired coordination come mainly from individual reports, with little controlled human evidence.",
@@ -396,7 +2345,86 @@
       "category": "Dissociative",
       "chemicalClass": "Arylcyclohexylamines"
     },
-    "safety": "dissociatives"
+    "pharmacology": {
+      "text": "The N-propyl side chain distinguishes this ketone from O-PCE. NMDA antagonism is inferred from its family; the human exposure–effect relationship is poorly characterised.",
+      "tr": {
+        "zh": "N-丙基側鏈使它有別於 O-PCE。NMDA 拮抗作用來自同類物質的推論，人體暴露量與效應的關係仍不清楚。",
+        "zhHans": "N-丙基侧链使它有别于 O-PCE。NMDA 拮抗作用来自同类物质的推论，人体暴露量与效应的关系仍不清楚。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/o-pcpr"
+    },
+    "uses": {
+      "text": "Appears in community descriptions of dissociation. Confusion with O-PCP or O-PCE makes comparisons between products particularly uncertain.",
+      "tr": {
+        "zh": "見於描述解離經驗的社群記錄。它容易與 O-PCP、O-PCE 混淆，不同產品之間的比較尤其不可靠。",
+        "zhHans": "见于描述解离经验的社群记录。它容易与 O-PCP、O-PCE 混淆，不同产品之间的比较尤其不可靠。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/o-pcpr"
+    },
+    "routeEvidence": [
+      {
+        "roa": "Insufflated",
+        "amount": {
+          "text": "SubstanceWiki lists 20–40 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "tr": {
+            "zh": "SubstanceWiki 將 20–40 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "SubstanceWiki 将 20–40 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/o-pcpr"
+        },
+        "timing": {
+          "text": "The source estimates onset at 5 min–15 min and a total of 4 h–7 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 5 分鐘–15 分鐘，總時長約 4 小時–7 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 5 分钟–15 分钟，总时长约 4 小时–7 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/o-pcpr"
+        }
+      },
+      {
+        "roa": "Oral",
+        "amount": {
+          "text": "SubstanceWiki lists 45–70 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "tr": {
+            "zh": "SubstanceWiki 將 45–70 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "SubstanceWiki 将 45–70 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/o-pcpr"
+        },
+        "timing": {
+          "text": "The source estimates onset at 30 min–60 min and a total of 5 h–9 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 30 分鐘–60 分鐘，總時長約 5 小時–9 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 30 分钟–60 分钟，总时长约 5 小时–9 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/o-pcpr"
+        }
+      }
+    ],
+    "mixEvidence": {
+      "text": "Class-level concern: alcohol, opioids and other sedatives can worsen loss of consciousness during dissociative intoxication. Vomiting while unresponsive brings a risk of aspiration. If breathing is abnormal or the person cannot be woken, call emergency services.",
+      "tr": {
+        "zh": "解離劑類別的風險：酒精、鴉片類及其他鎮靜劑可能加重意識障礙。失去反應時嘔吐，可能造成誤吸。如果呼吸異常或無法喚醒，應立即呼叫急救。",
+        "zhHans": "解离剂类别的风险：酒精、鸦片类及其他镇静剂可能加重意识障碍。失去反应时呕吐，可能造成误吸。如果呼吸异常或无法唤醒，应立即呼叫急救。"
+      },
+      "source": "NSW Health ketamine analogue alert",
+      "url": "https://www.health.nsw.gov.au/aod/public-drug-alerts/Pages/ketamine-analogues-nov25.aspx"
+    },
+    "sideEffects": {
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/o-pcpr",
+      "text": "Incoordination, dizziness and memory impairment appear in individual reports. Difficulty recalling repeated exposures also makes retrospective estimates of duration uncertain.",
+      "tr": {
+        "zh": "個人報告提到協調不良、頭暈和記憶受損。重複暴露後若難以回想經過，事後估計的持續時間也較不可靠。",
+        "zhHans": "个人报告提到协调不良、头晕和记忆受损。重复暴露后若难以回想经过，事后估计的持续时间也较不可靠。"
+      }
+    }
   },
   "tilmetamine": {
     "summary": "A thiophene-containing ketamine analogue with a methylamino group. Tiletamine, the similarly named veterinary anaesthetic, has an ethylamino group. Persistent tremor has been described after products sold as tilmetamine; these reports cannot establish the cause or frequency.",
@@ -414,7 +2442,65 @@
       "category": "Dissociative",
       "chemicalClass": "Arylcyclohexylamines"
     },
-    "safety": "dissociatives"
+    "pharmacology": {
+      "text": "NMDA-channel blockade has been proposed by analogy with dissociative anaesthetics. The relationship between the parent compound, product impurities and reported tremor remains uncertain.",
+      "tr": {
+        "zh": "依解離性麻醉劑推測可能阻斷 NMDA 通道。母體化合物、產品雜質與所報告震顫之間的關係仍不明確。",
+        "zhHans": "依解离性麻醉剂推测可能阻断 NMDA 通道。母体化合物、产品杂质与所报告震颤之间的关系仍不明确。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/tilmetamine"
+    },
+    "uses": {
+      "text": "Described in reports of products labelled tilmetamine. Veterinary use of the similarly named tiletamine does not establish a clinical use for tilmetamine.",
+      "tr": {
+        "zh": "現有資料多為標示 tilmetamine 的產品暴露記錄。名稱相近的 tiletamine 有獸醫用途，但並不能據此推斷 tilmetamine 的臨床用途。",
+        "zhHans": "现有资料多为标示 tilmetamine 的产品暴露记录。名称相近的 tiletamine 有兽医用途，但并不能据此推断 tilmetamine 的临床用途。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/tilmetamine"
+    },
+    "routeEvidence": [
+      {
+        "roa": "Insufflated",
+        "amount": {
+          "text": "Reports describe marked differences between batches and confusion with tiletamine. The amount on the label cannot predict the risk of prolonged tremor.",
+          "tr": {
+            "zh": "報告描述批次差異很大，也容易與 tiletamine 混淆。標示的量無法預測持續震顫的風險。",
+            "zhHans": "报告描述批次差异很大，也容易与 tiletamine 混淆。标示的量无法预测持续震颤的风险。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/tilmetamine"
+        },
+        "timing": {
+          "text": "The source estimates onset at 5 min–15 min and a total of 8 h–24 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
+          "tr": {
+            "zh": "來源估計起效約 5 分鐘–15 分鐘，總時長約 8 小時–24 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
+            "zhHans": "来源估计起效约 5 分钟–15 分钟，总时长约 8 小时–24 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
+          },
+          "source": "SubstanceWiki",
+          "url": "https://substance.wiki/drug/tilmetamine"
+        }
+      }
+    ],
+    "mixEvidence": {
+      "text": "Class-level concern: alcohol, opioids and other sedatives can worsen loss of consciousness during dissociative intoxication. Vomiting while unresponsive brings a risk of aspiration. If breathing is abnormal or the person cannot be woken, call emergency services.",
+      "tr": {
+        "zh": "解離劑類別的風險：酒精、鴉片類及其他鎮靜劑可能加重意識障礙。失去反應時嘔吐，可能造成誤吸。如果呼吸異常或無法喚醒，應立即呼叫急救。",
+        "zhHans": "解离剂类别的风险：酒精、鸦片类及其他镇静剂可能加重意识障碍。失去反应时呕吐，可能造成误吸。如果呼吸异常或无法唤醒，应立即呼叫急救。"
+      },
+      "source": "NSW Health ketamine analogue alert",
+      "url": "https://www.health.nsw.gov.au/aod/public-drug-alerts/Pages/ketamine-analogues-nov25.aspx"
+    },
+    "sideEffects": {
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/tilmetamine",
+      "text": "Persistent tremor, dizziness and loss of fine motor control have been described after products sold as tilmetamine. Persistent or worsening neurological symptoms warrant medical evaluation.",
+      "tr": {
+        "zh": "標作 tilmetamine 的產品有造成持續震顫、頭暈和精細動作受損的報告。若神經症狀持續或惡化，應就醫評估。",
+        "zhHans": "标作 tilmetamine 的产品有造成持续震颤、头晕和精细动作受损的报告。若神经症状持续或恶化，应就医评估。"
+      }
+    }
   },
   "ea-3167": {
     "summary": "EA-3167 is an anticholinergic poison related to BZ. Confusion together with hot, dry skin, a rapid pulse or inability to urinate can indicate anticholinergic poisoning. Suspected exposure needs urgent medical assessment; a confused person may be unable to describe what happened.",
@@ -426,7 +2512,66 @@
       "title": "Clinical guideline on anticholinergic poisoning",
       "url": "https://www.rch.org.au/clinicalguide/guideline_index/Anticholinergic_syndrome/"
     },
-    "aliases": "EA 3167"
+    "aliases": "EA 3167",
+    "pharmacology": {
+      "text": "Antimuscarinic poisoning disrupts attention and the ability to form coherent memories. Peripheral signs can include dry skin, a fast pulse and urinary retention.",
+      "tr": {
+        "zh": "抗毒蕈鹼作用會損害注意力與記憶形成，周邊徵象可能包括皮膚乾燥、心跳過快和尿滯留。",
+        "zhHans": "抗毒蕈碱作用会损害注意力与记忆形成，周边征象可能包括皮肤干燥、心跳过快和尿滞留。"
+      },
+      "source": "Clinical guideline on anticholinergic poisoning",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/Anticholinergic_syndrome/"
+    },
+    "uses": {
+      "text": "Relevant to emergency recognition of anticholinergic poisoning. A suspected exposure calls for poison-centre or emergency assessment even if the person cannot give a reliable history.",
+      "tr": {
+        "zh": "臨床上重點是辨認抗膽鹼能中毒。即使當事人無法可靠描述經過，疑似暴露仍應聯絡毒物中心或急救單位。",
+        "zhHans": "临床上重点是辨认抗胆碱能中毒。即使当事人无法可靠描述经过，疑似暴露仍应联络毒物中心或急救单位。"
+      },
+      "source": "Clinical guideline on anticholinergic poisoning",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/Anticholinergic_syndrome/"
+    },
+    "routeEvidence": [
+      {
+        "roa": "General",
+        "amount": {
+          "text": "Suspected exposure is a poisoning emergency. Product appearance and the amount a person recalls cannot reliably indicate severity. Contact a poison centre or emergency service.",
+          "tr": {
+            "zh": "疑似暴露屬中毒急症。外觀或患者記憶中的接觸量，無法可靠判斷嚴重程度。應聯絡毒物中心或急救單位。",
+            "zhHans": "疑似暴露属中毒急症。外观或患者记忆中的接触量，无法可靠判断严重程度。应联络毒物中心或急救单位。"
+          },
+          "source": "Clinical guideline on anticholinergic poisoning",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/Anticholinergic_syndrome/"
+        },
+        "timing": {
+          "text": "Confusion or loss of attention can persist after exposure. Seek assessment immediately and tell responders when the person was last seen well.",
+          "tr": {
+            "zh": "暴露後，意識混亂或注意力障礙可能持續。應立即求醫，並告知救護人員最後一次觀察到當事人狀態正常的時間。",
+            "zhHans": "暴露后，意识混乱或注意力障碍可能持续。应立即求医，并告知救护人员最后一次观察到当事人状态正常的时间。"
+          },
+          "source": "Clinical guideline on anticholinergic poisoning",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/Anticholinergic_syndrome/"
+        }
+      }
+    ],
+    "mixEvidence": {
+      "text": "Other anticholinergic medicines, including some older antihistamines, can add to delirium, urinary retention and impaired sweating. Give responders the names of any medicines involved and seek urgent assessment.",
+      "tr": {
+        "zh": "其他抗膽鹼能藥物（包括部分第一代抗組織胺）可能加重譫妄、尿滯留和排汗障礙。應立即求醫，並將可能涉及的藥物名稱告知救護人員。",
+        "zhHans": "其他抗胆碱能药物（包括部分第一代抗组织胺）可能加重谵妄、尿滞留和排汗障碍。应立即求医，并将可能涉及的药物名称告知救护人员。"
+      },
+      "source": "Clinical guideline on anticholinergic syndrome",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/Anticholinergic_syndrome/"
+    },
+    "sideEffects": {
+      "source": "Clinical guideline on anticholinergic poisoning",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/Anticholinergic_syndrome/",
+      "text": "Delirium can make the person unable to describe symptoms or recognise familiar people. Dry, hot skin, a rapid pulse and urinary retention support recognition of an anticholinergic syndrome.",
+      "tr": {
+        "zh": "譫妄可能使人無法陳述不適或辨認熟人。皮膚灼熱乾燥、心跳過快及尿滯留，有助於辨認抗膽鹼能症候群。",
+        "zhHans": "谵妄可能使人无法陈述不适或辨认熟人。皮肤灼热干燥、心跳过快及尿滞留，有助于辨认抗胆碱能症候群。"
+      }
+    }
   },
   "bz": {
     "summary": "BZ, also called QNB, is an anticholinergic poison that can cause profound disorientation and hallucinations. Reduced sweating can accompany a dangerous rise in temperature. Symptoms may be delayed. Seek emergency or poison-centre advice promptly after suspected exposure.",
@@ -438,7 +2583,66 @@
       "title": "CDC/NIOSH emergency response card",
       "url": "https://www.cdc.gov/niosh/ershdb/emergencyresponsecard_29750015.html"
     },
-    "aliases": "3-quinuclidinyl benzilate"
+    "aliases": "3-quinuclidinyl benzilate",
+    "pharmacology": {
+      "text": "Blocking muscarinic acetylcholine receptors can cause delirium and impair sweating. Hot, dry skin accompanying confusion can be an important clue to poisoning.",
+      "tr": {
+        "zh": "阻斷毒蕈鹼型乙醯膽鹼受體可導致譫妄並抑制排汗。意識混亂伴隨皮膚熱而乾燥，是辨認中毒的重要線索。",
+        "zhHans": "阻断毒蕈碱型乙醯胆碱受体可导致谵妄并抑制排汗。意识混乱伴随皮肤热而干燥，是辨认中毒的重要线索。"
+      },
+      "source": "CDC/NIOSH emergency response card",
+      "url": "https://www.cdc.gov/niosh/ershdb/emergencyresponsecard_29750015.html"
+    },
+    "uses": {
+      "text": "Emergency toxicology references discuss BZ for recognition and treatment of accidental or suspected exposure. Confusion can prevent the affected person from seeking help independently.",
+      "tr": {
+        "zh": "急診毒理資料收錄 BZ 以協助辨認和處理疑似暴露。意識混亂可能讓患者無法自行求助。",
+        "zhHans": "急诊毒理资料收录 BZ 以协助辨认和处理疑似暴露。意识混乱可能让患者无法自行求助。"
+      },
+      "source": "CDC/NIOSH emergency response card",
+      "url": "https://www.cdc.gov/niosh/ershdb/emergencyresponsecard_29750015.html"
+    },
+    "routeEvidence": [
+      {
+        "roa": "General",
+        "amount": {
+          "text": "Suspected exposure is a poisoning emergency. Product appearance and the amount a person recalls cannot reliably indicate severity. Contact a poison centre or emergency service.",
+          "tr": {
+            "zh": "疑似暴露屬中毒急症。外觀或患者記憶中的接觸量，無法可靠判斷嚴重程度。應聯絡毒物中心或急救單位。",
+            "zhHans": "疑似暴露属中毒急症。外观或患者记忆中的接触量，无法可靠判断严重程度。应联络毒物中心或急救单位。"
+          },
+          "source": "CDC/NIOSH emergency response card",
+          "url": "https://www.cdc.gov/niosh/ershdb/emergencyresponsecard_29750015.html"
+        },
+        "timing": {
+          "text": "Confusion or loss of attention can persist after exposure. Seek assessment immediately and tell responders when the person was last seen well.",
+          "tr": {
+            "zh": "暴露後，意識混亂或注意力障礙可能持續。應立即求醫，並告知救護人員最後一次觀察到當事人狀態正常的時間。",
+            "zhHans": "暴露后，意识混乱或注意力障碍可能持续。应立即求医，并告知救护人员最后一次观察到当事人状态正常的时间。"
+          },
+          "source": "CDC/NIOSH emergency response card",
+          "url": "https://www.cdc.gov/niosh/ershdb/emergencyresponsecard_29750015.html"
+        }
+      }
+    ],
+    "mixEvidence": {
+      "text": "Other anticholinergic medicines, including some older antihistamines, can add to delirium, urinary retention and impaired sweating. Give responders the names of any medicines involved and seek urgent assessment.",
+      "tr": {
+        "zh": "其他抗膽鹼能藥物（包括部分第一代抗組織胺）可能加重譫妄、尿滯留和排汗障礙。應立即求醫，並將可能涉及的藥物名稱告知救護人員。",
+        "zhHans": "其他抗胆碱能药物（包括部分第一代抗组织胺）可能加重谵妄、尿滞留和排汗障碍。应立即求医，并将可能涉及的药物名称告知救护人员。"
+      },
+      "source": "Clinical guideline on anticholinergic syndrome",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/Anticholinergic_syndrome/"
+    },
+    "sideEffects": {
+      "source": "CDC/NIOSH emergency response card",
+      "url": "https://www.cdc.gov/niosh/ershdb/emergencyresponsecard_29750015.html",
+      "text": "Delirium, hallucinations, reduced sweating and visual disturbance are characteristic concerns. Impaired sweating can raise body temperature; apparent calm does not establish recovery of attention.",
+      "tr": {
+        "zh": "須留意譫妄、幻覺、排汗減少與視覺障礙。排汗受抑可能令體溫升高；外觀看似平靜，也無法證明注意力已恢復。",
+        "zhHans": "须留意谵妄、幻觉、排汗减少与视觉障碍。排汗受抑可能令体温升高；外观看似平静，也无法证明注意力已恢复。"
+      }
+    }
   },
   "8-tetrahydrocannabinol": {
     "summary": "Delta-8-THC is an intoxicating positional isomer of delta-9-THC. Commercial edibles and plant material can contain mixtures of cannabinoids. A label identifying delta-8 does not establish purity, and accidental ingestion of edibles is a particular concern for children.",
@@ -454,6 +2658,77 @@
     "fields": {
       "zh": "Δ8-四氫大麻酚",
       "zhHans": "Δ8-四氢大麻酚"
+    },
+    "routeEvidence": [
+      {
+        "roa": "Oral",
+        "amount": {
+          "text": "This community table lists 5 mg as threshold, 10–25 mg as light, 25–50 mg as moderate and 50–100 mg as strong. These categories have not been clinically validated.",
+          "tr": {
+            "zh": "社群資料列出的起效量為 5 mg、輕度 10–25 mg、中度 25–50 mg、重度 50–100 mg。這些分級未經臨床驗證。",
+            "zhHans": "社群资料列出的起效量为 5 mg、轻度 10–25 mg、中度 25–50 mg、重度 50–100 mg。这些分级未经临床验证。"
+          },
+          "source": "化学极乐百科",
+          "url": "https://jile.bid/post-2653.html"
+        },
+        "timing": {
+          "text": "Community estimates, measured from exposure: onset 0.5–2 h, peak 2–4 h, residual effects 6–8 h, total 8–12 h. These intervals overlap.",
+          "tr": {
+            "zh": "社群估計均從暴露時起算：起效 0.5–2 小時、高峰 2–4 小時、殘效 6–8 小時、總時長 8–12 小時。各時段有重疊。",
+            "zhHans": "社群估计均从暴露时起算：起效 0.5–2 小时、高峰 2–4 小时、残效 6–8 小时、总时长 8–12 小时。各时段有重叠。"
+          },
+          "source": "化学极乐百科",
+          "url": "https://jile.bid/post-2653.html"
+        },
+        "study": {
+          "text": "A crossover trial in adults tested 10, 20 and 40 mg of delta-8 THC. These are study conditions, not validated boundaries between intensity categories.",
+          "tr": {
+            "zh": "成人交叉試驗研究了 10、20、40 mg 的 Δ8-THC。這些是試驗設定的用量，無法驗證上述強度分級。",
+            "zhHans": "成人交叉试验研究了 10、20、40 mg 的 Δ8-THC。这些是试验设定的用量，无法验证上述强度分级。"
+          },
+          "source": "Human crossover trial",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40288059/"
+        }
+      },
+      {
+        "roa": "Inhaled",
+        "amount": {
+          "text": "This community table lists 2 mg as threshold, 5–10 mg as light, 10–25 mg as moderate and 25–50 mg as strong. These categories have not been clinically validated.",
+          "tr": {
+            "zh": "社群資料列出的起效量為 2 mg、輕度 5–10 mg、中度 10–25 mg、重度 25–50 mg。這些分級未經臨床驗證。",
+            "zhHans": "社群资料列出的起效量为 2 mg、轻度 5–10 mg、中度 10–25 mg、重度 25–50 mg。这些分级未经临床验证。"
+          },
+          "source": "化学极乐百科",
+          "url": "https://jile.bid/post-2653.html"
+        },
+        "timing": {
+          "text": "Community estimates, measured from exposure: onset 1–5 min, peak 15–60 min, residual effects 2–4 h, total 3–6 h. These intervals overlap.",
+          "tr": {
+            "zh": "社群估計均從暴露時起算：起效 1–5 分鐘、高峰 15–60 分鐘、殘效 2–4 小時、總時長 3–6 小時。各時段有重疊。",
+            "zhHans": "社群估计均从暴露时起算：起效 1–5 分钟、高峰 15–60 分钟、残效 2–4 小时、总时长 3–6 小时。各时段有重叠。"
+          },
+          "source": "化学极乐百科",
+          "url": "https://jile.bid/post-2653.html"
+        },
+        "study": {
+          "text": "A crossover trial in adults tested 10, 20 and 40 mg of delta-8 THC. These are study conditions, not validated boundaries between intensity categories.",
+          "tr": {
+            "zh": "成人交叉試驗研究了 10、20、40 mg 的 Δ8-THC。這些是試驗設定的用量，無法驗證上述強度分級。",
+            "zhHans": "成人交叉试验研究了 10、20、40 mg 的 Δ8-THC。这些是试验设定的用量，无法验证上述强度分级。"
+          },
+          "source": "Human crossover trial",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40334328/"
+        }
+      }
+    ],
+    "mixEvidence": {
+      "text": "Alcohol and intoxicating cannabis products used together can further impair reaction time and coordination. Product strength and the amount absorbed vary. A timing estimate cannot establish when a person is fit to drive.",
+      "tr": {
+        "zh": "酒精與具精神活性的大麻製品併用，可進一步損害反應速度與協調能力。產品濃度及實際吸收量會有差異，不能用估計時長推定何時可安全駕駛。",
+        "zhHans": "酒精与具精神活性的大麻制品并用，可进一步损害反应速度与协调能力。产品浓度及实际吸收量会有差异，不能用估计时长推定何时可安全驾驶。"
+      },
+      "source": "CDC cannabis health effects",
+      "url": "https://www.cdc.gov/cannabis/health-effects/driving.html"
     }
   },
   "10-tetrahydrocannabinol": {
@@ -472,6 +2747,86 @@
       "chemicalClass": "Cannabinoids",
       "zh": "Δ10-四氫大麻酚",
       "zhHans": "Δ10-四氢大麻酚"
+    },
+    "pharmacology": {
+      "text": "The position of the double bond and the stereochemistry distinguish delta-10 from other forms of THC. Direct human evidence is too limited to establish a conversion in potency to delta-8 or delta-9.",
+      "tr": {
+        "zh": "雙鍵位置和立體結構使 Δ10 有別於其他 THC 異構體。直接人體證據有限，無法可靠換算其相對於 Δ8 或 Δ9 的效力。",
+        "zhHans": "双键位置和立体结构使 Δ10 有别于其他 THC 异构体。直接人体证据有限，无法可靠换算其相对于 Δ8 或 Δ9 的效力。"
+      },
+      "source": "Compound reference",
+      "url": "https://en.wikipedia.org/wiki/Delta-10-tetrahydrocannabinol"
+    },
+    "uses": {
+      "text": "Appears on labels for cannabinoid products. A commercial name does not establish which stereoisomer or what proportion of other cannabinoids a product contains.",
+      "tr": {
+        "zh": "見於大麻素產品標籤。商品名稱無法確定其中的立體異構體，也無法說明其他大麻素所占的比例。",
+        "zhHans": "见于大麻素产品标签。商品名称无法确定其中的立体异构体，也无法说明其他大麻素所占的比例。"
+      },
+      "source": "Compound reference",
+      "url": "https://en.wikipedia.org/wiki/Delta-10-tetrahydrocannabinol"
+    },
+    "routeEvidence": [
+      {
+        "roa": "Oral",
+        "amount": {
+          "text": "This community table lists 5 mg as threshold, 10–20 mg as light, 20–50 mg as moderate and 50–100 mg as strong. These categories have not been clinically validated.",
+          "tr": {
+            "zh": "社群資料列出的起效量為 5 mg、輕度 10–20 mg、中度 20–50 mg、重度 50–100 mg。這些分級未經臨床驗證。",
+            "zhHans": "社群资料列出的起效量为 5 mg、轻度 10–20 mg、中度 20–50 mg、重度 50–100 mg。这些分级未经临床验证。"
+          },
+          "source": "化学极乐百科",
+          "url": "https://jile.bid/post-2654.html"
+        },
+        "timing": {
+          "text": "Community estimates, measured from exposure: onset 0.5–2 h, peak 1.5–4 h, residual effects 5–8 h, total 6–10 h. These intervals overlap.",
+          "tr": {
+            "zh": "社群估計均從暴露時起算：起效 0.5–2 小時、高峰 1.5–4 小時、殘效 5–8 小時、總時長 6–10 小時。各時段有重疊。",
+            "zhHans": "社群估计均从暴露时起算：起效 0.5–2 小时、高峰 1.5–4 小时、残效 5–8 小时、总时长 6–10 小时。各时段有重叠。"
+          },
+          "source": "化学极乐百科",
+          "url": "https://jile.bid/post-2654.html"
+        }
+      },
+      {
+        "roa": "Inhaled",
+        "amount": {
+          "text": "This community table lists 2 mg as threshold, 5–10 mg as light, 10–25 mg as moderate and 25–50 mg as strong. These categories have not been clinically validated.",
+          "tr": {
+            "zh": "社群資料列出的起效量為 2 mg、輕度 5–10 mg、中度 10–25 mg、重度 25–50 mg。這些分級未經臨床驗證。",
+            "zhHans": "社群资料列出的起效量为 2 mg、轻度 5–10 mg、中度 10–25 mg、重度 25–50 mg。这些分级未经临床验证。"
+          },
+          "source": "化学极乐百科",
+          "url": "https://jile.bid/post-2654.html"
+        },
+        "timing": {
+          "text": "Community estimates, measured from exposure: onset 1–5 min, peak 15–45 min, residual effects 1.5–3 h, total 2–4 h. These intervals overlap.",
+          "tr": {
+            "zh": "社群估計均從暴露時起算：起效 1–5 分鐘、高峰 15–45 分鐘、殘效 1.5–3 小時、總時長 2–4 小時。各時段有重疊。",
+            "zhHans": "社群估计均从暴露时起算：起效 1–5 分钟、高峰 15–45 分钟、残效 1.5–3 小时、总时长 2–4 小时。各时段有重叠。"
+          },
+          "source": "化学极乐百科",
+          "url": "https://jile.bid/post-2654.html"
+        }
+      }
+    ],
+    "mixEvidence": {
+      "text": "Alcohol and intoxicating cannabis products used together can further impair reaction time and coordination. Product strength and the amount absorbed vary. A timing estimate cannot establish when a person is fit to drive.",
+      "tr": {
+        "zh": "酒精與具精神活性的大麻製品併用，可進一步損害反應速度與協調能力。產品濃度及實際吸收量會有差異，不能用估計時長推定何時可安全駕駛。",
+        "zhHans": "酒精与具精神活性的大麻制品并用，可进一步损害反应速度与协调能力。产品浓度及实际吸收量会有差异，不能用估计时长推定何时可安全驾驶。"
+      },
+      "source": "CDC cannabis health effects",
+      "url": "https://www.cdc.gov/cannabis/health-effects/driving.html"
+    },
+    "sideEffects": {
+      "source": "CDC cannabis health effects",
+      "url": "https://www.cdc.gov/cannabis/health-effects/driving.html",
+      "text": "Intoxicating cannabinoid products can impair reaction time and coordination. The exact delta-10 isomer and other cannabinoids present are often uncertain, which limits compound-specific estimates of risk.",
+      "tr": {
+        "zh": "具精神活性的大麻素產品可能損害反應速度和協調能力。產品中的 Δ10 立體異構體及其他大麻素未必明確，因而限制了對特定化合物風險的估計。",
+        "zhHans": "具精神活性的大麻素产品可能损害反应速度和协调能力。产品中的 Δ10 立体异构体及其他大麻素未必明确，因而限制了对特定化合物风险的估计。"
+      }
     }
   },
   "thc-o": {
@@ -502,6 +2857,77 @@
       },
       "source": "Poison Control",
       "url": "https://www.poison.org/articles/studies-about-delta-9-thc-o-acetate-are-limited"
+    },
+    "pharmacology": {
+      "text": "THC-O describes acetate esters of different THC isomers. The identity of the parent isomer and the composition of the product matter when interpreting effects; controlled human pharmacology remains limited.",
+      "tr": {
+        "zh": "THC-O 可指不同 THC 異構體的乙酸酯。判讀效應時須考慮母體異構體和產品組成，人體對照藥理研究仍然有限。",
+        "zhHans": "THC-O 可指不同 THC 异构体的乙酸酯。判读效应时须考虑母体异构体和产品组成，人体对照药理研究仍然有限。"
+      },
+      "source": "Review of ketene formation",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37466480/"
+    },
+    "uses": {
+      "text": "Detected in retail cannabinoid products, including edibles. Laboratory evidence concerning ketene formation applies specifically to heating acetate products.",
+      "tr": {
+        "zh": "在部分市售大麻素產品中檢出，包括食用製品。實驗室觀察到生成乙烯酮的現象，特指加熱乙酸酯產品的情境。",
+        "zhHans": "在部分市售大麻素产品中检出，包括食用制品。实验室观察到生成乙烯酮的现象，特指加热乙酸酯产品的情境。"
+      },
+      "source": "Review of ketene formation",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37466480/"
+    },
+    "routeEvidence": [
+      {
+        "roa": "Oral",
+        "amount": {
+          "text": "This community table lists 3 mg as threshold, 5–15 mg as light, 15–40 mg as moderate and 40–80 mg as strong. These categories have not been clinically validated.",
+          "tr": {
+            "zh": "社群資料列出的起效量為 3 mg、輕度 5–15 mg、中度 15–40 mg、重度 40–80 mg。這些分級未經臨床驗證。",
+            "zhHans": "社群资料列出的起效量为 3 mg、轻度 5–15 mg、中度 15–40 mg、重度 40–80 mg。这些分级未经临床验证。"
+          },
+          "source": "化学极乐百科",
+          "url": "https://jile.bid/post-2647.html"
+        },
+        "timing": {
+          "text": "Community estimates, measured from exposure: onset 1–2 h, peak 2–5 h, residual effects 5–9 h, total 7–12 h. These intervals overlap.",
+          "tr": {
+            "zh": "社群估計均從暴露時起算：起效 1–2 小時、高峰 2–5 小時、殘效 5–9 小時、總時長 7–12 小時。各時段有重疊。",
+            "zhHans": "社群估计均从暴露时起算：起效 1–2 小时、高峰 2–5 小时、残效 5–9 小时、总时长 7–12 小时。各时段有重叠。"
+          },
+          "source": "化学极乐百科",
+          "url": "https://jile.bid/post-2647.html"
+        }
+      },
+      {
+        "roa": "Inhaled",
+        "amount": {
+          "text": "This community table lists 1 mg as threshold, 3–7 mg as light, 7–20 mg as moderate and 20–40 mg as strong. These categories have not been clinically validated. Heating THC acetates can generate ketene, a lung toxicant.",
+          "tr": {
+            "zh": "社群資料列出的起效量為 1 mg、輕度 3–7 mg、中度 7–20 mg、重度 20–40 mg。這些分級未經臨床驗證。 加熱 THC 乙酸酯可能產生傷害肺部的乙烯酮。",
+            "zhHans": "社群资料列出的起效量为 1 mg、轻度 3–7 mg、中度 7–20 mg、重度 20–40 mg。这些分级未经临床验证。 加热 THC 乙酸酯可能产生伤害肺部的乙烯酮。"
+          },
+          "source": "化学极乐百科",
+          "url": "https://jile.bid/post-2647.html"
+        },
+        "timing": {
+          "text": "Community estimates, measured from exposure: onset 10–30 min, peak 0.5–2 h, residual effects 3–6 h, total 4–8 h. These intervals overlap.",
+          "tr": {
+            "zh": "社群估計均從暴露時起算：起效 10–30 分鐘、高峰 0.5–2 小時、殘效 3–6 小時、總時長 4–8 小時。各時段有重疊。",
+            "zhHans": "社群估计均从暴露时起算：起效 10–30 分钟、高峰 0.5–2 小时、残效 3–6 小时、总时长 4–8 小时。各时段有重叠。"
+          },
+          "source": "化学极乐百科",
+          "url": "https://jile.bid/post-2647.html"
+        }
+      }
+    ],
+    "mixEvidence": {
+      "text": "Alcohol and intoxicating cannabis products used together can further impair reaction time and coordination. Product strength and the amount absorbed vary. A timing estimate cannot establish when a person is fit to drive.",
+      "tr": {
+        "zh": "酒精與具精神活性的大麻製品併用，可進一步損害反應速度與協調能力。產品濃度及實際吸收量會有差異，不能用估計時長推定何時可安全駕駛。",
+        "zhHans": "酒精与具精神活性的大麻制品并用，可进一步损害反应速度与协调能力。产品浓度及实际吸收量会有差异，不能用估计时长推定何时可安全驾驶。"
+      },
+      "source": "CDC cannabis health effects",
+      "url": "https://www.cdc.gov/cannabis/health-effects/driving.html"
     }
   }
 }
