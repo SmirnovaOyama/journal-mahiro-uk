@@ -49,6 +49,7 @@ export function ProductForm({
     index,
     byId,
     initial,
+    initialTime,
     joinByDefault,
     onLog,
     onCancel,
@@ -57,6 +58,8 @@ export function ProductForm({
     byId: Map<string, IndexEntry>;
     /** The product to open on: a liquid the dose form offered. */
     initial?: string;
+    /** When it was taken, to begin with: now unless given. */
+    initialTime?: number;
     /** Added from inside a session: joins it unless told otherwise, as the
      *  dose form does (IngestionForm). */
     joinByDefault?: boolean;
@@ -77,7 +80,7 @@ export function ProductForm({
     const [draft, setDraft] = useState<Draft | null>(products.length ? null : { id: newId(), name: '', per: 'tablet', parts: [] });
     const [q, setQ] = useState('');
     const [countText, setCountText] = useState('');
-    const [time, setTime] = useState(Date.now());
+    const [time, setTime] = useState(() => initialTime ?? Date.now());
     // The session these doses would join (one within SESSION_GAP before
     // them): asked, as the dose form asks, whether they start a new one,
     // on by default.

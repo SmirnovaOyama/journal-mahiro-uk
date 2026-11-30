@@ -646,6 +646,8 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
     const tolDetails = useDetails(before, byId);
     const [matrix, setMatrix] = useState<ComboMatrix>();
     const [adding, setAdding] = useState(false);
+    // The form for a product with several ingredients, in the dose form's place.
+    const [product, setProduct] = useState<boolean | string>(false);
     const [openRow, setOpenRow] = useState<string | null>(null);
     const picturesOn = usePictures();
     const shareBox = useRef<HTMLDivElement>(null);
@@ -785,7 +787,15 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
                             <Fave on={!!meta.favorite} />
                             <span className="max-sm:hidden">{tr('Favourite')}</span>
                         </button>
-                        <button type="button" className={`${adding ? headerAction : headerActionAccent} tap-target`} aria-expanded={adding} onClick={() => setAdding(a => !a)}>
+                        <button
+                            type="button"
+                            className={`${adding ? headerAction : headerActionAccent} tap-target`}
+                            aria-expanded={adding}
+                            onClick={() => {
+                                setAdding(a => !a);
+                                setProduct(false);
+                            }}
+                        >
                             {adding ? <Close size={16} /> : <Plus size={16} />}
                             {adding ? tr('Close') : tr('Add')}
                         </button>
@@ -796,13 +806,32 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
             <div className={`${PAGE_COLUMN} pb-10`}>
                 <div className="disclosure disclosure-bleed" data-open={adding} {...(adding ? {} : { inert: '' })}>
                     <div className="disclosure-inner">
-                        {adding && (
+                        {adding && product && (
+                            <div className="pt-2 pb-8">
+                                <ProductForm
+                                    index={index}
+                                    byId={byId}
+                                    initial={typeof product === 'string' ? product : undefined}
+                                    initialTime={live ? Date.now() : s.end + 30 * 60_000}
+                                    joinByDefault
+                                    onLog={doses => {
+                                        doses.forEach(d => add(d));
+                                        setAdding(false);
+                                        setProduct(false);
+                                        toPageTop();
+                                    }}
+                                    onCancel={() => setProduct(false)}
+                                />
+                            </div>
+                        )}
+                        {adding && !product && (
                             <div className="pt-2 pb-8">
                                 <IngestionForm
                                     index={index}
                                     byId={byId}
                                     initial={{ time: live ? Date.now() : s.end + 30 * 60_000 }}
                                     joinByDefault
+                                    onProduct={id => setProduct(id ?? true)}
                                     onSave={i => {
                                         add(i);
                                         if (isHrt(i.substance)) {
