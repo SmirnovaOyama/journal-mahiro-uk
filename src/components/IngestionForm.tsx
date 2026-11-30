@@ -8,6 +8,7 @@ import LevelRail from './LevelRail';
 import { formatWeight, useWeight } from '../lib/store';
 import { absorbedText } from './Absorption';
 import { useNavHeldAway } from './BottomNav';
+import { useUpdateHeld } from '../lib/update';
 import { Molecule } from './Molecule';
 import { SearchField } from './SearchField';
 import { CareNote } from './CareNote';
@@ -129,6 +130,8 @@ export function IngestionForm({
     // floating bar. The bar steps aside while the form is open; Close, Cancel
     // or logging the dose brings it back.
     useNavHeldAway();
+    // A dose half written isn't lost to the site updating (lib/update.ts).
+    useUpdateHeld();
 
     const [substance, setSubstance] = useState<string | null>(editing?.substance ?? initial?.id ?? null);
     const [custom, setCustom] = useState<string>(editing && !byId.get(editing.substance) ? editing.name : !editing && !initial?.id && initial?.name ? initial.name : '');

@@ -1809,6 +1809,10 @@ const zh: Record<string, string> = {
     'The molecule paired with an acid’s part, such as a hydrochloride, to keep well and dissolve.': '分子和酸的一部分配成一对，例如盐酸盐，比较好保存、也容易溶解。',
     'Free base|structure guide': '游离碱',
     'The molecule on its own, as this site draws it.': '分子本身，本站画的就是它。',
+    // components/UpdatePrompt.tsx
+    'The site has been updated': '网站已更新',
+    'Reload': '重新载入',
+    'Reloading…': '正在重新载入…',
 };
 
 export default zh;

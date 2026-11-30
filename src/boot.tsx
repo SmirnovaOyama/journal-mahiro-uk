@@ -6,6 +6,7 @@ import { startSync } from './lib/account';
 import { initLang } from './lib/lang';
 import { askToKeep } from './lib/installed';
 import { startOffline } from './lib/offline';
+import { startUpdateCheck } from './lib/update';
 import { startWatchSharing } from './lib/watch';
 
 /* The app itself. main.tsx loads this only once the journal can be read:
@@ -19,6 +20,8 @@ startSync();
 askToKeep();
 // Kept on the device, so it opens without a connection (public/sw.js).
 startOffline();
+// A newer version deployed while this page is open: reload into it.
+startUpdateCheck();
 // A night being shared with someone: keep their copy up to date.
 startWatchSharing();
 

@@ -27,8 +27,26 @@ function cards(): Plugin {
     };
 }
 
+/* The build's own name: the commit Cloudflare's build is of, or the moment
+   of a build anywhere else. It's written into the script (__BUILD__) and
+   into /version.json beside it, which an open page asks for now and then:
+   a name that isn't its own means the site was deployed again since, and
+   the page asks to be reloaded (src/lib/update.ts). */
+const BUILD = (process.env.WORKERS_CI_COMMIT_SHA || process.env.CF_PAGES_COMMIT_SHA || '').slice(0, 12) || Date.now().toString(36);
+
+function version(): Plugin {
+    return {
+        name: 'version',
+        apply: 'build',
+        generateBundle() {
+            this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify({ build: BUILD }) });
+        },
+    };
+}
+
 export default defineConfig({
-  plugins: [react(), cards()],
+  plugins: [react(), cards(), version()],
+  define: { __BUILD__: JSON.stringify(BUILD) },
   build: {
     // The list of every file the build makes, for the service worker
     // (public/sw.js): it keeps them all, so the site opens offline in any of
