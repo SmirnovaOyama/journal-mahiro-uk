@@ -333,9 +333,11 @@ function zhNames(e: IndexEntry): string[] {
   return [e.zh, e.zhHans, ...(e.zhAliases ? e.zhAliases.split(',') : [])].map((a) => (a ?? '').trim()).filter(Boolean);
 }
 
-function aliasList(e: IndexEntry): string[] {
+// Catalogue aliases are joined with a comma and a space. Commas inside
+// chemical names (2,5-dimethoxy or N,N-dimethyl) belong to the name.
+export function aliasList(e: Pick<IndexEntry, 'aliases'>): string[] {
   return e.aliases
-    .split(',')
+    .split(/,(?:\s+|$)/)
     .map((a) => a.trim())
     .filter(Boolean);
 }

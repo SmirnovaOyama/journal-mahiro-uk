@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
+    aliasList,
     describe,
     resolveName,
     nameOf,
@@ -306,7 +307,7 @@ function QuotedFrom(props: { q: Quoted; figures?: string; also?: CiteItem[] }) {
 
 function Source({ q, figures, also = [] }: { q: Quoted; figures?: string; also?: CiteItem[] }) {
     // Words written by hand for the catalogue (oxygen's), from the sources named.
-    if (q.text && q.source && !q.page) return <Cite items={citeNames(q.source).map(i => ({ name: dataText(String(i.name)) }))} />;
+    if (q.text && q.source && !q.page) return <Cite items={citeNames(q.source).map(i => ({ name: dataText(String(i.name)), url: q.url }))} />;
     const same = !!q.text && q.source === 'Wikipedia' && q.page === figures;
     const items: CiteItem[] = [];
     if (q.text) items.push({ name: q.source === 'PsychonautWiki' ? 'PsychonautWiki' : 'Wikipedia', page: q.page, url: q.url });
@@ -480,9 +481,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
     // A dose of this, taken this way, is too small for a milligram scale.
     const tooSmall = !tablets && tooSmallToWeigh(dose);
     const isSaved = saved.ids.includes(detail.id);
-    const aliases = detail.aliases
-        .split(',')
-        .map(a => a.trim())
+    const aliases = aliasList(detail)
         .filter(a => a && squash(a) !== squash(detail.name));
     // Under its Chinese name, the other Chinese names come first among the
     // others, then the name the sources use, then the names they list. Each
@@ -529,7 +528,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
     // A reference entry (from Wikidata) has no doses, unless FreeODwiki gave it some
     // (scripts/freeodwiki.mjs): then it's read as any other, with a word on where they're from.
     const dosed = detail.doseRows.length > 0;
-    const reference = detail.source === 'Wikidata' && !dosed;
+    const reference = (detail.source === 'Wikidata' || detail.status === 'Reference') && !dosed;
     const unchecked = detail.doseRows.some(r => r.source === 'FreeODwiki');
     const how = detail.pharmacology;
     const uses = detail.uses;
@@ -778,7 +777,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
 
                     {reference && (
                         <p className={`mt-5 text-sm leading-relaxed ${muted} max-w-prose`}>
-                            {tr('Reference entry from Wikidata and Wikipedia: what it is, how it works, what it’s used for and known interactions. No doses are given here. If it’s prescribed to you, follow your prescription.')}
+                            {detail.source !== 'Wikidata' ? tr('No doses are given for it here.') : tr('Reference entry from Wikidata and Wikipedia: what it is, how it works, what it’s used for and known interactions. No doses are given here. If it’s prescribed to you, follow your prescription.')}
                         </p>
                     )}
 
@@ -976,7 +975,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                 ) : zhSummary ? (
                                     <Cite items={[{ name: tr('Chinese Wikipedia') }]} />
                                 ) : (
-                                    <Cite items={citeNames(detail.summarySources).map(i => ({ name: dataText(String(i.name)) }))} />
+                                    <Cite items={citeNames(detail.summarySources).map(i => ({ name: dataText(String(i.name)), url: detail.helpfulLinks.find(link => link.title === i.name)?.url }))} />
                                 )}
                             </Fold>
                         )}
