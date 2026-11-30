@@ -1841,8 +1841,6 @@ const zh: Record<string, string> = {
     'Reloading…': '正在重新载入…',
     /* The winter scene (src/pages/Winter.tsx). */
     'Winter': '冬景',
-    'Scroll to walk through the gate': '往下滑，走过鸟居',
-    'Through the gate, into winter.': '穿过鸟居，走进冬天。',
 };
 
 export default zh;
