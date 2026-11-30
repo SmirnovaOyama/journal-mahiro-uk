@@ -314,6 +314,15 @@ async function molfile(cid) {
 }
 
 const index = JSON.parse(await fs.readFile(INDEX, 'utf8'));
+const profiles = JSON.parse(await fs.readFile(path.join(ROOT, 'scripts/data/reference-profiles.json'), 'utf8'));
+const indexed = new Set(index.map(entry => entry.id));
+// Curated profiles are applied after enrichment. Include their verified
+// compound IDs here so a refresh can retain or recreate their structures.
+for (const [id, profile] of Object.entries(profiles)) {
+    if (profile.compound && !indexed.has(id) && profile.entry) {
+        index.push({ id, name: profile.entry.name, cid: profile.compound.cid });
+    }
+}
 const only = (process.argv.find(x => x.startsWith('--only=')) ?? '').slice(7).split(',').filter(Boolean);
 const before = await readStructures(ROOT);
 const out = only.length ? { ...before } : {};

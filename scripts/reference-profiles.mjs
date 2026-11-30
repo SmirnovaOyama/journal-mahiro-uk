@@ -24,11 +24,39 @@ for (const [id, profile] of Object.entries(profiles)) {
     };
     Object.assign(row, profile.fields);
     Object.assign(detail, profile.fields);
+    if (profile.compound) {
+        const { cid, formula, molarMass } = profile.compound;
+        row.cid = cid;
+        Object.assign(detail, { formula, molarMass });
+        const url = `https://pubchem.ncbi.nlm.nih.gov/compound/${cid}`;
+        if (!detail.helpfulLinks.some(link => link.url === url)) {
+            detail.helpfulLinks.push({ title: 'PubChem', description: 'Chemistry, safety and literature', url });
+        }
+    }
     for (const section of ['pharmacology', 'uses', 'sideEffects']) {
         if (profile[section]) detail[section] = { ...detail[section], ...profile[section], page: undefined };
     }
     detail.routeEvidence = profile.routeEvidence;
     detail.mixEvidence = profile.mixEvidence;
+    detail.toleranceEvidence = profile.toleranceEvidence;
+    detail.effectsEvidence = profile.effectsEvidence;
+    if (profile.reportedEffects) {
+        const names = new Set(profile.reportedEffects.map(effect => effect.name.toLowerCase()));
+        detail.subjectiveEffects = [
+            ...profile.reportedEffects,
+            ...detail.subjectiveEffects.filter(effect => !names.has(effect.name.toLowerCase())),
+        ];
+    }
+    for (const citation of profile.citations ?? []) {
+        if (!detail.citations.some(existing => existing.url === citation.url)) detail.citations.push(citation);
+    }
+    for (const route of profile.routeEvidence ?? []) {
+        for (const passage of [route.amount, route.timing, route.study].filter(Boolean)) {
+            if (!detail.helpfulLinks.some(link => link.url === passage.url)) {
+                detail.helpfulLinks.push({ title: passage.source, url: passage.url, description: detail.name });
+            }
+        }
+    }
     const aliases = new Set([detail.aliases, profile.aliases].filter(Boolean).flatMap(s => s.split(', ')));
     detail.aliases = row.aliases = [...aliases].join(', ');
     detail.summary = profile.summary;

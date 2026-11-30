@@ -69,7 +69,48 @@
         "zh": "即使焦慮減輕，白天仍可能嗜睡、平衡不佳或出現記憶空白。活性代謝物清除緩慢，隔天仍可能影響活動能力。",
         "zhHans": "即使焦虑减轻，白天仍可能嗜睡、平衡不佳或出现记忆空白。活性代谢物清除缓慢，隔天仍可能影响活动能力。"
       }
-    }
+    },
+    "reportedEffects": [
+      {
+        "name": "Anxiety relief",
+        "zh": "焦慮減輕",
+        "zhHans": "焦虑减轻",
+        "url": "https://substance.wiki/drug/gidazepam"
+      },
+      {
+        "name": "Drowsiness",
+        "zh": "嗜睡",
+        "zhHans": "嗜睡",
+        "url": "https://substance.wiki/drug/gidazepam"
+      },
+      {
+        "name": "Impaired balance",
+        "zh": "平衡受損",
+        "zhHans": "平衡受损",
+        "url": "https://substance.wiki/drug/gidazepam"
+      },
+      {
+        "name": "Memory gaps",
+        "zh": "記憶空白",
+        "zhHans": "记忆空白",
+        "url": "https://substance.wiki/drug/gidazepam"
+      }
+    ],
+    "toleranceEvidence": {
+      "text": "Repeated exposure can produce benzodiazepine tolerance and physical dependence. The speed of tolerance and recovery varies with use history. Cross-tolerance is possible within the class.",
+      "tr": {
+        "zh": "反覆接觸苯二氮平類物質可能產生耐受與身體依賴。耐受形成與消退速度取決於使用史。同類藥物之間可能出現交叉耐受。",
+        "zhHans": "反复接触苯二氮平类物质可能产生耐受与身体依赖。耐受形成与消退速度取决于使用史。同类药物之间可能出现交叉耐受。"
+      },
+      "source": "FDA benzodiazepine safety communication",
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-requiring-boxed-warning-updated-improve-safe-use-benzodiazepine-drug-class"
+    },
+    "citations": [
+      {
+        "title": "Desalkylgidazepam blood concentrations in 63 forensic investigation cases",
+        "url": "https://academic.oup.com/jat/article/47/9/858/7270447"
+      }
+    ]
   },
   "flubrotizolam": {
     "summary": "A brominated thienotriazolodiazepine encountered as a designer sedative. Researchers have identified breakdown products in isolated human liver cells. These experiments help toxicologists recognize exposure but cannot tell a patient when sedation or impaired coordination will resolve.",
@@ -105,10 +146,10 @@
       {
         "roa": "Oral",
         "amount": {
-          "text": "SubstanceWiki lists 0.4–0.6 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "text": "The cited community bands lack a validated human dose-response curve.",
           "tr": {
-            "zh": "SubstanceWiki 將 0.4–0.6 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
-            "zhHans": "SubstanceWiki 将 0.4–0.6 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+            "zh": "分級用量來自所引社群資料，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "分级用量来自所引社群资料，缺少经验证的人体剂量反应曲线。"
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/flubrotizolam"
@@ -121,15 +162,30 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/flubrotizolam"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "heavy": "1.0 mg+",
+          "light": "0.2–0.4 mg",
+          "common": "0.4–0.6 mg",
+          "strong": "0.6–1.0 mg",
+          "threshold": "0.1 mg"
+        },
+        "elapsed": {
+          "total": "6–12 h",
+          "onset": "20–60 min",
+          "peak": "1–3 h",
+          "offset": "3–6 h",
+          "afterEffects": "6–24 h"
         }
       },
       {
         "roa": "Sublingual",
         "amount": {
-          "text": "SubstanceWiki lists 0.3–0.6 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "text": "The cited community bands lack a validated human dose-response curve.",
           "tr": {
-            "zh": "SubstanceWiki 將 0.3–0.6 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
-            "zhHans": "SubstanceWiki 将 0.3–0.6 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+            "zh": "分級用量來自所引社群資料，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "分级用量来自所引社群资料，缺少经验证的人体剂量反应曲线。"
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/flubrotizolam"
@@ -142,6 +198,14 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/flubrotizolam"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "heavy": "1.0 mg+",
+          "light": "0.2–0.4 mg",
+          "common": "0.3–0.6 mg",
+          "strong": "0.6–1.0 mg",
+          "threshold": "0.1 mg"
         }
       }
     ],
@@ -162,6 +226,41 @@
         "zh": "報告提到深度鎮靜、步態不穩和事後失憶。記憶空白也會使當事人難以回想先前的實際暴露量。",
         "zhHans": "报告提到深度镇静、步态不稳和事后失忆。记忆空白也会使当事人难以回想先前的实际暴露量。"
       }
+    },
+    "reportedEffects": [
+      {
+        "name": "Sedation",
+        "zh": "鎮靜",
+        "zhHans": "镇静",
+        "url": "https://substance.wiki/drug/flubrotizolam"
+      },
+      {
+        "name": "Muscle relaxation",
+        "zh": "肌肉放鬆",
+        "zhHans": "肌肉放松",
+        "url": "https://substance.wiki/drug/flubrotizolam"
+      },
+      {
+        "name": "Impaired balance",
+        "zh": "平衡受損",
+        "zhHans": "平衡受损",
+        "url": "https://substance.wiki/drug/flubrotizolam"
+      },
+      {
+        "name": "Memory gaps",
+        "zh": "記憶空白",
+        "zhHans": "记忆空白",
+        "url": "https://substance.wiki/drug/flubrotizolam"
+      }
+    ],
+    "toleranceEvidence": {
+      "text": "Repeated exposure can produce benzodiazepine tolerance and physical dependence. The speed of tolerance and recovery varies with use history. Cross-tolerance is possible within the class.",
+      "tr": {
+        "zh": "反覆接觸苯二氮平類物質可能產生耐受與身體依賴。耐受形成與消退速度取決於使用史。同類藥物之間可能出現交叉耐受。",
+        "zhHans": "反复接触苯二氮平类物质可能产生耐受与身体依赖。耐受形成与消退速度取决于使用史。同类药物之间可能出现交叉耐受。"
+      },
+      "source": "FDA benzodiazepine safety communication",
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-requiring-boxed-warning-updated-improve-safe-use-benzodiazepine-drug-class"
     }
   },
   "fluetizolam": {
@@ -198,10 +297,10 @@
       {
         "roa": "Oral",
         "amount": {
-          "text": "SubstanceWiki lists 0.3 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "text": "The cited community bands lack a validated human dose-response curve.",
           "tr": {
-            "zh": "SubstanceWiki 將 0.3 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
-            "zhHans": "SubstanceWiki 将 0.3 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+            "zh": "分級用量來自所引社群資料，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "分级用量来自所引社群资料，缺少经验证的人体剂量反应曲线。"
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/fluetizolam"
@@ -214,15 +313,30 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/fluetizolam"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "heavy": "1 mg",
+          "light": "0.2 mg",
+          "common": "0.3 mg",
+          "strong": "0.5 mg",
+          "threshold": "0.1 mg"
+        },
+        "elapsed": {
+          "total": "6–12 h",
+          "onset": "15–30 min",
+          "peak": "1–3 h",
+          "offset": "3–6 h",
+          "afterEffects": "12–24 h"
         }
       },
       {
         "roa": "Sublingual",
         "amount": {
-          "text": "SubstanceWiki lists 0.3 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "text": "The cited community bands lack a validated human dose-response curve.",
           "tr": {
-            "zh": "SubstanceWiki 將 0.3 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
-            "zhHans": "SubstanceWiki 将 0.3 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+            "zh": "分級用量來自所引社群資料，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "分级用量来自所引社群资料，缺少经验证的人体剂量反应曲线。"
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/fluetizolam"
@@ -235,6 +349,21 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/fluetizolam"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "heavy": "1 mg",
+          "light": "0.2 mg",
+          "common": "0.3 mg",
+          "strong": "0.5 mg",
+          "threshold": "0.1 mg"
+        },
+        "elapsed": {
+          "total": "6–12 h",
+          "onset": "10–30 min",
+          "peak": "45–120 min",
+          "offset": "3–6 h",
+          "afterEffects": "12–24 h"
         }
       }
     ],
@@ -255,6 +384,41 @@
         "zh": "報告提到嗜睡、反應遲緩和協調不良。即使仍能說話或走路，記憶與判斷也可能已受影響。",
         "zhHans": "报告提到嗜睡、反应迟缓和协调不良。即使仍能说话或走路，记忆与判断也可能已受影响。"
       }
+    },
+    "reportedEffects": [
+      {
+        "name": "Drowsiness",
+        "zh": "嗜睡",
+        "zhHans": "嗜睡",
+        "url": "https://substance.wiki/drug/fluetizolam"
+      },
+      {
+        "name": "Slowed reactions",
+        "zh": "反應遲緩",
+        "zhHans": "反应迟缓",
+        "url": "https://substance.wiki/drug/fluetizolam"
+      },
+      {
+        "name": "Impaired coordination",
+        "zh": "協調受損",
+        "zhHans": "协调受损",
+        "url": "https://substance.wiki/drug/fluetizolam"
+      },
+      {
+        "name": "Memory impairment",
+        "zh": "記憶受損",
+        "zhHans": "记忆受损",
+        "url": "https://substance.wiki/drug/fluetizolam"
+      }
+    ],
+    "toleranceEvidence": {
+      "text": "Repeated exposure can produce benzodiazepine tolerance and physical dependence. The speed of tolerance and recovery varies with use history. Cross-tolerance is possible within the class.",
+      "tr": {
+        "zh": "反覆接觸苯二氮平類物質可能產生耐受與身體依賴。耐受形成與消退速度取決於使用史。同類藥物之間可能出現交叉耐受。",
+        "zhHans": "反复接触苯二氮平类物质可能产生耐受与身体依赖。耐受形成与消退速度取决于使用史。同类药物之间可能出现交叉耐受。"
+      },
+      "source": "FDA benzodiazepine safety communication",
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-requiring-boxed-warning-updated-improve-safe-use-benzodiazepine-drug-class"
     }
   },
   "fosazepam": {
@@ -308,7 +472,52 @@
         "zh": "睡眠記錄顯示，睡眠時間延長的同時深度睡眠減少。醒來後仍可能鎮靜或平衡不穩；主觀睡眠品質和測得的睡眠階段可能不一致。",
         "zhHans": "睡眠记录显示，睡眠时间延长的同时深度睡眠减少。醒来后仍可能镇静或平衡不稳；主观睡眠品质和测得的睡眠阶段可能不一致。"
       }
-    }
+    },
+    "reportedEffects": [
+      {
+        "name": "Longer sleep",
+        "zh": "睡眠延長",
+        "zhHans": "睡眠延长",
+        "url": "https://substance.wiki/drug/fosazepam"
+      },
+      {
+        "name": "Less interrupted sleep",
+        "zh": "睡眠中斷減少",
+        "zhHans": "睡眠中断减少",
+        "url": "https://substance.wiki/drug/fosazepam"
+      },
+      {
+        "name": "Reduced deep sleep",
+        "zh": "深睡減少",
+        "zhHans": "深睡减少",
+        "url": "https://substance.wiki/drug/fosazepam"
+      },
+      {
+        "name": "Residual sedation",
+        "zh": "殘餘鎮靜",
+        "zhHans": "残余镇静",
+        "url": "https://substance.wiki/drug/fosazepam"
+      }
+    ],
+    "toleranceEvidence": {
+      "text": "Repeated exposure can produce benzodiazepine tolerance and physical dependence. The speed of tolerance and recovery varies with use history. Cross-tolerance is possible within the class.",
+      "tr": {
+        "zh": "反覆接觸苯二氮平類物質可能產生耐受與身體依賴。耐受形成與消退速度取決於使用史。同類藥物之間可能出現交叉耐受。",
+        "zhHans": "反复接触苯二氮平类物质可能产生耐受与身体依赖。耐受形成与消退速度取决于使用史。同类药物之间可能出现交叉耐受。"
+      },
+      "source": "FDA benzodiazepine safety communication",
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-requiring-boxed-warning-updated-improve-safe-use-benzodiazepine-drug-class"
+    },
+    "citations": [
+      {
+        "title": "Effect of diazepam and fosazepam on sleep in humans",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22216491/"
+      },
+      {
+        "title": "Anxiety and sleep after fosazepam",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/184806/"
+      }
+    ]
   },
   "mirogabalin": {
     "summary": "Mirogabalin (Tarlige) is a gabapentinoid used in Japan for neuropathic pain. It binds to α2δ subunits of voltage-gated calcium channels. Dizziness and sleepiness can impair balance. Japan’s medicines regulator also identified renal impairment as a risk in post-marketing surveillance.",
@@ -348,13 +557,22 @@
           "url": "https://www.ndf.gov.sg/about-drugs/product-information/sin17574p/"
         },
         "timing": {
-          "text": "The label separates dose increases by at least a week so tolerability can be assessed. Twice-daily dosing describes the prescription schedule; the duration of pain relief varies.",
+          "text": "In healthy volunteers the median time to peak plasma concentration was 1 hour and the mean elimination half-life was 2–3 hours. These measurements describe blood levels. The length of pain relief or drowsiness varies with the person and their kidney function.",
           "tr": {
-            "zh": "仿單規定加量至少間隔一週，以便評估耐受性。每日兩次是處方頻率，單次止痛持續時間因人而異。",
-            "zhHans": "仿单规定加量至少间隔一周，以便评估耐受性。每日两次是处方频率，单次止痛持续时间因人而异。"
+            "zh": "健康受試者的血漿濃度達峰時間中位數為 1 小時，平均消除半衰期為 2–3 小時。這些數字反映血中濃度。止痛或嗜睡持續多久，會隨個人情況和腎功能而變。",
+            "zhHans": "健康受试者的血浆浓度达峰时间中位数为 1 小时，平均消除半衰期为 2–3 小时。这些数字反映血中浓度。止痛或嗜睡持续多久，会随个人情况和肾功能而变。"
           },
-          "source": "Singapore National Drug Formulary",
-          "url": "https://www.ndf.gov.sg/about-drugs/product-information/sin17574p/"
+          "source": "Phase 1 pharmacokinetic study",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29663714/"
+        },
+        "study": {
+          "text": "FreeODwiki also describes the approved oral formulations and the need for kidney-function-based adjustments. Its community-use bands use a different context from the product label.",
+          "tr": {
+            "zh": "FreeODwiki 另介紹核准的口服劑型及依腎功能調整處方的原則。頁面的社群用量與仿單適用情境不同。",
+            "zhHans": "FreeODwiki 另介绍核准的口服剂型及依肾功能调整处方的原则。页面的社群用量与仿单适用情境不同。"
+          },
+          "source": "FreeODwiki",
+          "url": "https://github.com/SalviaSWC/FreeODwiki/blob/a9a8620ee2699c2d7ac8e89f91261320652ac6ce/%E8%8D%AF%E7%89%A9/%E7%BE%8E%E6%B4%9B%E5%8A%A0%E5%B7%B4%E6%9E%97.md"
         }
       }
     ],
@@ -375,7 +593,48 @@
         "zh": "神經病理性疼痛試驗中觀察到頭暈、嗜睡，也有體重增加或周邊水腫的報告。腎功能會影響藥物暴露，症狀改變時亦須考慮這一因素。",
         "zhHans": "神经病理性疼痛试验中观察到头晕、嗜睡，也有体重增加或周边水肿的报告。肾功能会影响药物暴露，症状改变时亦须考虑这一因素。"
       }
-    }
+    },
+    "reportedEffects": [
+      {
+        "name": "Neuropathic pain relief",
+        "zh": "神經痛緩解",
+        "zhHans": "神经痛缓解",
+        "url": "https://registrasiobat.pom.go.id/files/assesment-reports/01751356411.pdf"
+      },
+      {
+        "name": "Dizziness",
+        "zh": "暈眩",
+        "zhHans": "晕眩",
+        "url": "https://registrasiobat.pom.go.id/files/assesment-reports/01751356411.pdf"
+      },
+      {
+        "name": "Sleepiness",
+        "zh": "嗜睡",
+        "zhHans": "嗜睡",
+        "url": "https://registrasiobat.pom.go.id/files/assesment-reports/01751356411.pdf"
+      },
+      {
+        "name": "Peripheral swelling",
+        "zh": "周邊水腫",
+        "zhHans": "周边水肿",
+        "url": "https://registrasiobat.pom.go.id/files/assesment-reports/01751356411.pdf"
+      }
+    ],
+    "toleranceEvidence": {
+      "text": "This reference does not establish how quickly tolerance develops, when baseline returns or whether other substances produce cross-tolerance.",
+      "tr": {
+        "zh": "此來源尚未確定耐受形成的速度、回復基準的時間，或是否會與其他物質產生交叉耐受。",
+        "zhHans": "此来源尚未确定耐受形成的速度、回复基准的时间，或是否会与其他物质产生交叉耐受。"
+      },
+      "source": "PMDA safety review",
+      "url": "https://www.pmda.go.jp/files/000270302.pdf"
+    },
+    "citations": [
+      {
+        "title": "Single and repeated doses of mirogabalin in healthy volunteers",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29663714/"
+      }
+    ]
   },
   "1s-lsd": {
     "summary": "A lysergamide bearing a silicon-containing side chain. Removal of this group can yield LSD, providing a proposed explanation for psychedelic effects. The amount converted and the time course in humans cannot be inferred from the chemical name.",
@@ -401,10 +660,10 @@
       {
         "roa": "Oral",
         "amount": {
-          "text": "SubstanceWiki lists 50–170 µg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "text": "The cited community bands lack a validated human dose-response curve.",
           "tr": {
-            "zh": "SubstanceWiki 將 50–170 µg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
-            "zhHans": "SubstanceWiki 将 50–170 µg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+            "zh": "分級用量來自所引社群資料，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "分级用量来自所引社群资料，缺少经验证的人体剂量反应曲线。"
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/1s-lsd"
@@ -417,15 +676,30 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/1s-lsd"
+        },
+        "reportedDose": {
+          "unit": "μg",
+          "heavy": "≥300 μg",
+          "light": "15–50 μg",
+          "common": "50–170 μg",
+          "strong": "170–300 μg",
+          "threshold": "15 μg"
+        },
+        "elapsed": {
+          "total": "9–12 h",
+          "onset": "45–180 min",
+          "peak": "3–5 h",
+          "offset": "7–12 h",
+          "afterEffects": "12–36 h"
         }
       },
       {
         "roa": "Sublingual",
         "amount": {
-          "text": "SubstanceWiki lists 50–170 µg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "text": "The cited community bands lack a validated human dose-response curve.",
           "tr": {
-            "zh": "SubstanceWiki 將 50–170 µg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
-            "zhHans": "SubstanceWiki 将 50–170 µg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+            "zh": "分級用量來自所引社群資料，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "分级用量来自所引社群资料，缺少经验证的人体剂量反应曲线。"
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/1s-lsd"
@@ -438,6 +712,21 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/1s-lsd"
+        },
+        "reportedDose": {
+          "unit": "μg",
+          "heavy": "≥300 μg",
+          "light": "15–50 μg",
+          "common": "50–170 μg",
+          "strong": "170–300 μg",
+          "threshold": "15 μg"
+        },
+        "elapsed": {
+          "total": "9–12 h",
+          "onset": "45–180 min",
+          "peak": "3–5 h",
+          "offset": "7–12 h",
+          "afterEffects": "12–36 h"
         }
       }
     ],
@@ -458,6 +747,41 @@
         "zh": "報告描述圖案移動、視覺拖影和時間感改變。焦慮或思緒反覆在經驗持續較久時可能帶來痛苦；這些情況在 1S-LSD 的發生率仍不明。",
         "zhHans": "报告描述图案移动、视觉拖影和时间感改变。焦虑或思绪反复在经验持续较久时可能带来痛苦；这些情况在 1S-LSD 的发生率仍不明。"
       }
+    },
+    "reportedEffects": [
+      {
+        "name": "Visual trails",
+        "zh": "視覺拖影",
+        "zhHans": "视觉拖影",
+        "url": "https://substance.wiki/drug/1s-lsd"
+      },
+      {
+        "name": "Moving patterns",
+        "zh": "圖案移動",
+        "zhHans": "图案移动",
+        "url": "https://substance.wiki/drug/1s-lsd"
+      },
+      {
+        "name": "Altered time perception",
+        "zh": "時間感改變",
+        "zhHans": "时间感改变",
+        "url": "https://substance.wiki/drug/1s-lsd"
+      },
+      {
+        "name": "Repetitive thoughts",
+        "zh": "思緒反覆",
+        "zhHans": "思绪反复",
+        "url": "https://substance.wiki/drug/1s-lsd"
+      }
+    ],
+    "toleranceEvidence": {
+      "text": "Classic serotonergic psychedelics show tolerance with repeated exposure. The available class evidence cannot set a reset interval or quantify cross-tolerance for this analogue.",
+      "tr": {
+        "zh": "反覆暴露於經典血清素型迷幻劑可產生耐受。現有類別證據無法確定此類似物的耐受消退時間或交叉耐受程度。",
+        "zhHans": "反复暴露于经典血清素型迷幻剂可产生耐受。现有类别证据无法确定此类似物的耐受消退时间或交叉耐受程度。"
+      },
+      "source": "Pharmacological Reviews · Psychedelics",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4813425/"
     }
   },
   "4-ho-mcpt": {
@@ -475,10 +799,10 @@
       {
         "roa": "Oral",
         "amount": {
-          "text": "SubstanceWiki lists 15–25 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "text": "The cited community bands lack a validated human dose-response curve.",
           "tr": {
-            "zh": "SubstanceWiki 將 15–25 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
-            "zhHans": "SubstanceWiki 将 15–25 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+            "zh": "分級用量來自所引社群資料，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "分级用量来自所引社群资料，缺少经验证的人体剂量反应曲线。"
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/4-ho-mcpt"
@@ -500,6 +824,18 @@
           },
           "source": "Bluelight · individual report",
           "url": "https://www.bluelight.org/community/threads/the-big-dandy-4-ho-mcpt-thread.805927/"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "light": "10–15 mg",
+          "common": "15–25 mg",
+          "strong": "25–35 mg",
+          "threshold": "5 mg"
+        },
+        "elapsed": {
+          "total": "1.5–4 h",
+          "onset": "20–60 min",
+          "peak": "1–2 h"
         }
       },
       {
@@ -521,6 +857,11 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/4-ho-mcpt"
+        },
+        "elapsed": {
+          "total": "1–2.5 h",
+          "onset": "3–15 min",
+          "peak": "30–90 min"
         }
       }
     ],
@@ -541,6 +882,35 @@
         "zh": "記錄中有色彩增強、視覺改變，也有身體不適。個案稀少且樣品成分有時無法確認，因此難以估計不良反應發生率。",
         "zhHans": "记录中有色彩增强、视觉改变，也有身体不适。个案稀少且样品成分有时无法确认，因此难以估计不良反应发生率。"
       }
+    },
+    "reportedEffects": [
+      {
+        "name": "Enhanced colours",
+        "zh": "色彩增強",
+        "zhHans": "色彩增强",
+        "url": "https://substance.wiki/drug/4-ho-mcpt"
+      },
+      {
+        "name": "Visual changes",
+        "zh": "視覺改變",
+        "zhHans": "视觉改变",
+        "url": "https://substance.wiki/drug/4-ho-mcpt"
+      },
+      {
+        "name": "Physical discomfort",
+        "zh": "身體不適",
+        "zhHans": "身体不适",
+        "url": "https://substance.wiki/drug/4-ho-mcpt"
+      }
+    ],
+    "toleranceEvidence": {
+      "text": "Classic serotonergic psychedelics show tolerance with repeated exposure. The available class evidence cannot set a reset interval or quantify cross-tolerance for this analogue.",
+      "tr": {
+        "zh": "反覆暴露於經典血清素型迷幻劑可產生耐受。現有類別證據無法確定此類似物的耐受消退時間或交叉耐受程度。",
+        "zhHans": "反复暴露于经典血清素型迷幻剂可产生耐受。现有类别证据无法确定此类似物的耐受消退时间或交叉耐受程度。"
+      },
+      "source": "Pharmacological Reviews · Psychedelics",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4813425/"
     }
   },
   "4-ho-pipt": {
@@ -558,10 +928,10 @@
       {
         "roa": "Oral",
         "amount": {
-          "text": "SubstanceWiki lists 10–20 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "text": "The cited community bands lack a validated human dose-response curve.",
           "tr": {
-            "zh": "SubstanceWiki 將 10–20 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
-            "zhHans": "SubstanceWiki 将 10–20 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+            "zh": "分級用量來自所引社群資料，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "分级用量来自所引社群资料，缺少经验证的人体剂量反应曲线。"
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/4-ho-pipt"
@@ -583,6 +953,20 @@
           },
           "source": "Bluelight · individual report",
           "url": "https://www.bluelight.org/community/threads/4-ho-pipt-35-mg-oral-in-gel-cap-first-time-dazzled-and-disoriented.908870/"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "heavy": "30 mg+",
+          "light": "5–10 mg",
+          "common": "10–20 mg",
+          "strong": "20–30 mg",
+          "threshold": "2 mg"
+        },
+        "elapsed": {
+          "total": "2–4 h",
+          "onset": "15–30 min",
+          "peak": "45–90 min",
+          "offset": "1.5–2.5 h"
         }
       }
     ],
@@ -603,6 +987,35 @@
         "zh": "部分報告描述快速變動的視覺圖案、觸覺改變及定向障礙。記錄的時長較短，仍無法說明期間可能出現的痛苦有多強。",
         "zhHans": "部分报告描述快速变动的视觉图案、触觉改变及定向障碍。记录的时长较短，仍无法说明期间可能出现的痛苦有多强。"
       }
+    },
+    "reportedEffects": [
+      {
+        "name": "Changing visual patterns",
+        "zh": "視覺圖案變動",
+        "zhHans": "视觉图案变动",
+        "url": "https://substance.wiki/drug/4-ho-pipt"
+      },
+      {
+        "name": "Altered touch",
+        "zh": "觸覺改變",
+        "zhHans": "触觉改变",
+        "url": "https://substance.wiki/drug/4-ho-pipt"
+      },
+      {
+        "name": "Disorientation",
+        "zh": "定向障礙",
+        "zhHans": "定向障碍",
+        "url": "https://substance.wiki/drug/4-ho-pipt"
+      }
+    ],
+    "toleranceEvidence": {
+      "text": "Classic serotonergic psychedelics show tolerance with repeated exposure. The available class evidence cannot set a reset interval or quantify cross-tolerance for this analogue.",
+      "tr": {
+        "zh": "反覆暴露於經典血清素型迷幻劑可產生耐受。現有類別證據無法確定此類似物的耐受消退時間或交叉耐受程度。",
+        "zhHans": "反复暴露于经典血清素型迷幻剂可产生耐受。现有类别证据无法确定此类似物的耐受消退时间或交叉耐受程度。"
+      },
+      "source": "Pharmacological Reviews · Psychedelics",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4813425/"
     }
   },
   "4-propionoxy-n-n-dimethyltryptamine": {
@@ -620,10 +1033,10 @@
       {
         "roa": "Oral",
         "amount": {
-          "text": "SubstanceWiki lists 15–30 mg in its middle band. This is a community estimate; it has no validated human dose-response curve. The source specifies salt weight.",
+          "text": "The cited community bands lack a validated human dose-response curve. The source specifies salt weight.",
           "tr": {
-            "zh": "SubstanceWiki 將 15–30 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。 來源以鹽的重量表示。",
-            "zhHans": "SubstanceWiki 将 15–30 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。 来源以盐的重量表示。"
+            "zh": "分級用量來自所引社群資料，缺少經驗證的人體劑量反應曲線。 來源以鹽的重量表示。",
+            "zhHans": "分级用量来自所引社群资料，缺少经验证的人体剂量反应曲线。 来源以盐的重量表示。"
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/4-pro-dmt"
@@ -636,15 +1049,29 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/4-pro-dmt"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "heavy": "45 mg+",
+          "light": "5–15 mg",
+          "common": "15–30 mg",
+          "strong": "30–45 mg",
+          "threshold": "5 mg"
+        },
+        "elapsed": {
+          "total": "4–7 h",
+          "onset": "10–40 min",
+          "peak": "1–2 h",
+          "offset": "2–4 h"
         }
       },
       {
         "roa": "Insufflated",
         "amount": {
-          "text": "SubstanceWiki lists 10–20 mg in its middle band. This is a community estimate; it has no validated human dose-response curve. The source specifies salt weight.",
+          "text": "The cited community bands lack a validated human dose-response curve. The source specifies salt weight.",
           "tr": {
-            "zh": "SubstanceWiki 將 10–20 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。 來源以鹽的重量表示。",
-            "zhHans": "SubstanceWiki 将 10–20 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。 来源以盐的重量表示。"
+            "zh": "分級用量來自所引社群資料，缺少經驗證的人體劑量反應曲線。 來源以鹽的重量表示。",
+            "zhHans": "分级用量来自所引社群资料，缺少经验证的人体剂量反应曲线。 来源以盐的重量表示。"
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/4-pro-dmt"
@@ -657,6 +1084,20 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/4-pro-dmt"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "heavy": "30 mg+",
+          "light": "3–10 mg",
+          "common": "10–20 mg",
+          "strong": "20–30 mg",
+          "threshold": "3 mg"
+        },
+        "elapsed": {
+          "total": "4–6 h",
+          "onset": "5–15 min",
+          "peak": "45–90 min",
+          "offset": "2–4 h"
         }
       },
       {
@@ -698,6 +1139,41 @@
         "zh": "有視覺與情緒改變的報告。產品成分及鹽型不確定，使不同個案的噁心、焦慮或感受強度難以比較。",
         "zhHans": "有视觉与情绪改变的报告。产品成分及盐型不确定，使不同个案的恶心、焦虑或感受强度难以比较。"
       }
+    },
+    "reportedEffects": [
+      {
+        "name": "Visual changes",
+        "zh": "視覺改變",
+        "zhHans": "视觉改变",
+        "url": "https://substance.wiki/drug/4-pro-dmt"
+      },
+      {
+        "name": "Changes in mood",
+        "zh": "情緒變化",
+        "zhHans": "情绪变化",
+        "url": "https://substance.wiki/drug/4-pro-dmt"
+      },
+      {
+        "name": "Nausea",
+        "zh": "噁心",
+        "zhHans": "恶心",
+        "url": "https://substance.wiki/drug/4-pro-dmt"
+      },
+      {
+        "name": "Anxiety",
+        "zh": "焦慮",
+        "zhHans": "焦虑",
+        "url": "https://substance.wiki/drug/4-pro-dmt"
+      }
+    ],
+    "toleranceEvidence": {
+      "text": "Classic serotonergic psychedelics show tolerance with repeated exposure. The available class evidence cannot set a reset interval or quantify cross-tolerance for this analogue.",
+      "tr": {
+        "zh": "反覆暴露於經典血清素型迷幻劑可產生耐受。現有類別證據無法確定此類似物的耐受消退時間或交叉耐受程度。",
+        "zhHans": "反复暴露于经典血清素型迷幻剂可产生耐受。现有类别证据无法确定此类似物的耐受消退时间或交叉耐受程度。"
+      },
+      "source": "Pharmacological Reviews · Psychedelics",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4813425/"
     }
   },
   "4-pro-met": {
@@ -715,10 +1191,10 @@
       {
         "roa": "Oral",
         "amount": {
-          "text": "SubstanceWiki lists 7–15 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "text": "The cited community bands lack a validated human dose-response curve.",
           "tr": {
-            "zh": "SubstanceWiki 將 7–15 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
-            "zhHans": "SubstanceWiki 将 7–15 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+            "zh": "分級用量來自所引社群資料，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "分级用量来自所引社群资料，缺少经验证的人体剂量反应曲线。"
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/4-pro-met-4-propionoxy-4-ho-met-prodrug"
@@ -731,15 +1207,29 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/4-pro-met-4-propionoxy-4-ho-met-prodrug"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "heavy": "25 mg+",
+          "light": "3–7 mg",
+          "common": "7–15 mg",
+          "strong": "15–25 mg",
+          "threshold": "2 mg"
+        },
+        "elapsed": {
+          "total": "4–6 h",
+          "onset": "20–60 min",
+          "peak": "1–3 h",
+          "offset": "3–5 h"
         }
       },
       {
         "roa": "Insufflated",
         "amount": {
-          "text": "SubstanceWiki lists 8–15 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "text": "The cited community bands lack a validated human dose-response curve.",
           "tr": {
-            "zh": "SubstanceWiki 將 8–15 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
-            "zhHans": "SubstanceWiki 将 8–15 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+            "zh": "分級用量來自所引社群資料，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "分级用量来自所引社群资料，缺少经验证的人体剂量反应曲线。"
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/4-pro-met-4-propionoxy-4-ho-met-prodrug"
@@ -752,6 +1242,14 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/4-pro-met-4-propionoxy-4-ho-met-prodrug"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "heavy": "20 mg+",
+          "light": "5–10 mg",
+          "common": "8–15 mg",
+          "strong": "12–20 mg",
+          "threshold": "2–5 mg"
         }
       }
     ],
@@ -772,6 +1270,35 @@
         "zh": "報告描述色彩強化、時間感改變及情緒強度波動。針對 4-PrO-MET 本身，尚無臨床資料可量化痛苦經驗或持續症狀的發生率。",
         "zhHans": "报告描述色彩强化、时间感改变及情绪强度波动。针对 4-PrO-MET 本身，尚无临床资料可量化痛苦经验或持续症状的发生率。"
       }
+    },
+    "reportedEffects": [
+      {
+        "name": "Vivid colours",
+        "zh": "色彩鮮明",
+        "zhHans": "色彩鲜明",
+        "url": "https://substance.wiki/drug/4-pro-met-4-propionoxy-4-ho-met-prodrug"
+      },
+      {
+        "name": "Altered time perception",
+        "zh": "時間感改變",
+        "zhHans": "时间感改变",
+        "url": "https://substance.wiki/drug/4-pro-met-4-propionoxy-4-ho-met-prodrug"
+      },
+      {
+        "name": "Changes in emotional intensity",
+        "zh": "情緒強度波動",
+        "zhHans": "情绪强度波动",
+        "url": "https://substance.wiki/drug/4-pro-met-4-propionoxy-4-ho-met-prodrug"
+      }
+    ],
+    "toleranceEvidence": {
+      "text": "Classic serotonergic psychedelics show tolerance with repeated exposure. The available class evidence cannot set a reset interval or quantify cross-tolerance for this analogue.",
+      "tr": {
+        "zh": "反覆暴露於經典血清素型迷幻劑可產生耐受。現有類別證據無法確定此類似物的耐受消退時間或交叉耐受程度。",
+        "zhHans": "反复暴露于经典血清素型迷幻剂可产生耐受。现有类别证据无法确定此类似物的耐受消退时间或交叉耐受程度。"
+      },
+      "source": "Pharmacological Reviews · Psychedelics",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4813425/"
     }
   },
   "25i-nbf": {
@@ -805,6 +1332,13 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/25i-nbf"
+        },
+        "elapsed": {
+          "total": "6–10 h",
+          "onset": "10–30 min",
+          "peak": "2–4 h",
+          "offset": "4–8 h",
+          "afterEffects": "8–18 h"
         }
       },
       {
@@ -826,6 +1360,13 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/25i-nbf"
+        },
+        "elapsed": {
+          "total": "5–9 h",
+          "onset": "5–15 min",
+          "peak": "1–3 h",
+          "offset": "3–6 h",
+          "afterEffects": "6–16 h"
         }
       },
       {
@@ -847,6 +1388,13 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/25i-nbf"
+        },
+        "elapsed": {
+          "total": "6–10 h",
+          "onset": "30–60 min",
+          "peak": "2–4 h",
+          "offset": "4–8 h",
+          "afterEffects": "8–18 h"
         }
       }
     ],
@@ -867,6 +1415,35 @@
         "zh": "有視覺扭曲與興奮的記錄，人體毒理資料遠少於受體資料。疑似暴露後如嚴重躁動、體溫過高或胸痛，應緊急就醫。",
         "zhHans": "有视觉扭曲与兴奋的记录，人体毒理资料远少于受体资料。疑似暴露后如严重躁动、体温过高或胸痛，应紧急就医。"
       }
+    },
+    "reportedEffects": [
+      {
+        "name": "Visual distortions",
+        "zh": "視覺扭曲",
+        "zhHans": "视觉扭曲",
+        "url": "https://substance.wiki/drug/25i-nbf"
+      },
+      {
+        "name": "Stimulation",
+        "zh": "興奮",
+        "zhHans": "兴奋",
+        "url": "https://substance.wiki/drug/25i-nbf"
+      },
+      {
+        "name": "Patterning",
+        "zh": "圖案化視覺",
+        "zhHans": "图案化视觉",
+        "url": "https://substance.wiki/drug/25i-nbf"
+      }
+    ],
+    "toleranceEvidence": {
+      "text": "This reference does not establish how quickly tolerance develops, when baseline returns or whether other substances produce cross-tolerance.",
+      "tr": {
+        "zh": "此來源尚未確定耐受形成的速度、回復基準的時間，或是否會與其他物質產生交叉耐受。",
+        "zhHans": "此来源尚未确定耐受形成的速度、回复基准的时间，或是否会与其他物质产生交叉耐受。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/25i-nbf"
     }
   },
   "25h-nbome": {
@@ -909,6 +1486,13 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/25h-nbome"
+        },
+        "elapsed": {
+          "total": "4–8 h",
+          "onset": "15–45 min",
+          "peak": "1–3 h",
+          "offset": "3–6 h",
+          "afterEffects": "4–12 h"
         }
       },
       {
@@ -930,6 +1514,13 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/25h-nbome"
+        },
+        "elapsed": {
+          "total": "3–8 h",
+          "onset": "0–10 min",
+          "peak": "30–120 min",
+          "offset": "2–5 h",
+          "afterEffects": "3–12 h"
         }
       }
     ],
@@ -950,6 +1541,35 @@
         "zh": "有躁動、視覺改變和焦慮的報告。嚴重 NBOMe 類中毒可能出現血管收縮、高體溫或痙攣；經確認的 25H 暴露中發生率不明。",
         "zhHans": "有躁动、视觉改变和焦虑的报告。严重 NBOMe 类中毒可能出现血管收缩、高体温或痉挛；经确认的 25H 暴露中发生率不明。"
       }
+    },
+    "reportedEffects": [
+      {
+        "name": "Visual changes",
+        "zh": "視覺改變",
+        "zhHans": "视觉改变",
+        "url": "https://substance.wiki/drug/25h-nbome"
+      },
+      {
+        "name": "Restlessness",
+        "zh": "躁動",
+        "zhHans": "躁动",
+        "url": "https://substance.wiki/drug/25h-nbome"
+      },
+      {
+        "name": "Anxiety",
+        "zh": "焦慮",
+        "zhHans": "焦虑",
+        "url": "https://substance.wiki/drug/25h-nbome"
+      }
+    ],
+    "toleranceEvidence": {
+      "text": "This reference does not establish how quickly tolerance develops, when baseline returns or whether other substances produce cross-tolerance.",
+      "tr": {
+        "zh": "此來源尚未確定耐受形成的速度、回復基準的時間，或是否會與其他物質產生交叉耐受。",
+        "zhHans": "此来源尚未确定耐受形成的速度、回复基准的时间，或是否会与其他物质产生交叉耐受。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/25h-nbome"
     }
   },
   "25t7-nbome": {
@@ -1045,6 +1665,35 @@
         "zh": "報告提到顯著視覺改變與身體興奮。疑似中毒時，無論產品標示為何，若有痙攣、嚴重躁動或高熱都應立即呼叫急救。",
         "zhHans": "报告提到显著视觉改变与身体兴奋。疑似中毒时，无论产品标示为何，若有痉挛、严重躁动或高热都应立即呼叫急救。"
       }
+    },
+    "reportedEffects": [
+      {
+        "name": "Visual changes",
+        "zh": "視覺改變",
+        "zhHans": "视觉改变",
+        "url": "https://substance.wiki/drug/2c-t-7-nbome"
+      },
+      {
+        "name": "Physical stimulation",
+        "zh": "身體興奮",
+        "zhHans": "身体兴奋",
+        "url": "https://substance.wiki/drug/2c-t-7-nbome"
+      },
+      {
+        "name": "Restlessness",
+        "zh": "躁動",
+        "zhHans": "躁动",
+        "url": "https://substance.wiki/drug/2c-t-7-nbome"
+      }
+    ],
+    "toleranceEvidence": {
+      "text": "This reference does not establish how quickly tolerance develops, when baseline returns or whether other substances produce cross-tolerance.",
+      "tr": {
+        "zh": "此來源尚未確定耐受形成的速度、回復基準的時間，或是否會與其他物質產生交叉耐受。",
+        "zhHans": "此来源尚未确定耐受形成的速度、回复基准的时间，或是否会与其他物质产生交叉耐受。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/2c-t-7-nbome"
     }
   },
   "25t-nbome": {
@@ -1152,6 +1801,35 @@
         "zh": "有視覺扭曲及興奮的敘述，但其他 25T 同系物的報告無法用來估計這一甲硫基化合物的中毒發生率。",
         "zhHans": "有视觉扭曲及兴奋的叙述，但其他 25T 同系物的报告无法用来估计这一甲硫基化合物的中毒发生率。"
       }
+    },
+    "reportedEffects": [
+      {
+        "name": "Visual distortions",
+        "zh": "視覺扭曲",
+        "zhHans": "视觉扭曲",
+        "url": "https://substance.wiki/drug/25t-nbome"
+      },
+      {
+        "name": "Stimulation",
+        "zh": "興奮",
+        "zhHans": "兴奋",
+        "url": "https://substance.wiki/drug/25t-nbome"
+      },
+      {
+        "name": "Synesthetic imagery",
+        "zh": "聯覺意象",
+        "zhHans": "联觉意象",
+        "url": "https://substance.wiki/drug/25t-nbome"
+      }
+    ],
+    "toleranceEvidence": {
+      "text": "This reference does not establish how quickly tolerance develops, when baseline returns or whether other substances produce cross-tolerance.",
+      "tr": {
+        "zh": "此來源尚未確定耐受形成的速度、回復基準的時間，或是否會與其他物質產生交叉耐受。",
+        "zhHans": "此来源尚未确定耐受形成的速度、回复基准的时间，或是否会与其他物质产生交叉耐受。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/25t-nbome"
     }
   },
   "5-iai": {
@@ -1173,10 +1851,10 @@
       {
         "roa": "Oral",
         "amount": {
-          "text": "SubstanceWiki lists 100–200 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "text": "The cited community bands lack a validated human dose-response curve.",
           "tr": {
-            "zh": "SubstanceWiki 將 100–200 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
-            "zhHans": "SubstanceWiki 将 100–200 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+            "zh": "分級用量來自所引社群資料，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "分级用量来自所引社群资料，缺少经验证的人体剂量反应曲线。"
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/5-iai-5-iodo-2-aminoindane"
@@ -1189,15 +1867,28 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/5-iai-5-iodo-2-aminoindane"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "heavy": "≥300 mg",
+          "light": "50–100 mg",
+          "common": "100–200 mg",
+          "strong": "200–300 mg",
+          "threshold": "40 mg"
+        },
+        "elapsed": {
+          "total": "2–6 h",
+          "onset": "20–60 min",
+          "peak": "1–2.5 h"
         }
       },
       {
         "roa": "Insufflated",
         "amount": {
-          "text": "SubstanceWiki lists 60–120 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "text": "The cited community bands lack a validated human dose-response curve.",
           "tr": {
-            "zh": "SubstanceWiki 將 60–120 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
-            "zhHans": "SubstanceWiki 将 60–120 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+            "zh": "分級用量來自所引社群資料，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "分级用量来自所引社群资料，缺少经验证的人体剂量反应曲线。"
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/5-iai-5-iodo-2-aminoindane"
@@ -1210,15 +1901,28 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/5-iai-5-iodo-2-aminoindane"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "heavy": "≥180 mg",
+          "light": "30–60 mg",
+          "common": "60–120 mg",
+          "strong": "120–180 mg",
+          "threshold": "20 mg"
+        },
+        "elapsed": {
+          "total": "2–5 h",
+          "onset": "5–15 min",
+          "peak": "45–120 min"
         }
       },
       {
         "roa": "Rectal",
         "amount": {
-          "text": "SubstanceWiki lists 80–150 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "text": "The cited community bands lack a validated human dose-response curve.",
           "tr": {
-            "zh": "SubstanceWiki 將 80–150 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
-            "zhHans": "SubstanceWiki 将 80–150 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+            "zh": "分級用量來自所引社群資料，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "分级用量来自所引社群资料，缺少经验证的人体剂量反应曲线。"
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/5-iai-5-iodo-2-aminoindane"
@@ -1231,6 +1935,19 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/5-iai-5-iodo-2-aminoindane"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "heavy": "≥220 mg",
+          "light": "40–80 mg",
+          "common": "80–150 mg",
+          "strong": "150–220 mg",
+          "threshold": "30 mg"
+        },
+        "elapsed": {
+          "total": "2.5–6 h",
+          "onset": "5–15 min",
+          "peak": "1–2 h"
         }
       }
     ],
@@ -1251,6 +1968,41 @@
         "zh": "除情緒改變外，也有咬緊牙關和興奮的報告。單胺訊號過強可能引起躁動、出汗和高熱；若產品成分未確認，更難判斷症狀來源。",
         "zhHans": "除情绪改变外，也有咬紧牙关和兴奋的报告。单胺讯号过强可能引起躁动、出汗和高热；若产品成分未确认，更难判断症状来源。"
       }
+    },
+    "reportedEffects": [
+      {
+        "name": "Jaw clenching",
+        "zh": "咬緊牙關",
+        "zhHans": "咬紧牙关",
+        "url": "https://substance.wiki/drug/5-iai-5-iodo-2-aminoindane"
+      },
+      {
+        "name": "Stimulation",
+        "zh": "興奮",
+        "zhHans": "兴奋",
+        "url": "https://substance.wiki/drug/5-iai-5-iodo-2-aminoindane"
+      },
+      {
+        "name": "Changes in emotional intensity",
+        "zh": "情緒強度波動",
+        "zhHans": "情绪强度波动",
+        "url": "https://substance.wiki/drug/5-iai-5-iodo-2-aminoindane"
+      },
+      {
+        "name": "Sweating",
+        "zh": "出汗",
+        "zhHans": "出汗",
+        "url": "https://substance.wiki/drug/5-iai-5-iodo-2-aminoindane"
+      }
+    ],
+    "toleranceEvidence": {
+      "text": "This reference does not establish how quickly tolerance develops, when baseline returns or whether other substances produce cross-tolerance.",
+      "tr": {
+        "zh": "此來源尚未確定耐受形成的速度、回復基準的時間，或是否會與其他物質產生交叉耐受。",
+        "zhHans": "此来源尚未确定耐受形成的速度、回复基准的时间，或是否会与其他物质产生交叉耐受。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/5-iai-5-iodo-2-aminoindane"
     }
   },
   "aleph-2": {
@@ -1284,6 +2036,9 @@
           },
           "source": "PiHKAL, entry 4",
           "url": "https://erowid.org/library/books_online/pihkal/pihkal004.shtml"
+        },
+        "elapsed": {
+          "total": "8–16 h"
         }
       }
     ],
@@ -1304,6 +2059,35 @@
         "zh": "早期個案描述持久的知覺改變、興奮及程度不一的身體不適。評估持續失眠或躁動時，應留意經驗可能延續較久。",
         "zhHans": "早期个案描述持久的知觉改变、兴奋及程度不一的身体不适。评估持续失眠或躁动时，应留意经验可能延续较久。"
       }
+    },
+    "reportedEffects": [
+      {
+        "name": "Altered perception",
+        "zh": "知覺改變",
+        "zhHans": "知觉改变",
+        "url": "https://substance.wiki/drug/aleph-2-2-5-dimethoxy-4-ethylthioamphetamine"
+      },
+      {
+        "name": "Stimulation",
+        "zh": "興奮",
+        "zhHans": "兴奋",
+        "url": "https://substance.wiki/drug/aleph-2-2-5-dimethoxy-4-ethylthioamphetamine"
+      },
+      {
+        "name": "Variable physical comfort",
+        "zh": "身體舒適度變化",
+        "zhHans": "身体舒适度变化",
+        "url": "https://substance.wiki/drug/aleph-2-2-5-dimethoxy-4-ethylthioamphetamine"
+      }
+    ],
+    "toleranceEvidence": {
+      "text": "This reference does not establish how quickly tolerance develops, when baseline returns or whether other substances produce cross-tolerance.",
+      "tr": {
+        "zh": "此來源尚未確定耐受形成的速度、回復基準的時間，或是否會與其他物質產生交叉耐受。",
+        "zhHans": "此来源尚未确定耐受形成的速度、回复基准的时间，或是否会与其他物质产生交叉耐受。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/aleph-2-2-5-dimethoxy-4-ethylthioamphetamine"
     }
   },
   "aleph-6": {
@@ -1374,6 +2158,29 @@
         "zh": "一筆早期觀察提到難以從周圍人聲中專注聆聽單一對話。既有記錄太少，尚不足以確定典型的不良反應。",
         "zhHans": "一笔早期观察提到难以从周围人声中专注聆听单一对话。既有记录太少，尚不足以确定典型的不良反应。"
       }
+    },
+    "reportedEffects": [
+      {
+        "name": "Heightened sensory awareness",
+        "zh": "感官敏感度增加",
+        "zhHans": "感官敏感度增加",
+        "url": "https://substance.wiki/drug/aleph-6-2-5-dimethoxy-4-phenylthioamphetamine"
+      },
+      {
+        "name": "Changes in attention to surrounding voices",
+        "zh": "對周圍人聲的注意力改變",
+        "zhHans": "对周围人声的注意力改变",
+        "url": "https://substance.wiki/drug/aleph-6-2-5-dimethoxy-4-phenylthioamphetamine"
+      }
+    ],
+    "toleranceEvidence": {
+      "text": "This reference does not establish how quickly tolerance develops, when baseline returns or whether other substances produce cross-tolerance.",
+      "tr": {
+        "zh": "此來源尚未確定耐受形成的速度、回復基準的時間，或是否會與其他物質產生交叉耐受。",
+        "zhHans": "此来源尚未确定耐受形成的速度、回复基准的时间，或是否会与其他物质产生交叉耐受。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/aleph-6-2-5-dimethoxy-4-phenylthioamphetamine"
     }
   },
   "3-eto-pcp": {
@@ -1414,10 +2221,10 @@
       {
         "roa": "Oral",
         "amount": {
-          "text": "SubstanceWiki lists 50–80 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "text": "The cited community bands lack a validated human dose-response curve.",
           "tr": {
-            "zh": "SubstanceWiki 將 50–80 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
-            "zhHans": "SubstanceWiki 将 50–80 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+            "zh": "分級用量來自所引社群資料，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "分级用量来自所引社群资料，缺少经验证的人体剂量反应曲线。"
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/3-eto-pcp"
@@ -1430,15 +2237,29 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/3-eto-pcp"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "heavy": "120 mg+",
+          "light": "30–50 mg",
+          "common": "50–80 mg",
+          "strong": "80–120 mg",
+          "threshold": "20–30 mg"
+        },
+        "elapsed": {
+          "total": "6–8 h",
+          "onset": "30–45 min",
+          "peak": "1.5–3 h",
+          "offset": "3–5 h"
         }
       },
       {
         "roa": "Insufflated",
         "amount": {
-          "text": "SubstanceWiki lists 25–50 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "text": "The cited community bands lack a validated human dose-response curve.",
           "tr": {
-            "zh": "SubstanceWiki 將 25–50 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
-            "zhHans": "SubstanceWiki 将 25–50 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+            "zh": "分級用量來自所引社群資料，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "分级用量来自所引社群资料，缺少经验证的人体剂量反应曲线。"
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/3-eto-pcp"
@@ -1451,6 +2272,20 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/3-eto-pcp"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "heavy": "80 mg+",
+          "light": "10–25 mg",
+          "common": "25–50 mg",
+          "strong": "50–80 mg",
+          "threshold": "10 mg"
+        },
+        "elapsed": {
+          "total": "6–7 h",
+          "onset": "10–20 min",
+          "peak": "1–3 h",
+          "offset": "3–5 h"
         }
       },
       {
@@ -1492,6 +2327,41 @@
         "zh": "有麻木、協調不良的報告，經鼻暴露者也描述鼻腔或咽喉刺激。痛覺變鈍可能讓人較晚才發現受傷。",
         "zhHans": "有麻木、协调不良的报告，经鼻暴露者也描述鼻腔或咽喉刺激。痛觉变钝可能让人较晚才发现受伤。"
       }
+    },
+    "reportedEffects": [
+      {
+        "name": "Numbness",
+        "zh": "麻木",
+        "zhHans": "麻木",
+        "url": "https://substance.wiki/drug/3-eto-pcp"
+      },
+      {
+        "name": "Impaired coordination",
+        "zh": "協調受損",
+        "zhHans": "协调受损",
+        "url": "https://substance.wiki/drug/3-eto-pcp"
+      },
+      {
+        "name": "Nasal irritation",
+        "zh": "鼻腔刺激",
+        "zhHans": "鼻腔刺激",
+        "url": "https://substance.wiki/drug/3-eto-pcp"
+      },
+      {
+        "name": "Dissociation",
+        "zh": "解離感",
+        "zhHans": "解离感",
+        "url": "https://substance.wiki/drug/3-eto-pcp"
+      }
+    ],
+    "toleranceEvidence": {
+      "text": "This reference does not establish how quickly tolerance develops, when baseline returns or whether other substances produce cross-tolerance.",
+      "tr": {
+        "zh": "此來源尚未確定耐受形成的速度、回復基準的時間，或是否會與其他物質產生交叉耐受。",
+        "zhHans": "此来源尚未确定耐受形成的速度、回复基准的时间，或是否会与其他物质产生交叉耐受。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/3-eto-pcp"
     }
   },
   "3-fluoro-pcp": {
@@ -1509,10 +2379,10 @@
       {
         "roa": "Oral",
         "amount": {
-          "text": "SubstanceWiki lists 20–40 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "text": "The cited community bands lack a validated human dose-response curve.",
           "tr": {
-            "zh": "SubstanceWiki 將 20–40 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
-            "zhHans": "SubstanceWiki 将 20–40 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+            "zh": "分級用量來自所引社群資料，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "分级用量来自所引社群资料，缺少经验证的人体剂量反应曲线。"
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/3-f-pcp-3-fluoro-pcp"
@@ -1525,15 +2395,26 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/3-f-pcp-3-fluoro-pcp"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "light": "10–20 mg",
+          "common": "20–40 mg",
+          "strong": "40–70 mg",
+          "threshold": "10 mg"
+        },
+        "elapsed": {
+          "total": "5–12 h",
+          "onset": "20–90 min"
         }
       },
       {
         "roa": "Sublingual",
         "amount": {
-          "text": "SubstanceWiki lists 20–35 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "text": "The cited community bands lack a validated human dose-response curve.",
           "tr": {
-            "zh": "SubstanceWiki 將 20–35 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
-            "zhHans": "SubstanceWiki 将 20–35 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+            "zh": "分級用量來自所引社群資料，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "分级用量来自所引社群资料，缺少经验证的人体剂量反应曲线。"
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/3-f-pcp-3-fluoro-pcp"
@@ -1546,15 +2427,22 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/3-f-pcp-3-fluoro-pcp"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "light": "10–20 mg",
+          "common": "20–35 mg",
+          "strong": "35–60 mg",
+          "threshold": "8–10 mg"
         }
       },
       {
         "roa": "Insufflated",
         "amount": {
-          "text": "SubstanceWiki lists 15–35 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "text": "The cited community bands lack a validated human dose-response curve.",
           "tr": {
-            "zh": "SubstanceWiki 將 15–35 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
-            "zhHans": "SubstanceWiki 将 15–35 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+            "zh": "分級用量來自所引社群資料，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "分级用量来自所引社群资料，缺少经验证的人体剂量反应曲线。"
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/3-f-pcp-3-fluoro-pcp"
@@ -1567,15 +2455,29 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/3-f-pcp-3-fluoro-pcp"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "light": "5–15 mg",
+          "common": "15–35 mg",
+          "strong": "35–60 mg",
+          "threshold": "5 mg"
+        },
+        "elapsed": {
+          "total": "4–10 h",
+          "onset": "5–30 min",
+          "peak": "1–3 h",
+          "offset": "3–5 h",
+          "afterEffects": "5–12 h"
         }
       },
       {
         "roa": "Rectal",
         "amount": {
-          "text": "SubstanceWiki lists 25–50 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "text": "The cited community bands lack a validated human dose-response curve.",
           "tr": {
-            "zh": "SubstanceWiki 將 25–50 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
-            "zhHans": "SubstanceWiki 将 25–50 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+            "zh": "分級用量來自所引社群資料，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "分级用量来自所引社群资料，缺少经验证的人体剂量反应曲线。"
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/3-f-pcp-3-fluoro-pcp"
@@ -1588,6 +2490,20 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/3-f-pcp-3-fluoro-pcp"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "light": "10–25 mg",
+          "common": "25–50 mg",
+          "strong": "50–80 mg",
+          "threshold": "10 mg"
+        },
+        "elapsed": {
+          "total": "4–10 h",
+          "onset": "10–30 min",
+          "peak": "1–3 h",
+          "offset": "3–5 h",
+          "afterEffects": "5–12 h"
         }
       },
       {
@@ -1629,6 +2545,35 @@
         "zh": "報告描述身體感覺改變、視覺殘像和解離感。當事人可能自覺清醒，但平衡與判斷仍受影響。",
         "zhHans": "报告描述身体感觉改变、视觉残像和解离感。当事人可能自觉清醒，但平衡与判断仍受影响。"
       }
+    },
+    "reportedEffects": [
+      {
+        "name": "Altered body sensation",
+        "zh": "身體感覺改變",
+        "zhHans": "身体感觉改变",
+        "url": "https://substance.wiki/drug/3-f-pcp-3-fluoro-pcp"
+      },
+      {
+        "name": "Visual afterimages",
+        "zh": "視覺殘像",
+        "zhHans": "视觉残像",
+        "url": "https://substance.wiki/drug/3-f-pcp-3-fluoro-pcp"
+      },
+      {
+        "name": "Dissociation",
+        "zh": "解離感",
+        "zhHans": "解离感",
+        "url": "https://substance.wiki/drug/3-f-pcp-3-fluoro-pcp"
+      }
+    ],
+    "toleranceEvidence": {
+      "text": "This reference does not establish how quickly tolerance develops, when baseline returns or whether other substances produce cross-tolerance.",
+      "tr": {
+        "zh": "此來源尚未確定耐受形成的速度、回復基準的時間，或是否會與其他物質產生交叉耐受。",
+        "zhHans": "此来源尚未确定耐受形成的速度、回复基准的时间，或是否会与其他物质产生交叉耐受。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/3-f-pcp-3-fluoro-pcp"
     }
   },
   "3-4-md-pcp": {
@@ -1669,10 +2614,10 @@
       {
         "roa": "Oral",
         "amount": {
-          "text": "SubstanceWiki lists 8–20 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "text": "The cited community bands lack a validated human dose-response curve.",
           "tr": {
-            "zh": "SubstanceWiki 將 8–20 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
-            "zhHans": "SubstanceWiki 将 8–20 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+            "zh": "分級用量來自所引社群資料，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "分级用量来自所引社群资料，缺少经验证的人体剂量反应曲线。"
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/3-4-methylenedioxy-phencyclidine-3-4-md-pcp-mdpcp"
@@ -1685,15 +2630,29 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/3-4-methylenedioxy-phencyclidine-3-4-md-pcp-mdpcp"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "heavy": "40 mg+",
+          "light": "5–8 mg",
+          "common": "8–20 mg",
+          "strong": "20–40 mg",
+          "threshold": "3–5 mg"
+        },
+        "elapsed": {
+          "total": "3–6 h",
+          "onset": "15–45 min",
+          "peak": "1–2 h",
+          "offset": "2–4 h"
         }
       },
       {
         "roa": "Insufflated",
         "amount": {
-          "text": "SubstanceWiki lists 5–15 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "text": "The cited community bands lack a validated human dose-response curve.",
           "tr": {
-            "zh": "SubstanceWiki 將 5–15 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
-            "zhHans": "SubstanceWiki 将 5–15 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+            "zh": "分級用量來自所引社群資料，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "分级用量来自所引社群资料，缺少经验证的人体剂量反应曲线。"
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/3-4-methylenedioxy-phencyclidine-3-4-md-pcp-mdpcp"
@@ -1706,6 +2665,20 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/3-4-methylenedioxy-phencyclidine-3-4-md-pcp-mdpcp"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "heavy": "30 mg+",
+          "light": "3–5 mg",
+          "common": "5–15 mg",
+          "strong": "15–30 mg",
+          "threshold": "2–3 mg"
+        },
+        "elapsed": {
+          "total": "3–6 h",
+          "onset": "5–15 min",
+          "peak": "45–90 min",
+          "offset": "2–3 h"
         }
       }
     ],
@@ -1726,6 +2699,41 @@
         "zh": "早期報告有複視、協調不良、躁動與失眠。主要解離感消退後仍可能興奮，發生率及因果關係尚不明確。",
         "zhHans": "早期报告有复视、协调不良、躁动与失眠。主要解离感消退后仍可能兴奋，发生率及因果关系尚不明确。"
       }
+    },
+    "reportedEffects": [
+      {
+        "name": "Double vision",
+        "zh": "複視",
+        "zhHans": "复视",
+        "url": "https://substance.wiki/drug/3-4-methylenedioxy-phencyclidine-3-4-md-pcp-mdpcp"
+      },
+      {
+        "name": "Impaired coordination",
+        "zh": "協調受損",
+        "zhHans": "协调受损",
+        "url": "https://substance.wiki/drug/3-4-methylenedioxy-phencyclidine-3-4-md-pcp-mdpcp"
+      },
+      {
+        "name": "Agitation",
+        "zh": "躁動",
+        "zhHans": "躁动",
+        "url": "https://substance.wiki/drug/3-4-methylenedioxy-phencyclidine-3-4-md-pcp-mdpcp"
+      },
+      {
+        "name": "Insomnia",
+        "zh": "失眠",
+        "zhHans": "失眠",
+        "url": "https://substance.wiki/drug/3-4-methylenedioxy-phencyclidine-3-4-md-pcp-mdpcp"
+      }
+    ],
+    "toleranceEvidence": {
+      "text": "This reference does not establish how quickly tolerance develops, when baseline returns or whether other substances produce cross-tolerance.",
+      "tr": {
+        "zh": "此來源尚未確定耐受形成的速度、回復基準的時間，或是否會與其他物質產生交叉耐受。",
+        "zhHans": "此来源尚未确定耐受形成的速度、回复基准的时间，或是否会与其他物质产生交叉耐受。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/3-4-methylenedioxy-phencyclidine-3-4-md-pcp-mdpcp"
     }
   },
   "2f-nendck": {
@@ -1760,6 +2768,12 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/canket-fxe-2-f-2-oxo-pce-2f-nendck"
+        },
+        "elapsed": {
+          "total": "2–4 h",
+          "onset": "20–45 min",
+          "peak": "45–120 min",
+          "afterEffects": "2–6 h"
         }
       },
       {
@@ -1781,6 +2795,13 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/canket-fxe-2-f-2-oxo-pce-2f-nendck"
+        },
+        "elapsed": {
+          "total": "1.5–3 h",
+          "onset": "5–15 min",
+          "peak": "30–60 min",
+          "offset": "1–2 h",
+          "afterEffects": "2–4 h"
         }
       }
     ],
@@ -1801,6 +2822,35 @@
         "zh": "藥物檢測警報曾發現外觀似氯胺酮的產品含有非預期成分。解離和對環境覺察降低，可伴隨跌倒、嘔吐或較晚才察覺傷勢。",
         "zhHans": "药物检测警报曾发现外观似氯胺酮的产品含有非预期成分。解离和对环境觉察降低，可伴随跌倒、呕吐或较晚才察觉伤势。"
       }
+    },
+    "reportedEffects": [
+      {
+        "name": "Dissociation",
+        "zh": "解離感",
+        "zhHans": "解离感",
+        "url": "https://substance.wiki/drug/canket-fxe-2-f-2-oxo-pce-2f-nendck"
+      },
+      {
+        "name": "Impaired coordination",
+        "zh": "協調受損",
+        "zhHans": "协调受损",
+        "url": "https://substance.wiki/drug/canket-fxe-2-f-2-oxo-pce-2f-nendck"
+      },
+      {
+        "name": "Reduced awareness of surroundings",
+        "zh": "對周遭環境覺察降低",
+        "zhHans": "对周遭环境觉察降低",
+        "url": "https://substance.wiki/drug/canket-fxe-2-f-2-oxo-pce-2f-nendck"
+      }
+    ],
+    "toleranceEvidence": {
+      "text": "This reference does not establish how quickly tolerance develops, when baseline returns or whether other substances produce cross-tolerance.",
+      "tr": {
+        "zh": "此來源尚未確定耐受形成的速度、回復基準的時間，或是否會與其他物質產生交叉耐受。",
+        "zhHans": "此来源尚未确定耐受形成的速度、回复基准的时间，或是否会与其他物质产生交叉耐受。"
+      },
+      "source": "NSW Health drug alert",
+      "url": "https://www.health.nsw.gov.au/aod/public-drug-alerts/Pages/ketamine-analogues-nov25.aspx"
     }
   },
   "dxme": {
@@ -1818,6 +2868,32 @@
       {
         "roa": "Insufflated",
         "amount": {
+          "text": "FreeODwiki marks this nasal ladder as a draft based on community data. SubstanceWiki publishes different bands for the same route.",
+          "tr": {
+            "zh": "FreeODwiki 將鼻吸用量標為根據社群資料整理的草稿。SubstanceWiki 對同一途徑列出的分級不同。",
+            "zhHans": "FreeODwiki 将鼻吸用量标为根据社群资料整理的草稿。SubstanceWiki 对同一途径列出的分级不同。"
+          },
+          "source": "FreeODwiki",
+          "url": "https://github.com/SalviaSWC/FreeODwiki/blob/a9a8620ee2699c2d7ac8e89f91261320652ac6ce/%E8%8D%AF%E7%89%A9/DMXE.md"
+        },
+        "timing": {
+          "text": "FreeODwiki reports time to first effects, followed by lengths of the rise, peak and offset. It also reports a separate estimate of the total.",
+          "tr": {
+            "zh": "FreeODwiki 分別列出起效所需時間，以及上升、高峰和消退各階段的長度，另有一項總時長估計。",
+            "zhHans": "FreeODwiki 分别列出起效所需时间，以及上升、高峰和消退各阶段的长度，另有一项总时长估计。"
+          },
+          "source": "FreeODwiki",
+          "url": "https://github.com/SalviaSWC/FreeODwiki/blob/a9a8620ee2699c2d7ac8e89f91261320652ac6ce/%E8%8D%AF%E7%89%A9/DMXE.md"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "threshold": "5 mg",
+          "light": "5–20 mg",
+          "common": "20–35 mg",
+          "strong": "35–60 mg",
+          "heavy": "60 mg+"
+        },
+        "study": {
           "text": "SubstanceWiki lists 40–70 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
           "tr": {
             "zh": "SubstanceWiki 將 40–70 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
@@ -1826,23 +2902,21 @@
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/deoxymethoxetamine-dmxe"
         },
-        "timing": {
-          "text": "The source estimates onset at 5 min–15 min and a total of 4 h–6 h. These times come from reports or comparison with related compounds; full recovery was not measured.",
-          "tr": {
-            "zh": "來源估計起效約 5 分鐘–15 分鐘，總時長約 4 小時–6 小時。這些時間來自報告或同類物質比較，沒有測量功能完全恢復所需時間。",
-            "zhHans": "来源估计起效约 5 分钟–15 分钟，总时长约 4 小时–6 小时。这些时间来自报告或同类物质比较，没有测量功能完全恢复所需时间。"
-          },
-          "source": "SubstanceWiki",
-          "url": "https://substance.wiki/drug/deoxymethoxetamine-dmxe"
+        "phases": {
+          "onset": "5–15 min",
+          "comeup": "30–90 min",
+          "peak": "1–3 h",
+          "offset": "1–2 h",
+          "total": "2–6 h"
         }
       },
       {
         "roa": "Oral",
         "amount": {
-          "text": "SubstanceWiki lists 70–110 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "text": "The cited community bands lack a validated human dose-response curve.",
           "tr": {
-            "zh": "SubstanceWiki 將 70–110 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
-            "zhHans": "SubstanceWiki 将 70–110 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+            "zh": "分級用量來自所引社群資料，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "分级用量来自所引社群资料，缺少经验证的人体剂量反应曲线。"
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/deoxymethoxetamine-dmxe"
@@ -1855,6 +2929,20 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/deoxymethoxetamine-dmxe"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "light": "50–70 mg",
+          "common": "70–110 mg",
+          "strong": "110–150 mg",
+          "threshold": "30–50 mg"
+        },
+        "elapsed": {
+          "total": "5–7 h",
+          "onset": "20–40 min",
+          "peak": "1–2 h",
+          "offset": "2–5 h",
+          "afterEffects": "5–7 h"
         }
       }
     ],
@@ -1875,6 +2963,41 @@
         "zh": "報告記載身體位置感改變、麻木和協調不良。即使最強烈的主觀感受已減輕，步行或判斷傷勢仍可能有困難。",
         "zhHans": "报告记载身体位置感改变、麻木和协调不良。即使最强烈的主观感受已减轻，步行或判断伤势仍可能有困难。"
       }
+    },
+    "reportedEffects": [
+      {
+        "name": "Dissociation",
+        "zh": "解離感",
+        "zhHans": "解离感",
+        "url": "https://substance.wiki/drug/deoxymethoxetamine-dmxe"
+      },
+      {
+        "name": "Altered body position sense",
+        "zh": "身體位置感改變",
+        "zhHans": "身体位置感改变",
+        "url": "https://substance.wiki/drug/deoxymethoxetamine-dmxe"
+      },
+      {
+        "name": "Numbness",
+        "zh": "麻木",
+        "zhHans": "麻木",
+        "url": "https://substance.wiki/drug/deoxymethoxetamine-dmxe"
+      },
+      {
+        "name": "Impaired coordination",
+        "zh": "協調受損",
+        "zhHans": "协调受损",
+        "url": "https://substance.wiki/drug/deoxymethoxetamine-dmxe"
+      }
+    ],
+    "toleranceEvidence": {
+      "text": "FreeODwiki describes possible tolerance and psychological dependence after frequent use. It gives no measured time to return to baseline.",
+      "tr": {
+        "zh": "FreeODwiki 記載頻繁使用可能產生耐受性與心理依賴，尚無量測的回復基準時間。",
+        "zhHans": "FreeODwiki 记载频繁使用可能产生耐受性与心理依赖，尚无量测的回复基准时间。"
+      },
+      "source": "FreeODwiki",
+      "url": "https://github.com/SalviaSWC/FreeODwiki/blob/a9a8620ee2699c2d7ac8e89f91261320652ac6ce/%E8%8D%AF%E7%89%A9/DMXE.md"
     }
   },
   "etoxadrol": {
@@ -1932,6 +3055,9 @@
           },
           "source": "Clinical investigation of etoxadrol",
           "url": "https://pubmed.ncbi.nlm.nih.gov/5921/"
+        },
+        "elapsed": {
+          "total": "14–53 min"
         }
       }
     ],
@@ -1952,6 +3078,40 @@
         "zh": "研究記錄到患者在麻醉恢復期間出現令人不安的夢境。研究對象是受監護的手術患者，在該情境以外的風險及症狀持續時間仍不明確。",
         "zhHans": "研究记录到患者在麻醉恢复期间出现令人不安的梦境。研究对象是受监护的手术患者，在该情境以外的风险及症状持续时间仍不明确。"
       }
+    },
+    "reportedEffects": [
+      {
+        "name": "Anaesthesia",
+        "zh": "麻醉",
+        "zhHans": "麻醉",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/5921/"
+      },
+      {
+        "name": "Disturbing dreams during recovery",
+        "zh": "恢復期間出現令人不安的夢境",
+        "zhHans": "恢复期间出现令人不安的梦境",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/5921/"
+      }
+    ],
+    "toleranceEvidence": {
+      "text": "This reference does not establish how quickly tolerance develops, when baseline returns or whether other substances produce cross-tolerance.",
+      "tr": {
+        "zh": "此來源尚未確定耐受形成的速度、回復基準的時間，或是否會與其他物質產生交叉耐受。",
+        "zhHans": "此来源尚未确定耐受形成的速度、回复基准的时间，或是否会与其他物质产生交叉耐受。"
+      },
+      "source": "Clinical investigation of etoxadrol",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/5921/"
+    },
+    "citations": [
+      {
+        "title": "Clinical investigation of etoxadrol in surgical patients",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/5921/"
+      }
+    ],
+    "compound": {
+      "cid": 14208380,
+      "formula": "C16H23NO2",
+      "molarMass": 261.36
     }
   },
   "isophenidine": {
@@ -1992,10 +3152,10 @@
       {
         "roa": "Oral",
         "amount": {
-          "text": "SubstanceWiki lists 125–200 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "text": "The cited community bands lack a validated human dose-response curve.",
           "tr": {
-            "zh": "SubstanceWiki 將 125–200 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
-            "zhHans": "SubstanceWiki 将 125–200 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+            "zh": "分級用量來自所引社群資料，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "分级用量来自所引社群资料，缺少经验证的人体剂量反应曲线。"
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/isophenidine"
@@ -2008,15 +3168,30 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/isophenidine"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "heavy": "250 mg+",
+          "light": "75–125 mg",
+          "common": "125–200 mg",
+          "strong": "200–250 mg",
+          "threshold": "75 mg"
+        },
+        "elapsed": {
+          "total": "3–6 h",
+          "onset": "30–60 min",
+          "peak": "1–3 h",
+          "offset": "3–5 h",
+          "afterEffects": "5–8 h"
         }
       },
       {
         "roa": "Insufflated",
         "amount": {
-          "text": "SubstanceWiki lists 100–150 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "text": "The cited community bands lack a validated human dose-response curve.",
           "tr": {
-            "zh": "SubstanceWiki 將 100–150 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
-            "zhHans": "SubstanceWiki 将 100–150 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+            "zh": "分級用量來自所引社群資料，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "分级用量来自所引社群资料，缺少经验证的人体剂量反应曲线。"
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/isophenidine"
@@ -2029,6 +3204,20 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/isophenidine"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "heavy": "200 mg+",
+          "light": "60–100 mg",
+          "common": "100–150 mg",
+          "strong": "150–200 mg",
+          "threshold": "40–60 mg"
+        },
+        "elapsed": {
+          "total": "1–3 h",
+          "onset": "5–15 min",
+          "peak": "15–60 min",
+          "afterEffects": "2–4 h"
         }
       }
     ],
@@ -2049,6 +3238,40 @@
         "zh": "報告描述與周遭環境疏離、身體感覺改變和頭暈。病例太少，難以區分普遍效應和特定產品造成的反應。",
         "zhHans": "报告描述与周遭环境疏离、身体感觉改变和头晕。病例太少，难以区分普遍效应和特定产品造成的反应。"
       }
+    },
+    "reportedEffects": [
+      {
+        "name": "Detachment from surroundings",
+        "zh": "與周遭環境疏離",
+        "zhHans": "与周遭环境疏离",
+        "url": "https://substance.wiki/drug/isophenidine"
+      },
+      {
+        "name": "Altered body sensation",
+        "zh": "身體感覺改變",
+        "zhHans": "身体感觉改变",
+        "url": "https://substance.wiki/drug/isophenidine"
+      },
+      {
+        "name": "Dizziness",
+        "zh": "暈眩",
+        "zhHans": "晕眩",
+        "url": "https://substance.wiki/drug/isophenidine"
+      }
+    ],
+    "toleranceEvidence": {
+      "text": "This reference does not establish how quickly tolerance develops, when baseline returns or whether other substances produce cross-tolerance.",
+      "tr": {
+        "zh": "此來源尚未確定耐受形成的速度、回復基準的時間，或是否會與其他物質產生交叉耐受。",
+        "zhHans": "此来源尚未确定耐受形成的速度、回复基准的时间，或是否会与其他物质产生交叉耐受。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/isophenidine"
+    },
+    "compound": {
+      "cid": 110817,
+      "formula": "C17H21N",
+      "molarMass": 239.35
     }
   },
   "mxpcp": {
@@ -2089,10 +3312,10 @@
       {
         "roa": "Insufflated",
         "amount": {
-          "text": "SubstanceWiki lists 30–80 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "text": "The cited community bands lack a validated human dose-response curve.",
           "tr": {
-            "zh": "SubstanceWiki 將 30–80 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
-            "zhHans": "SubstanceWiki 将 30–80 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+            "zh": "分級用量來自所引社群資料，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "分级用量来自所引社群资料，缺少经验证的人体剂量反应曲线。"
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/mxpcp-3-meo-2-oxo-pcp-2-3-methoxyphenyl-2-piperidin-1-yl-cyclohexan-1-one"
@@ -2105,15 +3328,29 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/mxpcp-3-meo-2-oxo-pcp-2-3-methoxyphenyl-2-piperidin-1-yl-cyclohexan-1-one"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "heavy": "120 mg+",
+          "light": "15–30 mg",
+          "common": "30–80 mg",
+          "strong": "80–120 mg",
+          "threshold": "10–15 mg"
+        },
+        "elapsed": {
+          "total": "3–6 h",
+          "onset": "1–5 min",
+          "peak": "30–120 min",
+          "offset": "2–3 h"
         }
       },
       {
         "roa": "Oral",
         "amount": {
-          "text": "SubstanceWiki lists 50–100 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "text": "The cited community bands lack a validated human dose-response curve.",
           "tr": {
-            "zh": "SubstanceWiki 將 50–100 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
-            "zhHans": "SubstanceWiki 将 50–100 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+            "zh": "分級用量來自所引社群資料，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "分级用量来自所引社群资料，缺少经验证的人体剂量反应曲线。"
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/mxpcp-3-meo-2-oxo-pcp-2-3-methoxyphenyl-2-piperidin-1-yl-cyclohexan-1-one"
@@ -2126,15 +3363,29 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/mxpcp-3-meo-2-oxo-pcp-2-3-methoxyphenyl-2-piperidin-1-yl-cyclohexan-1-one"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "heavy": "150 mg+",
+          "light": "25–50 mg",
+          "common": "50–100 mg",
+          "strong": "100–150 mg",
+          "threshold": "15–25 mg"
+        },
+        "elapsed": {
+          "total": "3–6 h",
+          "onset": "15–45 min",
+          "peak": "45–120 min",
+          "offset": "2–3 h"
         }
       },
       {
         "roa": "Rectal",
         "amount": {
-          "text": "SubstanceWiki lists 40–90 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "text": "The cited community bands lack a validated human dose-response curve.",
           "tr": {
-            "zh": "SubstanceWiki 將 40–90 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
-            "zhHans": "SubstanceWiki 将 40–90 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+            "zh": "分級用量來自所引社群資料，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "分级用量来自所引社群资料，缺少经验证的人体剂量反应曲线。"
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/mxpcp-3-meo-2-oxo-pcp-2-3-methoxyphenyl-2-piperidin-1-yl-cyclohexan-1-one"
@@ -2147,6 +3398,20 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/mxpcp-3-meo-2-oxo-pcp-2-3-methoxyphenyl-2-piperidin-1-yl-cyclohexan-1-one"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "heavy": "130 mg+",
+          "light": "20–40 mg",
+          "common": "40–90 mg",
+          "strong": "90–130 mg",
+          "threshold": "10–20 mg"
+        },
+        "elapsed": {
+          "total": "3–6 h",
+          "onset": "5–15 min",
+          "peak": "30–120 min",
+          "offset": "2–3 h"
         }
       }
     ],
@@ -2167,6 +3432,41 @@
         "zh": "報告提到興奮、抑制力下降與解離感可同時發生。想持續活動時，動作協調卻可能已受損，從而增加意外受傷風險。",
         "zhHans": "报告提到兴奋、抑制力下降与解离感可同时发生。想持续活动时，动作协调却可能已受损，从而增加意外受伤风险。"
       }
+    },
+    "reportedEffects": [
+      {
+        "name": "Stimulation",
+        "zh": "興奮",
+        "zhHans": "兴奋",
+        "url": "https://substance.wiki/drug/mxpcp-3-meo-2-oxo-pcp-2-3-methoxyphenyl-2-piperidin-1-yl-cyclohexan-1-one"
+      },
+      {
+        "name": "Disinhibition",
+        "zh": "抑制力下降",
+        "zhHans": "抑制力下降",
+        "url": "https://substance.wiki/drug/mxpcp-3-meo-2-oxo-pcp-2-3-methoxyphenyl-2-piperidin-1-yl-cyclohexan-1-one"
+      },
+      {
+        "name": "Dissociation",
+        "zh": "解離感",
+        "zhHans": "解离感",
+        "url": "https://substance.wiki/drug/mxpcp-3-meo-2-oxo-pcp-2-3-methoxyphenyl-2-piperidin-1-yl-cyclohexan-1-one"
+      },
+      {
+        "name": "Impaired coordination",
+        "zh": "協調受損",
+        "zhHans": "协调受损",
+        "url": "https://substance.wiki/drug/mxpcp-3-meo-2-oxo-pcp-2-3-methoxyphenyl-2-piperidin-1-yl-cyclohexan-1-one"
+      }
+    ],
+    "toleranceEvidence": {
+      "text": "This reference does not establish how quickly tolerance develops, when baseline returns or whether other substances produce cross-tolerance.",
+      "tr": {
+        "zh": "此來源尚未確定耐受形成的速度、回復基準的時間，或是否會與其他物質產生交叉耐受。",
+        "zhHans": "此来源尚未确定耐受形成的速度、回复基准的时间，或是否会与其他物质产生交叉耐受。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/mxpcp-3-meo-2-oxo-pcp-2-3-methoxyphenyl-2-piperidin-1-yl-cyclohexan-1-one"
     }
   },
   "o-pcp": {
@@ -2207,10 +3507,10 @@
       {
         "roa": "Oral",
         "amount": {
-          "text": "SubstanceWiki lists 8–18 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "text": "The cited community bands lack a validated human dose-response curve.",
           "tr": {
-            "zh": "SubstanceWiki 將 8–18 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
-            "zhHans": "SubstanceWiki 将 8–18 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+            "zh": "分級用量來自所引社群資料，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "分级用量来自所引社群资料，缺少经验证的人体剂量反应曲线。"
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/o-pcp-2-keto-pcp"
@@ -2223,15 +3523,30 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/o-pcp-2-keto-pcp"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "heavy": "35 mg+",
+          "light": "3–8 mg",
+          "common": "8–18 mg",
+          "strong": "18–35 mg",
+          "threshold": "3 mg"
+        },
+        "elapsed": {
+          "total": "3–6 h",
+          "onset": "20–40 min",
+          "peak": "48–120 min",
+          "offset": "2–4 h",
+          "afterEffects": "4–12 h"
         }
       },
       {
         "roa": "Insufflated",
         "amount": {
-          "text": "SubstanceWiki lists 6–12 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "text": "The cited community bands lack a validated human dose-response curve.",
           "tr": {
-            "zh": "SubstanceWiki 將 6–12 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
-            "zhHans": "SubstanceWiki 将 6–12 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+            "zh": "分級用量來自所引社群資料，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "分级用量来自所引社群资料，缺少经验证的人体剂量反应曲线。"
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/o-pcp-2-keto-pcp"
@@ -2244,6 +3559,21 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/o-pcp-2-keto-pcp"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "heavy": "22 mg+",
+          "light": "2–6 mg",
+          "common": "6–12 mg",
+          "strong": "12–22 mg",
+          "threshold": "2 mg"
+        },
+        "elapsed": {
+          "total": "3–5 h",
+          "onset": "10–20 min",
+          "peak": "30–90 min",
+          "offset": "1.5–3 h",
+          "afterEffects": "3–10 h"
         }
       },
       {
@@ -2265,15 +3595,22 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/o-pcp-2-keto-pcp"
+        },
+        "elapsed": {
+          "total": "2–4 h",
+          "onset": "5–20 min",
+          "peak": "30–90 min",
+          "offset": "1.5–3 h",
+          "afterEffects": "2–8 h"
         }
       },
       {
         "roa": "Rectal",
         "amount": {
-          "text": "SubstanceWiki lists 5–15 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "text": "The cited community bands lack a validated human dose-response curve.",
           "tr": {
-            "zh": "SubstanceWiki 將 5–15 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
-            "zhHans": "SubstanceWiki 将 5–15 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+            "zh": "分級用量來自所引社群資料，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "分级用量来自所引社群资料，缺少经验证的人体剂量反应曲线。"
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/o-pcp-2-keto-pcp"
@@ -2286,6 +3623,14 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/o-pcp-2-keto-pcp"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "heavy": "30 mg+",
+          "light": "2–5 mg",
+          "common": "5–15 mg",
+          "strong": "15–30 mg",
+          "threshold": "2 mg"
         }
       },
       {
@@ -2327,6 +3672,41 @@
         "zh": "有鎮靜、身體沉重、麻木與時間感扭曲的描述。痛覺下降可能掩蓋傷勢，產品名稱也可能無法辨認實際所含的氧代化合物。",
         "zhHans": "有镇静、身体沉重、麻木与时间感扭曲的描述。痛觉下降可能掩盖伤势，产品名称也可能无法辨认实际所含的氧代化合物。"
       }
+    },
+    "reportedEffects": [
+      {
+        "name": "Sedation",
+        "zh": "鎮靜",
+        "zhHans": "镇静",
+        "url": "https://substance.wiki/drug/o-pcp-2-keto-pcp"
+      },
+      {
+        "name": "Body heaviness",
+        "zh": "身體沉重",
+        "zhHans": "身体沉重",
+        "url": "https://substance.wiki/drug/o-pcp-2-keto-pcp"
+      },
+      {
+        "name": "Numbness",
+        "zh": "麻木",
+        "zhHans": "麻木",
+        "url": "https://substance.wiki/drug/o-pcp-2-keto-pcp"
+      },
+      {
+        "name": "Altered time perception",
+        "zh": "時間感改變",
+        "zhHans": "时间感改变",
+        "url": "https://substance.wiki/drug/o-pcp-2-keto-pcp"
+      }
+    ],
+    "toleranceEvidence": {
+      "text": "This reference does not establish how quickly tolerance develops, when baseline returns or whether other substances produce cross-tolerance.",
+      "tr": {
+        "zh": "此來源尚未確定耐受形成的速度、回復基準的時間，或是否會與其他物質產生交叉耐受。",
+        "zhHans": "此来源尚未确定耐受形成的速度、回复基准的时间，或是否会与其他物质产生交叉耐受。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/o-pcp-2-keto-pcp"
     }
   },
   "o-pcpr": {
@@ -2367,10 +3747,10 @@
       {
         "roa": "Insufflated",
         "amount": {
-          "text": "SubstanceWiki lists 20–40 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "text": "The cited community bands lack a validated human dose-response curve.",
           "tr": {
-            "zh": "SubstanceWiki 將 20–40 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
-            "zhHans": "SubstanceWiki 将 20–40 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+            "zh": "分級用量來自所引社群資料，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "分级用量来自所引社群资料，缺少经验证的人体剂量反应曲线。"
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/o-pcpr"
@@ -2383,15 +3763,29 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/o-pcpr"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "light": "10–20 mg",
+          "common": "20–40 mg",
+          "strong": "40–70 mg",
+          "threshold": "5–10 mg"
+        },
+        "elapsed": {
+          "total": "4–7 h",
+          "onset": "5–15 min",
+          "peak": "1–3 h",
+          "offset": "3–6 h",
+          "afterEffects": "4–10 h"
         }
       },
       {
         "roa": "Oral",
         "amount": {
-          "text": "SubstanceWiki lists 45–70 mg in its middle band. This is a community estimate; it has no validated human dose-response curve.",
+          "text": "The cited community bands lack a validated human dose-response curve.",
           "tr": {
-            "zh": "SubstanceWiki 將 45–70 mg 列在中等分級。這是社群估計，缺少經驗證的人體劑量反應曲線。",
-            "zhHans": "SubstanceWiki 将 45–70 mg 列在中等分级。这是社群估计，缺少经验证的人体剂量反应曲线。"
+            "zh": "分級用量來自所引社群資料，缺少經驗證的人體劑量反應曲線。",
+            "zhHans": "分级用量来自所引社群资料，缺少经验证的人体剂量反应曲线。"
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/o-pcpr"
@@ -2404,6 +3798,20 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/o-pcpr"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "light": "25–45 mg",
+          "common": "45–70 mg",
+          "strong": "70–100 mg",
+          "threshold": "15–25 mg"
+        },
+        "elapsed": {
+          "total": "5–9 h",
+          "onset": "30–60 min",
+          "peak": "1–3 h",
+          "offset": "3–7 h",
+          "afterEffects": "5–12 h"
         }
       }
     ],
@@ -2424,6 +3832,40 @@
         "zh": "個人報告提到協調不良、頭暈和記憶受損。重複暴露後若難以回想經過，事後估計的持續時間也較不可靠。",
         "zhHans": "个人报告提到协调不良、头晕和记忆受损。重复暴露后若难以回想经过，事后估计的持续时间也较不可靠。"
       }
+    },
+    "reportedEffects": [
+      {
+        "name": "Impaired coordination",
+        "zh": "協調受損",
+        "zhHans": "协调受损",
+        "url": "https://substance.wiki/drug/o-pcpr"
+      },
+      {
+        "name": "Dizziness",
+        "zh": "暈眩",
+        "zhHans": "晕眩",
+        "url": "https://substance.wiki/drug/o-pcpr"
+      },
+      {
+        "name": "Memory impairment",
+        "zh": "記憶受損",
+        "zhHans": "记忆受损",
+        "url": "https://substance.wiki/drug/o-pcpr"
+      }
+    ],
+    "toleranceEvidence": {
+      "text": "This reference does not establish how quickly tolerance develops, when baseline returns or whether other substances produce cross-tolerance.",
+      "tr": {
+        "zh": "此來源尚未確定耐受形成的速度、回復基準的時間，或是否會與其他物質產生交叉耐受。",
+        "zhHans": "此来源尚未确定耐受形成的速度、回复基准的时间，或是否会与其他物质产生交叉耐受。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/o-pcpr"
+    },
+    "compound": {
+      "cid": 137332181,
+      "formula": "C15H21NO",
+      "molarMass": 231.33
     }
   },
   "tilmetamine": {
@@ -2480,6 +3922,12 @@
           },
           "source": "SubstanceWiki",
           "url": "https://substance.wiki/drug/tilmetamine"
+        },
+        "elapsed": {
+          "total": "8–24 h",
+          "onset": "5–15 min",
+          "peak": "30–120 min",
+          "offset": "6–12 h"
         }
       }
     ],
@@ -2500,6 +3948,35 @@
         "zh": "標作 tilmetamine 的產品有造成持續震顫、頭暈和精細動作受損的報告。若神經症狀持續或惡化，應就醫評估。",
         "zhHans": "标作 tilmetamine 的产品有造成持续震颤、头晕和精细动作受损的报告。若神经症状持续或恶化，应就医评估。"
       }
+    },
+    "reportedEffects": [
+      {
+        "name": "Dizziness",
+        "zh": "暈眩",
+        "zhHans": "晕眩",
+        "url": "https://substance.wiki/drug/tilmetamine"
+      },
+      {
+        "name": "Persistent tremor",
+        "zh": "持續震顫",
+        "zhHans": "持续震颤",
+        "url": "https://substance.wiki/drug/tilmetamine"
+      },
+      {
+        "name": "Loss of fine motor control",
+        "zh": "精細動作控制受損",
+        "zhHans": "精细动作控制受损",
+        "url": "https://substance.wiki/drug/tilmetamine"
+      }
+    ],
+    "toleranceEvidence": {
+      "text": "This reference does not establish how quickly tolerance develops, when baseline returns or whether other substances produce cross-tolerance.",
+      "tr": {
+        "zh": "此來源尚未確定耐受形成的速度、回復基準的時間，或是否會與其他物質產生交叉耐受。",
+        "zhHans": "此来源尚未确定耐受形成的速度、回复基准的时间，或是否会与其他物质产生交叉耐受。"
+      },
+      "source": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/tilmetamine"
     }
   },
   "ea-3167": {
@@ -2571,6 +4048,41 @@
         "zh": "譫妄可能使人無法陳述不適或辨認熟人。皮膚灼熱乾燥、心跳過快及尿滯留，有助於辨認抗膽鹼能症候群。",
         "zhHans": "谵妄可能使人无法陈述不适或辨认熟人。皮肤灼热干燥、心跳过快及尿滞留，有助于辨认抗胆碱能症候群。"
       }
+    },
+    "reportedEffects": [
+      {
+        "name": "Disorientation",
+        "zh": "定向障礙",
+        "zhHans": "定向障碍",
+        "url": "https://www.rch.org.au/clinicalguide/guideline_index/Anticholinergic_syndrome/"
+      },
+      {
+        "name": "Inattention",
+        "zh": "注意力下降",
+        "zhHans": "注意力下降",
+        "url": "https://www.rch.org.au/clinicalguide/guideline_index/Anticholinergic_syndrome/"
+      },
+      {
+        "name": "Dry skin",
+        "zh": "皮膚乾燥",
+        "zhHans": "皮肤干燥",
+        "url": "https://www.rch.org.au/clinicalguide/guideline_index/Anticholinergic_syndrome/"
+      },
+      {
+        "name": "Urinary retention",
+        "zh": "尿滯留",
+        "zhHans": "尿滞留",
+        "url": "https://www.rch.org.au/clinicalguide/guideline_index/Anticholinergic_syndrome/"
+      }
+    ],
+    "toleranceEvidence": {
+      "text": "Emergency guidance focuses on symptoms and recovery after exposure. Tolerance and cross-tolerance are not established clinical measures for managing this poisoning.",
+      "tr": {
+        "zh": "急診指引關注暴露後的症狀與恢復情況。耐受和交叉耐受並非處理此類中毒時已確立的臨床指標。",
+        "zhHans": "急诊指引关注暴露后的症状与恢复情况。耐受和交叉耐受并非处理此类中毒时已确立的临床指标。"
+      },
+      "source": "Clinical guideline on anticholinergic syndrome",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/Anticholinergic_syndrome/"
     }
   },
   "bz": {
@@ -2642,6 +4154,41 @@
         "zh": "須留意譫妄、幻覺、排汗減少與視覺障礙。排汗受抑可能令體溫升高；外觀看似平靜，也無法證明注意力已恢復。",
         "zhHans": "须留意谵妄、幻觉、排汗减少与视觉障碍。排汗受抑可能令体温升高；外观看似平静，也无法证明注意力已恢复。"
       }
+    },
+    "reportedEffects": [
+      {
+        "name": "Delirium",
+        "zh": "譫妄",
+        "zhHans": "谵妄",
+        "url": "https://www.cdc.gov/niosh/ershdb/emergencyresponsecard_29750015.html"
+      },
+      {
+        "name": "Hallucinations",
+        "zh": "幻覺",
+        "zhHans": "幻觉",
+        "url": "https://www.cdc.gov/niosh/ershdb/emergencyresponsecard_29750015.html"
+      },
+      {
+        "name": "Visual disturbance",
+        "zh": "視覺障礙",
+        "zhHans": "视觉障碍",
+        "url": "https://www.cdc.gov/niosh/ershdb/emergencyresponsecard_29750015.html"
+      },
+      {
+        "name": "Reduced sweating",
+        "zh": "排汗減少",
+        "zhHans": "排汗减少",
+        "url": "https://www.cdc.gov/niosh/ershdb/emergencyresponsecard_29750015.html"
+      }
+    ],
+    "toleranceEvidence": {
+      "text": "Emergency guidance focuses on symptoms and recovery after exposure. Tolerance and cross-tolerance are not established clinical measures for managing this poisoning.",
+      "tr": {
+        "zh": "急診指引關注暴露後的症狀與恢復情況。耐受和交叉耐受並非處理此類中毒時已確立的臨床指標。",
+        "zhHans": "急诊指引关注暴露后的症状与恢复情况。耐受和交叉耐受并非处理此类中毒时已确立的临床指标。"
+      },
+      "source": "Clinical guideline on anticholinergic syndrome",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/Anticholinergic_syndrome/"
     }
   },
   "8-tetrahydrocannabinol": {
@@ -2663,19 +4210,19 @@
       {
         "roa": "Oral",
         "amount": {
-          "text": "This community table lists 5 mg as threshold, 10–25 mg as light, 25–50 mg as moderate and 50–100 mg as strong. These categories have not been clinically validated.",
+          "text": "Community dose bands from the cited page. Human dose-response thresholds have not been validated for these bands.",
           "tr": {
-            "zh": "社群資料列出的起效量為 5 mg、輕度 10–25 mg、中度 25–50 mg、重度 50–100 mg。這些分級未經臨床驗證。",
-            "zhHans": "社群资料列出的起效量为 5 mg、轻度 10–25 mg、中度 25–50 mg、重度 50–100 mg。这些分级未经临床验证。"
+            "zh": "分級用量來自所引社群資料。這些分級缺少經驗證的人體劑量反應閾值。",
+            "zhHans": "分级用量来自所引社群资料。这些分级缺少经验证的人体剂量反应阈值。"
           },
           "source": "化学极乐百科",
           "url": "https://jile.bid/post-2653.html"
         },
         "timing": {
-          "text": "Community estimates, measured from exposure: onset 0.5–2 h, peak 2–4 h, residual effects 6–8 h, total 8–12 h. These intervals overlap.",
+          "text": "The community source counts every interval from exposure, including the peak and residual effects.",
           "tr": {
-            "zh": "社群估計均從暴露時起算：起效 0.5–2 小時、高峰 2–4 小時、殘效 6–8 小時、總時長 8–12 小時。各時段有重疊。",
-            "zhHans": "社群估计均从暴露时起算：起效 0.5–2 小时、高峰 2–4 小时、残效 6–8 小时、总时长 8–12 小时。各时段有重叠。"
+            "zh": "社群來源以暴露時刻為起點，包含高峰和殘效在內，各時段均由暴露時起算。",
+            "zhHans": "社群来源以暴露时刻为起点，包含高峰和残效在内，各时段均由暴露时起算。"
           },
           "source": "化学极乐百科",
           "url": "https://jile.bid/post-2653.html"
@@ -2688,24 +4235,37 @@
           },
           "source": "Human crossover trial",
           "url": "https://pubmed.ncbi.nlm.nih.gov/40288059/"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "threshold": "5 mg",
+          "light": "10–25 mg",
+          "common": "25–50 mg",
+          "heavy": "50–100 mg"
+        },
+        "elapsed": {
+          "onset": "0.5–2 h",
+          "peak": "2–4 h",
+          "afterEffects": "6–8 h",
+          "total": "8–12 h"
         }
       },
       {
         "roa": "Inhaled",
         "amount": {
-          "text": "This community table lists 2 mg as threshold, 5–10 mg as light, 10–25 mg as moderate and 25–50 mg as strong. These categories have not been clinically validated.",
+          "text": "Community dose bands from the cited page. Human dose-response thresholds have not been validated for these bands.",
           "tr": {
-            "zh": "社群資料列出的起效量為 2 mg、輕度 5–10 mg、中度 10–25 mg、重度 25–50 mg。這些分級未經臨床驗證。",
-            "zhHans": "社群资料列出的起效量为 2 mg、轻度 5–10 mg、中度 10–25 mg、重度 25–50 mg。这些分级未经临床验证。"
+            "zh": "分級用量來自所引社群資料。這些分級缺少經驗證的人體劑量反應閾值。",
+            "zhHans": "分级用量来自所引社群资料。这些分级缺少经验证的人体剂量反应阈值。"
           },
           "source": "化学极乐百科",
           "url": "https://jile.bid/post-2653.html"
         },
         "timing": {
-          "text": "Community estimates, measured from exposure: onset 1–5 min, peak 15–60 min, residual effects 2–4 h, total 3–6 h. These intervals overlap.",
+          "text": "The community source counts every interval from exposure, including the peak and residual effects.",
           "tr": {
-            "zh": "社群估計均從暴露時起算：起效 1–5 分鐘、高峰 15–60 分鐘、殘效 2–4 小時、總時長 3–6 小時。各時段有重疊。",
-            "zhHans": "社群估计均从暴露时起算：起效 1–5 分钟、高峰 15–60 分钟、残效 2–4 小时、总时长 3–6 小时。各时段有重叠。"
+            "zh": "社群來源以暴露時刻為起點，包含高峰和殘效在內，各時段均由暴露時起算。",
+            "zhHans": "社群来源以暴露时刻为起点，包含高峰和残效在内，各时段均由暴露时起算。"
           },
           "source": "化学极乐百科",
           "url": "https://jile.bid/post-2653.html"
@@ -2718,6 +4278,19 @@
           },
           "source": "Human crossover trial",
           "url": "https://pubmed.ncbi.nlm.nih.gov/40334328/"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "threshold": "2 mg",
+          "light": "5–10 mg",
+          "common": "10–25 mg",
+          "heavy": "25–50 mg"
+        },
+        "elapsed": {
+          "onset": "1–5 min",
+          "peak": "15–60 min",
+          "afterEffects": "2–4 h",
+          "total": "3–6 h"
         }
       }
     ],
@@ -2729,7 +4302,46 @@
       },
       "source": "CDC cannabis health effects",
       "url": "https://www.cdc.gov/cannabis/health-effects/driving.html"
-    }
+    },
+    "reportedEffects": [
+      {
+        "name": "Intoxication",
+        "zh": "精神活性作用",
+        "zhHans": "精神活性作用",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40288059/"
+      },
+      {
+        "name": "Changes in heart rate",
+        "zh": "心率變化",
+        "zhHans": "心率变化",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40288059/"
+      },
+      {
+        "name": "Impaired coordination",
+        "zh": "協調受損",
+        "zhHans": "协调受损",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40288059/"
+      }
+    ],
+    "toleranceEvidence": {
+      "text": "This reference does not establish how quickly tolerance develops, when baseline returns or whether other substances produce cross-tolerance.",
+      "tr": {
+        "zh": "此來源尚未確定耐受形成的速度、回復基準的時間，或是否會與其他物質產生交叉耐受。",
+        "zhHans": "此来源尚未确定耐受形成的速度、回复基准的时间，或是否会与其他物质产生交叉耐受。"
+      },
+      "source": "Journal of Analytical Toxicology",
+      "url": "https://doi.org/10.1093/jat/bkac036"
+    },
+    "citations": [
+      {
+        "title": "Controlled crossover trial of oral Δ8-THC",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40288059/"
+      },
+      {
+        "title": "Controlled crossover trial of vaporized Δ8-THC",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40334328/"
+      }
+    ]
   },
   "10-tetrahydrocannabinol": {
     "summary": "Delta-10-THC shares a molecular formula with delta-8 and delta-9-THC, but the double bond occupies a different position. More than one stereoisomer is possible. Human evidence is limited, so a label stating “delta-10” cannot reliably predict potency or duration.",
@@ -2770,43 +4382,69 @@
       {
         "roa": "Oral",
         "amount": {
-          "text": "This community table lists 5 mg as threshold, 10–20 mg as light, 20–50 mg as moderate and 50–100 mg as strong. These categories have not been clinically validated.",
+          "text": "Community dose bands from the cited page. Human dose-response thresholds have not been validated for these bands.",
           "tr": {
-            "zh": "社群資料列出的起效量為 5 mg、輕度 10–20 mg、中度 20–50 mg、重度 50–100 mg。這些分級未經臨床驗證。",
-            "zhHans": "社群资料列出的起效量为 5 mg、轻度 10–20 mg、中度 20–50 mg、重度 50–100 mg。这些分级未经临床验证。"
+            "zh": "分級用量來自所引社群資料。這些分級缺少經驗證的人體劑量反應閾值。",
+            "zhHans": "分级用量来自所引社群资料。这些分级缺少经验证的人体剂量反应阈值。"
           },
           "source": "化学极乐百科",
           "url": "https://jile.bid/post-2654.html"
         },
         "timing": {
-          "text": "Community estimates, measured from exposure: onset 0.5–2 h, peak 1.5–4 h, residual effects 5–8 h, total 6–10 h. These intervals overlap.",
+          "text": "The community source counts every interval from exposure, including the peak and residual effects.",
           "tr": {
-            "zh": "社群估計均從暴露時起算：起效 0.5–2 小時、高峰 1.5–4 小時、殘效 5–8 小時、總時長 6–10 小時。各時段有重疊。",
-            "zhHans": "社群估计均从暴露时起算：起效 0.5–2 小时、高峰 1.5–4 小时、残效 5–8 小时、总时长 6–10 小时。各时段有重叠。"
+            "zh": "社群來源以暴露時刻為起點，包含高峰和殘效在內，各時段均由暴露時起算。",
+            "zhHans": "社群来源以暴露时刻为起点，包含高峰和残效在内，各时段均由暴露时起算。"
           },
           "source": "化学极乐百科",
           "url": "https://jile.bid/post-2654.html"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "threshold": "5 mg",
+          "light": "10–20 mg",
+          "common": "20–50 mg",
+          "heavy": "50–100 mg"
+        },
+        "elapsed": {
+          "onset": "0.5–2 h",
+          "peak": "1.5–4 h",
+          "afterEffects": "5–8 h",
+          "total": "6–10 h"
         }
       },
       {
         "roa": "Inhaled",
         "amount": {
-          "text": "This community table lists 2 mg as threshold, 5–10 mg as light, 10–25 mg as moderate and 25–50 mg as strong. These categories have not been clinically validated.",
+          "text": "Community dose bands from the cited page. Human dose-response thresholds have not been validated for these bands.",
           "tr": {
-            "zh": "社群資料列出的起效量為 2 mg、輕度 5–10 mg、中度 10–25 mg、重度 25–50 mg。這些分級未經臨床驗證。",
-            "zhHans": "社群资料列出的起效量为 2 mg、轻度 5–10 mg、中度 10–25 mg、重度 25–50 mg。这些分级未经临床验证。"
+            "zh": "分級用量來自所引社群資料。這些分級缺少經驗證的人體劑量反應閾值。",
+            "zhHans": "分级用量来自所引社群资料。这些分级缺少经验证的人体剂量反应阈值。"
           },
           "source": "化学极乐百科",
           "url": "https://jile.bid/post-2654.html"
         },
         "timing": {
-          "text": "Community estimates, measured from exposure: onset 1–5 min, peak 15–45 min, residual effects 1.5–3 h, total 2–4 h. These intervals overlap.",
+          "text": "The community source counts every interval from exposure, including the peak and residual effects.",
           "tr": {
-            "zh": "社群估計均從暴露時起算：起效 1–5 分鐘、高峰 15–45 分鐘、殘效 1.5–3 小時、總時長 2–4 小時。各時段有重疊。",
-            "zhHans": "社群估计均从暴露时起算：起效 1–5 分钟、高峰 15–45 分钟、残效 1.5–3 小时、总时长 2–4 小时。各时段有重叠。"
+            "zh": "社群來源以暴露時刻為起點，包含高峰和殘效在內，各時段均由暴露時起算。",
+            "zhHans": "社群来源以暴露时刻为起点，包含高峰和残效在内，各时段均由暴露时起算。"
           },
           "source": "化学极乐百科",
           "url": "https://jile.bid/post-2654.html"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "threshold": "2 mg",
+          "light": "5–10 mg",
+          "common": "10–25 mg",
+          "heavy": "25–50 mg"
+        },
+        "elapsed": {
+          "onset": "1–5 min",
+          "peak": "15–45 min",
+          "afterEffects": "1.5–3 h",
+          "total": "2–4 h"
         }
       }
     ],
@@ -2827,7 +4465,31 @@
         "zh": "具精神活性的大麻素產品可能損害反應速度和協調能力。產品中的 Δ10 立體異構體及其他大麻素未必明確，因而限制了對特定化合物風險的估計。",
         "zhHans": "具精神活性的大麻素产品可能损害反应速度和协调能力。产品中的 Δ10 立体异构体及其他大麻素未必明确，因而限制了对特定化合物风险的估计。"
       }
-    }
+    },
+    "toleranceEvidence": {
+      "text": "This reference does not establish how quickly tolerance develops, when baseline returns or whether other substances produce cross-tolerance.",
+      "tr": {
+        "zh": "此來源尚未確定耐受形成的速度、回復基準的時間，或是否會與其他物質產生交叉耐受。",
+        "zhHans": "此来源尚未确定耐受形成的速度、回复基准的时间，或是否会与其他物质产生交叉耐受。"
+      },
+      "source": "Compound reference",
+      "url": "https://en.wikipedia.org/wiki/Delta-10-tetrahydrocannabinol"
+    },
+    "effectsEvidence": {
+      "text": "Product reports often cover mixtures of cannabinoids. The sources do not establish which reported effects are specific to this compound.",
+      "tr": {
+        "zh": "產品報告常涉及多種大麻素混合物。目前來源無法確定哪些報告效應專屬於此物質。",
+        "zhHans": "产品报告常涉及多种大麻素混合物。目前来源无法确定哪些报告效应专属于此物质。"
+      },
+      "source": "Compound reference",
+      "url": "https://en.wikipedia.org/wiki/Delta-10-tetrahydrocannabinol"
+    },
+    "citations": [
+      {
+        "title": "Analytical study of THC isomers and acetates in commercial cannabinoid products",
+        "url": "https://doi.org/10.1093/jat/bkac036"
+      }
+    ]
   },
   "thc-o": {
     "summary": "THC-O refers to acetate esters of THC; the underlying THC isomer can vary. Heating cannabinoid acetates in laboratory vaping studies has produced ketene, a lung toxicant. The risk from a particular product is difficult to quantify, and human data on oral effects are limited.",
@@ -2880,43 +4542,69 @@
       {
         "roa": "Oral",
         "amount": {
-          "text": "This community table lists 3 mg as threshold, 5–15 mg as light, 15–40 mg as moderate and 40–80 mg as strong. These categories have not been clinically validated.",
+          "text": "Community dose bands from the cited page. Human dose-response thresholds have not been validated for these bands.",
           "tr": {
-            "zh": "社群資料列出的起效量為 3 mg、輕度 5–15 mg、中度 15–40 mg、重度 40–80 mg。這些分級未經臨床驗證。",
-            "zhHans": "社群资料列出的起效量为 3 mg、轻度 5–15 mg、中度 15–40 mg、重度 40–80 mg。这些分级未经临床验证。"
+            "zh": "分級用量來自所引社群資料。這些分級缺少經驗證的人體劑量反應閾值。",
+            "zhHans": "分级用量来自所引社群资料。这些分级缺少经验证的人体剂量反应阈值。"
           },
           "source": "化学极乐百科",
           "url": "https://jile.bid/post-2647.html"
         },
         "timing": {
-          "text": "Community estimates, measured from exposure: onset 1–2 h, peak 2–5 h, residual effects 5–9 h, total 7–12 h. These intervals overlap.",
+          "text": "The community source counts every interval from exposure, including the peak and residual effects.",
           "tr": {
-            "zh": "社群估計均從暴露時起算：起效 1–2 小時、高峰 2–5 小時、殘效 5–9 小時、總時長 7–12 小時。各時段有重疊。",
-            "zhHans": "社群估计均从暴露时起算：起效 1–2 小时、高峰 2–5 小时、残效 5–9 小时、总时长 7–12 小时。各时段有重叠。"
+            "zh": "社群來源以暴露時刻為起點，包含高峰和殘效在內，各時段均由暴露時起算。",
+            "zhHans": "社群来源以暴露时刻为起点，包含高峰和残效在内，各时段均由暴露时起算。"
           },
           "source": "化学极乐百科",
           "url": "https://jile.bid/post-2647.html"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "threshold": "3 mg",
+          "light": "5–15 mg",
+          "common": "15–40 mg",
+          "heavy": "40–80 mg"
+        },
+        "elapsed": {
+          "onset": "1–2 h",
+          "peak": "2–5 h",
+          "afterEffects": "5–9 h",
+          "total": "7–12 h"
         }
       },
       {
         "roa": "Inhaled",
         "amount": {
-          "text": "This community table lists 1 mg as threshold, 3–7 mg as light, 7–20 mg as moderate and 20–40 mg as strong. These categories have not been clinically validated. Heating THC acetates can generate ketene, a lung toxicant.",
+          "text": "Community dose bands from the cited page. Heating THC acetates can release ketene, a lung toxicant.",
           "tr": {
-            "zh": "社群資料列出的起效量為 1 mg、輕度 3–7 mg、中度 7–20 mg、重度 20–40 mg。這些分級未經臨床驗證。 加熱 THC 乙酸酯可能產生傷害肺部的乙烯酮。",
-            "zhHans": "社群资料列出的起效量为 1 mg、轻度 3–7 mg、中度 7–20 mg、重度 20–40 mg。这些分级未经临床验证。 加热 THC 乙酸酯可能产生伤害肺部的乙烯酮。"
+            "zh": "分級用量來自所引社群資料。加熱 THC 乙酸酯可能產生傷害肺部的乙烯酮。",
+            "zhHans": "分级用量来自所引社群资料。加热 THC 乙酸酯可能产生伤害肺部的乙烯酮。"
           },
           "source": "化学极乐百科",
           "url": "https://jile.bid/post-2647.html"
         },
         "timing": {
-          "text": "Community estimates, measured from exposure: onset 10–30 min, peak 0.5–2 h, residual effects 3–6 h, total 4–8 h. These intervals overlap.",
+          "text": "The community source counts every interval from exposure, including the peak and residual effects.",
           "tr": {
-            "zh": "社群估計均從暴露時起算：起效 10–30 分鐘、高峰 0.5–2 小時、殘效 3–6 小時、總時長 4–8 小時。各時段有重疊。",
-            "zhHans": "社群估计均从暴露时起算：起效 10–30 分钟、高峰 0.5–2 小时、残效 3–6 小时、总时长 4–8 小时。各时段有重叠。"
+            "zh": "社群來源以暴露時刻為起點，包含高峰和殘效在內，各時段均由暴露時起算。",
+            "zhHans": "社群来源以暴露时刻为起点，包含高峰和残效在内，各时段均由暴露时起算。"
           },
           "source": "化学极乐百科",
           "url": "https://jile.bid/post-2647.html"
+        },
+        "reportedDose": {
+          "unit": "mg",
+          "threshold": "1 mg",
+          "light": "3–7 mg",
+          "common": "7–20 mg",
+          "heavy": "20–40 mg"
+        },
+        "elapsed": {
+          "onset": "10–30 min",
+          "peak": "0.5–2 h",
+          "afterEffects": "3–6 h",
+          "total": "4–8 h"
         }
       }
     ],
@@ -2928,6 +4616,30 @@
       },
       "source": "CDC cannabis health effects",
       "url": "https://www.cdc.gov/cannabis/health-effects/driving.html"
-    }
+    },
+    "toleranceEvidence": {
+      "text": "This reference does not establish how quickly tolerance develops, when baseline returns or whether other substances produce cross-tolerance.",
+      "tr": {
+        "zh": "此來源尚未確定耐受形成的速度、回復基準的時間，或是否會與其他物質產生交叉耐受。",
+        "zhHans": "此来源尚未确定耐受形成的速度、回复基准的时间，或是否会与其他物质产生交叉耐受。"
+      },
+      "source": "Review of ketene formation",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37466480/"
+    },
+    "effectsEvidence": {
+      "text": "Product reports often cover mixtures of cannabinoids. The sources do not establish which reported effects are specific to this compound.",
+      "tr": {
+        "zh": "產品報告常涉及多種大麻素混合物。目前來源無法確定哪些報告效應專屬於此物質。",
+        "zhHans": "产品报告常涉及多种大麻素混合物。目前来源无法确定哪些报告效应专属于此物质。"
+      },
+      "source": "Review of ketene formation",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37466480/"
+    },
+    "citations": [
+      {
+        "title": "Review of ketene formation during heating of THC acetates",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37466480/"
+      }
+    ]
   }
 }
