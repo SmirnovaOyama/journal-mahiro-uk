@@ -145,7 +145,7 @@ export function Now({ byId }: { byId: Map<string, IndexEntry> }) {
     const doses: ChartDose[] = live ? chartDoses(live, details, s => colorOf(data, s)) : [];
     // Each thing taken, all its doses together, says where it is.
     const courses = stacks(doses).map(ds => ({ ...ds[ds.length - 1], ds, end: stackEnd(ds) }));
-    // Water and glucose aren't things that wear off like a drug does, so they aren't named here.
+    // Water, glucose and sugar aren't things that wear off like a drug does, so they aren't named here.
     const ends = courses.filter(d => d.end != null && now < d.end && d.wording !== 'absorb' && d.wording !== 'sugar').map(d => ({ label: d.label ?? '', at: d.end! }));
     const t = new Date(now);
     const time = `${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}`;

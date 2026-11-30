@@ -229,6 +229,10 @@ const BY_AI: [string, string, Verdict][] = [
     ['glucose', 'metformin', 'Low risk'],
     ['glucose', 'alcohol', 'Low risk'],
     ['monster-energy', 'glucose', 'Low risk'],
+    // Sugar, the same.
+    ['sugar', 'metformin', 'Low risk'],
+    ['sugar', 'alcohol', 'Low risk'],
+    ['monster-energy', 'sugar', 'Low risk'],
     // Estrogen with smoking, and with what speeds up its breakdown.
     ['estradiol-valerate', 'nicotine', 'Caution'],
     ['estradiol-gel', 'carbamazepin', 'Caution'],

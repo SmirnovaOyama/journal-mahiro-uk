@@ -1,8 +1,8 @@
 /* How a thing's time in the body is spoken of. Most things are felt: they
    come up, peak and wear off. A medicine taken on a schedule is a level in
    the blood: it starts acting, is highest, and wears off. Water is neither:
-   it is absorbed, absorbed most, and passed again. Glucose is blood sugar:
-   it rises, is highest, and falls back. */
+   it is absorbed, absorbed most, and passed again. Glucose and sugar are
+   blood sugar: it rises, is highest, and falls back. */
 
 export type Wording = 'feel' | 'level' | 'absorb' | 'sugar';
 
@@ -21,9 +21,12 @@ export function onSchedule(d: { category?: string; psychoactiveClass?: string })
  *  here: their caffeine is felt. */
 const ABSORBED = new Set(['water']);
 
+/** Things whose curve is blood sugar's (scripts/lib/sugars.mjs). */
+const SUGARS = new Set(['glucose', 'sugar']);
+
 export function wordingOf(d: { id?: string; category?: string; psychoactiveClass?: string } | undefined): Wording {
     if (!d) return 'feel';
     if (d.id && ABSORBED.has(d.id)) return 'absorb';
-    if (d.id === 'glucose') return 'sugar';
+    if (d.id && SUGARS.has(d.id)) return 'sugar';
     return onSchedule(d) ? 'level' : 'feel';
 }

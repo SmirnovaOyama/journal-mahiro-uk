@@ -1846,7 +1846,7 @@ async function main() {
   }
 
   // 4. And the hand-written ones that fit no group (water, oxygen, air,
-  // metformin), glucose and starch (scripts/lib/sugars.mjs), the vitamins
+  // metformin), glucose, sugar and starch (scripts/lib/sugars.mjs), the vitamins
   // (scripts/lib/vitamins.mjs), the herbs and mushrooms (scripts/lib/herbs.mjs),
   // black and green tea (scripts/lib/teas.mjs), coffee (scripts/lib/coffee.mjs), Monster Energy
   // (scripts/lib/energy-drinks.mjs), the medicines for blood pressure and the heart

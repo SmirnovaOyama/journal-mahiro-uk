@@ -20,6 +20,8 @@ interface Structure extends Mol {
     cid: number;
     /** what to call the compound drawn, in English and, where settled, Chinese */
     name: string;role: StructureRole;
+    /** Drawn here from its SMILES (scripts/draw-structures.mjs), not PubChem's drawing. */
+    drawn?: 'RDKit';
 }
 
 type Structures = Record<string, Structure | null>;
@@ -27,6 +29,7 @@ type Structures = Record<string, Structure | null>;
 export interface StructureInfo {
     name: string;role: StructureRole;
     cid: number;
+    drawn?: 'RDKit';
 }
 
 /* The drawings come in one small file per first letter of the id
@@ -56,7 +59,7 @@ export function useStructure(id: string): StructureInfo | null {
     useEffect(() => {
         let live = true;
         loadStructure(id).then(s => {
-            if (live) setInfo(s ? { name: s.name, role: s.role, cid: s.cid } : null);
+            if (live) setInfo(s ? { name: s.name, role: s.role, cid: s.cid, ...(s.drawn ? { drawn: s.drawn } : {}) } : null);
         });
         return () => {
             live = false;

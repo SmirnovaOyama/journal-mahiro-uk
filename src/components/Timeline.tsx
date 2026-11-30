@@ -290,7 +290,7 @@ function Curve({
  *  `wording` (lib/wording.ts) is how its rows speak: 'level' for a medicine
  *  taken on a schedule (how much is in the body, and a footnote of the next
  *  dose), 'absorb' for water (taken up and passed again, and a footnote of
- *  how much the kidneys can pass), 'sugar' for glucose (blood sugar rising
+ *  how much the kidneys can pass), 'sugar' for glucose and sugar (blood sugar rising
  *  and falling, and a footnote of treating a low). */
 export function Timeline({ row, wording = 'feel' }: { row: DurationRow; wording?: Wording }) {
     const level = wording === 'level';

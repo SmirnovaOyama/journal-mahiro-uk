@@ -18,6 +18,9 @@
 //   node scripts/fetch-structures.mjs --only=lsd those
 //   node scripts/fetch-structures.mjs --names    only the names below, again
 //
+// A drawing made here with RDKit (scripts/draw-structures.mjs) is kept, as
+// any drawing is whose compound hasn't changed.
+//
 // `name` is what the page calls the compound when the drawing isn't of the
 // substance itself ("drawn: its main active compound, psilocybin").
 //
@@ -26,7 +29,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readStructures, writeStructures } from './lib/structures.mjs';
+import { parseMolfile, readStructures, writeStructures } from './lib/structures.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const INDEX = path.join(ROOT, 'public/data/index.json');
@@ -39,6 +42,7 @@ const DRAW = {
     // The substance itself, under a name or structure PubChem knows.
     alcohol: { name: 'ethanol' },
     nitrous: { name: 'nitrous oxide' },
+    sugar: { name: 'sucrose' },
     'nitrous-oxide': { name: 'nitrous oxide' },
     'amphetamine-disambiguation': { name: 'amphetamine' },
     doc: { name: '4-chloro-2,5-dimethoxyamphetamine' },
@@ -303,88 +307,6 @@ async function title(cid) {
     return (await res.json())?.PropertyTable?.Properties?.[0]?.Title ?? null;
 }
 
-const CHARGE = { 1: 3, 2: 2, 3: 1, 5: -1, 6: -2, 7: -3 };
-
-/** PubChem's 2D record (a V2000 molfile) as atoms and bonds to draw. */
-function parseMolfile(text) {
-    const lines = text.split('\n');
-    const counts = lines[3] ?? '';
-    const nA = parseInt(counts.slice(0, 3)),
-        nB = parseInt(counts.slice(3, 6));
-    if (!nA) return null;
-    const atoms = [];
-    for (let i = 0; i < nA; i++) {
-        const l = lines[4 + i];
-        atoms.push({
-            x: parseFloat(l.slice(0, 10)),
-            y: parseFloat(l.slice(10, 20)),
-            el: l.slice(31, 34).trim(),
-            c: CHARGE[parseInt(l.slice(36, 39))] ?? 0,
-            h: 0,
-        });
-    }
-    const bonds = [];
-    for (let i = 0; i < nB; i++) {
-        const l = lines[4 + nA + i];
-        bonds.push({
-            a: parseInt(l.slice(0, 3)) - 1,
-            b: parseInt(l.slice(3, 6)) - 1,
-            o: parseInt(l.slice(6, 9)),
-            s: parseInt(l.slice(9, 12)) || 0,
-        });
-    }
-    for (const l of lines.slice(4 + nA + nB)) {
-        if (!l.startsWith('M  CHG')) continue;
-        const f = l.slice(6).trim().split(/\s+/).map(Number);
-        for (let k = 1; k + 1 < f.length; k += 2) atoms[f[k] - 1].c = f[k + 1];
-    }
-
-    // Keep the largest piece (a salt's counter-ion goes).
-    const adj = atoms.map(() => []);
-    bonds.forEach(b => {
-        adj[b.a].push(b.b);
-        adj[b.b].push(b.a);
-    });
-    const comp = new Array(atoms.length).fill(-1);
-    let best = -1,
-        bestSize = 0;
-    for (let i = 0; i < atoms.length; i++) {
-        if (comp[i] !== -1) continue;
-        const stack = [i];
-        comp[i] = i;
-        let heavy = 0;
-        while (stack.length) {
-            const v = stack.pop();
-            if (atoms[v].el !== 'H') heavy++;
-            for (const w of adj[v]) if (comp[w] === -1) (comp[w] = i), stack.push(w);
-        }
-        if (heavy > bestSize) (bestSize = heavy), (best = i);
-    }
-
-    // Hydrogens become counts on their atom, unless drawn as a stereo wedge
-    // from a stereocentre, where the H is part of the drawing.
-    const keep = atoms.map((a, i) => comp[i] === best && a.el !== 'H');
-    for (const b of bonds) {
-        const [x, y] = [atoms[b.a], atoms[b.b]];
-        if (comp[b.a] !== best) continue;
-        if (y.el === 'H' && x.el !== 'H') {
-            if (b.s) keep[b.b] = true;
-            else x.h++;
-        } else if (x.el === 'H' && y.el !== 'H') {
-            y.h++;
-        }
-    }
-    const map = new Map();
-    const a = [];
-    atoms.forEach((at, i) => {
-        if (!keep[i]) return;
-        map.set(i, a.length);
-        a.push([at.el, Math.round(at.x * 100), Math.round(at.y * 100), at.el === 'H' ? 0 : at.h, at.c]);
-    });
-    const bOut = bonds.filter(b => map.has(b.a) && map.has(b.b)).map(b => [map.get(b.a), map.get(b.b), b.o, b.s]);
-    return a.length ? { a, b: bOut } : null;
-}
-
 async function molfile(cid) {
     const res = await get(`${PUG}/compound/cid/${cid}/record/SDF?record_type=2d`);
     if (!res?.ok) return null;
@@ -473,7 +395,8 @@ for (const e of index) {
 const fetchCids = [...new Set([...plan.values()].filter(p => !p.prev).map(p => p.cid))];
 const mols = await molfiles(fetchCids);
 for (const [id, p] of plan) {
-    const mol = p.prev ? { a: p.prev.a, b: p.prev.b } : mols.get(p.cid);
+    // A drawing kept from before stays as it was drawn, RDKit's among them.
+    const mol = p.prev ? { ...(p.prev.drawn ? { drawn: p.prev.drawn } : {}), a: p.prev.a, b: p.prev.b } : mols.get(p.cid);
     if (!mol) {
         out[id] = null;
         continue;
