@@ -205,12 +205,12 @@ function DoseRow({
                 type="button"
                 onClick={onToggle}
                 aria-expanded={open}
-                className={`${rowBleed} ${inProduct ? 'min-h-11 py-2' : 'min-h-14 py-3'} flex items-center gap-3 text-start ${open ? 'bg-[var(--surface-hover)]' : ''}`}
+                className={`${rowBleed} ${inProduct ? 'min-h-10 py-1.5' : 'min-h-14 py-3'} flex items-center gap-3 text-start ${open ? 'bg-[var(--surface-hover)]' : ''}`}
             >
                 {/* Its curve's colour: which line on the chart above is this one. */}
                 <span className="size-2.5 shrink-0 rounded-full" style={{ background: color }} aria-hidden="true" />
                 <span className="flex-1 min-w-0">
-                    <span className={`block text-sm font-medium ${on} [overflow-wrap:anywhere]`}>{(entry && shownName(entry)) || i.name}</span>
+                    <span className={`block text-sm ${inProduct ? '' : 'font-medium'} ${on} [overflow-wrap:anywhere]`}>{(entry && shownName(entry)) || i.name}</span>
                     {!inProduct && (
                         <span className={`mt-0.5 flex flex-wrap items-baseline gap-x-1.5 text-xs tabular-nums ${muted}`}>
                             <span>{clock(i.time)}</span>
@@ -305,15 +305,15 @@ function DoseList({
                 g.length === 1 ? (
                     row(g[0])
                 ) : (
-                    <div key={g[0].id} className="py-2">
-                        <div className="flex items-baseline justify-between gap-3 pt-1.5 pb-1">
+                    <div key={g[0].id} className="pt-2 pb-1.5">
+                        {/* The product, on the same line as the names under it start. */}
+                        <div className="flex items-baseline justify-between gap-3 ps-[1.375rem] pe-7 pb-0.5">
                             <span className={`text-sm font-medium ${on} [overflow-wrap:anywhere]`}>{g[0].note}</span>
                             <span className={`shrink-0 text-xs tabular-nums ${muted}`}>
                                 {clock(Math.min(...g.map(i => i.time)))} · {roaName(g[0].route)}
                             </span>
                         </div>
-                        {/* Its ingredients, hung from it on a thread. */}
-                        <div className="ms-1 border-s border-[var(--border)] ps-3">{[...g].sort((a, b) => a.time - b.time).map(i => row(i, true))}</div>
+                        {[...g].sort((a, b) => a.time - b.time).map(i => row(i, true))}
                     </div>
                 ),
             )}
