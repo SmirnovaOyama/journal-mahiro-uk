@@ -58,6 +58,12 @@ const PW_QUERY = `{
   }
 }`;
 
+/** Spellings in common use that the catalogues don't carry: "3-Me-PCP" is
+ *  how 3-MeO-PCP is often written in Chinese-speaking communities. */
+const STREET_ALIASES = {
+  '3-meo-pcp': ['3-Me-PCP'],
+};
+
 function slugify(str) {
   return String(str)
     .toLowerCase()
@@ -1649,6 +1655,8 @@ async function main() {
     const aliasesArr = Array.from(
       new Set([...(Array.isArray(ts.aliases) ? ts.aliases : []), ...(pw && pw.name !== rawName ? [pw.name] : [])])
     ).filter((a) => a && a.toLowerCase() !== rawName.toLowerCase());
+    // Names people type that neither catalogue lists, so a search finds them.
+    for (const a of STREET_ALIASES[id] ?? []) if (!aliasesArr.includes(a)) aliasesArr.push(a);
 
     const summary =
       ts.properties?.summary ||
