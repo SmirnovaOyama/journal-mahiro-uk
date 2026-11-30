@@ -220,20 +220,14 @@ function DoseRow({
                             className={`mt-1 inline-block rounded-full px-2 py-px text-xs tabular-nums ${status.over ? muted : on}`}
                             style={{ background: status.over ? 'var(--surface-muted)' : `color-mix(in oklch, ${color} 16%, transparent)` }}
                         >
-                            {status.over ? tr('over') : `${status.phase} · ${tr('until about {0}', { 0: clock(status.end) })}`}
+                            {status.over ? tr('over') : tr('{0}, until about {1}', { 0: status.phase, 1: clock(status.end) })}
                         </span>
                     )}
                     {!inProduct && (
-                        <span className={`mt-1 flex flex-wrap items-baseline gap-x-1.5 text-xs tabular-nums ${muted}`}>
+                        <span className={`mt-1 flex flex-wrap items-baseline gap-x-2.5 text-xs tabular-nums ${muted}`}>
                             <span>{clock(i.time)}</span>
-                            <span aria-hidden="true">·</span>
                             <span>{roaName(i.route)}</span>
-                            {i.note && (
-                                <>
-                                    <span aria-hidden="true">·</span>
-                                    <span className="truncate max-w-[14rem]">{i.note}</span>
-                                </>
-                            )}
+                            {i.note && <span className="truncate max-w-[14rem]">{i.note}</span>}
                         </span>
                     )}
                 </span>
@@ -326,7 +320,7 @@ function DoseList({
                         <div className="flex items-baseline justify-between gap-3 ps-[1.375rem] pe-7 pb-0.5">
                             <span className={`text-sm font-medium ${on} [overflow-wrap:anywhere]`}>{g[0].note}</span>
                             <span className={`shrink-0 text-xs tabular-nums ${muted}`}>
-                                {clock(Math.min(...g.map(i => i.time)))} · {roaName(g[0].route)}
+                                {clock(Math.min(...g.map(i => i.time)))}&ensp;{roaName(g[0].route)}
                             </span>
                         </div>
                         {[...g].sort((a, b) => a.time - b.time).map(i => row(i, true))}
