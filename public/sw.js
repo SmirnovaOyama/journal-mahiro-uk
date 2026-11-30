@@ -140,7 +140,7 @@ self.addEventListener('fetch', event => {
     if (url.origin !== self.location.origin) return;
     const path = url.pathname;
     // Accounts, link-preview cards and what only a search engine reads.
-    if (path.startsWith('/api/') || path.startsWith('/og/') || path === '/sw.js' || path === '/build.json' || path === '/sitemap.xml' || path === '/robots.txt') return;
+    if (path.startsWith('/api/') || path.startsWith('/og/') || path === '/sw.js' || path === '/build.json' || path === '/version.json' || path === '/sitemap.xml' || path === '/robots.txt') return;
 
     if (path.startsWith('/assets/')) return event.respondWith(named(event));
 

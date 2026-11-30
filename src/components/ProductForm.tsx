@@ -5,6 +5,7 @@ import { tr } from '../lib/i18n';
 import { newId, useJournal, type Ingestion } from '../lib/journal';
 import { productsOf, usePerson, type Product, type ProductPart } from '../lib/person';
 import { useNavHeldAway } from './BottomNav';
+import { useUpdateHeld } from '../lib/update';
 import Choice from './Choice';
 import { Alert, Close } from './icons';
 import { gramsText } from './JournalNotes';
@@ -61,6 +62,8 @@ export function ProductForm({
     const { person, saveProduct, removeProduct } = usePerson();
     const products = useMemo(() => productsOf(person), [person]);
     useNavHeldAway();
+    // A dose half written isn't lost to the site updating (lib/update.ts).
+    useUpdateHeld();
     const paracetamolOn = useFeature('paracetamol');
 
     const [chosen, setChosen] = useState<string | null>(
