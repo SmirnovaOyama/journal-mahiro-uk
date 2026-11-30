@@ -3,7 +3,6 @@ import { createPortal } from 'react-dom';
 import { tr } from '../lib/i18n';
 import { reloadForUpdate, useUpdateDue } from '../lib/update';
 import Doodle from './Doodle';
-import { Check } from './icons';
 
 /* The site has been updated while this page of it was open (lib/update.ts):
    it has to be reloaded before it's used any further. Nothing closes this
@@ -50,7 +49,6 @@ export function UpdatePrompt() {
             role="alertdialog"
             aria-modal="true"
             aria-labelledby="update-title"
-            aria-describedby="update-body"
             className="fixed inset-0 z-[70] flex h-[100dvh] w-full select-none flex-col bg-[var(--bg)] font-sans text-[var(--text)] outline-none"
         >
             <div className="mx-auto flex w-full max-w-lg shrink-0 items-center gap-2.5 px-6 pt-[calc(0.875rem+env(safe-area-inset-top,0px))]">
@@ -62,36 +60,18 @@ export function UpdatePrompt() {
             </div>
 
             {/* Drawn as the introduction draws a screen (pages/Onboarding.tsx):
-                the stage, the words under it, the button at the foot. */}
+                the stage, the title under it, the button at the foot. */}
             <div className="flex min-h-0 flex-1 flex-col justify-center">
                 <section className="ob-screen mx-auto flex w-full max-w-lg flex-1 max-h-[40rem] flex-col px-6 pt-5" data-active={shown}>
                     <div className="ob-stage relative grid min-h-[15rem] flex-1 max-h-[24rem] place-items-center overflow-hidden rounded-[1.75rem] bg-[var(--surface-muted)] px-6 py-6">
-                        <div className="flex w-full max-w-[20rem] flex-col items-center">
-                            <span className="ob-pop">
-                                <Doodle name="notebook" size={5.5} />
-                            </span>
-                            <ul className="mt-5 flex w-full flex-col gap-2.5">
-                                {[tr('Your journal stays on this device'), tr('Saved items and settings stay too'), tr('Takes a moment')].map(t => (
-                                    <li key={t} className="flex items-center gap-2.5 text-sm text-[var(--text)]">
-                                        <span className="grid size-5 shrink-0 place-items-center rounded-full bg-[var(--accent-subtle)] text-[var(--accent-ink)]">
-                                            <Check size={13} strokeWidth={2.4} />
-                                        </span>
-                                        {t}
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
+                        <span className="ob-pop">
+                            <Doodle name="notebook" size={5.5} />
+                        </span>
                     </div>
                     <div className="pt-7 pb-4">
-                        <p className="ob-rise text-sm font-semibold text-[var(--accent-ink)]" style={{ '--i': 0 } as CSSProperties}>
-                            {tr('Update')}
-                        </p>
-                        <h1 id="update-title" className="ob-rise mt-2 font-display text-[2.125rem] font-semibold leading-[1.08] tracking-[-0.03em]" style={{ '--i': 1 } as CSSProperties}>
-                            {tr('A new version is here.')}
+                        <h1 id="update-title" className="ob-rise font-display text-[2.125rem] font-semibold leading-[1.08] tracking-[-0.03em]" style={{ '--i': 0 } as CSSProperties}>
+                            {tr('The site has been updated')}
                         </h1>
-                        <p id="update-body" className="ob-rise mt-3 text-[0.9375rem] leading-relaxed text-[var(--text-muted)]" style={{ '--i': 2 } as CSSProperties}>
-                            {tr('The site was updated while this page was open. Reload to carry on with the new version.')}
-                        </p>
                     </div>
                 </section>
 

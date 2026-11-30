@@ -1799,12 +1799,7 @@ const zh: Record<string, string> = {
     'Free base|structure guide': '游離鹼',
     'The molecule on its own, as this site draws it.': '分子本身，本站畫的就是它。',
     // components/UpdatePrompt.tsx
-    'Update': '更新',
-    'A new version is here.': '有新版本了。',
-    'The site was updated while this page was open. Reload to carry on with the new version.': '這個頁面開著的時候網站更新了。重新載入，就能接著用新版本。',
-    'Your journal stays on this device': '日誌仍留在這台裝置上',
-    'Saved items and settings stay too': '收藏和設定也都保留',
-    'Takes a moment': '只要一下子',
+    'The site has been updated': '網站已更新',
     'Reload': '重新載入',
     'Reloading…': '正在重新載入…',
 };
