@@ -1451,6 +1451,8 @@ const zh: Record<string, string> = {
     'See how its ingredients mix': '看看它的成分彼此如何作用',
     // components/ShareNight.tsx, lib/watch.ts: a night shared with someone
     'Share this session': '分享此次日志',
+    'Share the current session': '分享目前场次',
+    'Share this page': '分享这个页面',
     'Share this session with someone you trust': '分享此次日志给信任的人',
     'Shared until {0}: send the link again': '已分享至 {0}：再次传送链接',
     'Send again': '再次传送',

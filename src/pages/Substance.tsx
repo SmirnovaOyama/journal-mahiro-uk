@@ -50,6 +50,8 @@ import { Linked } from '../components/Linked';
 import { AiCite, Cite, citeNames, citeSentence, type CiteItem } from '../components/Cite';
 import { currentLang, dataText, dataWhole, dateLocale, isZh, roaName, termText, tr } from '../lib/i18n';
 import { wordingOf } from '../lib/wording';
+import { useShare, type Share as SharedNight } from '../lib/watch';
+import { shareTonight } from '../components/ShareNight';
 
 /** Hands a page's address over, straight from the tap: the share sheet
  *  where there is one, else the address is copied. */
@@ -69,6 +71,88 @@ async function sharePage(title: string, url: string) {
         /* nothing to copy with: the address bar has it */
     }
 }
+
+/** Share, in the page's header. With `session` left out it hands the page's
+ *  address straight over; given one (null: not shared yet), a tap opens a
+ *  small menu: this page, or the session going on now. */
+function ShareButton({
+    pageTitle,
+    pageUrl,
+    session,
+    open,
+    setOpen,
+}: {
+    pageTitle: string;
+    pageUrl: string;
+    session?: SharedNight | null;
+    open: boolean;
+    setOpen: (o: boolean) => void;
+}) {
+    const wrap = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        if (!open) return;
+        const away = (e: PointerEvent) => {
+            if (!wrap.current?.contains(e.target as Node)) setOpen(false);
+        };
+        const esc = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+        document.addEventListener('pointerdown', away);
+        document.addEventListener('keydown', esc);
+        return () => {
+            document.removeEventListener('pointerdown', away);
+            document.removeEventListener('keydown', esc);
+        };
+    }, [open, setOpen]);
+    const menu = session !== undefined;
+    const item = 'block w-full text-start px-4 py-2.5 text-sm text-[var(--text)] hover:bg-[var(--surface-hover)] whitespace-nowrap';
+    return (
+        <div ref={wrap} className="relative">
+            <button
+                type="button"
+                className={`${open ? headerActionAccent : headerAction} tap-target max-sm:w-9 max-sm:justify-center max-sm:px-0`}
+                aria-label={tr('Share')}
+                aria-haspopup={menu ? 'menu' : undefined}
+                aria-expanded={menu ? open : undefined}
+                onClick={() => (menu ? setOpen(!open) : void sharePage(pageTitle, pageUrl))}
+            >
+                <Share size={18} />
+                <span className="max-sm:hidden">{tr('Share')}</span>
+            </button>
+            {menu && open && (
+                <div role="menu" className="share-menu absolute end-0 top-full mt-1.5 z-30 py-1.5">
+                    <button
+                        type="button"
+                        role="menuitem"
+                        className={item}
+                        onClick={() => {
+                            setOpen(false);
+                            shareTonight(session ?? null);
+                        }}
+                    >
+                        {session
+                            ? tr('Shared until {0}: send the link again', { 0: clockOf(session.expires) })
+                            : tr('Share the current session')}
+                    </button>
+                    <button
+                        type="button"
+                        role="menuitem"
+                        className={item}
+                        onClick={() => {
+                            setOpen(false);
+                            void sharePage(pageTitle, pageUrl);
+                        }}
+                    >
+                        {tr('Share this page')}
+                    </button>
+                </div>
+            )}
+        </div>
+    );
+}
+
+const clockOf = (t: number) => {
+    const d = new Date(t);
+    return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+};
 
 /** A link's line. The sync writes a handful of these, in English. */
 const linkSays = (d: string) => {
@@ -370,6 +454,9 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
     const [route, setRoute] = useState<string | null>(null);
     const [infoOpen, setInfoOpen] = useState(false);
     const [picked, setPicked] = useState<number | null>(null);
+    const [shareMenu, setShareMenu] = useState(false);
+    const watchOn = useFeature('watch');
+    const shared = useShare();
     const journal = useJournal();
     const structure = useStructure(id);
     /** The compound drawn, in the reader's language where the catalogue has
@@ -584,23 +671,18 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                             {tr('Log')}
                         </button>
                         )}
-                        {/* The page's own address, to send: the share sheet on a phone, else copied. */}
-                        <button
-                            type="button"
-                            className={`${headerAction} tap-target max-sm:w-9 max-sm:justify-center max-sm:px-0`}
-                            aria-label={tr('Share')}
-                            onClick={() =>
-                                void sharePage(
-                                    nameOf(detail),
-                                    // The link says the language it was shared in, and its preview
-                                    // follows (worker/index.ts): a bare link previews in 简体中文.
-                                    `${location.origin}/s/${detail.id}?lang=${currentLang()}`,
-                                )
-                            }
-                        >
-                            <Share size={18} />
-                            <span className="max-sm:hidden">{tr('Share')}</span>
-                        </button>
+                        {/* The page's own address, to send: the share sheet on a phone, else copied.
+                            While a session is going (or already shared), the button asks which:
+                            this page, or the session itself with someone trusted (ShareNight). */}
+                        <ShareButton
+                            pageTitle={nameOf(detail)}
+                            // The link says the language it was shared in, and its preview
+                            // follows (worker/index.ts): a bare link previews in 简体中文.
+                            pageUrl={`${location.origin}/s/${detail.id}?lang=${currentLang()}`}
+                            session={watchOn && (shared || stillOn) ? shared ?? null : undefined}
+                            open={shareMenu}
+                            setOpen={setShareMenu}
+                        />
                         <button
                             type="button"
                             className={`${isSaved ? headerActionAccent : headerAction} tap-target max-sm:w-9 max-sm:justify-center max-sm:px-0`}

@@ -92,18 +92,25 @@ function Curve({
     // a corner, so the plot shows at most half as long again after it ends and
     // lets the dashed tail run off the edge; the words give the real time.
     const tailEnd = course.afterEnd != null ? Math.min(course.afterEnd, course.over * 1.5) : null;
-    const end = (tailEnd ?? course.over) * 1.03;
+    // Without after-effects the line still settles onto the baseline after
+    // "mostly over", rather than stopping in mid-air at the right edge.
+    const settle = tailEnd == null ? Math.max((course.over - course.peakEnd) * 0.35, course.over * 0.06) : 0;
+    const end = (tailEnd ?? course.over + settle) * 1.03;
     const plotW = W - LEFT - RIGHT;
     const x = (m: number) => LEFT + (m / end) * plotW;
     const y = (lvl: number) => BASE - lvl * (BASE - TOP - 10);
     const { firstEffects: a, peakStart: b, peakEnd: c, over: d } = course;
+    // Where the falling line lands: on the baseline a little after "mostly
+    // over", or at the after-effects' tail, which carries on from there.
+    const D = d + settle;
+    const low = settle ? 0 : 0.08;
 
     // The line as pieces, so a point on it can be found as well as drawn.
     const pieces: Piece[] = [
         { line: [[x(0), y(0)], [x(a), y(0.02)]] },
         { cubic: [[x(a), y(0.02)], [x(a + (b - a) * 0.55), y(0.05)], [x(a + (b - a) * 0.6), y(1)], [x(b), y(1)]] },
         { line: [[x(b), y(1)], [x(c), y(1)]] },
-        { cubic: [[x(c), y(1)], [x(c + (d - c) * 0.45), y(1)], [x(c + (d - c) * 0.5), y(0.08)], [x(d), y(0.08)]] },
+        { cubic: [[x(c), y(1)], [x(c + (D - c) * 0.45), y(1)], [x(c + (D - c) * 0.5), y(low)], [x(D), y(low)]] },
     ];
     const tailPiece: Piece | null =
         tailEnd != null
@@ -114,13 +121,13 @@ function Curve({
         `L${x(a)} ${y(0.02)}`,
         `C${x(a + (b - a) * 0.55)} ${y(0.05)} ${x(a + (b - a) * 0.6)} ${y(1)} ${x(b)} ${y(1)}`,
         `L${x(c)} ${y(1)}`,
-        `C${x(c + (d - c) * 0.45)} ${y(1)} ${x(c + (d - c) * 0.5)} ${y(0.08)} ${x(d)} ${y(0.08)}`,
+        `C${x(c + (D - c) * 0.45)} ${y(1)} ${x(c + (D - c) * 0.5)} ${y(low)} ${x(D)} ${y(low)}`,
     ].join(' ');
     const tail =
         tailEnd != null
             ? `M${x(d)} ${y(0.08)} C${x(d + (tailEnd - d) * 0.5)} ${y(0.06)} ${x(tailEnd - (tailEnd - d) * 0.2)} ${y(0.01)} ${LEFT + plotW} ${y(0.01)}`
             : null;
-    const yAt = (px: number) => yOnPieces(tailPiece ? [...pieces, tailPiece] : pieces, px) ?? y(0.01);
+    const yAt = (px: number) => yOnPieces(tailPiece ? [...pieces, tailPiece] : pieces, px) ?? y(tailPiece ? 0.01 : 0);
 
     // About one label per 64px: whole hours on the clock, or minutes from
     // taking it for something that's over within the hour. A course that
