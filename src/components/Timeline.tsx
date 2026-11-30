@@ -318,6 +318,8 @@ export function Timeline({ row, wording = 'feel' }: { row: DurationRow; wording?
     const span = (x: NonNullable<ReturnType<typeof parseSpan>>) => formatSpan(x);
     const title = <h2 className="text-sm font-medium text-[var(--text)] truncate">{tr('How long')}</h2>;
 
+    // Windows timed from the dose with no peak to draw are listed as windows.
+    if (!course && row.elapsed) return <ElapsedTimeline row={row} />;
     if (!course) {
         const rows = (
             [
