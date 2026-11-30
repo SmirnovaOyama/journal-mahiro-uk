@@ -319,17 +319,21 @@ export function IngestionForm({
             seen.add(other.id);
             pairs.push(checkPair(entry, other, detail ?? undefined, others[other.id], matrix));
         }
-        pairs
-            .filter(p => RANK[p.verdict] >= RANK.Caution)
-            .sort((a, b) => RANK[b.verdict] - RANK[a.verdict])
-            .forEach(p => {
-                const v = VERDICT[p.verdict];
-                out.push({
-                    key: p.b.id,
-                    tone: v.tone === 'danger' ? 'danger' : 'warning',
-                    text: tr('{0} with {1}, taken in the last 24 hours. {2}', { 0: tr(v.label), 1: nameOf(p.b), 2: tr(v.meaning) }),
-                });
+        // One line for each verdict, naming everything it holds: five things
+        // that each want care are one warning, not five saying the same.
+        const byVerdict = (ps: PairResult[]) => {
+            const m = new Map<PairResult['verdict'], PairResult[]>();
+            for (const p of [...ps].sort((a, b) => RANK[b.verdict] - RANK[a.verdict])) m.set(p.verdict, [...(m.get(p.verdict) ?? []), p]);
+            return [...m.entries()];
+        };
+        byVerdict(pairs.filter(p => RANK[p.verdict] >= RANK.Caution)).forEach(([k, ps]) => {
+            const v = VERDICT[k];
+            out.push({
+                key: `24h-${k}`,
+                tone: v.tone === 'danger' ? 'danger' : 'warning',
+                text: tr('{0} with {1}, taken in the last 24 hours. {2}', { 0: tr(v.label), 1: phraseList(ps.map(p => nameOf(p.b))), 2: tr(v.meaning) }),
             });
+        });
         // A medicine taken every day counts as taken today. Then what was
         // logged days ago and may still be at work.
         const further: { p: PairResult; ago?: number }[] = [];
