@@ -1,0 +1,507 @@
+{
+  "gidazepam": {
+    "summary": "Gidazepam is a benzodiazepine used for anxiety in Ukraine. The body converts it to desalkylgidazepam (bromonordiazepam). A small human study found an average elimination half-life of about 87 hours for that active metabolite. Repeated exposure can therefore overlap even after the person feels alert again.",
+    "summaryTr": {
+      "zh": "Gidazepam 是烏克蘭用於治療焦慮的苯二氮䓬類藥物。它在體內轉化爲活性代謝物 desalkylgidazepam（又稱 bromonordiazepam）。一項小型人體研究測得該代謝物的平均消除半衰期約爲 87 小時；即使主觀上已經清醒，再次使用時體內仍可能有殘留。",
+      "zhHans": "Gidazepam 是乌克兰用于治疗焦虑的苯二氮䓬类药物。它在体内转化为活性代谢物 desalkylgidazepam（又称 bromonordiazepam）。一项小型人体研究测得该代谢物的平均消除半衰期约为 87 小时；即使主观上已经清醒，再次使用时体内仍可能有残留。"
+    },
+    "reference": {
+      "title": "Journal of Analytical Toxicology",
+      "url": "https://academic.oup.com/jat/article/47/4/324/7003375"
+    },
+    "aliases": "Hidazepam, Hydazepam, Gidazepam IC",
+    "profileUrl": "https://substance.wiki/drug/gidazepam"
+  },
+  "flubrotizolam": {
+    "summary": "A brominated thienotriazolodiazepine encountered as a designer sedative. Researchers have identified breakdown products in isolated human liver cells. These experiments help toxicologists recognize exposure but cannot tell a patient when sedation or impaired coordination will resolve.",
+    "summaryTr": {
+      "zh": "Flubrotizolam 是一種含溴的噻吩三唑二氮䓬類鎮靜物質。研究人員在離體人肝細胞中鑑定了它的代謝物，可用於毒理檢測。離體實驗無法確定人在暴露後多久會恢復清醒或協調能力。",
+      "zhHans": "Flubrotizolam 是一种含溴的噻吩三唑二氮䓬类镇静物质。研究人员在离体人肝细胞中鉴定了它的代谢物，可用于毒理检测。离体实验无法确定人在暴露后多久会恢复清醒或协调能力。"
+    },
+    "reference": {
+      "title": "Human hepatocyte study",
+      "url": "https://iris.univpm.it/handle/11566/335173"
+    },
+    "aliases": "Flurotizolam, LS-152574, LS-152,574",
+    "profileUrl": "https://substance.wiki/drug/flubrotizolam"
+  },
+  "fluetizolam": {
+    "summary": "Fluetizolam is a fluorinated relative of etizolam. Forensic laboratories distinguish it by its chemical signature. Identification in a sample establishes its presence, while the degree of sedation, memory impairment and interaction with other sedatives in a particular person remains uncertain.",
+    "summaryTr": {
+      "zh": "Fluetizolam 是依替唑侖的含氟類似物。法醫實驗室可根據化學特徵鑑定它。檢出結果能夠證實樣品中含有該物質，但無法據此判斷個體的鎮靜程度、記憶受損情況或與其他鎮靜劑合用的影響。",
+      "zhHans": "Fluetizolam 是依替唑仑的含氟类似物。法医实验室可根据化学特征鉴定它。检出结果能够证实样品中含有该物质，但无法据此判断个体的镇静程度、记忆受损情况或与其他镇静剂合用的影响。"
+    },
+    "reference": {
+      "title": "CFSRE forensic monograph",
+      "url": "https://www.cfsre.org/nps-discovery/monographs/fluetizolam"
+    },
+    "aliases": "Flu-E",
+    "profileUrl": "https://substance.wiki/drug/fluetizolam"
+  },
+  "fosazepam": {
+    "summary": "A water-soluble diazepam derivative studied as a hypnotic. Sleep recordings showed longer, less interrupted sleep alongside reductions in deep slow-wave and REM sleep. Some effects persisted for days after discontinuation, consistent with a longer-lived active metabolite.",
+    "summaryTr": {
+      "zh": "Fosazepam 是一種水溶性的地西泮衍生物，曾作爲催眠藥接受研究。睡眠記錄顯示，總睡眠時間延長、中途醒來減少，但深度慢波睡眠和快速眼動睡眠均縮短。停藥後部分影響仍持續數日，提示作用時間較長的活性代謝物可能參與其中。",
+      "zhHans": "Fosazepam 是一种水溶性的地西泮衍生物，曾作为催眠药接受研究。睡眠记录显示，总睡眠时间延长、中途醒来减少，但深度慢波睡眠和快速眼动睡眠均缩短。停药后部分影响仍持续数日，提示作用时间较长的活性代谢物可能参与其中。"
+    },
+    "reference": {
+      "title": "Anxiety and sleep after fosazepam",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/184806/"
+    },
+    "profileUrl": "https://substance.wiki/drug/fosazepam"
+  },
+  "mirogabalin": {
+    "summary": "Mirogabalin (Tarlige) is a gabapentinoid used in Japan for neuropathic pain. It binds to α2δ subunits of voltage-gated calcium channels. Dizziness and sleepiness can impair balance. Japan’s medicines regulator also identified renal impairment as a risk in post-marketing surveillance.",
+    "summaryTr": {
+      "zh": "米洛巴林（Tarlige）是日本用於治療神經病理性疼痛的加巴噴丁類藥物，作用於電壓門控鈣通道的 α2δ 亞基。頭暈和嗜睡可能影響平衡。日本藥品監管機構還在上市後監測中發現了腎功能損害風險。",
+      "zhHans": "米洛巴林（Tarlige）是日本用于治疗神经病理性疼痛的加巴喷丁类药物，作用于电压门控钙通道的 α2δ 亚基。头晕和嗜睡可能影响平衡。日本药品监管机构还在上市后监测中发现了肾功能损害风险。"
+    },
+    "reference": {
+      "title": "PMDA safety review",
+      "url": "https://www.pmda.go.jp/files/000270302.pdf"
+    },
+    "aliases": "米洛巴林",
+    "profileUrl": "https://substance.wiki/drug/mirogabalin",
+    "fields": {
+      "zh": "米洛巴林",
+      "zhHans": "米洛巴林"
+    },
+    "uses": {
+      "text": "Tarlige is used in Japan to treat neuropathic pain. Clinical studies included people with painful diabetic peripheral neuropathy and pain persisting after shingles. Dizziness and somnolence were reported in both settings.",
+      "tr": {
+        "zh": "日本使用 Tarlige 治療神經病理性疼痛。臨牀研究包括痛性糖尿病周圍神經病變患者，以及帶狀皰疹後仍有疼痛的患者。兩類人羣中均有頭暈和嗜睡的報告。",
+        "zhHans": "日本使用 Tarlige 治疗神经病理性疼痛。临床研究包括痛性糖尿病周围神经病变患者，以及带状疱疹后仍有疼痛的患者。两类人群中均有头晕和嗜睡的报告。"
+      },
+      "source": "Tarlige regulatory assessment",
+      "url": "https://registrasiobat.pom.go.id/files/assesment-reports/01751356411.pdf"
+    }
+  },
+  "1s-lsd": {
+    "summary": "A lysergamide bearing a silicon-containing side chain. Removal of this group can yield LSD, providing a proposed explanation for psychedelic effects. The amount converted and the time course in humans cannot be inferred from the chemical name.",
+    "summaryTr": {
+      "zh": "1S-LSD 是一種帶含硅側鏈的麥角酰胺。側鏈脫除後可生成 LSD，這可能解釋其致幻作用。僅憑化學結構無法確定人體內的轉化比例或作用時程。",
+      "zhHans": "1S-LSD 是一种带含硅侧链的麦角酰胺。侧链脱除后可生成 LSD，这可能解释其致幻作用。仅凭化学结构无法确定人体内的转化比例或作用时程。"
+    },
+    "reference": {
+      "title": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/1s-lsd"
+    },
+    "aliases": "1-(3-(trimethylsilyl)propionyl)-LSD"
+  },
+  "4-ho-mcpt": {
+    "summary": "This 4-hydroxytryptamine carries a methyl and a cyclopropyl group on its side-chain nitrogen. It is structurally related to psilocin. Human evidence is sparse, so comparisons with psilocin cannot establish its intensity, duration or adverse-effect frequency.",
+    "summaryTr": {
+      "zh": "這種 4-羥基色胺的側鏈氮上連有甲基和環丙基，結構與裸蓋菇素的活性代謝物裸蓋菇鹼相近。人體資料很少，無法用裸蓋菇鹼的研究來確定其作用強度、持續時間或不良反應發生率。",
+      "zhHans": "这种 4-羟基色胺的侧链氮上连有甲基和环丙基，结构与裸盖菇素的活性代谢物裸盖菇碱相近。人体资料很少，无法用裸盖菇碱的研究来确定其作用强度、持续时间或不良反应发生率。"
+    },
+    "reference": {
+      "title": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/4-ho-mcpt"
+    },
+    "aliases": "4-hydroxy-McPT, 4-hydroxy-N-methyl-N-cyclopropyltryptamine"
+  },
+  "4-ho-pipt": {
+    "summary": "Also called piprocin, this substituted tryptamine has one propyl and one isopropyl group. It has been described as psychedelic. Reports of altered perception are limited, and systematic human data on toxicity and interactions are lacking.",
+    "summaryTr": {
+      "zh": "4-HO-PiPT 又名 piprocin，是側鏈帶有丙基和異丙基的取代色胺。已有感知改變的報告，但數量有限；人體毒性及藥物相互作用仍缺少系統研究。",
+      "zhHans": "4-HO-PiPT 又名 piprocin，是侧链带有丙基和异丙基的取代色胺。已有感知改变的报告，但数量有限；人体毒性及药物相互作用仍缺少系统研究。"
+    },
+    "reference": {
+      "title": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/4-ho-pipt"
+    },
+    "aliases": "Piprocin, 4-hydroxy-N-propyl-N-isopropyltryptamine"
+  },
+  "4-propionoxy-n-n-dimethyltryptamine": {
+    "summary": "The propionyl ester of psilocin. Hydrolysis could release psilocin, the active metabolite of psilocybin. The proposed conversion helps explain the classification as a psychedelic, but does not establish equivalent amounts or timing in people.",
+    "summaryTr": {
+      "zh": "4-PrO-DMT 是裸蓋菇鹼的丙酸酯，水解後可能釋放裸蓋菇鹼，也就是裸蓋菇素在人體內產生的活性代謝物。這一機制有助於解釋其致幻劑分類，但尚無法據此確定人體內的等效劑量或起效時間。",
+      "zhHans": "4-PrO-DMT 是裸盖菇碱的丙酸酯，水解后可能释放裸盖菇碱，也就是裸盖菇素在人体内产生的活性代谢物。这一机制有助于解释其致幻剂分类，但尚无法据此确定人体内的等效剂量或起效时间。"
+    },
+    "reference": {
+      "title": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/4-pro-dmt"
+    },
+    "aliases": "4-propionyloxy-DMT"
+  },
+  "4-pro-met": {
+    "summary": "A propionyl ester related to metocin (4-HO-MET). Hydrolysis is expected to release metocin. Its side-chain substituents differ from those of 4-PrO-DMT, so the two esters would yield different active compounds.",
+    "summaryTr": {
+      "zh": "4-PrO-MET 是 metocin（4-HO-MET）的丙酸酯，預計水解後釋放 metocin。它與 4-PrO-DMT 的側鏈取代基不同，兩者水解後產生的活性化合物也不同。",
+      "zhHans": "4-PrO-MET 是 metocin（4-HO-MET）的丙酸酯，预计水解后释放 metocin。它与 4-PrO-DMT 的侧链取代基不同，两者水解后产生的活性化合物也不同。"
+    },
+    "reference": {
+      "title": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/4-pro-met-4-propionoxy-4-ho-met-prodrug"
+    },
+    "aliases": "O-propionyl-metocin, O-propionyl-4-HO-MET"
+  },
+  "25i-nbf": {
+    "summary": "A fluorobenzyl derivative of 2C-I studied for activity at serotonin 5-HT2A receptors. The letter F identifies a different substituent from the methoxy group in 25I-NBOMe. Receptor results cannot establish a human potency ratio between them.",
+    "summaryTr": {
+      "zh": "25I-NBF 是 2C-I 的氟苄基衍生物，有關研究關注其在血清素 5-HT2A 受體上的活性。名稱中的 F 表示氟取代，與 25I-NBOMe 的甲氧基不同。受體實驗無法確定兩者在人體中的效力比例。",
+      "zhHans": "25I-NBF 是 2C-I 的氟苄基衍生物，有关研究关注其在血清素 5-HT2A 受体上的活性。名称中的 F 表示氟取代，与 25I-NBOMe 的甲氧基不同。受体实验无法确定两者在人体中的效力比例。"
+    },
+    "reference": {
+      "title": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/25i-nbf"
+    },
+    "aliases": "2C-I-NBF, N-(2-fluorobenzyl)-2C-I"
+  },
+  "25h-nbome": {
+    "summary": "The N-methoxybenzyl derivative of 2C-H. The H distinguishes it from halogenated relatives such as 25I-NBOMe. Agitation, overheating and seizures have been reported in NBOMe poisonings as a class; the frequency for 25H itself is uncertain.",
+    "summaryTr": {
+      "zh": "25H-NBOMe 是 2C-H 的 N-甲氧基苄基衍生物。H 將它與 25I-NBOMe 等滷代類似物區分開來。NBOMe 類物質中毒已有躁動、體溫過高和驚厥的報告；這些症狀在 25H 暴露者中的發生率尚不明確。",
+      "zhHans": "25H-NBOMe 是 2C-H 的 N-甲氧基苄基衍生物。H 将它与 25I-NBOMe 等卤代类似物区分开来。NBOMe 类物质中毒已有躁动、体温过高和惊厥的报告；这些症状在 25H 暴露者中的发生率尚不明确。"
+    },
+    "reference": {
+      "title": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/25h-nbome"
+    },
+    "aliases": "2C-H-NBOMe, NBOMe-2C-H"
+  },
+  "25t7-nbome": {
+    "summary": "A propylthio-substituted NBOMe derived from 2C-T-7. The additional methoxybenzyl group distinguishes it from its parent phenethylamine. Clinical data on the individual compound are sparse, including its duration and cardiovascular effects.",
+    "summaryTr": {
+      "zh": "25T7-NBOMe 是 2C-T-7 的衍生物，帶有丙硫基和額外的甲氧基苄基。後者使它有別於母體苯乙胺。有關這一化合物作用時間及心血管影響的臨牀資料很少。",
+      "zhHans": "25T7-NBOMe 是 2C-T-7 的衍生物，带有丙硫基和额外的甲氧基苄基。后者使它有别于母体苯乙胺。有关这一化合物作用时间及心血管影响的临床资料很少。"
+    },
+    "reference": {
+      "title": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/2c-t-7-nbome"
+    },
+    "aliases": "2C-T-7-NBOMe, NBOMe-2C-T-7"
+  },
+  "25t-nbome": {
+    "summary": "The methylthio member of the NBOMe series, derived from 2C-T. Its sulfur substituent distinguishes it from the propylthio compound 25T7-NBOMe. Evidence for serotonin-receptor activity is stronger than the evidence for a predictable clinical course in humans.",
+    "summaryTr": {
+      "zh": "25T-NBOMe 是由 2C-T 衍生的甲硫基 NBOMe 化合物。它與帶有丙硫基的 25T7-NBOMe 是不同物質。現有資料主要涉及血清素受體活性，對人體暴露後的臨牀經過了解較少。",
+      "zhHans": "25T-NBOMe 是由 2C-T 衍生的甲硫基 NBOMe 化合物。它与带有丙硫基的 25T7-NBOMe 是不同物质。现有资料主要涉及血清素受体活性，对人体暴露后的临床经过了解较少。"
+    },
+    "reference": {
+      "title": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/25t-nbome"
+    },
+    "aliases": "2C-T-NBOMe, NBOMe-2C-T",
+    "fields": {
+      "name": "25T-NBOMe"
+    }
+  },
+  "5-iai": {
+    "summary": "An iodinated aminoindane studied as a monoamine-releasing agent affecting serotonin, dopamine and noradrenaline. Most mechanistic evidence comes from experimental systems. Similarity to MDMA does not establish equivalent toxicity or rule out overheating.",
+    "summaryTr": {
+      "zh": "5-IAI 是一種含碘的氨基茚，實驗研究顯示它可促進血清素、多巴胺和去甲腎上腺素釋放。有關機制的證據主要來自實驗模型；與 MDMA 相似並不能說明兩者毒性相同，也不能排除體溫過高的風險。",
+      "zhHans": "5-IAI 是一种含碘的氨基茚，实验研究显示它可促进血清素、多巴胺和去甲肾上腺素释放。有关机制的证据主要来自实验模型；与 MDMA 相似并不能说明两者毒性相同，也不能排除体温过高的风险。"
+    },
+    "reference": {
+      "title": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/5-iai-5-iodo-2-aminoindane"
+    },
+    "aliases": "5-iodo-2-aminoindane",
+    "fields": {
+      "category": "Empathogen",
+      "chemicalClass": "Aminoindanes"
+    }
+  },
+  "aleph-2": {
+    "summary": "Also called DOT-2, this psychedelic amphetamine has an ethylthio substituent. It is related to 2C-T-2 but carries an additional methyl group on the side chain. Reports in people are largely descriptive and do not establish the frequency of adverse effects.",
+    "summaryTr": {
+      "zh": "ALEPH-2 又稱 DOT-2，是帶乙硫基的致幻性苯丙胺。它與 2C-T-2 的結構相近，但側鏈多一個甲基。人體資料主要爲描述性報告，無法據此估計不良反應的發生率。",
+      "zhHans": "ALEPH-2 又称 DOT-2，是带乙硫基的致幻性苯丙胺。它与 2C-T-2 的结构相近，但侧链多一个甲基。人体资料主要为描述性报告，无法据此估计不良反应的发生率。"
+    },
+    "reference": {
+      "title": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/aleph-2-2-5-dimethoxy-4-ethylthioamphetamine"
+    },
+    "aliases": "2,5-dimethoxy-4-ethylthioamphetamine"
+  },
+  "aleph-6": {
+    "summary": "A phenylthio member of the ALEPH family of psychedelic amphetamines. The phenyl group attached to sulfur distinguishes it from ALEPH-2. Little clinical information is available to characterize its effects, recovery or interactions.",
+    "summaryTr": {
+      "zh": "ALEPH-6 是 ALEPH 系列中帶苯硫基的致幻性苯丙胺。與 ALEPH-2 相比，其硫原子上連接的是苯基。關於人體效應、恢復過程及與其他藥物相互作用的臨牀資料很少。",
+      "zhHans": "ALEPH-6 是 ALEPH 系列中带苯硫基的致幻性苯丙胺。与 ALEPH-2 相比，其硫原子上连接的是苯基。关于人体效应、恢复过程及与其他药物相互作用的临床资料很少。"
+    },
+    "reference": {
+      "title": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/aleph-6-2-5-dimethoxy-4-phenylthioamphetamine"
+    }
+  },
+  "3-eto-pcp": {
+    "summary": "A PCP analogue bearing an ethoxy group. It is classified as a dissociative arylcyclohexylamine. Published descriptions draw heavily on structural comparisons and individual reports; the effects of 3-MeO-PCP cannot be used to predict its clinical course.",
+    "summaryTr": {
+      "zh": "3-EtO-PCP 是帶乙氧基的 PCP 類似物，歸入解離性芳基環己胺。現有描述多來自結構比較和個案報告，無法用 3-MeO-PCP 的資料預測其人體中毒經過。",
+      "zhHans": "3-EtO-PCP 是带乙氧基的 PCP 类似物，归入解离性芳基环己胺。现有描述多来自结构比较和个案报告，无法用 3-MeO-PCP 的资料预测其人体中毒经过。"
+    },
+    "reference": {
+      "title": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/3-eto-pcp"
+    },
+    "aliases": "3-ethoxy-PCP, 3-OEt-PCP",
+    "entry": {
+      "name": "3-EtO-PCP",
+      "category": "Dissociative",
+      "chemicalClass": "Arylcyclohexylamines"
+    },
+    "safety": "dissociatives"
+  },
+  "3-fluoro-pcp": {
+    "summary": "A fluorinated phencyclidine analogue identified in the European drug market. Its position of fluorine distinguishes it from other fluoro-PCP isomers. Dissociation can impair orientation and coordination, while compound-specific human receptor and toxicity data remain limited.",
+    "summaryTr": {
+      "zh": "3-F-PCP 是在歐洲藥物市場檢出的氟代苯環利定類似物。氟原子的位置將其與其他氟代 PCP 異構體區分開來。解離狀態可能損害定向力和協調能力；針對該物質的人體受體和毒理資料仍然有限。",
+      "zhHans": "3-F-PCP 是在欧洲药物市场检出的氟代苯环利定类似物。氟原子的位置将其与其他氟代 PCP 异构体区分开来。解离状态可能损害定向力和协调能力；针对该物质的人体受体和毒理资料仍然有限。"
+    },
+    "reference": {
+      "title": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/3-f-pcp-3-fluoro-pcp"
+    },
+    "aliases": "3-F-PCP, 3F-PCP"
+  },
+  "3-4-md-pcp": {
+    "summary": "A PCP analogue with a methylenedioxy group on its aromatic ring. It is classified with dissociative arylcyclohexylamines. The MD prefix describes a structural feature shared by unrelated drugs and cannot predict an MDMA-like effect.",
+    "summaryTr": {
+      "zh": "3,4-MD-PCP 是芳環帶亞甲二氧基的 PCP 類似物，歸入解離性芳基環己胺。名稱中的 MD 只說明一個結構特徵，其他藥物也可能帶有這個基團，無法據此推斷它具有類似 MDMA 的作用。",
+      "zhHans": "3,4-MD-PCP 是芳环带亚甲二氧基的 PCP 类似物，归入解离性芳基环己胺。名称中的 MD 只说明一个结构特征，其他药物也可能带有这个基团，无法据此推断它具有类似 MDMA 的作用。"
+    },
+    "reference": {
+      "title": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/3-4-methylenedioxy-phencyclidine-3-4-md-pcp-mdpcp"
+    },
+    "aliases": "MDPCP, 3,4-methylenedioxyphencyclidine",
+    "entry": {
+      "name": "3,4-MD-PCP",
+      "category": "Dissociative",
+      "chemicalClass": "Arylcyclohexylamines"
+    },
+    "safety": "dissociatives"
+  },
+  "2f-nendck": {
+    "summary": "CanKet is the 2-fluoro isomer detected by Australian drug-checking services in samples expected to contain ketamine. The term FXE has also been used for the distinct 3-fluoro isomer. A product label cannot distinguish them or predict how long impairment will last.",
+    "summaryTr": {
+      "zh": "澳大利亞藥物檢測服務在原以爲含氯胺酮的樣品中檢出了 CanKet，即 2-氟異構體。FXE 這個名稱也用於另一種 3-氟異構體。產品標籤無法區分兩者，也無法預測行動能力受影響的時間。",
+      "zhHans": "澳大利亚药物检测服务在原以为含氯胺酮的样品中检出了 CanKet，即 2-氟异构体。FXE 这个名称也用于另一种 3-氟异构体。产品标签无法区分两者，也无法预测行动能力受影响的时间。"
+    },
+    "reference": {
+      "title": "NSW Health drug alert",
+      "url": "https://www.health.nsw.gov.au/aod/public-drug-alerts/Pages/ketamine-analogues-nov25.aspx"
+    },
+    "aliases": "CanKet, 2-FXE, 2′-fluoro-2-oxo-PCE",
+    "profileUrl": "https://substance.wiki/drug/canket-fxe-2-f-2-oxo-pce-2f-nendck"
+  },
+  "dxme": {
+    "summary": "DMXE is an arylcyclohexylamine related to methoxetamine (MXE). It has a methyl group where MXE has a methoxy group. Its dissociative classification is better established than its human pharmacokinetics or long-term safety.",
+    "summaryTr": {
+      "zh": "DMXE 是與甲氧西他明（MXE）相關的芳基環己胺。MXE 的甲氧基位置在 DMXE 中是甲基。現有資料支持將其歸入解離劑，但人體藥代動力學和長期安全性仍缺少研究。",
+      "zhHans": "DMXE 是与甲氧西他明（MXE）相关的芳基环己胺。MXE 的甲氧基位置在 DMXE 中是甲基。现有资料支持将其归入解离剂，但人体药代动力学和长期安全性仍缺少研究。"
+    },
+    "reference": {
+      "title": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/deoxymethoxetamine-dmxe"
+    },
+    "aliases": "DMXE, 3D-MXE, 3-Me-2′-oxo-PCE"
+  },
+  "etoxadrol": {
+    "summary": "A dioxolane dissociative investigated as an intravenous anaesthetic. A surgical study documented anaesthesia as well as disturbing dreams during recovery. Those observations came from monitored patients and provide little information on exposure outside clinical care.",
+    "summaryTr": {
+      "zh": "Etoxadrol 是一種二氧戊環類解離劑，曾作爲靜脈麻醉藥接受研究。一項外科研究既記錄了麻醉效果，也記錄了恢復期令人不安的夢境。研究對象均接受醫療監護，對臨牀環境以外的暴露仍知之甚少。",
+      "zhHans": "Etoxadrol 是一种二氧戊环类解离剂，曾作为静脉麻醉药接受研究。一项外科研究既记录了麻醉效果，也记录了恢复期令人不安的梦境。研究对象均接受医疗监护，对临床环境以外的暴露仍知之甚少。"
+    },
+    "reference": {
+      "title": "Clinical investigation of etoxadrol",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/5921/"
+    },
+    "aliases": "CL-1848C, U-37862A",
+    "entry": {
+      "name": "Etoxadrol",
+      "category": "Dissociative",
+      "chemicalClass": "Dioxolanes"
+    },
+    "profileUrl": "https://substance.wiki/drug/etoxadrol",
+    "uses": {
+      "text": "Investigators studied etoxadrol as a general anaesthetic in 28 surgical patients. The study assessed induction, recovery and unwanted effects under medical supervision. Its findings concern a historical clinical investigation.",
+      "tr": {
+        "zh": "研究人員曾在 28 名外科患者中評估 etoxadrol 用作全身麻醉藥的效果，觀察了醫療監護下的麻醉誘導、甦醒和不良反應。這些資料來自早期臨牀研究。",
+        "zhHans": "研究人员曾在 28 名外科患者中评估 etoxadrol 用作全身麻醉药的效果，观察了医疗监护下的麻醉诱导、苏醒和不良反应。这些资料来自早期临床研究。"
+      },
+      "source": "Clinical investigation of etoxadrol",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/5921/"
+    }
+  },
+  "isophenidine": {
+    "summary": "An N-isopropyl diarylethylamine related to ephenidine. It belongs to a different structural family from ketamine despite being described as dissociative. Evidence for its effects in people is largely anecdotal, with little information on organ toxicity or recovery.",
+    "summaryTr": {
+      "zh": "Isophenidine 是與 ephenidine 相關的 N-異丙基二芳基乙胺。雖然同樣被描述爲解離劑，但其結構類別與氯胺酮不同。人體作用主要見於個人報告，關於器官毒性和恢復過程的信息很少。",
+      "zhHans": "Isophenidine 是与 ephenidine 相关的 N-异丙基二芳基乙胺。虽然同样被描述为解离剂，但其结构类别与氯胺酮不同。人体作用主要见于个人报告，关于器官毒性和恢复过程的信息很少。"
+    },
+    "reference": {
+      "title": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/isophenidine"
+    },
+    "aliases": "NPDPA, isopropylphenidine",
+    "entry": {
+      "name": "Isophenidine",
+      "category": "Dissociative",
+      "chemicalClass": "Diarylethylamines"
+    },
+    "safety": "dissociatives"
+  },
+  "mxpcp": {
+    "summary": "MXPCP has both a methoxy group on its aromatic ring and a ketone on its cyclohexane ring. The latter distinguishes it from 3-MeO-PCP. NMDA-receptor involvement is proposed by analogy; personal reports cannot establish its potency or interactions.",
+    "summaryTr": {
+      "zh": "MXPCP 的芳環上有甲氧基，環己烷環上還有酮基；後者使其區別於 3-MeO-PCP。涉及 NMDA 受體的解釋主要來自同類物質的類推，個人報告無法確定其效力或相互作用。",
+      "zhHans": "MXPCP 的芳环上有甲氧基，环己烷环上还有酮基；后者使其区别于 3-MeO-PCP。涉及 NMDA 受体的解释主要来自同类物质的类推，个人报告无法确定其效力或相互作用。"
+    },
+    "reference": {
+      "title": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/mxpcp-3-meo-2-oxo-pcp-2-3-methoxyphenyl-2-piperidin-1-yl-cyclohexan-1-one"
+    },
+    "aliases": "3-MeO-2′-oxo-PCP, 3-MeO-2'-oxo-PCP",
+    "entry": {
+      "name": "MXPCP",
+      "category": "Dissociative",
+      "chemicalClass": "Arylcyclohexylamines"
+    },
+    "safety": "dissociatives"
+  },
+  "o-pcp": {
+    "summary": "A ketone analogue of PCP with a piperidine ring. The position of the ketone distinguishes it from 4-Keto-PCP, a separate catalogue entry. Human toxicology data are limited; findings on other oxo analogues do not establish its time course.",
+    "summaryTr": {
+      "zh": "O-PCP 是帶哌啶環的 PCP 酮類類似物，酮基位置與目錄中的 4-Keto-PCP 不同。人體毒理資料有限，不能用其他氧代類似物的研究來確定它的作用時程。",
+      "zhHans": "O-PCP 是带哌啶环的 PCP 酮类类似物，酮基位置与目录中的 4-Keto-PCP 不同。人体毒理资料有限，不能用其他氧代类似物的研究来确定它的作用时程。"
+    },
+    "reference": {
+      "title": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/o-pcp-2-keto-pcp"
+    },
+    "aliases": "2-Keto-PCP, 2′-Oxo-PCP, 2-Oxo-PCP",
+    "entry": {
+      "name": "O-PCP",
+      "category": "Dissociative",
+      "chemicalClass": "Arylcyclohexylamines"
+    },
+    "safety": "dissociatives"
+  },
+  "o-pcpr": {
+    "summary": "O-PCPr is an N-propyl ketamine analogue without ketamine’s chlorine substituent. The final letters distinguish it from O-PCE and O-PCP. Descriptions of dissociation and impaired coordination come mainly from individual reports, with little controlled human evidence.",
+    "summaryTr": {
+      "zh": "O-PCPr 是一種 N-丙基氯胺酮類似物，結構中沒有氯胺酮的氯取代基。名稱末尾的字母將其與 O-PCE 和 O-PCP 區分開來。關於解離和協調能力受損的描述主要來自個人報告，缺少人體對照研究。",
+      "zhHans": "O-PCPr 是一种 N-丙基氯胺酮类似物，结构中没有氯胺酮的氯取代基。名称末尾的字母将其与 O-PCE 和 O-PCP 区分开来。关于解离和协调能力受损的描述主要来自个人报告，缺少人体对照研究。"
+    },
+    "reference": {
+      "title": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/o-pcpr"
+    },
+    "aliases": "2′-Oxo-PCPr, 2-Keto-PCPr, 2-oxo-PCPr",
+    "entry": {
+      "name": "O-PCPr",
+      "category": "Dissociative",
+      "chemicalClass": "Arylcyclohexylamines"
+    },
+    "safety": "dissociatives"
+  },
+  "tilmetamine": {
+    "summary": "A thiophene-containing ketamine analogue with a methylamino group. Tiletamine, the similarly named veterinary anaesthetic, has an ethylamino group. Persistent tremor has been described after products sold as tilmetamine; these reports cannot establish the cause or frequency.",
+    "summaryTr": {
+      "zh": "Tilmetamine 是帶噻吩環和甲氨基的氯胺酮類似物。名稱相近的獸用麻醉藥 tiletamine 帶的是乙氨基。有人在接觸標爲 tilmetamine 的產品後報告持續震顫，但現有報告無法確定病因或發生率。",
+      "zhHans": "Tilmetamine 是带噻吩环和甲氨基的氯胺酮类似物。名称相近的兽用麻醉药 tiletamine 带的是乙氨基。有人在接触标为 tilmetamine 的产品后报告持续震颤，但现有报告无法确定病因或发生率。"
+    },
+    "reference": {
+      "title": "SubstanceWiki",
+      "url": "https://substance.wiki/drug/tilmetamine"
+    },
+    "aliases": "O-TCM",
+    "entry": {
+      "name": "Tilmetamine",
+      "category": "Dissociative",
+      "chemicalClass": "Arylcyclohexylamines"
+    },
+    "safety": "dissociatives"
+  },
+  "ea-3167": {
+    "summary": "EA-3167 is an anticholinergic poison related to BZ. Confusion together with hot, dry skin, a rapid pulse or inability to urinate can indicate anticholinergic poisoning. Suspected exposure needs urgent medical assessment; a confused person may be unable to describe what happened.",
+    "summaryTr": {
+      "zh": "EA-3167 是與 BZ 相關的抗膽鹼能毒物。意識混亂同時伴有皮膚灼熱乾燥、心跳加快或尿瀦留，可能提示抗膽鹼能中毒。疑似暴露時應立即聯繫急救或中毒諮詢中心；意識混亂的人可能無法準確描述經過。",
+      "zhHans": "EA-3167 是与 BZ 相关的抗胆碱能毒物。意识混乱同时伴有皮肤灼热干燥、心跳加快或尿潴留，可能提示抗胆碱能中毒。疑似暴露时应立即联系急救或中毒咨询中心；意识混乱的人可能无法准确描述经过。"
+    },
+    "reference": {
+      "title": "Clinical guideline on anticholinergic poisoning",
+      "url": "https://www.rch.org.au/clinicalguide/guideline_index/Anticholinergic_syndrome/"
+    },
+    "aliases": "EA 3167"
+  },
+  "bz": {
+    "summary": "BZ, also called QNB, is an anticholinergic poison that can cause profound disorientation and hallucinations. Reduced sweating can accompany a dangerous rise in temperature. Symptoms may be delayed. Seek emergency or poison-centre advice promptly after suspected exposure.",
+    "summaryTr": {
+      "zh": "BZ 又稱 QNB，是一種抗膽鹼能毒物，可引起嚴重定向障礙和幻覺。出汗減少可伴隨危險的體溫升高。症狀可能延遲出現，疑似暴露後應立即聯繫急救或中毒諮詢中心。",
+      "zhHans": "BZ 又称 QNB，是一种抗胆碱能毒物，可引起严重定向障碍和幻觉。出汗减少可伴随危险的体温升高。症状可能延迟出现，疑似暴露后应立即联系急救或中毒咨询中心。"
+    },
+    "reference": {
+      "title": "CDC/NIOSH emergency response card",
+      "url": "https://www.cdc.gov/niosh/ershdb/emergencyresponsecard_29750015.html"
+    },
+    "aliases": "3-quinuclidinyl benzilate"
+  },
+  "8-tetrahydrocannabinol": {
+    "summary": "Delta-8-THC is an intoxicating positional isomer of delta-9-THC. Commercial edibles and plant material can contain mixtures of cannabinoids. A label identifying delta-8 does not establish purity, and accidental ingestion of edibles is a particular concern for children.",
+    "summaryTr": {
+      "zh": "Δ8-四氫大麻酚是 Δ9-四氫大麻酚的位置異構體，具有精神活性。市售食用產品和植物材料可能含有多種大麻素。標籤上的 Δ8 無法證明純度，兒童誤食尤其值得關注。",
+      "zhHans": "Δ8-四氢大麻酚是 Δ9-四氢大麻酚的位置异构体，具有精神活性。市售食用产品和植物材料可能含有多种大麻素。标签上的 Δ8 无法证明纯度，儿童误食尤其值得关注。"
+    },
+    "reference": {
+      "title": "Journal of Analytical Toxicology",
+      "url": "https://doi.org/10.1093/jat/bkac036"
+    },
+    "aliases": "Delta-8-THC, Δ8-THC, Δ-8-THC, Δ8-四氢大麻酚",
+    "fields": {
+      "zh": "Δ8-四氫大麻酚",
+      "zhHans": "Δ8-四氢大麻酚"
+    }
+  },
+  "10-tetrahydrocannabinol": {
+    "summary": "Delta-10-THC shares a molecular formula with delta-8 and delta-9-THC, but the double bond occupies a different position. More than one stereoisomer is possible. Human evidence is limited, so a label stating “delta-10” cannot reliably predict potency or duration.",
+    "summaryTr": {
+      "zh": "Δ10-四氫大麻酚與 Δ8、Δ9 異構體分子式相同，但雙鍵位置不同；Δ10 本身還存在不同立體異構體。人體研究有限，僅憑“Δ10”標籤無法可靠預測效力或持續時間。",
+      "zhHans": "Δ10-四氢大麻酚与 Δ8、Δ9 异构体分子式相同，但双键位置不同；Δ10 本身还存在不同立体异构体。人体研究有限，仅凭“Δ10”标签无法可靠预测效力或持续时间。"
+    },
+    "reference": {
+      "title": "Compound reference",
+      "url": "https://en.wikipedia.org/wiki/Delta-10-tetrahydrocannabinol"
+    },
+    "aliases": "Delta-10-THC, Δ10-THC, Δ-10-THC, Δ10-四氢大麻酚",
+    "fields": {
+      "category": "Cannabinoid",
+      "chemicalClass": "Cannabinoids",
+      "zh": "Δ10-四氫大麻酚",
+      "zhHans": "Δ10-四氢大麻酚"
+    }
+  },
+  "thc-o": {
+    "summary": "THC-O refers to acetate esters of THC; the underlying THC isomer can vary. Heating cannabinoid acetates in laboratory vaping studies has produced ketene, a lung toxicant. The risk from a particular product is difficult to quantify, and human data on oral effects are limited.",
+    "summaryTr": {
+      "zh": "THC-O 指四氫大麻酚的乙酸酯，所對應的 THC 異構體可能不同。實驗室模擬霧化時發現，加熱大麻素乙酸酯可產生損傷肺部的乙烯酮。單一產品的具體風險難以量化，口服效應的人體資料也有限。",
+      "zhHans": "THC-O 指四氢大麻酚的乙酸酯，所对应的 THC 异构体可能不同。实验室模拟雾化时发现，加热大麻素乙酸酯可产生损伤肺部的乙烯酮。单一产品的具体风险难以量化，口服效应的人体资料也有限。"
+    },
+    "reference": {
+      "title": "Review of ketene formation",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37466480/"
+    },
+    "aliases": "THC-O, THC acetate ester, O-acetyl-THC, AcO-THC, 四氢大麻酚醋酸酯",
+    "entry": {
+      "name": "THC-O acetate",
+      "category": "Cannabinoid",
+      "chemicalClass": "Cannabinoids"
+    },
+    "fields": {
+      "zh": "四氫大麻酚乙酸酯",
+      "zhHans": "四氢大麻酚乙酸酯"
+    },
+    "sideEffects": {
+      "text": "Heating an acetate product introduces an inhalation hazard in addition to intoxication. Chest pain, shortness of breath or a persistent cough after inhaling a product warrant medical assessment. The available experiments do not give a safe exposure threshold.",
+      "tr": {
+        "zh": "加熱乙酸酯類產品除可能導致精神活性作用外，還會帶來吸入危害。吸入後如出現胸痛、氣短或持續咳嗽，應就醫評估。目前的實驗無法給出安全暴露閾值。",
+        "zhHans": "加热乙酸酯类产品除可能导致精神活性作用外，还会带来吸入危害。吸入后如出现胸痛、气短或持续咳嗽，应就医评估。目前的实验无法给出安全暴露阈值。"
+      },
+      "source": "Poison Control",
+      "url": "https://www.poison.org/articles/studies-about-delta-9-thc-o-acetate-are-limited"
+    }
+  }
+}

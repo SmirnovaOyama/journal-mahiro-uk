@@ -1,4 +1,4 @@
-import { squash, type ComboMatrix, type ComboStatus, type Detail, type IndexEntry } from './data';
+import { aliasList, squash, type ComboMatrix, type ComboStatus, type Detail, type IndexEntry } from './data';
 import { tr } from './i18n';
 import { traitsOf, type Trait } from './traits';
 
@@ -78,7 +78,7 @@ export function namesFor(e: IndexEntry): Set<string> {
   const add = (s: string) => s && keys.add(squash(s));
   add(e.id);
   add(e.name);
-  e.aliases.split(',').forEach((a) => add(a.trim()));
+  aliasList(e).forEach(add);
 
   const id = e.id.toLowerCase();
   const chem = (e.chemicalClass || '').toLowerCase();
@@ -623,7 +623,7 @@ export function mixRows(
       k,
       other.id,
       other.name,
-      ...other.aliases.split(',').map((a) => a.trim()),
+      ...aliasList(other),
     ]);
   }
   for (const c of detail.combinations) {
