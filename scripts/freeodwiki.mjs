@@ -403,10 +403,18 @@ if (nameless.length && !offline) {
 const byZh = new Map();
 for (const d of details.values()) for (const n of zhNames[d.wikidata] ?? []) put(byZh, n, d.id);
 
+// Entries placed by hand: titled by a short name no catalogue here lists.
+// "3-Me-PCP" is 3-methyl-PCP (its own page says 3-甲基苯环利定), not
+// 3-MeO-PCP. The title joins the substance's aliases, so a search finds it.
+// `first` is the route shown first: the one it's most taken by, where the
+// page leads with another.
+const PLACED = { '3-Me-PCP': { id: '3-methyl-pcp', first: 'Oral' } };
+
 /** The substance an entry is about: the one its surest name names. Two
  *  substances for names of one kind (a page on a pair, a street name two
  *  drugs share) is no answer. */
 function owner(entry) {
+    if (PLACED[entry.title]) return PLACED[entry.title].id;
     if (/[+＋]|与|和/.test(entry.title) && !/^[\x20-\x7e]+$/.test(entry.title)) return null;
     for (const tier of entry.names) {
         // A substance's own name before an article some other entry links to (coca's is Cocaine's).
@@ -441,6 +449,8 @@ for (const entry of entries) {
     // Only a substance with no doses of its own, and only once.
     if ((d.doseRows ?? []).some(r => r.source !== 'FreeODwiki') || taken.has(id)) continue;
     taken.add(id);
+    const first = PLACED[entry.title]?.first;
+    if (first) rows.sort((a, b) => (b.dose.roa === first) - (a.dose.roa === first));
     given.push({ id, entry, rows });
 }
 
@@ -490,6 +500,9 @@ for (const g of given) {
         d.advisory = warnings.join(' ');
         d.advisorySource = 'FreeODwiki';
     }
+    if (PLACED[g.entry.title]?.id === g.id && !String(d.aliases ?? '').split(',').some(a => a.trim() === g.entry.title)) {
+        d.aliases = [d.aliases, g.entry.title].filter(Boolean).join(', ');
+    }
     const page = g.entry.file.replace(/\.md$/, '.html').split('/').map(encodeURIComponent).join('/');
     d.helpfulLinks = [...(d.helpfulLinks ?? []), { title: 'FreeODwiki', description: 'Doses and timings, in Chinese', url: `https://freeodwiki.org/${page}` }];
     touched.add(d.id);
@@ -499,6 +512,7 @@ for (const g of given) {
 for (const e of index) {
     if (!touched.has(e.id)) continue;
     const d = details.get(e.id);
+    e.aliases = d.aliases ?? e.aliases;
     const dose = d.doseRows?.[0];
     const time = d.durationRows?.[0];
     e.primaryBand = dose ? { low: dose.band.low, high: dose.band.high, unit: dose.unit, roa: dose.roa } : null;
