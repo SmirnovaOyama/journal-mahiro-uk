@@ -198,6 +198,13 @@ const BY_AI: [string, string, Verdict][] = [
     ['monster-energy', 'fluvoxamine', 'Caution'],
     // And with what it isn't known to touch, low risk.
     ['monster-energy', 'sertraline', 'Low risk'],
+    // Coffee: its caffeine adds to every other, a stimulant on top strains the heart.
+    ['coffee', 'caffeine', 'Caution'],
+    ['black-tea', 'coffee', 'Caution'],
+    ['coffee', 'monster-energy', 'Caution'],
+    ['coffee', 'amphetamine', 'Caution'],
+    ['coffee', 'lithium', 'Caution'],
+    ['coffee', 'sertraline', 'Low risk'],
     ['monster-energy', 'melatonin', 'Low risk'],
     // Glucose: the body's own fuel, and what treats the lows that alcohol
     // and diabetes medicines bring.

@@ -88,6 +88,10 @@ export interface DoseRow {
    *  scripts/lib/energy-drinks.mjs): the can's colour, as a CSS colour,
    *  drawn as a dot beside its name. */
   swatch?: string;
+  /** What each level means for this route, where the usual words don't fit
+   *  it: decaf coffee (scripts/lib/coffee.mjs), whose levels are only how
+   *  much is drunk. */
+  says?: Partial<Record<'below' | 'light' | 'common' | 'strong' | 'heavy', string>>;
   source?: string;
   unit: string;
   threshold?: string;

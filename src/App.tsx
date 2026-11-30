@@ -25,6 +25,7 @@ import { Now } from './pages/Now';
 import { Watch } from './pages/Watch';
 import { LogFromAddress } from './components/DoseLink';
 import { tr } from './lib/i18n';
+import { UpdatePrompt } from './components/UpdatePrompt';
 
 /* Oyama's app shell, as hrt.mahiro.uk has it: the sidebar on a wide window,
    the page area that scrolls on its own (and is what moves between pages),
@@ -184,6 +185,8 @@ function AppContent() {
                 time for an introduction. It waits for the next page. Nor over
                 a night someone shared, opened by a person who came to watch. */}
             {intro && route.page !== 'emergency' && route.page !== 'watch' && <Onboarding />}
+            {/* The site updated under this page: reloaded before it's used on. */}
+            <UpdatePrompt />
         </div>
     );
 }

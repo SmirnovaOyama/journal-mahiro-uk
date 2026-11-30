@@ -16,6 +16,8 @@
 // under `passages`. What it does with other things is AI's (the pairs
 // below, and src/lib/traits.ts `caffeine` and `energy`), and says so.
 
+import { CAFFEINE_TOLERANCE, TOLERANCE_WARNINGS } from './caffeine-tolerance.mjs';
+
 const EFSA = 'https://www.efsa.europa.eu/en/topics/topic/caffeine';
 const CDC_ALCOHOL = 'https://www.cdc.gov/alcohol/about-alcohol-use/alcohol-caffeine.html';
 const NHS_SUGAR = 'https://www.nhs.uk/live-well/eat-well/food-types/how-does-sugar-in-our-diet-affect-our-health/';
@@ -128,6 +130,7 @@ export const ENERGY_DRINKS = [
     status: 'Documented',
     psychoactiveClass: 'Stimulant',
     halfLife: 'About 5 h (3–7 h), longer in pregnancy and on the pill, shorter in smokers',
+    tolerance: CAFFEINE_TOLERANCE,
     summarySources: 'Monster Energy, EFSA',
     durationSources: 'EFSA',
     durationRows: CANS.map((c) => TIMES(c.roa)),
@@ -195,6 +198,7 @@ export const ENERGY_DRINKS = [
         source: 'From EFSA.',
         url: EFSA,
       },
+      ...TOLERANCE_WARNINGS,
       {
         text: 'The liver clears caffeine with an enzyme, CYP1A2, that some medicines slow, fluvoxamine, ciprofloxacin and the contraceptive pill among them, so the same can hits harder and lasts longer on them. The other way round, caffeine raises the level of clozapine, and starting or stopping energy drinks can move lithium levels: on either, keep your caffeine steady and tell your doctor if you change it.',
         source: 'From Wikipedia.',
@@ -211,6 +215,7 @@ export const ENERGY_DRINKS = [
       ai('Black tea', 'Caution', MIX.caffeine),
       ai('Green tea', 'Caution', MIX.caffeine),
       ai('Yerba mate', 'Caution', MIX.caffeine),
+      ai('Coffee', 'Caution', MIX.caffeine),
       ai('Alcohol', 'Caution', MIX.alcohol),
       ai('Amphetamines', 'Caution', MIX.stimulant),
       ai('MDMA', 'Caution', MIX.stimulant),

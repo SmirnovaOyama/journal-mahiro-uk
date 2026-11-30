@@ -136,6 +136,7 @@ const DRAW = {
     'yerba-mate': { name: 'caffeine', role: 'active' },
     'black-tea': { name: 'caffeine', role: 'active' },
     'green-tea': { name: 'caffeine', role: 'active' },
+    coffee: { name: 'caffeine', role: 'active' },
     'monster-energy': { name: 'caffeine', role: 'active' },
     // A chain of glucose: one of the units it's built from.
     starch: { name: 'glucose', role: 'unit' },

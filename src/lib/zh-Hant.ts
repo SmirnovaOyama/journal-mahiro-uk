@@ -408,6 +408,14 @@ const zh: Record<string, string> = {
     'The caffeine adds to the stimulant’s push on heart rate, blood pressure and body temperature, and to the jitters and lost sleep. Keep the tea weak and the stimulant dose low, and drink water too.': '咖啡因會加重興奮劑讓心跳、血壓和體溫上升的作用，也讓緊繃和失眠更嚴重。茶泡淡一點、興奮劑用少一點，也要喝水。',
     'Tea isn’t known to change how this one works. Strong tea’s caffeine can keep you awake and on edge, more so late in the day.': '目前不知道茶會改變另一種的作用。濃茶的咖啡因可能讓你睡不著、心神不寧，越晚喝越明顯。',
     'strong brew': '濃茶',
+    'espresso': '濃縮咖啡',
+    'filter': '濾掛/美式',
+    'instant': '即溶',
+    'milky coffee': '奶咖',
+    'cold brew': '冷萃',
+    'decaf': '低因',
+    'Coffee isn’t known to change how this one works. Its caffeine can keep you awake and on edge, more so late in the day or from espresso.': '目前不知道咖啡會改變另一種的作用。它的咖啡因可能讓你睡不著、心神不寧，越晚喝或喝濃縮越明顯。',
+    'Coffee’s caffeine adds to the stimulant’s push on heart rate, blood pressure and body temperature, and to the jitters and lost sleep. Keep to one ordinary cup, skip the espresso, and drink water too.': '咖啡的咖啡因會加重興奮劑讓心跳、血壓和體溫上升的作用，也讓緊繃和失眠更嚴重。最多喝一杯普通的咖啡，別喝濃縮，也要喝水。',
     'Food safety authority': '食品安全機關',
     // Glucose, in the words of blood sugar (lib/wording.ts)
     'Too little to lift blood sugar much.': '還不足以讓血糖明顯上升。',
@@ -1798,6 +1806,10 @@ const zh: Record<string, string> = {
     'The molecule paired with an acid’s part, such as a hydrochloride, to keep well and dissolve.': '分子和酸的一部分配成一對，例如鹽酸鹽，比較好保存、也容易溶解。',
     'Free base|structure guide': '游離鹼',
     'The molecule on its own, as this site draws it.': '分子本身，本站畫的就是它。',
+    // components/UpdatePrompt.tsx
+    'The site has been updated': '網站已更新',
+    'Reload': '重新載入',
+    'Reloading…': '正在重新載入…',
 };
 
 export default zh;
