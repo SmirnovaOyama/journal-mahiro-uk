@@ -111,6 +111,10 @@ export interface NightPicture {
     rating?: string;
     /** Drawn in the theme the app is in. */
     theme?: 'light' | 'dark';
+    /** Whether the night's chart is drawn (it is unless false). */
+    chart?: boolean;
+    /** Whether each substance has its structure on a tile beside it (it does unless false). */
+    structures?: boolean;
     /** The words beside each substance's times, already in the reader's language. */
     words?: { peak: string; over: string };
     /** What the file is called, without .png. */
@@ -599,6 +603,9 @@ const RADIUS = 32;
 const PAD = 36;
 /** A structure's tile, in its row. */
 const TILE = 124;
+/** The tile of the picture being drawn, and the gap after it: none, with structures off. */
+let T = TILE;
+let T_GAP = 28;
 /** The logo at the foot. */
 const LOGO = 64;
 /** Room round the dial for what's written at the doses' tips. */
@@ -663,7 +670,7 @@ const NAME = 32;
 const LINE = 26;
 
 function rowsOf(ctx: CanvasRenderingContext2D, p: NightPicture, drawn: (Drawn | null)[], first: number): Row[] {
-    const textW = ACROSS - 2 * PAD - TILE - 28;
+    const textW = ACROSS - 2 * PAD - T - T_GAP;
     return p.substances.map((s, k) => {
         const ds = p.doses.filter(d => (d.group ?? d.name) === s.id);
         const timed = ds.filter(d => d.course);
@@ -675,26 +682,28 @@ function rowsOf(ctx: CanvasRenderingContext2D, p: NightPicture, drawn: (Drawn | 
         const doses = wrap(ctx, (s.doses ?? ds.map(d => d.detail)).join('  ·  '), textW, 1)[0] ?? '';
         const lines = 1 + (doses ? 1 : 0) + (peak && (s.words ?? p.words) ? 1 : 0);
         const text = NAME * 1.3 + (lines - 1) * LINE * 1.55 + 4;
-        return { s, d: drawn[k], doses, peak, over: end ? when(end, first) : undefined, h: Math.max(TILE, text) };
+        return { s, d: drawn[k], doses, peak, over: end ? when(end, first) : undefined, h: Math.max(T, text) };
     });
 }
 
 function drawRow(ctx: CanvasRenderingContext2D, p: NightPicture, r: Row, img: HTMLImageElement | null, x: number, y: number, w: number) {
     // The tile, `bg` set into the card, the structure in `brand` at its middle.
-    ctx.beginPath();
-    ctx.roundRect(x, y, TILE, TILE, 24);
-    ctx.fillStyle = C.bg;
-    ctx.fill();
-    if (img) ctx.drawImage(img, x + (TILE - img.width) / 2, y + (TILE - img.height) / 2);
-    else {
-        ctx.fillStyle = colour(r.s.color);
-        ctx.font = font(48, 500, true);
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText([...r.s.name][0] ?? '', x + TILE / 2, y + TILE / 2 + 2);
+    if (T) {
+        ctx.beginPath();
+        ctx.roundRect(x, y, TILE, TILE, 24);
+        ctx.fillStyle = C.bg;
+        ctx.fill();
+        if (img) ctx.drawImage(img, x + (TILE - img.width) / 2, y + (TILE - img.height) / 2);
+        else {
+            ctx.fillStyle = colour(r.s.color);
+            ctx.font = font(48, 500, true);
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText([...r.s.name][0] ?? '', x + TILE / 2, y + TILE / 2 + 2);
+        }
     }
 
-    const tx = x + TILE + 28;
+    const tx = x + T + T_GAP;
     const right = x + w;
     // What it came to, at the right of the name.
     let totalW = 0;
@@ -702,7 +711,7 @@ function drawRow(ctx: CanvasRenderingContext2D, p: NightPicture, r: Row, img: HT
         ctx.font = font(NAME, 500);
         totalW = ctx.measureText(r.s.total).width;
     }
-    const textH = r.h === TILE ? NAME * 1.3 + (r.doses ? LINE * 1.55 : 0) + (r.peak && (r.s.words ?? p.words) ? LINE * 1.55 : 0) : r.h;
+    const textH = r.h === T ? NAME * 1.3 + (r.doses ? LINE * 1.55 : 0) + (r.peak && (r.s.words ?? p.words) ? LINE * 1.55 : 0) : r.h;
     let ty = y + (r.h - textH) / 2;
     const mid = ty + (NAME * 1.3) / 2;
     ctx.textBaseline = 'middle';
@@ -760,8 +769,13 @@ export async function draw(p: NightPicture): Promise<Blob> {
     let ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('No canvas');
     C = p.theme === 'dark' ? DARK : LIGHT;
+    T = p.structures === false ? 0 : TILE;
+    T_GAP = T ? 28 : 0;
+    const showChart = p.chart !== false;
+    // Without its chart a dial has nowhere for the date, so it's headed as the line is.
+    const dialHead = p.style === 'dial' && showChart;
 
-    const [logo, drawn] = await Promise.all([loadImage('/logo.png'), Promise.all(p.substances.map(s => structureOf(s.id)))]);
+    const [logo, drawn] = await Promise.all([loadImage('/logo.png'), Promise.all(p.substances.map(s => (T ? structureOf(s.id) : Promise.resolve(null))))]);
     const first = Math.min(...p.doses.map(d => d.time));
 
     /* ── measure, top to bottom ── */
@@ -778,20 +792,20 @@ export async function draw(p: NightPicture): Promise<Blob> {
     const TITLE = 44;
     ctx.font = font(TITLE, 600);
     track_(ctx, -0.02, TITLE);
-    const title = p.title ? wrap(ctx, p.title, p.style === 'dial' ? ACROSS : SIZE.w - LEFT - sideX, 2) : [];
+    const title = p.title ? wrap(ctx, p.title, dialHead ? ACROSS : SIZE.w - LEFT - sideX, 2) : [];
     track_(ctx, 0, 1);
     // "Sunday, November 2026"; "2026年11月 星期日".
     const dateLine = currentLang() === 'en' ? `${p.weekday}, ${p.month}` : `${p.month} ${p.weekday}`;
     const sideH = title.length * TITLE * 1.2 + (title.length ? 10 : 0) + 2 * 28 * 1.4;
-    const headH = p.style === 'dial' ? title.length * TITLE * 1.2 : Math.max(DAY * 0.96, sideH);
+    const headH = dialHead ? title.length * TITLE * 1.2 : Math.max(DAY * 0.96, sideH);
 
-    let chartH: number;
+    let chartH = 0;
     let outer = 0;
-    if (p.style === 'dial') {
+    if (dialHead) {
         const sideways = (ACROSS - 2 * 24) / 2 - 64 - labelWidth(ctx, p.doses);
         outer = Math.max(180, Math.min(300, sideways));
         chartH = 2 * outer + 2 * MARGIN;
-    } else chartH = timelineBox(p, inner).h + 2 * PAD - 8;
+    } else if (showChart) chartH = timelineBox(p, inner).h + 2 * PAD - 8;
 
     const rows = rowsOf(ctx, p, drawn, first);
     const listH = rows.length ? rows.reduce((sum, r) => sum + r.h, 0) + (rows.length - 1) * 2 * 24 + 2 * 28 : 0;
@@ -828,9 +842,12 @@ export async function draw(p: NightPicture): Promise<Blob> {
     const pillsH = pillRows.length ? pillRows.length * PILL_H + (pillRows.length - 1) * 12 : 0;
 
     const FOOT = LOGO;
-    let h = TOP + headH + (headH ? 40 : 0) + chartH;
-    if (listH) h += GAP_ + listH;
-    if (pillsH) h += GAP_ + pillsH;
+    let h = TOP + headH + (headH && chartH ? 40 : 0) + chartH;
+    // Under the head 40, between cards GAP_.
+    const listGap = chartH ? GAP_ : 40;
+    const pillsGap = chartH || listH ? GAP_ : 40;
+    if (listH) h += listGap + listH;
+    if (pillsH) h += pillsGap + pillsH;
     h += 48 + FOOT + BOTTOM;
 
     /* ── draw ── */
@@ -840,7 +857,7 @@ export async function draw(p: NightPicture): Promise<Blob> {
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     let y = TOP;
-    if (p.style === 'dial') {
+    if (dialHead) {
         if (title.length) {
             ctx.fillStyle = C.text;
             ctx.font = font(TITLE, 600);
@@ -870,14 +887,17 @@ export async function draw(p: NightPicture): Promise<Blob> {
         ctx.fillStyle = C.muted;
         ctx.font = font(28);
         lines(ctx, [dateLine, p.span], sideX, sy, 28, 1.4);
-        y += headH + 40;
-        card(ctx, LEFT, y, ACROSS, chartH);
-        timeline(ctx, p, LEFT + PAD, y + PAD, inner);
-        y += chartH;
+        y += headH;
+        if (showChart) {
+            y += 40;
+            card(ctx, LEFT, y, ACROSS, chartH);
+            timeline(ctx, p, LEFT + PAD, y + PAD, inner);
+            y += chartH;
+        }
     }
 
     if (listH) {
-        y += GAP_;
+        y += listGap;
         card(ctx, LEFT, y, ACROSS, listH);
         // Each structure as large as its tile lets it be, and no larger than a small one drawn at half size.
         const images = await Promise.all(
@@ -887,16 +907,16 @@ export async function draw(p: NightPicture): Promise<Blob> {
         rows.forEach((r, k) => {
             if (k) {
                 ctx!.fillStyle = C.border;
-                ctx!.fillRect(LEFT + PAD + TILE + 28, ry - 24 - 1, ACROSS - 2 * PAD - TILE - 28, 2);
+                ctx!.fillRect(LEFT + PAD + T + T_GAP, ry - 24 - 1, ACROSS - 2 * PAD - T - T_GAP, 2);
             }
-            drawRow(ctx!, p, r, images[k], LEFT + PAD - 8, ry, ACROSS - 2 * PAD + 8);
+            drawRow(ctx!, p, r, images[k], LEFT + PAD - (T ? 8 : 0), ry, ACROSS - 2 * PAD + (T ? 8 : 0));
             ry += r.h + 48;
         });
         y += listH;
     }
 
     if (pillsH) {
-        y += GAP_;
+        y += pillsGap;
         pillRows.forEach((row, k) => {
             let x = LEFT;
             const cy = y + k * (PILL_H + 12) + PILL_H / 2;

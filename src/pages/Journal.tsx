@@ -44,7 +44,7 @@ import { rowBleed } from '../components/SettingsListItem';
 import { ChevronDown, ChevronRight, Close, Heart, Plus } from '../components/icons';
 import { currentLang, dateLocale, isZh, phraseList, roaName, tr } from '../lib/i18n';
 import { toPageTop } from '../lib/scroll';
-import { SavePicture, usePictureStyle, usePictures } from '../components/PictureExport';
+import { SavePicture, usePictureLook, usePictureStyle, usePictures, withLook } from '../components/PictureExport';
 import type { NightPicture as Picture, Status } from '../lib/picture';
 
 /* The journal, as PsychonautWiki Journal lays its own out, in Oyama's hand:
@@ -638,6 +638,7 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
     const [openRow, setOpenRow] = useState<string | null>(null);
     const picturesOn = usePictures();
     const pictureStyle = usePictureStyle();
+    const pictureLook = usePictureLook();
     useEffect(() => {
         loadCombos()
             .then(setMatrix)
@@ -676,7 +677,8 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
        didn't mix, and the rating. Not the notes, which
        are written for oneself. The picture names the site, but not this
        page: its address is of no use to anyone else. */
-    const picture = (): Picture => {
+    const picture = (): Picture => withLook(night(), pictureLook);
+    const night = (): Picture => {
         const day = new Date(s.start);
         const span = `${clock(s.start)}${s.end - s.start > 60_000 ? `–${clock(s.end)}` : ''}`;
         const toneOf: Record<string, Status> = { danger: 'danger', warning: 'warning', info: 'info', positive: 'positive', neutral: 'muted' };
@@ -734,6 +736,7 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
     // What the picture is drawn from: it's drawn again when any of it changes.
     const pictureSignature = JSON.stringify([
         pictureStyle,
+        pictureLook,
         s.ingestions.map(i => [i.id, i.substance, i.time, i.dose, i.unit, i.route, i.estimate]),
         meta.title,
         meta.rating,

@@ -3,7 +3,8 @@ import { Link } from '../components/Link';
 import PageHeader, { PAGE_COLUMN } from '../components/PageHeader';
 import { settingsSection } from '../components/SettingsListItem';
 import Switch from '../components/Switch';
-import { setPictureStyle, usePictureStyle } from '../components/PictureExport';
+import { PICTURE_PARTS, setPictureLook, setPictureStyle, usePictureLook, usePictureStyle, withLook, type PictureLook, type PicturePart } from '../components/PictureExport';
+import Segmented from '../components/Segmented';
 import { PALETTE } from '../lib/journal';
 import type { NightPicture, PictureStyle } from '../lib/picture';
 import { FEATURES, useFeatures, type Feature } from '../lib/features';
@@ -37,7 +38,9 @@ function Row({ id, label, says, checked, onChange }: { id: Feature; label: strin
  *  one picks it. */
 function PictureStyleRow() {
     const style = usePictureStyle();
-    const examples = useExamples();
+    const look = usePictureLook();
+    const examples = useExamples(look);
+    const darkPicture = look.theme === 'app' ? document.documentElement.classList.contains('dark') : look.theme === 'dark';
     return (
         <div className="w-full py-3.5">
             <span className="text-sm text-[var(--text)]">{tr('Image style')}</span>
@@ -45,10 +48,11 @@ function PictureStyleRow() {
                 {(['lines', 'dial'] as const).map(k => (
                     <button type="button" key={k} onClick={() => setPictureStyle(k)} aria-pressed={style === k} className="group block text-start">
                         <span
-                            className={`block aspect-[3/4] overflow-hidden rounded-[var(--radius-md)] bg-[var(--surface-muted)] outline-offset-2 ${style === k ? 'outline-2 outline-[var(--accent)]' : 'outline-1 outline-[var(--border)]'}`}
-                            style={{ outlineStyle: 'solid' }}
+                            className={`block aspect-[3/4] overflow-hidden rounded-[var(--radius-md)] outline-offset-2 ${style === k ? 'outline-2 outline-[var(--accent)]' : 'outline-1 outline-[var(--border)]'}`}
+                            // A short picture sits at the top of its frame, which is filled in its page colour.
+                            style={{ outlineStyle: 'solid', background: darkPicture ? 'oklch(20.5% 0.006 90)' : 'oklch(100% 0 0)' }}
                         >
-                            {examples[k] && <img src={examples[k]} alt="" className="h-full w-full object-cover object-top" />}
+                            {examples[k] && <img src={examples[k]} alt="" className="block w-full" />}
                         </span>
                         <span className={`mt-2.5 block text-sm font-medium ${style === k ? 'text-[var(--accent-ink)]' : 'text-[var(--text)]'}`}>{k === 'lines' ? tr('Timeline') : tr('Clock')}</span>
                         <span className={`mt-0.5 block text-xs ${muted}`}>
@@ -57,12 +61,59 @@ function PictureStyleRow() {
                     </button>
                 ))}
             </div>
+            <PictureLookRows look={look} />
         </div>
     );
 }
 
+const PART_LABEL: Record<PicturePart, string> = {
+    title: 'Session name',
+    chart: 'Chart',
+    structures: 'Structures',
+    doses: 'Doses',
+    times: 'Peak times',
+    mixes: 'Mixing',
+    rating: 'Rating',
+};
+
+/** What's on the picture, a chip each, on until tapped off; and its colours. */
+function PictureLookRows({ look }: { look: PictureLook }) {
+    const off = new Set(look.off);
+    const flip = (k: PicturePart) => setPictureLook({ off: off.has(k) ? look.off.filter(x => x !== k) : [...look.off, k] });
+    return (
+        <>
+            <span className="mt-6 block text-sm text-[var(--text)]">{tr('On the image')}</span>
+            <div className="mt-3 flex flex-wrap gap-2">
+                {PICTURE_PARTS.map(k => (
+                    <button
+                        type="button"
+                        key={k}
+                        aria-pressed={!off.has(k)}
+                        onClick={() => flip(k)}
+                        className={`chip tap-target whitespace-nowrap ${off.has(k) ? 'chip-static' : 'chip-on'}`}
+                    >
+                        {tr(PART_LABEL[k])}
+                    </button>
+                ))}
+            </div>
+            <span className="mt-6 block text-sm text-[var(--text)]">{tr('Image colours')}</span>
+            <Segmented
+                className="mt-3"
+                aria-label={tr('Image colours')}
+                value={look.theme}
+                onChange={theme => setPictureLook({ theme })}
+                options={[
+                    { id: 'app', label: tr('As the app') },
+                    { id: 'light', label: tr('Light', undefined, 'theme') },
+                    { id: 'dark', label: tr('Dark') },
+                ]}
+            />
+        </>
+    );
+}
+
 /** Both pictures of the example evening, as object URLs, once drawn. */
-function useExamples(): Partial<Record<PictureStyle, string>> {
+function useExamples(look: PictureLook): Partial<Record<PictureStyle, string>> {
     const [urls, setUrls] = React.useState<Partial<Record<PictureStyle, string>>>({});
     useEffect(() => {
         let gone = false;
@@ -70,7 +121,7 @@ function useExamples(): Partial<Record<PictureStyle, string>> {
         void import('../lib/picture').then(async ({ draw }) => {
             for (const k of ['lines', 'dial'] as const) {
                 try {
-                    const url = URL.createObjectURL(await draw(example(k)));
+                    const url = URL.createObjectURL(await draw(withLook(example(k), look)));
                     made.push(url);
                     if (!gone) setUrls(u => ({ ...u, [k]: url }));
                 } catch {
@@ -82,7 +133,7 @@ function useExamples(): Partial<Record<PictureStyle, string>> {
             gone = true;
             made.forEach(u => URL.revokeObjectURL(u));
         };
-    }, []);
+    }, [look]);
     return urls;
 }
 
@@ -92,8 +143,8 @@ function example(style: PictureStyle): NightPicture {
     d.setHours(19, 30, 0, 0);
     const at = (m: number) => d.getTime() + m * 60_000;
     const hm = (m: number) => new Date(at(m)).toTimeString().slice(0, 5);
-    const coffee = { name: zh ? '咖啡因' : 'Caffeine', color: PALETTE[0] };
-    const tea = { name: zh ? (currentLang() === 'zh-Hant' ? '茶胺酸' : '茶氨酸') : 'L-Theanine', color: PALETTE[1] };
+    const coffee = { id: 'caffeine', name: zh ? '咖啡因' : 'Caffeine', color: PALETTE[0] };
+    const tea = { id: 'l-theanine', name: zh ? (currentLang() === 'zh-Hant' ? '茶胺酸' : '茶氨酸') : 'L-Theanine', color: PALETTE[1] };
     const cafCourse = { firstEffects: 8, peakStart: 40, peakEnd: 130, over: 300, afterEnd: null, total: null, spans: {} };
     const teaCourse = { firstEffects: 60, peakStart: 110, peakEnd: 230, over: 360, afterEnd: null, total: null, spans: {} };
     const dose = (id: string, m: number, who: typeof coffee, course: typeof cafCourse, amount: string) => ({
@@ -101,7 +152,7 @@ function example(style: PictureStyle): NightPicture {
         time: at(m),
         course,
         strength: 1,
-        group: who.name,
+        group: who.id,
         color: who.color,
         name: who.name,
         detail: `${hm(m)}  ${amount}`,
@@ -118,6 +169,7 @@ function example(style: PictureStyle): NightPicture {
             { id: 'l-theanine', name: tea.name, color: tea.color, total: '200 mg' },
         ],
         doses: [dose('a', 0, coffee, cafCourse, '100 mg'), dose('b', 20, tea, teaCourse, '200 mg'), dose('c', 150, coffee, cafCourse, '50 mg')],
+        rating: tr('{0}: {1}', { 0: tr('Shulgin rating'), 1: `++ ${tr('Clearly there, and its character is plain.')}` }),
         theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
         words: { peak: tr('Peak'), over: tr('Mostly over by') },
         file: 'example',
