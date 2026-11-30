@@ -26,10 +26,11 @@ for (const [id, profile] of Object.entries(profiles)) {
     Object.assign(detail, profile.fields);
     if (profile.compound) {
         const { cid, formula, molarMass } = profile.compound;
-        row.cid = cid;
         Object.assign(detail, { formula, molarMass });
-        const url = `https://pubchem.ncbi.nlm.nih.gov/compound/${cid}`;
-        if (!detail.helpfulLinks.some(link => link.url === url)) {
+        // No CID: PubChem doesn't list it, and RDKit worked out the formula.
+        if (cid) row.cid = cid;
+        const url = cid && `https://pubchem.ncbi.nlm.nih.gov/compound/${cid}`;
+        if (url && !detail.helpfulLinks.some(link => link.url === url)) {
             detail.helpfulLinks.push({ title: 'PubChem', description: 'Chemistry, safety and literature', url });
         }
     }
@@ -37,6 +38,17 @@ for (const [id, profile] of Object.entries(profiles)) {
         if (profile[section]) detail[section] = { ...detail[section], ...profile[section], page: undefined };
     }
     detail.routeEvidence = profile.routeEvidence;
+    // Timings from the profile become duration rows, so the journal, the
+    // session chart and the mix page draw a curve for them too, not only
+    // this page. Windows timed from the dose are marked `elapsed`.
+    const timed = (profile.routeEvidence ?? []).filter(route => route.phases || route.elapsed);
+    const timedRoutes = new Set(timed.map(route => route.roa));
+    detail.durationRows = [
+        ...detail.durationRows.filter(row => !timedRoutes.has(row.roa)),
+        ...timed.map(route => route.phases
+            ? { roa: route.roa, ...route.phases }
+            : { roa: route.roa, ...route.elapsed, elapsed: true }),
+    ];
     detail.mixEvidence = profile.mixEvidence;
     detail.toleranceEvidence = profile.toleranceEvidence;
     detail.effectsEvidence = profile.effectsEvidence;

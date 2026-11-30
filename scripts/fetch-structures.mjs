@@ -392,7 +392,9 @@ for (const e of index) {
     }
     if (want) await sleep(220);
     if (!cid) {
-        out[e.id] = null;
+        // Drawn here (scripts/draw-structures.mjs) for a compound PubChem
+        // doesn't list: kept until PubChem has it.
+        out[e.id] = prev && !Array.isArray(prev) && prev.drawn && prev.a ? prev : null;
         continue;
     }
     name ??= cid === prevCid ? prevName : null;

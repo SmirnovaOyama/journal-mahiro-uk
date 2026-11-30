@@ -1,4 +1,5 @@
 # Writes public/data/shapes/<cid>.json: each drawn compound's shape in
+# space (<id>.json for one drawn here that PubChem doesn't list, cid null),
 # space, for the structure viewer (src/components/StructureViewer.tsx), as
 #
 #   { a: [[element, x, y, z], …], b: [[from, to, order], …] }
@@ -105,9 +106,10 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     by_cid = {}
     for f in sorted(glob.glob(os.path.join(SRC, '*.json'))):
-        for v in json.load(open(f)).values():
-            if v and v['cid'] not in by_cid:
-                by_cid[v['cid']] = v
+        for id_, v in json.load(open(f)).items():
+            key = v and (v['cid'] or id_)
+            if v and key not in by_cid:
+                by_cid[key] = v
     todo = [(cid, s) for cid, s in by_cid.items() if redo or not os.path.exists(os.path.join(OUT, f'{cid}.json'))]
     done = skipped = 0
     with Pool() as pool:

@@ -17,7 +17,8 @@ import { PICTURES } from '../lib/xunxun';
 export type StructureRole = 'self' | 'active' | 'core' | 'example' | 'unit';
 
 interface Structure extends Mol {
-    cid: number;
+    /** null for a compound PubChem doesn't list, drawn here from its SMILES. */
+    cid: number | null;
     /** what to call the compound drawn, in English and, where settled, Chinese */
     name: string;role: StructureRole;
     /** Drawn here from its SMILES (scripts/draw-structures.mjs), not PubChem's drawing. */
@@ -28,7 +29,7 @@ type Structures = Record<string, Structure | null>;
 
 export interface StructureInfo {
     name: string;role: StructureRole;
-    cid: number;
+    cid: number | null;
     drawn?: 'RDKit';
 }
 

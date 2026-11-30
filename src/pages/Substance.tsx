@@ -409,7 +409,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                   : structure.role === 'unit'
                     ? tr('Shown: the unit its chains are built from, {0}. ', { 0: structureName })
                     : '';
-    const hasShape = useHasShape(structure?.cid);
+    const hasShape = useHasShape(structure ? structure.cid ?? id : undefined);
     const weight = useWeight();
     /** The amount per kilogram of the reader's weight, or a per-kilogram dose
      *  as an amount; nothing for units that aren't a mass. */
@@ -490,6 +490,12 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
     const evidence = detail.routeEvidence?.find(r => r.roa === roa);
     const reportedDose = evidence?.reportedDose;
     const ruler = reportedDose ? reportedRuler(roa, reportedDose) : null;
+    const mixLink = (
+        <Link to={{ page: 'mix', ids: [detail.id] }} className={`${headerActionAccent} tap-target -ml-2.5 no-underline`}>
+            {tr('Check what it mixes with')}
+            <ChevronRight size={15} />
+        </Link>
+    );
     const dose = detail.doseRows.find(r => r.roa === roa);
     const time = detail.durationRows.find(r => r.roa === roa) ?? (evidence?.phases && { roa, ...evidence.phases });
     // A medicine for the heart, or a hormone, comes as tablets, gel, patches
@@ -597,7 +603,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                     id: detail.id,
                                     route: roa,
                                     dose: asMg != null ? Math.round(asMg) : (picked ?? undefined),
-                                    unit: asMg != null ? 'mg' : dose?.unit,
+                                    unit: asMg != null ? 'mg' : dose?.unit ?? ruler?.unit,
                                 });
                             }}
                         >
@@ -725,7 +731,10 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                     className="!mt-2"
                                     items={
                                         // Drawn here with RDKit: the drawing is RDKit's, the compound PubChem's.
-                                        structure.drawn
+                                        // One PubChem doesn't list has its formula worked out by RDKit too.
+                                        structure.drawn && !structure.cid
+                                            ? [{ what: detail.formula ? tr('Structure and formula') : tr('Structure'), name: 'RDKit', url: 'https://www.rdkit.org/' }]
+                                            : structure.drawn
                                             ? [
                                                   { what: tr('Structure'), name: 'RDKit', url: 'https://www.rdkit.org/' },
                                                   ...(detail.formula
@@ -866,21 +875,17 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                             onPick={setPicked}
                             aside={v => weightAside(dose.unit, v)}
                             label={roa ? tr('{0}, in {1}', { 0: roaName(roa), 1: dose.unit }) : dose.unit}
-                            footer={
-                                <Link
-                                    to={{ page: 'mix', ids: [detail.id] }}
-                                    className={`${headerActionAccent} tap-target -ml-2.5 no-underline`}
-                                >
-                                    {tr('Check what it mixes with')}
-                                    <ChevronRight size={15} />
-                                </Link>
-                            }
+                            footer={mixLink}
                         />
                     ) : ruler ? (
+                        // The same ruler as LSD's, labelled the same way; the
+                        // note under it says the bands are the source's.
                         <DoseRuler
-                            key={roa}
+                            key={`${detail.id}-${roa}`}
                             row={ruler}
-                            label={tr('Reported amounts in {0}', { 0: ruler.unit })}
+                            onPick={setPicked}
+                            label={roa ? tr('{0}, in {1}', { 0: roaName(roa), 1: ruler.unit }) : ruler.unit}
+                            footer={mixLink}
                             reported
                         />
                     ) : !evidence && (

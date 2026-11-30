@@ -40,57 +40,108 @@ export interface Course {
   spans: Partial<Record<'onset' | 'comeup' | 'peak' | 'offset' | 'afterEffects', Span>>;
 }
 
-/** Lays the phases end to end. Needs an onset or a come-up, and a peak
- *  with an offset or a total; a missing onset counts as no time at all.
+/** Lays the phases end to end. Needs a peak, an offset or a total to know
+ *  when it's over; a missing onset counts as no time at all.
  *  With no offset, wearing off fills what's left of the total after the
  *  peak (the sources often give a total but no offset, as for gabapentin).
- *  With no peak but a total (all TripSit gives, as for paracetamol), the
- *  time after the onset is shared out, a fifth coming up, then a third of
- *  the rest at its peak, and the course is marked `guessed`. */
+ *  Where the phases don't add up to a drawable course, the shape is worked
+ *  out and the course marked `guessed`: with a total but no peak (all TripSit
+ *  gives, as for paracetamol), the time after the onset is shared out, a
+ *  fifth coming up, then a third of the rest at its peak; with a peak but no
+ *  total or offset (as for carisoprodol), it wears off over as long as the
+ *  peak lasted. Rows of `elapsed` windows (times since the dose, not lengths
+ *  of phases) are read by `elapsedCourse`. */
 export function courseOf(row: DurationRow | undefined): Course | null {
   if (!row) return null;
+  if (row.elapsed) return elapsedCourse(row);
   const onset = parseSpan(row.onset);
   const comeup = parseSpan(row.comeup);
   const peak = parseSpan(row.peak);
   const offset = parseSpan(row.offset);
   const after = parseSpan(row.afterEffects);
   const total = parseSpan(row.total);
-  if (!onset && !comeup) return null;
   if (!peak && !total) return null;
+  const spans: Course['spans'] = {
+    ...(onset && { onset }),
+    ...(comeup && { comeup }),
+    ...(peak && { peak }),
+    ...(offset && { offset }),
+    ...(after && { afterEffects: after }),
+  };
+  const lay = (firstEffects: number, peakStart: number, peakEnd: number, wearOff: number, guessed: boolean): Course | null => {
+    if (!(wearOff > 0) || peakEnd < peakStart || peakStart < firstEffects) return null;
+    const over = peakEnd + wearOff;
+    return {
+      firstEffects,
+      peakStart,
+      peakEnd,
+      over,
+      afterEnd: after ? over + mid(after) : null,
+      total,
+      ...(guessed && { guessed: true }),
+      spans: guessed ? { ...spans, peak: undefined } : spans,
+    };
+  };
   // With no come-up given, it comes up across the onset range instead of
   // jumping straight to the peak: felt from its early end, full by its late end.
   const firstEffects = onset ? (comeup ? mid(onset) : onset.min) : 0;
-  let peakStart = comeup ? firstEffects + mid(comeup) : onset!.max;
-  let peakEnd: number;
-  let wearOff: number;
-  if (peak) {
-    peakEnd = peakStart + mid(peak);
-    wearOff = offset ? mid(offset) : total ? mid(total) - peakEnd : 0;
-  } else {
-    const end = mid(total!);
-    // Coming up over at least a fifth of it, so it doesn't stand straight
-    // up when the onset is one number ("60 min").
-    peakStart = Math.max(peakStart, firstEffects + (end - firstEffects) * 0.2);
-    const rest = end - peakStart;
-    wearOff = offset ? Math.min(mid(offset), rest * 0.8) : rest * (2 / 3);
-    peakEnd = end - wearOff;
+  const comeUpBy = comeup ? firstEffects + mid(comeup) : onset ? onset.max : 0;
+
+  // As documented, phase after phase.
+  if (peak && (onset || comeup)) {
+    const peakEnd = comeUpBy + mid(peak);
+    const wearOff = offset ? mid(offset) : total ? mid(total) - peakEnd : 0;
+    const c = lay(firstEffects, comeUpBy, peakEnd, wearOff, false);
+    if (c) return c;
   }
-  if (wearOff <= 0 || peakEnd < peakStart) return null;
-  const over = peakEnd + wearOff;
+  // From the total alone.
+  if (total) {
+    const end = mid(total);
+    // Coming up over at least a fifth of it, so it doesn't stand straight
+    // up when the onset is one number ("60 min") or missing.
+    const peakStart = Math.max(comeUpBy, firstEffects + (end - firstEffects) * 0.2);
+    const rest = end - peakStart;
+    const wearOff = offset && offset.max > 0 ? Math.min(mid(offset), rest * 0.8) : rest * (2 / 3);
+    const c = lay(firstEffects, peakStart, end - wearOff, wearOff, true);
+    if (c) return c;
+  }
+  // From the peak alone: it wears off over about as long as it peaked.
+  if (peak && !total) {
+    const peakStart = Math.max(comeUpBy, firstEffects + mid(peak) * 0.25);
+    return lay(firstEffects, peakStart, peakStart + mid(peak), offset ? mid(offset) : mid(peak), true);
+  }
+  return null;
+}
+
+/** A course from windows timed from the dose (the cannabinoid and
+ *  research-chemical profiles give "peak 2–4 h" as when it peaks, not how
+ *  long). First felt from the onset window's early end, strongest across the
+ *  peak window, over at the middle of the total, or by the end of the
+ *  fading window. Without a peak window the shape is guessed as for a
+ *  phase row. */
+export function elapsedCourse(row: Omit<DurationRow, 'roa'>): Course | null {
+  const onset = parseSpan(row.onset);
+  const peak = parseSpan(row.peak);
+  const offset = parseSpan(row.offset);
+  const after = parseSpan(row.afterEffects);
+  const total = parseSpan(row.total);
+  if (!peak) return courseOf({ roa: '', onset: row.onset, total: row.total });
+  const firstEffects = Math.min(onset ? onset.min : 0, peak.min);
+  const peakStart = Math.max(peak.min, firstEffects);
+  const peakEnd = Math.max(peak.max, peakStart);
+  const over = total ? Math.max(mid(total), peakEnd + 1) : offset ? Math.max(offset.max, peakEnd + 1) : NaN;
+  if (!Number.isFinite(over)) return null;
+  const afterEnd = after && after.max > over ? after.max : null;
   return {
     firstEffects,
     peakStart,
     peakEnd,
     over,
-    afterEnd: after ? over + mid(after) : null,
+    afterEnd,
     total,
-    ...(!peak && { guessed: true }),
     spans: {
       ...(onset && { onset }),
-      ...(comeup && { comeup }),
-      ...(peak && { peak }),
-      ...(offset && { offset }),
-      ...(after && { afterEffects: after }),
+      ...(afterEnd != null && { afterEffects: { min: afterEnd - over, max: afterEnd - over } }),
     },
   };
 }

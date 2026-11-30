@@ -115,6 +115,10 @@ export interface DurationRow {
   offset?: string;
   afterEffects?: string;
   total?: string;
+  /** The times are windows since the dose ("peak 2–4 h": strongest from
+   *  two to four hours after), as the reference profiles give them, not
+   *  lengths of one phase after another. */
+  elapsed?: boolean;
 }
 
 export type ComboStatus = 'Dangerous' | 'Unsafe' | 'Caution' | 'Synergy' | 'Low risk' | 'Decrease';

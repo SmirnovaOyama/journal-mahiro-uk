@@ -29,8 +29,10 @@ interface Shape {
     b: [number, number, number][];
 }
 
-const shapes = new Map<number, Promise<Shape | null>>();
-function loadShape(cid: number): Promise<Shape | null> {
+const shapes = new Map<number | string, Promise<Shape | null>>();
+/** By the compound's CID, or by the substance's id for one drawn here that
+ *  PubChem doesn't list (scripts/shapes.py). */
+function loadShape(cid: number | string): Promise<Shape | null> {
     let p = shapes.get(cid);
     if (!p) {
         p = fetch(`/data/shapes/${cid}.json`)
@@ -43,7 +45,7 @@ function loadShape(cid: number): Promise<Shape | null> {
 }
 
 /** Whether a compound has a shape in space, for the badge that says so. */
-export function useHasShape(cid: number | undefined): boolean {
+export function useHasShape(cid: number | string | null | undefined): boolean {
     const [has, setHas] = useState(false);
     useEffect(() => {
         setHas(false);
@@ -454,7 +456,7 @@ export function StructurePage({ id, index }: { id: string; index: IndexEntry[] |
     useEffect(() => {
         if (!structure) return;
         let live = true;
-        loadShape(structure.cid).then(s => {
+        loadShape(structure.cid ?? id).then(s => {
             if (!live) return;
             setShape(s);
             if (!s) setView('2d');
@@ -570,7 +572,9 @@ export function StructurePage({ id, index }: { id: string; index: IndexEntry[] |
                     <div className="mt-6 border-t-(length:--hairline) border-[var(--border)] pt-4">
                         <Cite
                             items={[
-                                { what: tr('Structure'), name: 'PubChem', page: `CID ${structure.cid}`, url: `https://pubchem.ncbi.nlm.nih.gov/compound/${structure.cid}` },
+                                structure.drawn
+                                    ? { what: tr('Structure'), name: 'RDKit', url: 'https://www.rdkit.org/' }
+                                    : { what: tr('Structure'), name: 'PubChem', page: `CID ${structure.cid}`, url: `https://pubchem.ncbi.nlm.nih.gov/compound/${structure.cid}` },
                                 ...(shape ? [{ what: tr('3D shape'), name: tr('worked out with RDKit'), url: 'https://www.rdkit.org/' }] : []),
                             ]}
                         />

@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import type { Detail, Quoted } from '../src/lib/data';
 import { reportedRuler } from '../src/lib/reportedDose';
-import { parseSpan } from '../src/lib/time';
+import { courseOf, parseSpan } from '../src/lib/time';
 
 function read(path: string) {
     return JSON.parse(readFileSync(path, 'utf8'));
@@ -64,4 +64,17 @@ test('FreeODwiki DMXE is attributed on the nasal route and keeps phase durations
     assert.equal(nasal?.reportedDose?.common, '20–35 mg');
     assert.equal(nasal?.phases?.peak, '1–3 h');
     assert.ok(detail.doseRows.every(row => row.roa !== 'Insufflated'));
+});
+
+test('every timed route of a reference profile draws a curve wherever durations are read', () => {
+    const profiles = read('scripts/data/reference-profiles.json');
+    for (const [id, profile] of Object.entries<any>(profiles)) {
+        const detail = read(`public/data/substances/${id}.json`);
+        for (const route of profile.routeEvidence ?? []) {
+            if (!route.phases && !route.elapsed) continue;
+            const row = detail.durationRows.find((r: any) => r.roa === route.roa);
+            assert.ok(row, `${id} ${route.roa} has a duration row`);
+            assert.ok(courseOf(row), `${id} ${route.roa} draws a curve`);
+        }
+    }
 });

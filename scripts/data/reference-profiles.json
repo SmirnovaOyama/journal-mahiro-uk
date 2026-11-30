@@ -2362,6 +2362,11 @@
       },
       "source": "SubstanceWiki",
       "url": "https://substance.wiki/drug/3-eto-pcp"
+    },
+    "compound": {
+      "cid": null,
+      "formula": "C19H29NO",
+      "molarMass": 287.45
     }
   },
   "3-fluoro-pcp": {
@@ -2734,6 +2739,11 @@
       },
       "source": "SubstanceWiki",
       "url": "https://substance.wiki/drug/3-4-methylenedioxy-phencyclidine-3-4-md-pcp-mdpcp"
+    },
+    "compound": {
+      "cid": null,
+      "formula": "C18H25NO2",
+      "molarMass": 287.4
     }
   },
   "2f-nendck": {
@@ -3467,6 +3477,11 @@
       },
       "source": "SubstanceWiki",
       "url": "https://substance.wiki/drug/mxpcp-3-meo-2-oxo-pcp-2-3-methoxyphenyl-2-piperidin-1-yl-cyclohexan-1-one"
+    },
+    "compound": {
+      "cid": null,
+      "formula": "C18H25NO2",
+      "molarMass": 287.4
     }
   },
   "o-pcp": {
@@ -3707,6 +3722,11 @@
       },
       "source": "SubstanceWiki",
       "url": "https://substance.wiki/drug/o-pcp-2-keto-pcp"
+    },
+    "compound": {
+      "cid": null,
+      "formula": "C17H23NO",
+      "molarMass": 257.38
     }
   },
   "o-pcpr": {
@@ -3977,6 +3997,11 @@
       },
       "source": "SubstanceWiki",
       "url": "https://substance.wiki/drug/tilmetamine"
+    },
+    "compound": {
+      "cid": null,
+      "formula": "C11H15NOS",
+      "molarMass": 209.31
     }
   },
   "ea-3167": {
@@ -4640,6 +4665,11 @@
         "title": "Review of ketene formation during heating of THC acetates",
         "url": "https://pubmed.ncbi.nlm.nih.gov/37466480/"
       }
-    ]
+    ],
+    "compound": {
+      "cid": null,
+      "formula": "C23H32O3",
+      "molarMass": 356.51
+    }
   }
 }
