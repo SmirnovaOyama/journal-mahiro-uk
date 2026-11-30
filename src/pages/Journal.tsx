@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { sessionEnd, sessionOver } from '../lib/advice';
-import { loadCombos, loadDetail, type ComboMatrix, type Detail, type IndexEntry, convertAmount, nameOf as shownName } from '../lib/data';
+import { loadCombos, loadDetail, type ComboMatrix, type Detail, type IndexEntry, convertAmount, doseText, fmtDose, unitText, nameOf as shownName } from '../lib/data';
 import { wordingOf } from '../lib/wording';
 import {
     RATINGS,
@@ -37,7 +37,7 @@ import { StackedBars, type Bucket } from '../components/StackedBars';
 import { AlcoholLine } from '../components/AlcoholLine';
 import { ShowMore } from '../components/ShowMore';
 import { KeepNote } from '../components/KeepNote';
-import { SessionChart, SessionChartLarge, loadName, whereEach, type ChartDose } from '../components/SessionChart';
+import { LoadSwatch, SessionChart, SessionChartLarge, loadColor, loadName, whereEach, type ChartDose } from '../components/SessionChart';
 import { loadKindOf, loads, stacks } from '../lib/curve';
 import { ToleranceChart } from '../components/ToleranceChart';
 import { SessionMark } from '../components/SessionMark';
@@ -97,15 +97,8 @@ export function since(t: number, now: number) {
     return m < 60 * 48 ? formatMinutes(m) : tr('{0} days', { 0: Math.round(m / 1440) });
 }
 
-/** An amount as it's read: whole from 100, one decimal from 1 (41.67 is
- *  41.7, as a tablet's share works out), two below that (0.25). */
-const fmtDose = (n: number) => {
-    const places = n >= 100 ? 0 : n >= 1 ? 1 : 2;
-    const f = 10 ** places;
-    return String(Math.round(n * f) / f);
-};
-const amountOf = (i: Ingestion) =>
-    i.dose == null ? (tr('amount unknown')) : `${i.estimate ? '~' : ''}${fmtDose(i.dose)} ${i.unit}`;
+const unitOf = unitText;
+const amountOf = (i: Ingestion) => doseText(i);
 
 /** Ticks every minute, so "now" and "2 h ago" stay true while the page is
  *  open, and catches up at once when the page comes back into view. */
@@ -455,13 +448,18 @@ export function ChartCaption({ doses, now }: { doses: ChartDose[]; now: number }
         >
         <div className="pb-3">
             {lines.map(({ d, text }) => (
-                <p key={d.id} className={`text-sm ${on}`}>
-                    {text}
+                <p key={d.id} className={`flex items-baseline gap-2 text-sm ${on}`}>
+                    {/* Its curve's colour, as in the dose list: which line is which. */}
+                    <span className="size-2 shrink-0 translate-y-[-0.1em] rounded-full" style={{ background: d.color }} aria-hidden="true" />
+                    <span>{text}</span>
                 </p>
             ))}
             {together && loads(doses).map(l => (
                 <p key={l.kind} className={`text-sm ${on} mt-1`}>
-                    {tr('{0}, dashed: ', { 0: loadName(l.kind) })}
+                    <LoadSwatch kind={l.kind} />{' '}
+                    <span className="font-medium" style={{ color: loadColor(l.kind) }}>
+                        {tr('{0}, dashed: ', { 0: loadName(l.kind) })}
+                    </span>
                     {l.kind === 'depressant'
                         ? tr('each against its own common dose, added up. Together they slow breathing more than any one curve shows.')
                         : tr('each against its own common dose, added up. Together they push the heart harder than any one curve shows.')}
@@ -858,7 +856,7 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
                     id: i.substance,
                     name: nameOf(i.substance, i.name),
                     color: color(i.substance),
-                    total: t && t.sum && !t.mixed ? `${fmtDose(t.sum)} ${t.unit}` : undefined,
+                    total: t && t.sum && !t.mixed ? `${fmtDose(t.sum)} ${unitOf(t.unit)}` : undefined,
                     route: routes.length === 1 ? roaName(routes[0]) : undefined,
                     doses: own.map(x => `${clock(x.time)} ${amountOf(x)}`.trim()),
                     words:
@@ -1078,7 +1076,7 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
                             <Link key={k} to={{ page: 'journal', substance: k }} className={`w-full min-h-12 flex items-center gap-3 py-2.5 no-underline ${rowBleed}`}>
                                 <span className={`flex-1 min-w-0 text-sm ${on}`}>{t.name}</span>
                                 <span className="text-sm tabular-nums text-end">
-                                    <span className={on}>{t.sum && !t.mixed ? `${fmtDose(t.sum)} ${t.unit}` : '—'}</span>
+                                    <span className={on}>{t.sum && !t.mixed ? `${fmtDose(t.sum)} ${unitOf(t.unit)}` : '—'}</span>
                                     <span className={`${muted} ms-2`}>{t.n === 1 ? tr('once') : tr('{0} times', { 0: t.n })}</span>
                                 </span>
                                 <ChevronRight size={16} className={`${muted} shrink-0 opacity-70`} />
@@ -1319,7 +1317,7 @@ function Stats({ byId, now }: { byId: Map<string, IndexEntry>; now: number }) {
                                         {tr('{0}, last {1}', { 0: r.sessions === 1 ? tr('1 session') : tr('{0} sessions', { 0: r.sessions }), 1: ago(r.last, now) })}
                                     </span>
                                 </span>
-                                <span className={`text-sm tabular-nums ${on} shrink-0`}>{r.sum && !r.mixed ? `${fmtDose(r.sum)} ${r.unit}` : ''}</span>
+                                <span className={`text-sm tabular-nums ${on} shrink-0`}>{r.sum && !r.mixed ? `${fmtDose(r.sum)} ${unitOf(r.unit)}` : ''}</span>
                                 <ChevronRight size={16} className={`${muted} shrink-0 opacity-70`} />
                             </Link>
                         ))}

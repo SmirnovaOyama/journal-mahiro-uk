@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { loadCombos, loadDetail, search, type ComboMatrix, type Detail, type DoseRow, type IndexEntry, convertAmount, fmtAmount, isPerKg, nameOf } from '../lib/data';
+import { loadCombos, loadDetail, search, type ComboMatrix, type Detail, type DoseRow, type IndexEntry, convertAmount, doseText as amountText, fmtAmount, fmtDose, isPerKg, nameOf, unitText } from '../lib/data';
 import { SESSION_GAP, sessionsOf, useJournal, type Ingestion, type Prefill } from '../lib/journal';
 import { RANK, VERDICT, checkPair, type PairResult } from '../lib/mix';
 import { courseFor, formatMinutes } from '../lib/time';
@@ -299,7 +299,7 @@ export function IngestionForm({
             // any route lasts, and the warning says so.
             const c = courseFor(detail?.durationRows, same.route);
             const still = c && ago < c.course.over;
-            const amount = same.dose != null ? ` (${same.dose} ${same.unit})` : '';
+            const amount = same.dose != null ? ` (${amountText(same)})` : '';
             out.push({
                 key: 'redose',
                 tone: 'warning',
@@ -475,7 +475,7 @@ export function IngestionForm({
                                         {l.last.dose != null && (
                                             <span className="font-normal tabular-nums text-[var(--text-muted)]">
                                                 {l.last.estimate ? '~' : ''}
-                                                {fmtAmount(l.last.dose)} {l.last.unit}
+                                                {fmtDose(l.last.dose)} {unitText(l.last.unit)}
                                             </span>
                                         )}
                                     </button>

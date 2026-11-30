@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { PARACETAMOL, paracetamolMg } from '../lib/advice';
-import { nameOf, type IndexEntry } from '../lib/data';
+import { doseText, nameOf, type IndexEntry } from '../lib/data';
 import { dateLocale, roaName, tr } from '../lib/i18n';
 import { useJournal, type Ingestion } from '../lib/journal';
 import { medicinesOf, usePerson } from '../lib/person';
@@ -30,7 +30,7 @@ function when(t: number, now: number) {
     return `${d.toLocaleDateString(dateLocale(), { weekday: 'short' })} ${clock}`;
 }
 
-const amount = (i: Ingestion) => (i.dose == null ? tr('amount unknown') : `${i.estimate ? '~' : ''}${i.dose} ${i.unit}`);
+const amount = (i: Ingestion) => doseText(i);
 
 /** A substance's name for someone who may read another language: as the
  *  reader's language has it, and the catalogue's own beside it. */
