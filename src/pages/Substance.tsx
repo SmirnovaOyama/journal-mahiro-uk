@@ -475,8 +475,8 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
     const time = detail.durationRows.find(r => r.roa === roa);
     // A medicine for the heart, or a hormone, comes as tablets, gel, patches
     // or vials of a set strength, not as a powder to weigh: what's said of
-    // scales isn't for it.
-    const tablets = detail.category === 'Cardiovascular' || detail.category === 'Endocrine';
+    // scales isn't for it, nor for anything else that comes ready measured.
+    const tablets = detail.category === 'Cardiovascular' || detail.category === 'Endocrine' || !!detail.preMeasured;
     // A dose of this, taken this way, is too small for a milligram scale.
     const tooSmall = !tablets && tooSmallToWeigh(dose);
     const isSaved = saved.ids.includes(detail.id);

@@ -265,6 +265,9 @@ export interface Detail {
   helpfulLinks: { title: string; description: string; url: string }[];
   /** To read about, not to log (oxygen, air): no doses, timing or mixing. */
   learn?: true;
+  /** It comes ready measured, at a set strength (avizafone's injector), so
+   *  nothing about weighing a powder is said of it. */
+  preMeasured?: true;
   /** For a mixture with no one structure (air): what it's made of, by
    *  volume, in percent, written by hand. `id` where the part has a page. */
   parts?: { id?: string; name: string; zh?: string; zhHans?: string; formula: string; share: number }[];

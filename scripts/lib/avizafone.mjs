@@ -11,10 +11,12 @@
 // diazepam it makes appears is from the only study of it in people (Abbara
 // et al. 2009, 20 healthy men). Its structure is PubChem's (CID 71968).
 //
-// It carries no dose rail. The only amount anyone has ever been given is
-// the fixed one in that injector, under orders, and nothing is published for
-// any other way of taking it: a rail would be invented, so the page says no
-// dose is documented. It is diazepam once in the blood, so it's filed as a
+// No source gives it a dose of its own: the only amount anyone has been
+// given is the fixed one in that injector, under orders. Its rail is
+// PsychonautWiki's for diazepam, weighed out as avizafone (the same number
+// of molecules: 1 mg of diazepam is 1.77 mg of avizafone dihydrochloride,
+// the salt the injector holds, 503.85 against 284.74 g/mol), and the page
+// says as much above the rail. It is diazepam once in the blood, so it's filed as a
 // benzodiazepine and the mix checker treats it as one; the pairs named here
 // are the ones its label names. Its words in 正體中文 and 简体中文 are in
 // src/lib/zh-Hant-data.ts and zh-Hans-data.ts, under `passages`.
@@ -87,9 +89,31 @@ export const AVIZAFONE = [
         url: ANSM,
       },
     ],
-    // No dose rail: see the note at the top of this file.
-    doseUnit: '',
-    doseRows: [],
+    /* The rail is diazepam's, weighed out as avizafone: see the note at the
+       top of this file. PsychonautWiki's oral figures for diazepam, each
+       multiplied by 1.77, and the page says so in `doseBasis`. */
+    doseBasis:
+      'No source gives a dose of avizafone, because nobody is meant to choose one: the only amount anyone has been given is 20 mg from that injector, once, with a second allowed after 15 minutes. The amounts here are PsychonautWiki’s for diazepam, weighed out as avizafone: the same number of molecules, so 1 mg of diazepam is 1.77 mg of avizafone dihydrochloride, the salt the injector holds. That is arithmetic, not anyone’s advice. Injected, it doesn’t pass the liver first and can’t be taken back, so the same amount arrives faster and higher than a swallowed dose of diazepam does. The injector’s own 20 mg lands in the middle of the common band, which is the one check these numbers pass.',
+    // It comes ready measured, in that injector: nothing here is weighed out.
+    preMeasured: true,
+    doseMaxTick: 80,
+    doseUnit: 'mg',
+    doseRows: [
+      {
+        roa: 'Intramuscular',
+        source: 'PsychonautWiki (converted from diazepam)',
+        unit: 'mg',
+        threshold: '1.8 mg',
+        light: '4.4–8.8 mg',
+        common: '8.8–26.5 mg',
+        strong: '26.5–53.1 mg',
+        heavy: '53.1 mg+',
+        commonEstimate: 17.7,
+        band: { low: 8.8, high: 26.5 },
+        domain: [3.5, 71.7],
+        segments: { light: [4.4, 8.8], common: [8.8, 26.5], strong: [26.5, 53.1], heavy: [53.1, 68.8] },
+      },
+    ],
     // One injection into a muscle, as the study and the label describe it:
     // the diazepam is measurable within minutes, highest at about three
     // quarters of an hour, and days in leaving.
