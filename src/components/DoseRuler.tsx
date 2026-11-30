@@ -5,7 +5,7 @@ import LevelRail from './LevelRail';
 import { Odometer } from './Odometer';
 import Tick from './Tick';
 import { fmt } from './SubstanceRow';
-import { tr } from '../lib/i18n';
+import { dataText, tr } from '../lib/i18n';
 import type { Wording } from '../lib/wording';
 
 type Band = 'below' | 'light' | 'common' | 'strong' | 'heavy';
@@ -230,7 +230,9 @@ export function DoseRuler({
         />
       </div>
 
-      <p className={`mt-3 text-sm ${muted}`}>{tr(wording === 'sugar' ? SUGAR_SAYS[band] : BANDS[band].says)}</p>
+      <p className={`mt-3 text-sm ${muted}`}>
+        {row.says?.[band] ? dataText(row.says[band]!) : tr(wording === 'sugar' ? SUGAR_SAYS[band] : BANDS[band].says)}
+      </p>
 
       <div className="mt-2">
         {ORDER.map((b) => {

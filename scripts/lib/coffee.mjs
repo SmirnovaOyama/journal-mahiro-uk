@@ -137,6 +137,13 @@ export const COFFEE = [
       },
       {
         ...rail({ roa: DECAF, light: [100, 250], common: [250, 500], strong: [500, 1000], heavy: 1000, source: 'EFSA, J Anal Toxicol' }),
+        says: {
+          below: 'A few sips of decaf: hardly any caffeine at all.',
+          light: 'A cup of decaf: about 2 to 5 mg of caffeine, too little for most people to feel.',
+          common: 'A mug or two of decaf: about 5 to 10 mg of caffeine, far less than one espresso.',
+          strong: 'Several cups of decaf: about 10 to 20 mg of caffeine, still well under one ordinary cup of coffee.',
+          heavy: 'A litre or more of decaf: about 20 to 30 mg of caffeine, still less than one ordinary cup. Only the very sensitive, or those told to avoid caffeine altogether, need to count it.',
+        },
         note: 'Decaf isn’t caffeine-free: about 2 mg of caffeine in 100 mL, and up to about 15 mg in a big coffee-shop cup. Even a litre holds well under 200 mg, so these levels are only how much is drunk.',
       },
     ],
