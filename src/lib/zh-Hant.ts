@@ -992,6 +992,7 @@ const zh: Record<string, string> = {
     'Rows': '表列',
     'Structure and formula': '結構與化學式',
     'Structure': '結構',
+    'Formula': '化學式',
     /* The structure viewer (src/components/StructureViewer.tsx). */
     '3D': '3D',
     'Flat|structure': '平面',

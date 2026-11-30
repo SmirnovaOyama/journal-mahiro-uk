@@ -702,13 +702,23 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                             {structure && (
                                 <Cite
                                     className="!mt-2"
-                                    items={[
-                                        {
-                                            what: detail.formula ? tr('Structure and formula') : tr('Structure'),
-                                            name: 'PubChem',
-                                            url: `https://pubchem.ncbi.nlm.nih.gov/compound/${structure.cid}`,
-                                        },
-                                    ]}
+                                    items={
+                                        // Drawn here with RDKit: the drawing is RDKit's, the compound PubChem's.
+                                        structure.drawn
+                                            ? [
+                                                  { what: tr('Structure'), name: 'RDKit', url: 'https://www.rdkit.org/' },
+                                                  ...(detail.formula
+                                                      ? [{ what: tr('Formula'), name: 'PubChem', url: `https://pubchem.ncbi.nlm.nih.gov/compound/${structure.cid}` }]
+                                                      : []),
+                                              ]
+                                            : [
+                                                  {
+                                                      what: detail.formula ? tr('Structure and formula') : tr('Structure'),
+                                                      name: 'PubChem',
+                                                      url: `https://pubchem.ncbi.nlm.nih.gov/compound/${structure.cid}`,
+                                                  },
+                                              ]
+                                    }
                                 />
                             )}
                         </div>
