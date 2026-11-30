@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Detail } from '../lib/data';
-import { dateLocale, phraseList, tr } from '../lib/i18n';
+import { dateLocale, isZh, phraseList, tr } from '../lib/i18n';
 import { useScrub } from './scrub';
 
 /* What tolerance the doses up to a session left, as PsychonautWiki Journal
@@ -209,7 +209,7 @@ export function ToleranceChart({
             )}
             <p className="mt-2 px-4 md:px-6 text-xs text-[var(--text-muted)]">
                 {rows.length > 0 && tr('For each dose up to this session: darker while tolerance is above half, lighter until it’s back to normal.')}
-                {rows.length > 0 && unknown.length > 0 && ' '}
+                {rows.length > 0 && unknown.length > 0 && !isZh() && ' '}
                 {unknown.length > 0 && tr('No tolerance is documented for {0}.', { 0: phraseList(unknown.map(names)) })}
             </p>
         </div>

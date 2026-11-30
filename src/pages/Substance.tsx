@@ -15,6 +15,7 @@ import {
     type Translated,
     type IndexEntry,
     convertAmount,
+    doseText,
     fmtAmount,
     isPerKg,
     loadCombos,
@@ -575,7 +576,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
     const lastCourse = lastC?.course ?? null;
     const sinceLast = last ? Math.max(1, Math.round((Date.now() - last.time) / 60000)) : 0;
     const stillOn = !!(last && lastCourse && sinceLast < lastCourse.over && last.time <= Date.now());
-    const lastAmount = last ? (last.dose != null ? `${last.estimate ? '~' : ''}${last.dose} ${last.unit}` : tr('an unknown amount')) : '';
+    const lastAmount = last ? (last.dose != null ? doseText(last) : tr('an unknown amount')) : '';
     // Tolerance from that dose: when it should be gone, if that's still ahead.
     const resetMs = resetAfter(detail.tolerance?.reset);
     const baseline = last && resetMs ? last.time + resetMs : null;

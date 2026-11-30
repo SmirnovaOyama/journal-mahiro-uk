@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from '../components/Link';
 import PageHeader, { PAGE_COLUMN } from '../components/PageHeader';
 import { SessionChart, whereEach, type ChartDose } from '../components/SessionChart';
-import { loadCombos, nameOf, type ComboMatrix, type IndexEntry } from '../lib/data';
+import { doseText, loadCombos, nameOf, type ComboMatrix, type IndexEntry } from '../lib/data';
 import { dateLocale, roaName, tr } from '../lib/i18n';
 import { PALETTE, type Ingestion, type Session } from '../lib/journal';
 import { RANK } from '../lib/mix';
@@ -229,7 +229,7 @@ export function Watch({ id, byId }: { id: string; byId: Map<string, IndexEntry> 
                                             {local(i.substance, i.name)}
                                         </Link>
                                         <span className={`mt-0.5 block text-sm leading-snug [overflow-wrap:anywhere] ${muted}`}>
-                                            {i.dose == null ? tr('amount unknown') : `${i.estimate ? '~' : ''}${i.dose} ${i.unit}`}, {roaName(i.route)}
+                                            {doseText(i)}, {roaName(i.route)}
                                         </span>
                                     </span>
                                     <span className={`shrink-0 whitespace-nowrap text-sm tabular-nums ${muted}`}>{when(i.time, now)}</span>

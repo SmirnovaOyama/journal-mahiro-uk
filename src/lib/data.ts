@@ -495,6 +495,22 @@ export function convertAmount(value: number, from: string, to: string, kg?: numb
   return f && t ? (value * f) / t : null;
 }
 
+/** A logged amount as it's read: whole from 100, one decimal from 1 (a
+ *  tablet's share of 41.6667 is 41.7), two below that (0.25). */
+export function fmtDose(n: number): string {
+  const places = n >= 100 ? 0 : n >= 1 ? 1 : 2;
+  const f = 10 ** places;
+  return String(Math.round(n * f) / f);
+}
+
+/** A unit as the page's language says it: 片, not tabs. */
+export const unitText = (u: string) => tr(u, undefined, 'unit');
+
+/** A logged dose's amount, "~41.7 mg", "2 片", or that it isn't known. */
+export function doseText(i: { dose: number | null; unit: string; estimate?: boolean }): string {
+  return i.dose == null ? tr('amount unknown') : `${i.estimate ? '~' : ''}${fmtDose(i.dose)} ${unitText(i.unit)}`;
+}
+
 /** "1.6", "0.42", "1,050": an amount as it reads best. */
 export function fmtAmount(v: number): string {
   if (v >= 100) return Math.round(v).toLocaleString(dateLocale());
