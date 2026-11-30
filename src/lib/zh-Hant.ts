@@ -1836,6 +1836,10 @@ const zh: Record<string, string> = {
     'The site has been updated': '網站已更新',
     'Reload': '重新載入',
     'Reloading…': '正在重新載入…',
+    /* The winter scene (src/pages/Winter.tsx). */
+    'Winter': '冬景',
+    'Scroll to walk through the gate': '往下滑，走過鳥居',
+    'Through the gate, into winter.': '穿過鳥居，走進冬天。',
 };
 
 export default zh;

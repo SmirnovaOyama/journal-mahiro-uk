@@ -32,6 +32,8 @@ export type Route =
     | { page: 'structures' }
     /** The session going on, on one calm screen. */
     | { page: 'now' }
+    /** A winter scene to scroll through: sky, snow and a torii. */
+    | { page: 'winter' }
     /** Someone else's session, shared with a link: the key that opens it is
      *  after the #, which no server is sent. */
     | { page: 'watch'; id: string }
@@ -106,6 +108,7 @@ export function parse(path: string): Route {
     if (parts[0] === 'emergency') return { page: 'emergency' };
     if (parts[0] === 'structures') return { page: 'structures' };
     if (parts[0] === 'now') return { page: 'now' };
+    if (parts[0] === 'winter') return { page: 'winter' };
     if (parts[0] === 'watch' && parts[1]) return { page: 'watch', id: parts[1] };
     if (parts[0] === 'log') {
         if (!parts[1]) return { page: 'log' };
@@ -165,6 +168,7 @@ export function href(r: Route): string {
         case 'emergency':
         case 'structures':
         case 'now':
+        case 'winter':
             return `/${r.page}`;
         default:
             return '/';

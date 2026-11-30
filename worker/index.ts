@@ -187,6 +187,9 @@ async function pageFor(env: Env, url: URL, lang: Lang): Promise<Page> {
         case 'log':
             speakFor(lang);
             return { ...pagePreview('journal', index.length || undefined), path: '/journal', found: true, privatePage: true };
+        case 'winter':
+            speakFor(lang);
+            return { ...site, path: '/winter', found: true, privatePage: true };
         // Someone's night, shared with a link whose key never reaches here.
         case 'watch':
             speakFor(lang);

@@ -18,6 +18,7 @@ import { Settings } from './pages/Settings';
 import { Substance } from './pages/Substance';
 import { StructurePage } from './components/StructureViewer';
 import { Xunxun } from './pages/Xunxun';
+import { Winter } from './pages/Winter';
 import { XUNXUN_ID } from './lib/xunxun';
 import { Report } from './pages/Report';
 import { StructuresGuide } from './pages/Structures';
@@ -163,6 +164,8 @@ function AppContent() {
                             <Browse index={index} />
                         ) : route.page === 'now' ? (
                             <Now byId={byId} />
+                        ) : route.page === 'winter' ? (
+                            <Winter />
                         ) : route.page === 'watch' ? (
                             <Watch id={route.id} byId={byId} />
                         ) : route.page === 'log' ? (
