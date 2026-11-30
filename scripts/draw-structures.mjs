@@ -39,6 +39,10 @@ const LOCAL = {
     // THC-O names acetates of more than one THC isomer: drawn as the acetate
     // of (−)-trans-Δ9-THC, the usual one. DEWSJDIJFWQLOA-RTBURBONSA-N
     'thc-o': { name: 'Δ9-THC acetate', cid: null, role: 'self', smiles: 'CCCCCc1cc(OC(C)=O)c2[C@@H]3C=C(C)CC[C@H]3C(C)(C)Oc2c1' },
+    // The cough medicines' other ingredients (scripts/lib/cough-medicines.mjs),
+    // drawn as sold: racemic, with no stereocentre marked.
+    chlorphenamine: { name: 'Chlorphenamine', cid: 2725, role: 'self', smiles: 'CN(C)CCC(c1ccc(Cl)cc1)c1ccccn1' }, // SOYKEARSMXGVTM-UHFFFAOYSA-N
+    guaifenesin: { name: 'Guaifenesin', cid: 3516, role: 'self', smiles: 'COc1ccccc1OCC(O)CO' }, // HSRJKNPTNIJEKV-UHFFFAOYSA-N
 };
 
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(LOCAL);
