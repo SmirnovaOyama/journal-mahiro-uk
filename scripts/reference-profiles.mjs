@@ -8,18 +8,6 @@ const indexPath = 'public/data/index.json';
 const index = read(indexPath);
 const profiles = read('scripts/data/reference-profiles.json');
 
-// Class-level emergency signs also apply when the compound in a product
-// has not been confirmed. Keep the scope explicit on each affected page.
-const dissociativeSafety = {
-    source: 'NSW Health drug alert',
-    url: 'https://www.health.nsw.gov.au/aod/public-drug-alerts/Pages/ketamine-analogues-nov25.aspx',
-    text: 'Dissociative intoxication can impair awareness of pain and surroundings, so a person may fall or overlook an injury. Mixing with alcohol or other sedatives can worsen loss of consciousness. Call emergency services if the person cannot be woken, has a seizure or is breathing abnormally. The frequency of these outcomes for this particular substance is unknown.',
-    tr: {
-        zh: '解離劑中毒可能使人難以察覺疼痛和周遭環境，因而跌倒或忽略傷勢。與酒精或其他鎮靜劑併用可能加重意識障礙。如果當事人無法喚醒、抽搐或呼吸異常，應立即呼叫急救。這些情況在接觸本物質後的實際發生率尚不清楚。',
-        zhHans: '解离剂中毒可能使人难以察觉疼痛和周围环境，因而跌倒或忽略伤势。与酒精或其他镇静剂合用可能加重意识障碍。如果当事人无法唤醒、抽搐或呼吸异常，应立即呼叫急救。这些情况在接触本物质后的实际发生率尚不清楚。',
-    },
-};
-
 for (const [id, profile] of Object.entries(profiles)) {
     const path = `public/data/substances/${id}.json`;
     let row = index.find(entry => entry.id === id);
@@ -36,10 +24,11 @@ for (const [id, profile] of Object.entries(profiles)) {
     };
     Object.assign(row, profile.fields);
     Object.assign(detail, profile.fields);
-    for (const section of ['uses', 'sideEffects']) {
+    for (const section of ['pharmacology', 'uses', 'sideEffects']) {
         if (profile[section]) detail[section] = { ...detail[section], ...profile[section], page: undefined };
     }
-    if (profile.safety === 'dissociatives') detail.sideEffects = dissociativeSafety;
+    detail.routeEvidence = profile.routeEvidence;
+    detail.mixEvidence = profile.mixEvidence;
     const aliases = new Set([detail.aliases, profile.aliases].filter(Boolean).flatMap(s => s.split(', ')));
     detail.aliases = row.aliases = [...aliases].join(', ');
     detail.summary = profile.summary;
