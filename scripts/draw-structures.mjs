@@ -27,6 +27,18 @@ const LOCAL = {
         role: 'self',
         smiles: 'C([C@@H]1[C@H]([C@@H]([C@H]([C@H](O1)O[C@]2([C@H]([C@@H]([C@H](O2)CO)O)O)CO)O)O)O)O',
     },
+    // Reference profiles PubChem couldn't be asked about from here (cid null):
+    // drawn from the structure their names spell out, checked by InChIKey,
+    // and their formula and molar mass worked out by RDKit
+    // (scripts/data/reference-profiles.json, `compound`).
+    '3-eto-pcp': { name: '3-EtO-PCP', cid: null, role: 'self', smiles: 'CCOc1cccc(c1)C1(CCCCC1)N1CCCCC1' }, // QFQQAQVQHCJJMA-UHFFFAOYSA-N
+    '3-4-md-pcp': { name: '3,4-MD-PCP', cid: null, role: 'self', smiles: 'C1CCN(CC1)C1(CCCCC1)c1ccc2OCOc2c1' }, // ANUGFLCSICVCSB-UHFFFAOYSA-N
+    mxpcp: { name: 'MXPCP', cid: null, role: 'self', smiles: 'COc1cccc(c1)C1(CCCCC1=O)N1CCCCC1' }, // SLZCJSHTKSLENJ-UHFFFAOYSA-N
+    'o-pcp': { name: 'O-PCP', cid: null, role: 'self', smiles: 'O=C1CCCCC1(c1ccccc1)N1CCCCC1' }, // NVKXODIIEPKREY-UHFFFAOYSA-N
+    tilmetamine: { name: 'Tilmetamine', cid: null, role: 'self', smiles: 'CNC1(CCCCC1=O)c1cccs1' }, // UIKFZAUDYKWGKI-UHFFFAOYSA-N
+    // THC-O names acetates of more than one THC isomer: drawn as the acetate
+    // of (−)-trans-Δ9-THC, the usual one. DEWSJDIJFWQLOA-RTBURBONSA-N
+    'thc-o': { name: 'Δ9-THC acetate', cid: null, role: 'self', smiles: 'CCCCCc1cc(OC(C)=O)c2[C@@H]3C=C(C)CC[C@H]3C(C)(C)Oc2c1' },
 };
 
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(LOCAL);

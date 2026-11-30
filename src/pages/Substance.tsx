@@ -731,7 +731,10 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                     className="!mt-2"
                                     items={
                                         // Drawn here with RDKit: the drawing is RDKit's, the compound PubChem's.
-                                        structure.drawn
+                                        // One PubChem doesn't list has its formula worked out by RDKit too.
+                                        structure.drawn && !structure.cid
+                                            ? [{ what: detail.formula ? tr('Structure and formula') : tr('Structure'), name: 'RDKit', url: 'https://www.rdkit.org/' }]
+                                            : structure.drawn
                                             ? [
                                                   { what: tr('Structure'), name: 'RDKit', url: 'https://www.rdkit.org/' },
                                                   ...(detail.formula

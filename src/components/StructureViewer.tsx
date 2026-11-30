@@ -43,7 +43,7 @@ function loadShape(cid: number): Promise<Shape | null> {
 }
 
 /** Whether a compound has a shape in space, for the badge that says so. */
-export function useHasShape(cid: number | undefined): boolean {
+export function useHasShape(cid: number | null | undefined): boolean {
     const [has, setHas] = useState(false);
     useEffect(() => {
         setHas(false);
@@ -454,7 +454,7 @@ export function StructurePage({ id, index }: { id: string; index: IndexEntry[] |
     useEffect(() => {
         if (!structure) return;
         let live = true;
-        loadShape(structure.cid).then(s => {
+        (structure.cid ? loadShape(structure.cid) : Promise.resolve(null)).then(s => {
             if (!live) return;
             setShape(s);
             if (!s) setView('2d');
@@ -570,7 +570,9 @@ export function StructurePage({ id, index }: { id: string; index: IndexEntry[] |
                     <div className="mt-6 border-t-(length:--hairline) border-[var(--border)] pt-4">
                         <Cite
                             items={[
-                                { what: tr('Structure'), name: 'PubChem', page: `CID ${structure.cid}`, url: `https://pubchem.ncbi.nlm.nih.gov/compound/${structure.cid}` },
+                                structure.drawn
+                                    ? { what: tr('Structure'), name: 'RDKit', url: 'https://www.rdkit.org/' }
+                                    : { what: tr('Structure'), name: 'PubChem', page: `CID ${structure.cid}`, url: `https://pubchem.ncbi.nlm.nih.gov/compound/${structure.cid}` },
                                 ...(shape ? [{ what: tr('3D shape'), name: tr('worked out with RDKit'), url: 'https://www.rdkit.org/' }] : []),
                             ]}
                         />

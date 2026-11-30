@@ -26,10 +26,11 @@ for (const [id, profile] of Object.entries(profiles)) {
     Object.assign(detail, profile.fields);
     if (profile.compound) {
         const { cid, formula, molarMass } = profile.compound;
-        row.cid = cid;
         Object.assign(detail, { formula, molarMass });
-        const url = `https://pubchem.ncbi.nlm.nih.gov/compound/${cid}`;
-        if (!detail.helpfulLinks.some(link => link.url === url)) {
+        // No CID: PubChem doesn't list it, and RDKit worked out the formula.
+        if (cid) row.cid = cid;
+        const url = cid && `https://pubchem.ncbi.nlm.nih.gov/compound/${cid}`;
+        if (url && !detail.helpfulLinks.some(link => link.url === url)) {
             detail.helpfulLinks.push({ title: 'PubChem', description: 'Chemistry, safety and literature', url });
         }
     }
