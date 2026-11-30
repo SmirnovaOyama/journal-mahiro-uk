@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { DurationRow } from '../lib/data';
 import {
     clockAt,
@@ -300,10 +300,8 @@ export function Timeline({ row, wording = 'feel' }: { row: DurationRow; wording?
     const [dialOpen, setDialOpen] = useState(false);
     // A course with a guessed peak draws a session's curve, but isn't
     // stated here as times: the timings the data does give are listed instead.
-    const course = useMemo(() => {
-        const c = courseOf(row);
-        return c && !c.guessed ? c : null;
-    }, [row]);
+    const drawn = useMemo(() => courseOf(row), [row]);
+    const course = drawn && !drawn.guessed ? drawn : null;
     // Drawn at its real width, so the clock labels stay 13px on any screen.
     const box = useRef<HTMLDivElement>(null);
     const [W, setW] = useState(640);
@@ -313,19 +311,35 @@ export function Timeline({ row, wording = 'feel' }: { row: DurationRow; wording?
         const ro = new ResizeObserver(([e]) => setW(Math.max(240, Math.round(e.contentRect.width))));
         ro.observe(el);
         return () => ro.disconnect();
-    }, [course]);
+    }, [drawn]);
     const total = parseSpan(row.total);
     const span = (x: NonNullable<ReturnType<typeof parseSpan>>) => formatSpan(x);
     const title = <h2 className="text-sm font-medium text-[var(--text)] truncate">{tr('How long')}</h2>;
 
+    // A guessed shape is still drawn, said to be an estimate, with the
+    // timings the source does give listed under it rather than clock times.
+    const estimate = drawn?.guessed ? (
+        <div className="mb-3">
+            <div ref={box} className="-mx-4 md:-mx-6">
+                <Curve course={drawn} start={drawn.over < 60 ? 0 : start} W={W} relative={drawn.over < 60} wording={drawn.fromHalfLife ? 'level' : wording} />
+            </div>
+            <p className="footnote !mt-1">
+                {drawn.fromHalfLife
+                    ? tr('Estimated: the level in the body, worked out from the half-life, not how long it’s felt.')
+                    : tr('Estimated: no source says when it peaks, so the shape is worked out from the times below.')}
+            </p>
+        </div>
+    ) : null;
+
     // Windows timed from the dose with no peak to draw are listed as windows.
-    if (!course && row.elapsed) return <ElapsedTimeline row={row} />;
+    if (!course && row.elapsed) return <ElapsedTimeline row={row} before={estimate} />;
     // Only a half-life: said as that, not as how long it's felt.
     if (!course && row.halfLife) {
         const tmax = parseSpan(row.peak);
         return (
             <div>
                 <div className="flex items-center justify-between gap-3 mb-1">{title}</div>
+                {estimate}
                 <div className="settings-section">
                     {tmax && (
                         <div className="fact-row">
@@ -338,7 +352,7 @@ export function Timeline({ row, wording = 'feel' }: { row: DurationRow; wording?
                         <span className="tabular">{span(parseSpan(row.halfLife)!)}</span>
                     </div>
                 </div>
-                <p className="footnote">{tr('No source times how long it’s felt. A session’s chart draws the level in the body from the half-life instead, as an estimate.')}</p>
+
             </div>
         );
     }
@@ -356,6 +370,7 @@ export function Timeline({ row, wording = 'feel' }: { row: DurationRow; wording?
         return (
             <div>
                 <div className="flex items-center justify-between gap-3 mb-1">{title}</div>
+                {estimate}
                 {rows.length ? (
                     <div className="settings-section">
                         {rows.map(([k, v]) => (
@@ -498,7 +513,7 @@ export function Timeline({ row, wording = 'feel' }: { row: DurationRow; wording?
 
 /** Uncombined time windows measured from exposure. Some references supply
  *  these windows rather than lengths of successive phases. */
-export function ElapsedTimeline({ row }: { row: Omit<DurationRow, 'roa'> }) {
+export function ElapsedTimeline({ row, before }: { row: Omit<DurationRow, 'roa'>; before?: ReactNode }) {
     const windows = [
         [tr('First effects'), parseSpan(row.onset)],
         [tr('Peak window'), parseSpan(row.peak)],
@@ -511,6 +526,7 @@ export function ElapsedTimeline({ row }: { row: Omit<DurationRow, 'roa'> }) {
     return (
         <div>
             <h2 className="text-sm font-medium">{tr('How long')}</h2>
+            {before && <div className="mt-2">{before}</div>}
             <div className="settings-section mt-2">
                 {windows.map(([label, span]) => span && (
                     <div className="py-2" key={label}>
