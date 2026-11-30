@@ -271,6 +271,11 @@ const RULES: { when: (x: Set<Trait>, y: Set<Trait>) => boolean; verdict: ComboSt
     verdict: 'Caution',
     note: () => tr('The caffeine adds to the stimulant’s push on heart rate, blood pressure and body temperature, and to the jitters and lost sleep. Keep the tea weak and the stimulant dose low, and drink water too.'),
   },
+  {
+    when: (x, y) => (x.has('coffee') && y.has('stimulant')) || (y.has('coffee') && x.has('stimulant')),
+    verdict: 'Caution',
+    note: () => tr('Coffee’s caffeine adds to the stimulant’s push on heart rate, blood pressure and body temperature, and to the jitters and lost sleep. Keep to one ordinary cup, skip the espresso, and drink water too.'),
+  },
   // An energy drink with a stimulant, or with alcohol.
   {
     when: (x, y) => (x.has('energy') && y.has('stimulant')) || (y.has('energy') && x.has('stimulant')),
@@ -447,6 +452,12 @@ const RULES: { when: (x: Set<Trait>, y: Set<Trait>) => boolean; verdict: ComboSt
     when: (x, y) => x.has('energy') || y.has('energy'),
     verdict: 'Low risk',
     note: () => tr('An energy drink isn’t known to change how this one works. Its caffeine can keep you awake and on edge, more so late in the day or from more than one can.'),
+  },
+  // And coffee with what it isn't known to touch.
+  {
+    when: (x, y) => x.has('coffee') || y.has('coffee'),
+    verdict: 'Low risk',
+    note: () => tr('Coffee isn’t known to change how this one works. Its caffeine can keep you awake and on edge, more so late in the day or from espresso.'),
   },
   // And tea with what it isn't known to touch.
   {

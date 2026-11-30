@@ -17,6 +17,8 @@
 // under `passages`. What each one does with other things is AI's (the pairs
 // below, and src/lib/traits.ts `caffeine` and `tea`), and says so.
 
+import { CAFFEINE_TOLERANCE, TOLERANCE_WARNINGS } from './caffeine-tolerance.mjs';
+
 const EFSA = 'https://www.efsa.europa.eu/en/topics/topic/caffeine';
 const NHS_IRON = 'https://www.nhs.uk/conditions/iron-deficiency-anaemia/';
 const NHS_PREGNANCY = 'https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/';
@@ -26,7 +28,7 @@ const CAFFEINE_WIKI = 'https://en.wikipedia.org/wiki/Caffeine';
 /* ── the dose rail, as scripts/lib/heart-medicines.mjs draws one ────────── */
 const fmt = (n) => String(Number(n.toFixed(3)));
 const span = ([a, b], unit) => (a === b ? `${fmt(a)} ${unit}` : `${fmt(a)}–${fmt(b)} ${unit}`);
-function rail({ roa, unit = 'mL', light, common, strong, heavy, source = 'USDA, EFSA' }) {
+export function rail({ roa, unit = 'mL', light, common, strong, heavy, source = 'USDA, EFSA' }) {
   const lo = light[0] * 0.8;
   const hi = Math.max(heavy * 1.35, common[1] * 2.2);
   return {
@@ -51,7 +53,7 @@ function rail({ roa, unit = 'mL', light, common, strong, heavy, source = 'USDA, 
 const STRONG = 'Oral (strong brew)';
 // Caffeine drunk in tea: felt within half an hour, at its highest in the
 // blood after about an hour, and halved in about five.
-const TIMES = (roa) => ({ roa, onset: '10–30 min', comeup: '20–45 min', peak: '1–2 h', offset: '2–4 h', afterEffects: '—', total: '4–6 h' });
+export const TIMES = (roa) => ({ roa, onset: '10–30 min', comeup: '20–45 min', peak: '1–2 h', offset: '2–4 h', afterEffects: '—', total: '4–6 h' });
 
 /* ── what both teas say ─────────────────────────────────────────────────── */
 
@@ -89,14 +91,14 @@ const ADVISORY = (mugs) =>
 const SIDE =
   'Too much caffeine, more likely from strong tea or many cups, makes you jittery, anxious and restless, with a fast heartbeat, a headache, an upset stomach and trouble sleeping. Strong tea on an empty stomach can make you feel sick. Drunk every day, the body gets used to it, and stopping suddenly can bring a headache, tiredness and low mood for a few days. Its tannins can stain the teeth.';
 
-const BODY = [
+export const BODY = [
   { what: 'absorbed', says: 'Nearly all of its caffeine' },
   { what: 'halfLife', says: 'About 5 h (3–7 h), longer in pregnancy and on the pill, shorter in smokers' },
   { what: 'brokenDown', says: 'In the liver, by CYP1A2, into paraxanthine, theobromine and theophylline' },
   { what: 'leaves', says: 'Through the kidneys, in urine' },
 ];
 
-const EFFECTS = [
+export const EFFECTS = [
   { name: 'Stimulation' },
   { name: 'Wakefulness' },
   { name: 'Focus enhancement' },
@@ -122,6 +124,7 @@ const ai = (substance, status, note) => ({ substance, status, ai: true, note });
 const COMBOS = [
   ai('Caffeine', 'Caution', MIX.caffeine),
   ai('Yerba mate', 'Caution', MIX.caffeine),
+  ai('Coffee', 'Caution', MIX.caffeine),
   ai('Amphetamines', 'Caution', MIX.stimulant),
   ai('MDMA', 'Caution', MIX.stimulant),
   ai('Cocaine', 'Caution', MIX.stimulant),
@@ -144,6 +147,7 @@ const common = {
   durationRows: [TIMES('Oral'), TIMES(STRONG)],
   subjectiveEffects: EFFECTS,
   sideEffects: { text: SIDE, source: 'EFSA, NHS' },
+  tolerance: CAFFEINE_TOLERANCE,
 };
 
 export const TEAS = [
@@ -165,7 +169,7 @@ export const TEAS = [
       source: 'USDA',
     },
     advisory: ADVISORY('four mugs of strong black tea'),
-    warnings: [W.iron, W.pregnancy, W.sleep, W.hot, W.medicines],
+    warnings: [W.iron, W.pregnancy, W.sleep, ...TOLERANCE_WARNINGS, W.hot, W.medicines],
     doseBasis:
       'Amounts are for one sitting, in mL of tea. An ordinary mug of black tea, 250 mL, holds about 50 mg of caffeine; strong tea, brewed long with plenty of leaves, about twice that. Heavy starts at about 200 mg of caffeine at once, the most EFSA calls safe for an adult, and 400 mg a day in all, coffee and other drinks included.',
     doseMaxTick: 1500,
@@ -215,6 +219,7 @@ export const TEAS = [
       W.iron,
       W.pregnancy,
       W.sleep,
+      ...TOLERANCE_WARNINGS,
       W.hot,
       W.medicines,
     ],

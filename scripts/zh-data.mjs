@@ -65,6 +65,7 @@ const TAIWAN = {
     // The mood stabiliser, which no Wikidata label gave a Chinese name.
     lithium: '鋰鹽',
     'green-tea': '綠茶',
+    coffee: '咖啡',
     'monster-energy': '魔爪',
     // Wikidata's label is in 简体 characters, which 正體中文 doesn't write.
     'vitamin-b12': '維生素B12',
@@ -131,6 +132,7 @@ const MAINLAND = {
     'black-tea': '红茶',
     lithium: '锂盐',
     'green-tea': '绿茶',
+    coffee: '咖啡',
     'monster-energy': '魔爪',
     hydroxybupropion: '羟基安非他酮',
     // The estradiol family
@@ -208,6 +210,11 @@ const HAND_OTHER = {
         search: '濃茶, 浓茶, 濃紅茶, 浓红茶, 奶茶, 港式奶茶, 檸檬茶, 柠檬茶, 英式紅茶, 英式红茶, 伯爵茶, 錫蘭紅茶, 锡兰红茶, 阿薩姆, 阿萨姆, 大吉嶺, 大吉岭, 祁門紅茶, 祁门红茶, 正山小種, 正山小种, 滇紅, 滇红, 金駿眉, 金骏眉, 茶, 茶葉, 茶叶',
         hant: '濃茶, 奶茶, 伯爵茶, 阿薩姆, 祁門紅茶',
         hans: '浓茶, 奶茶, 伯爵茶, 阿萨姆, 祁门红茶',
+    },
+    coffee: {
+        search: '咖啡因飲料, 咖啡因饮料, 黑咖啡, 美式咖啡, 美式, 拿鐵, 拿铁, 拿鐵咖啡, 拿铁咖啡, 卡布奇諾, 卡布奇诺, 濃縮咖啡, 浓缩咖啡, 義式濃縮, 意式浓缩, 特濃咖啡, 特浓咖啡, 澳白, 摩卡, 瑪奇朵, 玛奇朵, 手沖咖啡, 手冲咖啡, 滴濾咖啡, 滴滤咖啡, 即溶咖啡, 速溶咖啡, 冷萃, 冷萃咖啡, 冰咖啡, 法壓壺, 法压壶, 摩卡壺, 摩卡壶, 土耳其咖啡, 阿拉比卡, 羅布斯塔, 罗布斯塔, 咖啡豆',
+        hant: '濃縮咖啡, 美式咖啡, 拿鐵, 卡布奇諾, 即溶咖啡',
+        hans: '浓缩咖啡, 美式咖啡, 拿铁, 卡布奇诺, 速溶咖啡',
     },
     'green-tea': {
         search: '濃綠茶, 浓绿茶, 濃茶, 浓茶, 抹茶, 煎茶, 玉露, 龍井, 龙井, 西湖龍井, 西湖龙井, 碧螺春, 毛尖, 信陽毛尖, 信阳毛尖, 黃山毛峰, 黄山毛峰, 茉莉花茶, 香片, 珠茶, 綠茶萃取物, 绿茶提取物, 茶多酚, 兒茶素, 儿茶素, 茶, 茶葉, 茶叶',
