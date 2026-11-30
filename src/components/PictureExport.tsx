@@ -54,6 +54,66 @@ export const usePictureStyle = () =>
         () => style,
     );
 
+/* What's on the picture, and its colours: chosen in Settings, Features,
+   under the style, and kept on this device as the style is. Everything is
+   on until turned off; the colours follow the app unless set. */
+export const PICTURE_PARTS = ['title', 'chart', 'structures', 'doses', 'times', 'mixes', 'rating'] as const;
+export type PicturePart = (typeof PICTURE_PARTS)[number];
+export type PictureTheme = 'app' | 'light' | 'dark';
+export interface PictureLook {
+    off: PicturePart[];
+    theme: PictureTheme;
+}
+const LOOK_KEY = 'journal.picture-look.v1';
+const readLook = (): PictureLook => {
+    try {
+        const kept = JSON.parse(localStorage.getItem(LOOK_KEY) ?? '{}') as Partial<PictureLook>;
+        return {
+            off: Array.isArray(kept.off) ? kept.off.filter((k): k is PicturePart => (PICTURE_PARTS as readonly string[]).includes(k)) : [],
+            theme: kept.theme === 'light' || kept.theme === 'dark' ? kept.theme : 'app',
+        };
+    } catch {
+        return { off: [], theme: 'app' };
+    }
+};
+let look = readLook();
+export function setPictureLook(next: Partial<PictureLook>) {
+    look = { ...look, ...next };
+    try {
+        localStorage.setItem(LOOK_KEY, JSON.stringify(look));
+    } catch {
+        /* for this visit only */
+    }
+    styleSubs.forEach(f => f());
+}
+export const usePictureLook = () =>
+    useSyncExternalStore(
+        f => {
+            styleSubs.add(f);
+            return () => {
+                styleSubs.delete(f);
+            };
+        },
+        () => look,
+    );
+
+/** A picture with what's turned off taken out, in the colours chosen. */
+export function withLook(p: Picture, l: PictureLook): Picture {
+    const off = new Set(l.off);
+    return {
+        ...p,
+        title: off.has('title') ? undefined : p.title,
+        chart: !off.has('chart'),
+        structures: !off.has('structures'),
+        doses: off.has('doses') ? p.doses.map(d => ({ ...d, detail: '' })) : p.doses,
+        substances: p.substances.map(s => ({ ...s, doses: off.has('doses') ? [] : s.doses, words: off.has('times') ? undefined : s.words })),
+        words: off.has('times') ? undefined : p.words,
+        pairs: off.has('mixes') ? undefined : p.pairs,
+        rating: off.has('rating') ? undefined : p.rating,
+        theme: l.theme === 'app' ? p.theme : l.theme,
+    };
+}
+
 async function drawn(make: () => Picture): Promise<File> {
     const picture = make();
     const { draw } = await import('../lib/picture');
