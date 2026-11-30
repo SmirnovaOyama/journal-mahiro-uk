@@ -96,7 +96,13 @@ export function since(t: number, now: number) {
     return m < 60 * 48 ? formatMinutes(m) : tr('{0} days', { 0: Math.round(m / 1440) });
 }
 
-const fmtDose = (n: number) => (n >= 100 ? String(Math.round(n)) : String(Math.round(n * 100) / 100));
+/** An amount as it's read: whole from 100, one decimal from 1 (41.67 is
+ *  41.7, as a tablet's share works out), two below that (0.25). */
+const fmtDose = (n: number) => {
+    const places = n >= 100 ? 0 : n >= 1 ? 1 : 2;
+    const f = 10 ** places;
+    return String(Math.round(n * f) / f);
+};
 const amountOf = (i: Ingestion) =>
     i.dose == null ? (tr('amount unknown')) : `${i.estimate ? '~' : ''}${fmtDose(i.dose)} ${i.unit}`;
 
@@ -179,12 +185,17 @@ function DoseRow({
     byId,
     open,
     onToggle,
+    color,
+    inProduct = false,
 }: {
     i: Ingestion;
     index: IndexEntry[] | null;
     byId: Map<string, IndexEntry>;
     open: boolean;
     onToggle: () => void;
+    color: string;
+    /** One ingredient of a product: the product's header says how, when and what. */
+    inProduct?: boolean;
 }) {
     const { update, remove } = useJournal();
     const entry = byId.get(i.substance);
@@ -194,19 +205,27 @@ function DoseRow({
                 type="button"
                 onClick={onToggle}
                 aria-expanded={open}
-                className={`w-[calc(100%+1rem)] -mx-2 px-2 py-3 flex items-center gap-3 text-start rounded-[var(--radius-md)] hover:bg-[var(--surface-hover)] ${open ? 'bg-[var(--surface-hover)]' : ''}`}
+                className={`${rowBleed} ${inProduct ? 'min-h-11 py-2' : 'min-h-14 py-3'} flex items-center gap-3 text-start ${open ? 'bg-[var(--surface-hover)]' : ''}`}
             >
+                {/* Its curve's colour: which line on the chart above is this one. */}
+                <span className="size-2.5 shrink-0 rounded-full" style={{ background: color }} aria-hidden="true" />
                 <span className="flex-1 min-w-0">
-                    <span className="flex items-baseline justify-between gap-3">
-                        <span className={`text-sm font-medium ${on} [overflow-wrap:anywhere]`}>{(entry && shownName(entry)) || i.name}</span>
-                        <span className={`text-xs tabular-nums ${muted} shrink-0`}>{clock(i.time)}</span>
-                    </span>
-                    <span className={`mt-0.5 flex flex-wrap items-baseline gap-x-3 text-xs tabular-nums ${muted}`}>
-                        <span className={i.dose != null ? `${on} font-medium` : ''}>{amountOf(i)}</span>
-                        <span>{roaName(i.route)}</span>
-                        {i.note && <span className="truncate max-w-[14rem]">{i.note}</span>}
-                    </span>
+                    <span className={`block text-sm font-medium ${on} [overflow-wrap:anywhere]`}>{(entry && shownName(entry)) || i.name}</span>
+                    {!inProduct && (
+                        <span className={`mt-0.5 flex flex-wrap items-baseline gap-x-1.5 text-xs tabular-nums ${muted}`}>
+                            <span>{clock(i.time)}</span>
+                            <span aria-hidden="true">·</span>
+                            <span>{roaName(i.route)}</span>
+                            {i.note && (
+                                <>
+                                    <span aria-hidden="true">·</span>
+                                    <span className="truncate max-w-[14rem]">{i.note}</span>
+                                </>
+                            )}
+                        </span>
+                    )}
                 </span>
+                <span className={`shrink-0 text-sm tabular-nums ${i.dose != null ? `${on} font-medium` : muted}`}>{amountOf(i)}</span>
                 <ChevronDown size={16} className={`chev ${muted} shrink-0 ${open ? 'rotate-180' : ''}`} />
             </button>
             <div className="disclosure disclosure-bleed" data-open={open} {...(open ? {} : { inert: '' })}>
@@ -238,6 +257,66 @@ function DoseRow({
                     )}
                 </div>
             </div>
+        </div>
+    );
+}
+
+/** A session's doses, the latest first. The ingredients of one product
+ *  taken at once (logged together, with the product as their note) sit
+ *  under one heading that says how much of it, when and how, instead of
+ *  each row saying it again. */
+function DoseList({
+    doses,
+    index,
+    byId,
+    openRow,
+    setOpenRow,
+    color,
+}: {
+    doses: Ingestion[];
+    index: IndexEntry[] | null;
+    byId: Map<string, IndexEntry>;
+    openRow: string | null;
+    setOpenRow: (f: (o: string | null) => string | null) => void;
+    color: (x: string) => string;
+}) {
+    const groups: Ingestion[][] = [];
+    for (const i of [...doses].sort((a, b) => b.time - a.time)) {
+        const last = groups[groups.length - 1];
+        const head = last?.[0];
+        if (head && i.note && head.note === i.note && head.route === i.route && Math.abs(head.time - i.time) < 60_000) last.push(i);
+        else groups.push([i]);
+    }
+    const row = (i: Ingestion, inProduct = false) => (
+        <DoseRow
+            key={i.id}
+            i={i}
+            index={index}
+            byId={byId}
+            color={color(i.substance)}
+            inProduct={inProduct}
+            open={openRow === i.id}
+            onToggle={() => setOpenRow(o => (o === i.id ? null : i.id))}
+        />
+    );
+    return (
+        <div className="settings-section">
+            {groups.map(g =>
+                g.length === 1 ? (
+                    row(g[0])
+                ) : (
+                    <div key={g[0].id} className="py-2">
+                        <div className="flex items-baseline justify-between gap-3 pt-1.5 pb-1">
+                            <span className={`text-sm font-medium ${on} [overflow-wrap:anywhere]`}>{g[0].note}</span>
+                            <span className={`shrink-0 text-xs tabular-nums ${muted}`}>
+                                {clock(Math.min(...g.map(i => i.time)))} · {roaName(g[0].route)}
+                            </span>
+                        </div>
+                        {/* Its ingredients, hung from it on a thread. */}
+                        <div className="ms-1 border-s border-[var(--border)] ps-3">{[...g].sort((a, b) => a.time - b.time).map(i => row(i, true))}</div>
+                    </div>
+                ),
+            )}
         </div>
     );
 }
@@ -882,16 +961,7 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
                 {/* What was taken and the tolerance it leaves come next. */}
                 <section className="mt-8">
                     <h2 className="group-heading mb-1">{tr('Doses')}</h2>
-                    {[...s.ingestions].reverse().map(i => (
-                        <DoseRow
-                            key={i.id}
-                            i={i}
-                            index={index}
-                            byId={byId}
-                            open={openRow === i.id}
-                            onToggle={() => setOpenRow(o => (o === i.id ? null : i.id))}
-                        />
-                    ))}
+                    <DoseList doses={s.ingestions} index={index} byId={byId} openRow={openRow} setOpenRow={setOpenRow} color={color} />
                 </section>
 
                 <section className="mt-8">
