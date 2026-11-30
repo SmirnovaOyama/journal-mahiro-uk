@@ -22,6 +22,7 @@ import { ClockDial } from './ClockDial';
 import { headerAction, headerActionAccent } from './PageHeader';
 import { LINGER_DAYS, PARACETAMOL, PARACETAMOL_DAY_MG, PARACETAMOL_SOURCE, lastNightOf, lastTime, lingering, nightTotal, paracetamolMg, sessionOver } from '../lib/advice';
 import { medicinesOf, productsOf, usePerson } from '../lib/person';
+import { knownWhat, searchKnownProducts } from '../lib/products';
 import { LastTimeNote, gramsText } from './JournalNotes';
 import { Link } from './Link';
 import { useFeatures } from '../lib/features';
@@ -485,6 +486,22 @@ export function IngestionForm({
                         {isCareSearch(q) && <CareNote q={q} />}
                         {q.trim() && (
                             <div className="mt-2 flex flex-col">
+                                {/* A box the site knows (lib/products.ts), opened in the product form. */}
+                                {onProduct &&
+                                    feat.on('products') &&
+                                    searchKnownProducts(q).map(p => (
+                                        <button
+                                            type="button"
+                                            key={p.id}
+                                            className="flex items-center gap-3 py-2 text-start rounded-[var(--radius-md)] hover:bg-[var(--surface-hover)] -mx-2 px-2"
+                                            onClick={() => onProduct(`known:${p.id}`)}
+                                        >
+                                            <span className="flex-1 min-w-0 text-sm text-[var(--text)]">
+                                                {p.name}
+                                                <span className="block text-xs text-[var(--text-muted)]">{knownWhat(p)}</span>
+                                            </span>
+                                        </button>
+                                    ))}
                                 {hits.map(h => (
                                     <button
                                         type="button"

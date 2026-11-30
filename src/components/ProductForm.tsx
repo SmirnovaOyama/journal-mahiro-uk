@@ -4,6 +4,7 @@ import { convertAmount, fmtAmount, nameOf, search, type IndexEntry } from '../li
 import { phraseList, tr } from '../lib/i18n';
 import { SESSION_GAP, newId, sessionsOf, useJournal, type Ingestion } from '../lib/journal';
 import { productsOf, usePerson, type Product, type ProductPart } from '../lib/person';
+import { knownProduct, knownParts, knownWhat, searchKnownProducts, type KnownProduct } from '../lib/products';
 import { useNavHeldAway } from './BottomNav';
 import { useUpdateHeld } from '../lib/update';
 import Choice from './Choice';
@@ -22,8 +23,10 @@ import Switch from './Switch';
    own, so the journal's warnings and paracetamol's running total see what
    was really taken.
 
-   No product comes filled in: what is in a box differs by country and by
-   year, and only the box in hand says. */
+   A product comes filled in only where its label is on a public record
+   (lib/products.ts), said where it was read and to be checked against the
+   box: what is in a box differs by country and by year, and only the box
+   in hand says. */
 
 const PERS = ['tablet', 'capsule', 'mL', 'sachet', 'piece'] as const;
 const PART_UNITS = ['mg', 'μg', 'g'];
@@ -34,7 +37,18 @@ interface Draft {
     per: string;
     parts: (Omit<ProductPart, 'amount'> & { amount: string })[];
     route?: string;
+    /** The known product it was filled in from (lib/products.ts). */
+    from?: string;
 }
+
+/** A draft filled in from a known product's label. */
+const draftOf = (k: KnownProduct, id = newId()): Draft => ({
+    id,
+    name: k.name,
+    per: k.per,
+    parts: knownParts(k).map(p => ({ ...p, amount: String(Number(p.amount.toPrecision(4))) })),
+    from: k.id,
+});
 
 function toLocalInput(t: number) {
     const d = new Date(t);
@@ -74,10 +88,16 @@ export function ProductForm({
     useUpdateHeld();
     const paracetamolOn = useFeature('paracetamol');
 
+    // A known box asked for by name (`known:<id>`, from the dose form's
+    // search): the one kept under its name if there is one, else filled in.
+    const known = initial?.startsWith('known:') ? knownProduct(initial.slice(6)) : undefined;
+    const keptKnown = known && products.find(p => p.name === known.name);
     const [chosen, setChosen] = useState<string | null>(
-        initial && products.some(p => p.id === initial) ? initial : products.length === 1 ? products[0].id : null,
+        keptKnown ? keptKnown.id : initial && products.some(p => p.id === initial) ? initial : products.length === 1 && !known ? products[0].id : null,
     );
-    const [draft, setDraft] = useState<Draft | null>(products.length ? null : { id: newId(), name: '', per: 'tablet', parts: [] });
+    const [draft, setDraft] = useState<Draft | null>(
+        known && !keptKnown ? draftOf(known) : products.length || known ? null : { id: newId(), name: '', per: 'tablet', parts: [] },
+    );
     const [q, setQ] = useState('');
     const [countText, setCountText] = useState('');
     const [time, setTime] = useState(() => initialTime ?? Date.now());
@@ -121,6 +141,7 @@ export function ProductForm({
             if (!draft.parts.some(p => p.substance === substance)) setDraft({ ...draft, parts: [...draft.parts, { substance, name, amount: '', unit: 'mg' }] });
             setQ('');
         };
+        const fromKnown = draft.from ? knownProduct(draft.from) : undefined;
         const setPart = (k: number, patch: Partial<Draft['parts'][number]>) => setDraft({ ...draft, parts: draft.parts.map((p, i) => (i === k ? { ...p, ...patch } : p)) });
         return (
             <form
@@ -153,6 +174,13 @@ export function ProductForm({
                         value={draft.name}
                         onChange={e => setDraft({ ...draft, name: e.target.value })}
                     />
+                    {!draft.from &&
+                        searchKnownProducts(draft.name).map(k => (
+                            <button type="button" key={k.id} className="link-button mt-2 block text-start text-sm" onClick={() => setDraft(draftOf(k, draft.id))}>
+                                {tr('Fill in from the label of {0}', { 0: k.name })}
+                                <span className="block text-xs !text-[var(--text-muted)]">{knownWhat(k)}</span>
+                            </button>
+                        ))}
                 </div>
                 <div>
                     <span className={label}>{tr('Comes as')}</span>
@@ -216,9 +244,22 @@ export function ProductForm({
                             </button>
                         </div>
                     )}
-                    <p className="mt-3 text-xs text-[var(--text-muted)]">
-                        {tr('Each active ingredient and its amount are listed on the box or leaflet. Products differ from country to country, so nothing is filled in for you.')}
-                    </p>
+                    {fromKnown ? (
+                        <p className="mt-3 text-xs leading-relaxed text-[var(--text-muted)]">
+                            {tr('Filled in from the label of {0} as sold in Japan: what it lists for {1}, divided by {1}. Check it against your box, which may differ by country or by year.', {
+                                0: fromKnown.name,
+                                1: fromKnown.per === 'mL' ? tr('{0} mL', { 0: fromKnown.labelPer }) : tr('{0} tablets', { 0: fromKnown.labelPer }),
+                            })}{' '}
+                            {tr('Amounts are of the salt the label names: {0}.', { 0: phraseList(fromKnown.parts.map(p => p.label)) })}{' '}
+                            <a href={fromKnown.source.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-[3px]">
+                                {tr('PMDA package insert')}
+                            </a>
+                        </p>
+                    ) : (
+                        <p className="mt-3 text-xs text-[var(--text-muted)]">
+                            {tr('Each active ingredient and its amount are listed on the box or leaflet. Products differ from country to country, so nothing is filled in for you.')}
+                        </p>
+                    )}
                 </div>
                 <div className="flex items-center gap-3 pt-1">
                     <button type="submit" className="btn-primary" disabled={!canSave}>
