@@ -781,6 +781,7 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
                                     index={index}
                                     byId={byId}
                                     initial={{ time: live ? Date.now() : s.end + 30 * 60_000 }}
+                                    joinByDefault
                                     onSave={i => {
                                         add(i);
                                         if (isHrt(i.substance)) {
