@@ -1,12 +1,19 @@
 // Coffee, written by hand like the teas (scripts/lib/teas.mjs), whose dose
 // rail, timings and body it borrows: a drink taken for its caffeine.
 //
-// A dose is what's drunk in one sitting, in mL, with two rows: coffee as a
-// cup or mug (filter, drip, instant, cafetière, Americano), about 45 mg of
-// caffeine in 100 mL, and espresso, about 130 mg in 100 mL (EFSA: 90 mg in a
-// 200 mL cup of filter coffee, 80 mg in a 60 mL espresso; the NHS: 100 mg in
-// a cup of instant). Each row's heavy level starts at about 200 mg, the most
-// EFSA calls safe at once for an adult. Timings are caffeine's, drunk, and
+// A dose is what's drunk in one sitting, in mL, with a row for each kind
+// whose caffeine in 100 mL differs enough to matter, as Monster's cans do:
+//   filter or Americano  ~45 mg   EFSA (90 mg in 200 mL)
+//   instant              ~40 mg   Health Canada (76-106 mg in 237 mL), EFSA
+//   milky coffee         ~35 mg   Hong Kong CFS (latte 300, cappuccino 390 mg/L)
+//   cold brew            ~60 mg   ready to drink; 48-180 mg in reviews
+//   espresso             ~130 mg  EFSA (80 mg in 60 mL)
+//   decaf                ~2 mg    EFSA (4 mg in 200 mL), McCusker 2006
+// Each row's heavy level starts at about 200 mg, the most EFSA calls safe at
+// once for an adult, except decaf's, which can't get there. Kinds that differ
+// less from each other than one shop's cup from another's (drip, pour-over,
+// cafetière, Americano) share a row rather than pretend to a precision
+// coffee doesn't have. Timings are caffeine's, drunk, and
 // its tolerance is caffeine's (scripts/lib/caffeine-tolerance.mjs).
 //
 // Its words in Chinese are in src/lib/zh-Hant-data.ts and zh-Hans-data.ts.
@@ -21,7 +28,16 @@ const NHS_PREGNANCY = 'https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/
 const IARC = 'https://www.iarc.who.int/media-centre-iarc-news-drinking-very-hot-beverages';
 const CAFFEINE_WIKI = 'https://en.wikipedia.org/wiki/Caffeine';
 const CAFESTOL_WIKI = 'https://en.wikipedia.org/wiki/Cafestol';
+const FILTER = 'Oral (filter)';
+const INSTANT = 'Oral (instant)';
+const MILKY = 'Oral (milky coffee)';
+const COLD = 'Oral (cold brew)';
 const ESPRESSO = 'Oral (espresso)';
+const DECAF = 'Oral (decaf)';
+const HEALTH_CANADA = 'https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/food-additives/caffeine-foods.html';
+const CFS_HK = 'https://www.cfs.gov.hk/english/programme/programme_rafs/programme_rafs_fci_01_04.html';
+const BREW_REVIEW = 'https://www.mdpi.com/2076-3417/14/23/11395';
+const DECAF_STUDY = 'https://pubmed.ncbi.nlm.nih.gov/17132260/';
 
 const MIX = {
   caffeine: 'Both have caffeine, and it adds up. Count every cup and can: past about 200 mg at once or 400 mg in a day, jitters, a racing heart, sickness and lost sleep are likely. Caffeine pills or powder on top of strong tea are where people get poisoned.',
@@ -46,7 +62,7 @@ export const COFFEE = [
     tolerance: CAFFEINE_TOLERANCE,
     summarySources: 'EFSA, NHS',
     durationSources: 'EFSA',
-    durationRows: [TIMES('Oral'), TIMES(ESPRESSO)],
+    durationRows: [FILTER, INSTANT, MILKY, COLD, ESPRESSO, DECAF].map(TIMES),
     subjectiveEffects: EFFECTS,
     sideEffects: {
       text: 'Too much caffeine, more likely from big or strong cups or many of them, makes you jittery, anxious and restless, with a fast heartbeat, a headache, an upset stomach and trouble sleeping. Coffee can bring on heartburn and send you to the toilet. Drunk every day, the body gets used to it, and stopping suddenly can bring a headache, tiredness and low mood for a few days. It can stain the teeth.',
@@ -95,17 +111,33 @@ export const COFFEE = [
       },
     ],
     doseBasis:
-      'Amounts are for one sitting, in mL of coffee. EFSA puts a 200 mL cup of filter coffee at about 90 mg of caffeine and a 60 mL espresso at about 80 mg, and the NHS a cup of instant at about 100 mg; coffee-shop coffee and cold brew can hold more. Heavy starts at about 200 mg of caffeine at once, the most EFSA calls safe for an adult, and 400 mg a day in all, tea and other drinks included.',
+      'Amounts are for one sitting, in mL of the coffee picked above. Each kind’s amounts are drawn from its own caffeine in 100 mL, so that heavy starts at about 200 mg of caffeine at once, the most EFSA calls safe for an adult, and 400 mg a day in all, tea and other drinks included. Coffee’s caffeine varies a lot with the beans, the brewing and the shop, so the same kind can hold half or twice as much: these are rough. Decaf can’t reach 200 mg, and its levels are only how much is drunk.',
     doseMaxTick: 1000,
     doseUnit: 'mL',
     doseRows: [
       {
-        ...rail({ roa: 'Oral', light: [100, 200], common: [200, 300], strong: [300, 450], heavy: 450, source: 'EFSA, NHS' }),
-        note: 'Filter, drip, instant, cafetière and Americano: about 45 mg of caffeine in 100 mL, so 200 mg in about 450 mL.',
+        ...rail({ roa: FILTER, light: [100, 200], common: [200, 300], strong: [300, 450], heavy: 450, source: 'EFSA' }),
+        note: 'Filter, drip, pour-over, cafetière and Americano: about 45 mg of caffeine in 100 mL, 90 mg in a 200 mL cup, so 200 mg in about 450 mL. A big coffee-shop cup can hold twice that.',
+      },
+      {
+        ...rail({ roa: INSTANT, light: [100, 250], common: [250, 350], strong: [350, 500], heavy: 500, source: 'Health Canada, EFSA' }),
+        note: 'Instant, a spoonful stirred into hot water: about 30 to 45 mg of caffeine in 100 mL, so 200 mg in about 500 mL. A heaped spoon or two holds more.',
+      },
+      {
+        ...rail({ roa: MILKY, light: [150, 300], common: [300, 450], strong: [450, 550], heavy: 550, source: 'Hong Kong Centre for Food Safety' }),
+        note: 'Latte, cappuccino, flat white and mocha, by the whole cup, milk and all: about 30 to 40 mg of caffeine in 100 mL in coffee-shop cups, from one or two shots of espresso, so 200 mg in about 550 mL. An extra shot adds more.',
+      },
+      {
+        ...rail({ roa: COLD, light: [100, 175], common: [175, 250], strong: [250, 330], heavy: 330, source: 'Applied Sciences' }),
+        note: 'Cold brew, steeped cold for many hours: from about 50 to 180 mg of caffeine in 100 mL, as strong as it’s made. These amounts are for about 60, a usual ready-to-drink one, so 200 mg in about 330 mL. Concentrate, meant to be topped up with water or milk, holds far more: read the label.',
       },
       {
         ...rail({ roa: ESPRESSO, light: [20, 40], common: [40, 80], strong: [80, 150], heavy: 150, source: 'EFSA' }),
-        note: 'Espresso, and the shots in a latte, cappuccino or flat white: about 130 mg of caffeine in 100 mL, 80 mg in a 60 mL double, so 200 mg in about 150 mL. Count a milky coffee by its shots, not its size.',
+        note: 'Espresso, straight or as a shot in something: about 130 mg of caffeine in 100 mL, 80 mg in a 60 mL double, so 200 mg in about 150 mL. For a milky one, pick milky coffee instead.',
+      },
+      {
+        ...rail({ roa: DECAF, light: [100, 250], common: [250, 500], strong: [500, 1000], heavy: 1000, source: 'EFSA, J Anal Toxicol' }),
+        note: 'Decaf isn’t caffeine-free: about 2 mg of caffeine in 100 mL, and up to about 15 mg in a big coffee-shop cup. Even a litre holds well under 200 mg, so these levels are only how much is drunk.',
       },
     ],
     combinations: [
@@ -128,6 +160,10 @@ export const COFFEE = [
       { title: 'Wikipedia', description: 'Encyclopedia article', url: 'https://en.wikipedia.org/wiki/Coffee' },
       { title: 'EFSA: Caffeine', description: 'Food safety authority', url: EFSA },
       { title: 'Wikipedia: Caffeine', description: 'Encyclopedia article', url: CAFFEINE_WIKI },
+      { title: 'Health Canada: Caffeine in foods', description: 'Food safety authority', url: HEALTH_CANADA },
+      { title: 'Hong Kong Centre for Food Safety: Caffeine in coffee', description: 'Food safety authority', url: CFS_HK },
+      { title: 'Applied Sciences: Caffeine by brewing method', description: 'Research article', url: BREW_REVIEW },
+      { title: 'J Anal Toxicol: Caffeine in decaf', description: 'Research article', url: DECAF_STUDY },
       { title: '維基百科', description: 'zh:Encyclopedia article', url: 'https://zh.wikipedia.org/zh-tw/%E5%92%96%E5%95%A1' },
       { title: '维基百科', description: 'zh:Encyclopedia article', url: 'https://zh.wikipedia.org/zh-cn/%E5%92%96%E5%95%A1' },
     ],
