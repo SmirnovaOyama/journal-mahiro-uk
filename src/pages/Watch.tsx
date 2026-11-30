@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from '../components/Link';
-import { Molecule } from '../components/Molecule';
 import PageHeader, { PAGE_COLUMN } from '../components/PageHeader';
 import { SessionChart, whereEach, type ChartDose } from '../components/SessionChart';
 import { loadCombos, nameOf, type ComboMatrix, type IndexEntry } from '../lib/data';
@@ -25,7 +24,11 @@ const QUIET = 6 * 60_000;
 
 function when(t: number, now: number) {
     const d = new Date(t);
-    if (d.toDateString() === new Date(now).toDateString()) return clock(t);
+    const today = new Date(now);
+    if (d.toDateString() === today.toDateString()) return clock(t);
+    const y = new Date(today);
+    y.setDate(today.getDate() - 1);
+    if (d.toDateString() === y.toDateString()) return `${tr('Yesterday')} ${clock(t)}`;
     return `${d.toLocaleDateString(dateLocale(), { weekday: 'short' })} ${clock(t)}`;
 }
 
@@ -157,92 +160,104 @@ export function Watch({ id, byId }: { id: string; byId: Map<string, IndexEntry> 
         );
     if (!night) return null;
 
+    const alarm = missed || quiet;
     return (
         <div className="md:pb-32">
             <PageHeader title={title} subtitle={tr('Shared until {0}', { 0: when(night.expires, now) })} />
             <div className={`${PAGE_COLUMN} mt-3 pb-12`}>
-                <section className="space-y-2 text-base leading-7" aria-live="polite">
+                {/* How they are: the check-in and their device, first, in a card
+                    that turns red when either has gone quiet. */}
+                <section
+                    className={`rounded-[var(--radius-lg)] border-(length:--hairline) p-4 text-base leading-7 ${alarm ? 'border-[var(--danger)] bg-[color-mix(in_oklab,var(--danger)_8%,transparent)]' : 'border-[var(--border)]'}`}
+                    aria-live="polite"
+                >
                     {due != null && (
-                        <p className={`text-xl font-semibold ${missed ? 'text-[var(--danger)]' : 'text-[var(--text)]'}`}>
+                        <p className={`text-lg font-semibold leading-snug ${missed ? 'text-[var(--danger)]' : 'text-[var(--text)]'}`}>
                             {missed
                                 ? tr('Missed a check-in. Last checked in at {0}, {1} ago.', { 0: clock(night.checked), 1: formatMinutes(Math.max(1, Math.round((now - night.checked) / 60000))) })
                                 : tr('Checked in at {0}. The next is due by {1}.', { 0: clock(night.checked), 1: clock(due) })}
                         </p>
                     )}
-                    <p className={quiet ? 'font-semibold text-[var(--warning)]' : muted}>
+                    <p className={`${due != null ? 'mt-1 text-sm' : ''} ${quiet ? 'font-semibold text-[var(--warning)]' : muted}`}>
                         {quiet
                             ? tr('No updates from their device for {0}. The page may be closed, the screen off, or the signal lost.', { 0: formatMinutes(Math.round((now - night.sent) / 60000)) })
                             : tr('Last update from their device: {0}.', { 0: clock(night.sent) })}
                         {state === 'offline' && ` ${tr('This device has no connection now.')}`}
                     </p>
-                    {(missed || quiet) && <p>{tr('Call them, or go to them. If they can’t be woken or aren’t breathing normally, call an ambulance.')}</p>}
-                    <p className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1">
+                    {alarm && <p className="mt-2">{tr('Call them, or go to them. If they can’t be woken or aren’t breathing normally, call an ambulance.')}</p>}
+                    <p className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
                         <Link to={{ page: 'emergency' }} className="font-semibold text-[var(--danger)] underline underline-offset-[3px]">
                             {tr('In an emergency')}
                         </Link>
                         {due != null && typeof Notification !== 'undefined' && !alerts && Notification.permission !== 'denied' && (
-                            <button type="button" className="link-button" onClick={() => void Notification.requestPermission().then(p => setAlerts(p === 'granted'))}>
+                            <button type="button" className="link-button text-sm" onClick={() => void Notification.requestPermission().then(p => setAlerts(p === 'granted'))}>
                                 {tr('Tell me when a check-in is missed')}
                             </button>
                         )}
                     </p>
-                    {due != null && <p className={`text-xs ${muted}`}>{tr('While this page is open, it plays a sound when a check-in is missed.')}</p>}
+                    {due != null && <p className={`mt-2 text-xs leading-5 ${muted}`}>{tr('While this page is open, it plays a sound when a check-in is missed.')}</p>}
                 </section>
 
-                <section className="mt-8">
-                    <h2 className="group-heading mb-1">{tr('What was taken')}</h2>
-                    {doses.length ? (
-                        <ul className="settings-section">
-                            {[...doses].reverse().map(i => (
-                                <li key={i.id} className="flex items-center gap-3 py-2.5">
-                                    <span className={`w-[4.5rem] shrink-0 text-sm tabular-nums ${muted}`}>{when(i.time, now)}</span>
-                                    {byId.get(i.substance) && <Molecule id={i.substance} form={byId.get(i.substance)!.form} size="sm" />}
-                                    <span className="min-w-0 flex-1">
-                                        <Link to={{ page: 'substance', id: i.substance }} className="block font-semibold text-[var(--text)] no-underline [overflow-wrap:anywhere]">
-                                            {local(i.substance, i.name)}
-                                        </Link>
-                                        <span className="block text-sm tabular-nums">
-                                            {i.dose == null ? tr('amount unknown') : `${i.estimate ? '~' : ''}${i.dose} ${i.unit}`}, {roaName(i.route)}
-                                        </span>
-                                    </span>
-                                </li>
-                            ))}
-                        </ul>
-                    ) : (
-                        <p className={`text-sm ${muted}`}>{tr('Nothing logged in this session yet.')}</p>
-                    )}
-                    {night.medicines.length > 0 && (
-                        <div className="mt-3 text-sm">
-                            <p className={muted}>{tr('Takes every day:')}</p>
-                            <ul className="mt-1 space-y-1.5">
-                                {night.medicines.map(m => (
-                                    <li key={m.id} className="flex items-center gap-3 font-medium text-[var(--text)]">
-                                        {byId.get(m.id) && <Molecule id={m.id} form={byId.get(m.id)!.form} size="sm" />}
-                                        <span className="min-w-0 [overflow-wrap:anywhere]">{local(m.id, m.name)}</span>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    )}
-                    {night.weightKg && (
-                        <p className="mt-1 text-sm">
-                            <span className={muted}>{tr('Body weight:')} </span>
-                            {Number(night.weightKg.toFixed(1))} kg
-                        </p>
-                    )}
-                </section>
-
+                {/* Where each dose is: what someone watching wants next. */}
                 {chart.length > 0 && (
                     <section className="mt-8">
                         <h2 className="group-heading mb-2">{tr('Where it is now')}</h2>
                         <SessionChart doses={chart} now={now} />
                         <div className="mt-2 space-y-1">
                             {whereEach(chart, now).map(({ d, end, over, phase }) => (
-                                <p key={d.id} className="text-sm text-[var(--text)]">
-                                    {over ? tr('{0} is over', { 0: d.label ?? '' }) : tr('{0}: {1}, ends around {2}', { 0: d.label ?? '', 1: phase, 2: clock(end) })}
+                                <p key={d.id} className="flex items-center gap-2 text-sm text-[var(--text)]">
+                                    <span className="inline-block size-2.5 shrink-0 rounded-full" style={{ background: d.color }} aria-hidden />
+                                    <span className={over ? muted : ''}>
+                                        {over ? tr('{0} is over', { 0: d.label ?? '' }) : tr('{0}: {1}, ends around {2}', { 0: d.label ?? '', 1: phase, 2: clock(end) })}
+                                    </span>
                                 </p>
                             ))}
-                            <p className={`text-xs ${muted}`}>{tr('Times are estimates based on typical durations and may differ for them.')}</p>
+                            <p className={`pt-1 text-xs ${muted}`}>{tr('Times are estimates based on typical durations and may differ for them.')}</p>
+                        </div>
+                    </section>
+                )}
+
+                <section className="mt-8">
+                    <h2 className="group-heading mb-1">{tr('What was taken')}</h2>
+                    {doses.length ? (
+                        <ul className="settings-section">
+                            {[...doses].reverse().map(i => (
+                                <li key={i.id} className="flex items-start gap-3 py-3">
+                                    <span className="mt-1 size-2.5 shrink-0 rounded-full" style={{ background: colors.get(i.substance) }} aria-hidden />
+                                    <span className="min-w-0 flex-1">
+                                        <Link to={{ page: 'substance', id: i.substance }} className="block font-semibold leading-snug text-[var(--text)] no-underline [overflow-wrap:anywhere]">
+                                            {local(i.substance, i.name)}
+                                        </Link>
+                                        <span className={`mt-0.5 block text-sm leading-snug [overflow-wrap:anywhere] ${muted}`}>
+                                            {i.dose == null ? tr('amount unknown') : `${i.estimate ? '~' : ''}${i.dose} ${i.unit}`}, {roaName(i.route)}
+                                        </span>
+                                    </span>
+                                    <span className={`shrink-0 whitespace-nowrap text-sm tabular-nums ${muted}`}>{when(i.time, now)}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    ) : (
+                        <p className={`text-sm ${muted}`}>{tr('Nothing logged in this session yet.')}</p>
+                    )}
+                </section>
+
+                {/* What they chose to send about themselves, for paramedics. */}
+                {(night.medicines.length > 0 || night.weightKg) && (
+                    <section className="mt-8">
+                        <h2 className="group-heading mb-1">{tr('About them')}</h2>
+                        <div className="settings-section">
+                            {night.weightKg && (
+                                <div className="fact-row">
+                                    <span>{tr('Body weight')}</span>
+                                    <span className="tabular">{Number(night.weightKg.toFixed(1))} kg</span>
+                                </div>
+                            )}
+                            {night.medicines.length > 0 && (
+                                <div className="fact-row">
+                                    <span>{tr('Takes every day')}</span>
+                                    <span>{night.medicines.map(m => local(m.id, m.name)).join(tr(', '))}</span>
+                                </div>
+                            )}
                         </div>
                     </section>
                 )}

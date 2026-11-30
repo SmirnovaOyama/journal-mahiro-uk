@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import type { IndexEntry } from '../lib/data';
 import { tr } from '../lib/i18n';
-import { checkIn, dueAt, setCheckInEvery, setShareScope, shareLink, startShare, stopShare, useShare, type Share, type ShareScope } from '../lib/watch';
+import { checkIn, dueAt, setCheckInEvery, setShareWhat, shareLink, startShare, stopShare, useShare, type Share, type ShareScope, type ShareWhat } from '../lib/watch';
 import Segmented from './Segmented';
+import Switch from './Switch';
 import { useFeature } from '../lib/features';
 import { toast } from '../lib/eggs';
 
@@ -87,32 +88,46 @@ const SCOPES = [
 ] as const;
 
 /** Shares tonight, or hands the link over again if it's shared already. */
-export function shareTonight(current: Share | null, scope: ShareScope = 'session') {
+export function shareTonight(current: Share | null, what: ShareWhat = { scope: 'session' }) {
     if (!current && !navigator.onLine) {
         toast(tr('Sharing needs an internet connection.'));
         return;
     }
-    void handOver(shareLink(current ?? startShare({ hours: 12, every: 30, scope })));
+    void handOver(shareLink(current ?? startShare({ hours: 12, every: 30, ...what })));
 }
 
-/** Which doses the person watching sees. */
-function ScopePicker({ value, onChange }: { value: ShareScope; onChange: (v: ShareScope) => void }) {
+/** What the person watching sees: which doses, and whether the body weight
+ *  and the medicines taken every day go with them. */
+function ShareOptions({ value, onChange }: { value: ShareWhat; onChange: (v: ShareWhat) => void }) {
+    const scope: ShareScope = value.scope ?? 'session';
+    const row = 'flex items-center justify-between gap-3';
     return (
-        <div className="mt-4">
-            <div className="flex items-center justify-between gap-3">
-                <span className="text-sm text-[var(--text)]">{tr('What they see')}</span>
-                <Segmented
-                    aria-label={tr('What they see')}
-                    options={SCOPES.map(o => ({ id: o.id, label: tr(o.label) }))}
-                    value={value}
-                    onChange={v => onChange(v as ShareScope)}
-                />
+        <div className="mt-4 space-y-3">
+            <div>
+                <div className={row}>
+                    <span className="text-sm text-[var(--text)]">{tr('What they see')}</span>
+                    <Segmented
+                        aria-label={tr('What they see')}
+                        options={SCOPES.map(o => ({ id: o.id, label: tr(o.label) }))}
+                        value={scope}
+                        onChange={v => onChange({ ...value, scope: v as ShareScope })}
+                    />
+                </div>
+                <p className={`mt-1.5 text-xs ${muted}`}>
+                    {scope === 'session'
+                        ? tr('Only the doses in the session going on now.')
+                        : tr('Every dose from the last 24 hours, from other sessions too.')}
+                </p>
             </div>
-            <p className={`mt-1.5 text-xs ${muted}`}>
-                {value === 'session'
-                    ? tr('Only the doses in the session going on now.')
-                    : tr('Every dose from the last 24 hours, from other sessions too.')}
-            </p>
+            <div className={row}>
+                <label htmlFor="share-weight" className="text-sm text-[var(--text)]">{tr('Your body weight')}</label>
+                <Switch id="share-weight" checked={!!value.withWeight} onChange={v => onChange({ ...value, withWeight: v })} />
+            </div>
+            <div className={row}>
+                <label htmlFor="share-medicines" className="text-sm text-[var(--text)]">{tr('Medicines you take every day')}</label>
+                <Switch id="share-medicines" checked={!!value.withMedicines} onChange={v => onChange({ ...value, withMedicines: v })} />
+            </div>
+            <p className={`text-xs ${muted}`}>{tr('Either can help paramedics if something goes wrong.')}</p>
         </div>
     );
 }
@@ -120,7 +135,7 @@ function ScopePicker({ value, onChange }: { value: ShareScope; onChange: (v: Sha
 export function ShareNight(_: { byId: Map<string, IndexEntry> }) {
     const share = useShare();
     const wanted = useFeature('watch');
-    const [scope, setScope] = useState<ShareScope>('session');
+    const [what, setWhat] = useState<ShareWhat>({ scope: 'session', withWeight: false, withMedicines: false });
     useTick(60_000);
 
     if (!wanted) return null;
@@ -133,8 +148,8 @@ export function ShareNight(_: { byId: Map<string, IndexEntry> }) {
                 <p className={`text-sm ${muted}`}>
                     {tr('A link for someone you trust. They’ll see what you log in this session, how far along each dose is, and whether you’ve checked in. It’s encrypted on this device, and the key is in the link: the server keeps a copy it can’t read for 12 hours.')}
                 </p>
-                <ScopePicker value={scope} onChange={setScope} />
-                <button type="button" className="btn-primary mt-4" onClick={() => shareTonight(null, scope)}>
+                <ShareOptions value={what} onChange={setWhat} />
+                <button type="button" className="btn-primary mt-4" onClick={() => shareTonight(null, what)}>
                     {tr('Share this session')}
                 </button>
             </section>
@@ -149,7 +164,7 @@ export function ShareNight(_: { byId: Map<string, IndexEntry> }) {
             <p className={`text-sm ${muted}`}>
                 {tr('Anyone with this link can see this session’s doses until then, so it’s meant only for the person watching. They’ll see updates while this site is open on your device.')}
             </p>
-            <ScopePicker value={share.scope ?? 'session'} onChange={setShareScope} />
+            <ShareOptions value={share} onChange={setShareWhat} />
             <div className="mt-4 flex items-center justify-between gap-3">
                 <span className="text-sm text-[var(--text)]">{tr('Ask me to check in')}</span>
                 <Segmented
