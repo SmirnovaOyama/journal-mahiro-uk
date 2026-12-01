@@ -65,6 +65,7 @@ export type SettingsSub =
     | 'sync'
     | 'security'
     | 'two-factor'
+    | 'passkeys'
     | 'admin'
     | 'admin-overview'
     | 'admin-accounts';
@@ -90,6 +91,7 @@ const SETTINGS_SUBS: readonly SettingsSub[] = [
     'sync',
     'security',
     'two-factor',
+    'passkeys',
     'admin',
     'admin-overview',
     'admin-accounts',

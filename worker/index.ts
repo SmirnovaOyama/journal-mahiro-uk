@@ -19,7 +19,7 @@ import { checkPair, worst, type PairResult } from '../src/lib/mix';
 import { SITE, essayPreview, kindPreview, mixPreview, pagePreview, sitePreview, structuresPreview, substancePreview, xunxunPreview, type Preview } from '../src/lib/preview';
 import { addressLang, parse } from '../src/lib/routes';
 import { XUNXUN_ID } from '../src/lib/xunxun';
-import { handleApi, type ApiEnv } from './api';
+import { PASSKEY_HOSTS, handleApi, type ApiEnv } from './api';
 import { handleTelegram, type TelegramEnv } from './telegram';
 
 interface Env extends ApiEnv, TelegramEnv {
@@ -35,6 +35,16 @@ declare class HTMLRewriter {
     ): HTMLRewriter;
     transform(res: Response): Response;
 }
+
+/** What every page says about how it may be shown: as public/_headers has
+ *  it for the files served straight from the build. */
+const SECURITY_HEADERS: Record<string, string> = {
+    'content-security-policy': "frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+    'x-frame-options': 'DENY',
+    'x-content-type-options': 'nosniff',
+    'referrer-policy': 'strict-origin-when-cross-origin',
+    'strict-transport-security': 'max-age=31536000',
+};
 
 async function json<T>(env: Env, origin: string, path: string): Promise<T | undefined> {
     const res = await env.ASSETS.fetch(new Request(origin + path));
@@ -203,6 +213,13 @@ export default {
         // The site as a Telegram bot (worker/telegram.ts).
         if (url.pathname === '/api/telegram') return handleTelegram(request, env, { load: path => json(env, url.origin, path), speak: speakFor });
 
+        /* The other addresses the site answers on, which may use the
+           passkeys made for its own (worker/api.ts, relyingParty). */
+        if (url.pathname === '/.well-known/webauthn')
+            return new Response(JSON.stringify({ origins: PASSKEY_HOSTS.map(h => `https://${h}`) }), {
+                headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=3600' },
+            });
+
         // Accounts and their encrypted journals (worker/api.ts).
         if (url.pathname.startsWith('/api/')) return handleApi(request, env);
 
@@ -329,6 +346,7 @@ export default {
         headers.set('content-type', 'text/html; charset=utf-8');
         // The page names its data's build; let it be checked each visit.
         headers.set('cache-control', 'public, max-age=0, must-revalidate');
+        for (const [k, v] of Object.entries(SECURITY_HEADERS)) headers.set(k, v);
         // A page for something that isn't there says so, for search engines.
         if (!page.found || page.privatePage) headers.set('x-robots-tag', 'noindex');
         return new Response(res.body, { status: page.found ? 200 : 404, headers });

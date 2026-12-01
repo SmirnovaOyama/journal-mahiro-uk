@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useId, useState } from 'react';
+import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { go, type SettingsSub } from '../lib/router';
 import {
     ApiError,
@@ -7,15 +7,19 @@ import {
     dismissNote,
     fetchAccount,
     newRecoveryKey,
+    passkeyAutofill,
+    passkeysHere,
     recover,
     refreshUser,
     signIn,
+    signInWithPasskey,
     signOut,
     signOutDevice,
     signOutOtherDevices,
     signUp,
     syncNow,
     unlock,
+    unlockWithPasskey,
     useAccount,
     type AccountInfo,
     type AccountState,
@@ -152,10 +156,25 @@ export function AccountTile() {
     );
 }
 
-function UnlockForm() {
+function UnlockForm({ passkeys }: { passkeys: boolean }) {
     const [password, setPassword] = useState('');
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const [here, setHere] = useState(false);
+    useEffect(() => {
+        if (passkeys) void passkeysHere().then(setHere);
+    }, [passkeys]);
+    const withPasskey = async () => {
+        setBusy(true);
+        setError(null);
+        try {
+            await unlockWithPasskey();
+        } catch (err) {
+            if (!(err instanceof ApiError && err.code === 'CANCELLED')) setError(message(err));
+        } finally {
+            setBusy(false);
+        }
+    };
     const submit = async (e: React.FormEvent) => {
         e.preventDefault();
         setBusy(true);
@@ -178,6 +197,11 @@ function UnlockForm() {
             <Submit busy={busy} busyLabel={tr('Unlocking…')}>
                 {tr('Unlock')}
             </Submit>
+            {here && (
+                <button type="button" className="btn-secondary w-full" disabled={busy} onClick={() => void withPasskey()}>
+                    {tr('Unlock with a passkey')}
+                </button>
+            )}
         </form>
     );
 }
@@ -215,7 +239,7 @@ function SyncPart({ s, info }: { s: AccountState; info: AccountInfo | null }) {
                             )
                         }
                     />
-                    {status === 'locked' && <UnlockForm />}
+                    {status === 'locked' && <UnlockForm passkeys={!!info?.passkeys.length} />}
                 </div>
                 <p className={`mt-2 text-xs leading-relaxed ${muted}`}>
                     {tr('Syncs automatically: shortly after a change, when you return to the page, and every two minutes while it’s open.')}
@@ -251,6 +275,16 @@ function SecurityPart({ info }: { info: AccountInfo | null }) {
                 description={tf?.on ? tr('On, {0} backup {1} left', { 0: tf.backupCodes, 1: tf.backupCodes === 1 ? 'code' : 'codes' }) : tr('A code from an app as well as your password')}
                 onClick={() => go({ page: 'settings', sub: 'two-factor' })}
                 trailing={tf ? <span className={`shrink-0 text-xs ${tf.on ? 'text-[var(--accent-ink)] font-medium' : muted}`}>{tf.on ? tr('On') : tr('Off')}</span> : null}
+            />
+            <SettingsListItem
+                icon={Devices}
+                title={tr('Passkeys')}
+                description={
+                    info?.passkeys.length
+                        ? tr('{0} added', { 0: info.passkeys.length })
+                        : tr('Sign in with your face or fingerprint')
+                }
+                onClick={() => go({ page: 'settings', sub: 'passkeys' })}
             />
             <SettingsListItem icon={Codes} title={tr('Recovery key')} description={tr('Create a new one if you’ve lost it')} onClick={() => go({ page: 'settings', sub: 'recovery-key' })} />
         </div>
@@ -380,7 +414,7 @@ function SignedIn({ s, sub }: { s: AccountState; sub: SettingsSub }) {
     const adminTone = adminLocked ? 'text-[var(--warning)]' : undefined;
     const hints: Record<Part, string> = {
         sync: syncLine(s),
-        security: info?.twoFactor.on ? tr('Two-step sign-in is on') : tr('Password, two-step sign-in'),
+        security: info?.twoFactor.on ? tr('Two-step sign-in is on') : tr('Password, passkeys, two-step sign-in'),
         devices: devices ? tr('{0} signed in', { 0: devices }) : tr('Where you’re signed in'),
     };
 
@@ -484,6 +518,9 @@ function LeaveTiles() {
 /* ── signed out ─────────────────────────────────────────────────────── */
 
 type AuthTab = 'sign-in' | 'sign-up';
+/** What a passkey picked from the username field's list can fail with, after
+ *  which the list offers them again. */
+const AGAIN = new Set(['PASSKEY_FAILED', 'PASSKEY_UNKNOWN', 'TICKET', 'NO_PRF', 'KEY']);
 const AUTH_TABS: readonly AuthTab[] = ['sign-in', 'sign-up'];
 
 function SignedOut({
@@ -506,6 +543,58 @@ function SignedOut({
     const formId = useId();
     const isLogin = tab === 'sign-in';
 
+    /* Passkeys: a button, and where the browser can, the passkeys in the
+       username field's own list as well, waiting there until one is picked
+       or the person goes on another way. */
+    const [passkeys, setPasskeys] = useState(false);
+    const [autofill, setAutofill] = useState(false);
+    const [round, setRound] = useState(0);
+    const waiting = useRef<AbortController | null>(null);
+    useEffect(() => {
+        void passkeysHere().then(setPasskeys);
+        void passkeyAutofill().then(setAutofill);
+    }, []);
+    const passkeyFailed = (err: unknown) => {
+        if (!(err instanceof ApiError && err.code === 'CANCELLED')) setError(message(err));
+    };
+    useEffect(() => {
+        if (!autofill || !isLogin) return;
+        const ctl = new AbortController();
+        waiting.current = ctl;
+        // A challenge lasts five minutes (worker/api.ts): a new one before then.
+        const fresh = window.setTimeout(() => {
+            ctl.abort();
+            setRound(r => r + 1);
+        }, 270_000);
+        signInWithPasskey({ autofill: true, signal: ctl.signal })
+            .then(() => dismissNote())
+            .catch(err => {
+                if (ctl.signal.aborted) return;
+                passkeyFailed(err);
+                // A passkey was picked and didn't work: offered again. Anything
+                // before that (no connection, none here) waits for the button.
+                if (err instanceof ApiError && AGAIN.has(err.code)) setRound(r => r + 1);
+            });
+        return () => {
+            window.clearTimeout(fresh);
+            ctl.abort();
+        };
+    }, [autofill, isLogin, round]);
+    const withPasskey = async () => {
+        waiting.current?.abort();
+        setError(null);
+        setBusy(true);
+        try {
+            await signInWithPasskey();
+            dismissNote();
+        } catch (err) {
+            passkeyFailed(err);
+            setRound(r => r + 1);
+        } finally {
+            setBusy(false);
+        }
+    };
+
     const submit = async (e: React.FormEvent) => {
         e.preventDefault();
         setError(null);
@@ -519,10 +608,14 @@ function SignedOut({
         setBusy(true);
         if (!isLogin) onMaking(true);
         try {
-            if (isLogin) await signIn(name, password, needCode ? code : undefined);
+            if (isLogin) {
+                waiting.current?.abort();
+                await signIn(name, password, needCode ? code : undefined);
+            }
             else onMade({ code: await signUp(name, password), username: name });
             dismissNote();
         } catch (err) {
+            if (isLogin) setRound(r => r + 1);
             if (err instanceof ApiError && err.code === 'CODE_REQUIRED') {
                 // The password was right: now the second step.
                 setNeedCode(true);
@@ -585,7 +678,7 @@ function SignedOut({
                             setUsername(v);
                             setNeedCode(false);
                         }}
-                        autoComplete="username"
+                        autoComplete={isLogin && autofill ? 'username webauthn' : 'username'}
                         describedBy={error ? `${formId}-error` : undefined}
                     />
                     <div className="space-y-1.5">
@@ -615,6 +708,11 @@ function SignedOut({
                     <Submit busy={busy} busyLabel={isLogin ? tr('Signing in…') : tr('Creating your account…')}>
                         {isLogin ? tr('Sign in') : tr('Create account')}
                     </Submit>
+                    {isLogin && passkeys && !needCode && (
+                        <button type="button" className="btn-secondary w-full" disabled={busy} onClick={() => void withPasskey()}>
+                            {tr('Sign in with a passkey')}
+                        </button>
+                    )}
                     {isLogin && (
                         <p className="text-center">
                             <button type="button" className="link-button text-sm" onClick={() => go({ page: 'settings', sub: 'recover' })}>
@@ -857,7 +955,7 @@ export function RecoverPage() {
                                 <CodeField value={otp} onChange={setOtp} />
                             </div>
                         )}
-                        <p className="callout">{tr('All devices signed in to your account will be signed out. You’ll get a new recovery key, and this one will stop working.')}</p>
+                        <p className="callout">{tr('All devices signed in to your account will be signed out, and its passkeys removed. You’ll get a new recovery key, and this one will stop working.')}</p>
                         <Submit busy={busy} busyLabel={tr('Setting it…')}>
                             {tr('Set the new password')}
                         </Submit>
