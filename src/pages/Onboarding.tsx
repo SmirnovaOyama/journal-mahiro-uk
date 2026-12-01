@@ -22,7 +22,7 @@ import type { Lang } from '../lib/i18n';
 
    It opens on the language, so the rest is read in the reader's own, and
    closes on the disclaimer, which has to be agreed to before the site
-   opens: Escape goes to it rather than past it. Someone who saw the
+   opens. There's no way past the screens but through them. Someone who saw the
    intro before the disclaimer was part of it is shown just that screen. */
 
 const SEEN_KEY = 'journal-onboarding-seen';
@@ -596,13 +596,11 @@ export function Onboarding() {
 
     const go = (n: number) => setStep(Math.max(0, Math.min(last, n)));
     const next = () => (step !== last ? go(step + 1) : agreed && finish());
-    const skip = () => go(last);
 
     useEffect(() => {
         const on = (e: KeyboardEvent) => {
             if (e.key === 'ArrowRight') go(step + 1);
             else if (e.key === 'ArrowLeft') go(step - 1);
-            else if (e.key === 'Escape') skip();
         };
         window.addEventListener('keydown', on);
         return () => window.removeEventListener('keydown', on);
