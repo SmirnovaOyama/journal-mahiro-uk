@@ -27,10 +27,12 @@ const zh: Record<string, string> = {
        out itself rather than reading from the catalogue
        (src/pages/Onboarding.tsx). */
     'Alcohol': '酒精',
-    'Ketamine': '氯胺酮',
-    'Cannabis': '大麻',
-    'Mushrooms': '蕈类',
     'Caffeine': '咖啡因',
+    'Estradiol valerate': '戊酸雌二醇',
+    'Nicotine': '尼古丁',
+    'Melatonin': '褪黑素',
+    'Diphenhydramine': '苯海拉明',
+    'Cyproterone acetate': '醋酸环丙孕酮',
     'L-Theanine': 'L-茶氨酸',
     // App.tsx
     'Search': '搜索',
@@ -865,15 +867,13 @@ const zh: Record<string, string> = {
     'Mixing advice from TripSit and PsychonautWiki. Information, not medical advice. If someone is unresponsive or breathing slowly, call emergency services.': '混用建议来自 TripSit 与 PsychonautWiki。仅供参考，不是医疗建议。如果有人没有反应或呼吸缓慢，请拨打急救电话。',
 
     // pages/Onboarding.tsx
-    'Saturday night': '周六晚上',
-    'MDMA and Cannabis': 'MDMA 与大麻',
+    'Tuesday': '周二',
+    'Friday night': '周五晚上',
+    'Sunday night': '周日晚上',
+    'Estradiol valerate and Caffeine': '戊酸雌二醇与咖啡因',
+    'Alcohol, twice, and Nicotine': '酒精两次，加上尼古丁',
+    'Melatonin and L-Theanine': '褪黑素与 L-茶氨酸',
     'Monday': '周一',
-    'Friday': '周五',
-    'Thursday': '周四',
-    'Sunday afternoon': '周日下午',
-    'LSD and Cannabis': 'LSD 与大麻',
-    'Ketamine, taken twice': '氯胺酮，用了两次',
-    'Mushrooms and a Cannabis edible': '蕈类与大麻食品',
     'Caffeine, twice, and L-Theanine': '咖啡因两次，加上 L-茶氨酸',
     'No account needed': '不需要账号',
     'Kept on this device': '保存在此装置',
