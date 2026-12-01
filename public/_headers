@@ -1,0 +1,13 @@
+# Sent with every file the site serves straight from the build (Workers
+# static assets read this file). The pages the Worker writes itself get the
+# same, from worker/index.ts (SECURITY_HEADERS).
+#
+# No page of the site may be shown inside another site's frame (so none can
+# be laid under a fake one to steal a click or a typed password), none may
+# have its links' base or plugins changed, and every address is HTTPS.
+/*
+  Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000

@@ -21,7 +21,16 @@
    (ADMIN_KEY_HASH), never as the password, and its admin page works only
    with two-step sign-in on. The admin sees accounts, devices
    and sizes, and can sign an account out, lift a lock or delete it; no
-   journal can be read here, the admin's included. */
+   journal can be read here, the admin's included.
+
+   Passkeys (worker/webauthn.ts) sign in without the password, and unlock
+   the journal too: the device wraps the journal key with a secret the
+   passkey works out there (the PRF extension), which this server never
+   sees, so a passkey's copy of it is as closed to it as the others. A
+   passkey is already two steps (the device, and the face, finger or PIN
+   that unlocks it), so signing in with one asks for no code after. */
+
+import { ALGORITHMS, PROVIDERS, checkSignIn, clientData, readMade } from './webauthn';
 
 /* The runtime's own types, declared here so the Worker type-checks without
    all of @cloudflare/workers-types. */
@@ -70,6 +79,11 @@ const MAX_WATCH = 64_000;
 const MAX_WATCH_HOURS = 24;
 const WATCH_ID = /^[A-Za-z0-9_-]{22}$/;
 const WATCH_DATA = /^w1\.[A-Za-z0-9_-]{16}\.[A-Za-z0-9_-]{22,}$/;
+
+/** At most this many passkeys an account. */
+const MAX_PASSKEYS = 20;
+/** A challenge for a passkey lasts this long, in seconds. */
+const CHALLENGE_SECONDS = 300;
 
 const USERNAME = /^[A-Za-z0-9_-]{3,30}$/;
 const RESERVED = new Set(['admin', 'administrator', 'root', 'system', 'support', 'help', 'staff', 'owner', 'official', 'api', 'www', 'me', 'user', 'users', 'security', 'null', 'undefined', 'oyama', 'journal', 'mahiro']);
@@ -450,6 +464,95 @@ function recoveryOf(b: Record<string, unknown>): { auth: string; key: Wrapped } 
     return r && isKey(r.auth, 32) && isWrapped(r.key) ? { auth: r.auth, key: r.key } : null;
 }
 
+/* ── passkeys ───────────────────────────────────────────────────────── */
+
+/** The addresses the site answers on. Passkeys are made for the first, and
+ *  the others may use them too: it names them at /.well-known/webauthn
+ *  (worker/index.ts). */
+export const PASSKEY_HOSTS = ['journal.mahiro.uk', 'n55.mahiro.uk', 'od.mahiro.uk', 'trip.mahiro.uk'];
+
+/** Who a passkey is for, from where the request came: the relying party's
+ *  id, and the origin the browser must say it was on. Null where passkeys
+ *  aren't offered. */
+function relyingParty(request: Request): { rpId: string; origin: string } | null {
+    const url = new URL(request.url);
+    // A GET from the page itself carries no Origin, but says where it's from.
+    let o: URL;
+    try {
+        o = new URL(request.headers.get('origin') ?? request.headers.get('referer') ?? url.origin);
+    } catch {
+        return null;
+    }
+    const origin = o.origin;
+    if (o.protocol === 'https:' && PASSKEY_HOSTS.includes(o.hostname)) return { rpId: PASSKEY_HOSTS[0], origin };
+    // The Worker on its own address (workers.dev).
+    if (o.protocol === 'https:' && o.hostname === url.hostname) return { rpId: o.hostname, origin };
+    // On a computer, where the app's server passes /api/ on to `wrangler
+    // dev` (vite.config.ts). A passkey made there is for "localhost" alone:
+    // it can't sign for this site's own, nor they for it.
+    if (o.hostname === 'localhost') return { rpId: 'localhost', origin };
+    return null;
+}
+
+let passkeyTablesReady = false;
+
+/** The tables passkeys are kept in (migrations/0007_passkeys.sql), made if
+ *  they aren't there yet, so a deploy works before that's applied. */
+async function passkeyTables(db: D1Database) {
+    if (passkeyTablesReady) return;
+    await db.batch([
+        db.prepare(
+            `CREATE TABLE IF NOT EXISTS passkeys (id TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                alg INTEGER NOT NULL, public_key TEXT NOT NULL, counter INTEGER NOT NULL DEFAULT 0, name TEXT NOT NULL,
+                wrapped_key TEXT NOT NULL, created_at INTEGER NOT NULL DEFAULT (unixepoch()), last_used_at INTEGER)`,
+        ),
+        db.prepare('CREATE INDEX IF NOT EXISTS idx_passkeys_user ON passkeys(user_id)'),
+        db.prepare('CREATE TABLE IF NOT EXISTS passkey_challenges (hash TEXT PRIMARY KEY, purpose TEXT NOT NULL, user_id TEXT, expires_at INTEGER NOT NULL)'),
+        db.prepare('CREATE INDEX IF NOT EXISTS idx_passkey_challenges_expires ON passkey_challenges(expires_at)'),
+    ]);
+    passkeyTablesReady = true;
+}
+
+type Purpose = 'add' | 'sign-in';
+
+/** A new challenge for the browser to have a passkey sign, kept as its hash. */
+async function newChallenge(db: D1Database, purpose: Purpose, userId: string | null): Promise<string> {
+    const challenge = b64url(random(32));
+    const t = now();
+    await db.batch([
+        db.prepare('DELETE FROM passkey_challenges WHERE expires_at < ?').bind(t),
+        db
+            .prepare('INSERT INTO passkey_challenges (hash, purpose, user_id, expires_at) VALUES (?, ?, ?, ?)')
+            .bind(b64url(await sha256(utf8(challenge))), purpose, userId, t + CHALLENGE_SECONDS),
+    ]);
+    return challenge;
+}
+
+/** Whether `challenge` is one given out for this, still good; it's used up either way. */
+async function takeChallenge(db: D1Database, challenge: string, purpose: Purpose, userId: string | null): Promise<boolean> {
+    if (!/^[A-Za-z0-9_-]{43}$/.test(challenge)) return false;
+    const row = await db
+        .prepare('DELETE FROM passkey_challenges WHERE hash = ? RETURNING purpose, user_id, expires_at')
+        .bind(b64url(await sha256(utf8(challenge))))
+        .first<{ purpose: string; user_id: string | null; expires_at: number }>();
+    return !!row && row.purpose === purpose && row.expires_at >= now() && (row.user_id ?? null) === userId;
+}
+
+/** Bytes sent as base64url, at most `max` of them, or null. */
+function bytesOf(v: unknown, max: number): Uint8Array | null {
+    if (typeof v !== 'string' || !v || v.length > Math.ceil((max * 4) / 3) || !/^[A-Za-z0-9_-]+$/.test(v)) return null;
+    try {
+        return unb64url(v);
+    } catch {
+        return null;
+    }
+}
+
+const CREDENTIAL_ID = /^[A-Za-z0-9_-]{22,1400}$/;
+const NO_PASSKEYS = () => fail('NO_PASSKEYS', 'Passkeys aren’t available at this address.', 400);
+const PASSKEY_FAILED = () => fail('PASSKEY_FAILED', 'That passkey didn’t work. Please try again, or sign in with your password.', 401);
+const CHALLENGE_GONE = () => fail('TICKET', 'Timed out. Please start again.', 401);
+
 /* ── the routes ─────────────────────────────────────────────────────── */
 
 export async function handleApi(request: Request, env: ApiEnv): Promise<Response> {
@@ -460,6 +563,8 @@ export async function handleApi(request: Request, env: ApiEnv): Promise<Response
     if (!db) return fail('UNAVAILABLE', 'Accounts aren’t available here.', 503);
 
     try {
+        await passkeyTables(db);
+
         // Make an account.
         if (path === '/api/signup' && method === 'POST') {
             if (!(await allowed(env.RL_AUTH, `signup:${ipOf(request)}`))) return TOO_MANY();
@@ -508,7 +613,7 @@ export async function handleApi(request: Request, env: ApiEnv): Promise<Response
             const username = typeof b.username === 'string' ? b.username.trim() : '';
             const account = username.toLowerCase();
             if (!(await allowed(env.RL_AUTH, `login-ip:${ipOf(request)}`))) return TOO_MANY();
-            if (!(await allowed(env.RL_AUTH, `login-user:${account}`))) return TOO_MANY();
+            if (!(await allowed(env.RL_AUTH, `login-user:${account.slice(0, 64)}`))) return TOO_MANY();
             if (!USERNAME.test(username)) return WRONG();
             const locked = await lockedFor(db, account);
             if (locked) return LOCKED(locked);
@@ -546,7 +651,7 @@ export async function handleApi(request: Request, env: ApiEnv): Promise<Response
             const username = typeof b.username === 'string' ? b.username.trim() : '';
             const account = username.toLowerCase();
             if (!(await allowed(env.RL_AUTH, `recover-ip:${ipOf(request)}`))) return TOO_MANY();
-            if (!(await allowed(env.RL_AUTH, `recover-user:${account}`))) return TOO_MANY();
+            if (!(await allowed(env.RL_AUTH, `recover-user:${account.slice(0, 64)}`))) return TOO_MANY();
             const badKey = () => fail('INVALID_RECOVERY', 'That username and recovery key don’t match.', 401);
             if (!USERNAME.test(username)) return badKey();
             const locked = await lockedFor(db, account);
@@ -592,12 +697,63 @@ export async function handleApi(request: Request, env: ApiEnv): Promise<Response
                           WHERE id = ?`,
                     )
                     .bind(pw.salt, pw.hash, pw.wrapped, rc.salt, rc.hash, rc.wrapped, now(), user.id),
-                // A new password signs every device out.
+                // A new password signs every device out, and the recovery key
+                // is for when the account may be someone else's too: its
+                // passkeys go as well.
                 db.prepare('DELETE FROM sessions WHERE user_id = ?').bind(user.id),
+                db.prepare('DELETE FROM passkeys WHERE user_id = ?').bind(user.id),
             ]);
             await clearMisses(db, account);
             const token = await newSession(db, user.id, request);
             return ok({ token, user: publicUser(user, isAdmin(env, user)) });
+        }
+
+        // Signing in with a passkey: a challenge for it to sign, then the
+        // signature. Any passkey this account has will do (the browser offers
+        // them), and no code is asked for after: the passkey is two steps.
+        if (path === '/api/passkey/challenge' && method === 'POST') {
+            // Asked each time the sign-in form opens: the looser limit.
+            if (!(await allowed(env.RL_SYNC, `passkey-challenge:${ipOf(request)}`))) return TOO_MANY();
+            const rp = relyingParty(request);
+            if (!rp) return NO_PASSKEYS();
+            return ok({ challenge: await newChallenge(db, 'sign-in', null), rpId: rp.rpId });
+        }
+
+        if (path === '/api/passkey/sign-in' && method === 'POST') {
+            if (!(await allowed(env.RL_AUTH, `passkey-ip:${ipOf(request)}`))) return TOO_MANY();
+            const rp = relyingParty(request);
+            if (!rp) return NO_PASSKEYS();
+            const b = await body(request);
+            if (!b) return fail('BAD_REQUEST', 'Invalid request.', 400);
+            const cdBytes = bytesOf(b.clientDataJSON, 4096);
+            const ad = bytesOf(b.authenticatorData, 4096);
+            const sig = bytesOf(b.signature, 1024);
+            if (typeof b.id !== 'string' || !CREDENTIAL_ID.test(b.id) || !cdBytes || !ad || !sig) return fail('BAD_REQUEST', 'Invalid request.', 400);
+            const cd = clientData(cdBytes);
+            if (!cd || cd.type !== 'webauthn.get' || cd.origin !== rp.origin || cd.crossOrigin) return PASSKEY_FAILED();
+            if (!(await takeChallenge(db, cd.challenge, 'sign-in', null))) return CHALLENGE_GONE();
+            const row = await db
+                .prepare(
+                    `SELECT p.alg AS pk_alg, p.public_key AS pk_public_key, p.counter AS pk_counter, p.wrapped_key AS pk_key, u.*
+                       FROM passkeys p JOIN users u ON u.id = p.user_id
+                      WHERE p.id = ?`,
+                )
+                .bind(b.id)
+                .first<UserRow & { pk_alg: number; pk_public_key: string; pk_counter: number; pk_key: string }>();
+            // Gone from the account (or never on it): the browser can be told
+            // to stop offering it.
+            if (!row) return fail('PASSKEY_UNKNOWN', 'This passkey isn’t on any account here any more. Sign in with your password.', 401);
+            if (b.userHandle != null && b.userHandle !== b64url(utf8(row.id))) return PASSKEY_FAILED();
+            const counter = await checkSignIn({ alg: row.pk_alg, jwk: JSON.parse(row.pk_public_key) }, ad, cdBytes, sig, rp.rpId);
+            if (counter === null) return PASSKEY_FAILED();
+            // A counter that didn't go up means a copy of the passkey (most
+            // passkeys that sync keep theirs at 0, and then it says nothing).
+            if ((counter !== 0 || row.pk_counter !== 0) && counter <= row.pk_counter) return PASSKEY_FAILED();
+            await db.prepare('UPDATE passkeys SET counter = ?, last_used_at = ? WHERE id = ?').bind(counter, now(), b.id).run();
+            // Whoever was guessing the password, the owner is here.
+            await clearMisses(db, row.username_key);
+            const token = await newSession(db, row.id, request);
+            return ok({ token, user: publicUser(row, isAdmin(env, row)), key: JSON.parse(row.pk_key) });
         }
 
         // A night shared with a link. Neither side needs an account.
@@ -619,13 +775,17 @@ export async function handleApi(request: Request, env: ApiEnv): Promise<Response
         }
 
         if (path === '/api/account' && method === 'GET') {
-            const [sessions, vault, codes] = await Promise.all([
+            const [sessions, vault, codes, passkeys] = await Promise.all([
                 db
                     .prepare('SELECT id, device, created_at, last_used_at FROM sessions WHERE user_id = ? AND expires_at > ? ORDER BY last_used_at DESC')
                     .bind(user.id, now())
                     .all<{ id: string; device: string; created_at: number; last_used_at: number }>(),
                 db.prepare('SELECT version, size, updated_at FROM vaults WHERE user_id = ?').bind(user.id).first<{ version: number; size: number; updated_at: number }>(),
                 db.prepare('SELECT count(*) AS n FROM backup_codes WHERE user_id = ? AND used_at IS NULL').bind(user.id).first<{ n: number }>(),
+                db
+                    .prepare('SELECT id, name, wrapped_key, created_at, last_used_at FROM passkeys WHERE user_id = ? ORDER BY created_at')
+                    .bind(user.id)
+                    .all<{ id: string; name: string; wrapped_key: string; created_at: number; last_used_at: number | null }>(),
             ]);
             return ok({
                 user: publicUser(user, isAdmin(env, user)),
@@ -639,6 +799,17 @@ export async function handleApi(request: Request, env: ApiEnv): Promise<Response
                 })),
                 vault: vault ? { version: vault.version, size: vault.size, updated: vault.updated_at * 1000 } : null,
                 twoFactor: { on: !!user.totp_secret, backupCodes: user.totp_secret ? (codes?.n ?? 0) : 0 },
+                // Who passkeys here are for, or null where there are none.
+                passkeyRp: relyingParty(request)?.rpId ?? null,
+                passkeys: passkeys.results.map(p => ({
+                    id: p.id,
+                    name: p.name,
+                    // As the passkey wraps the journal key, for a device that
+                    // lost its own to unlock with it (it opens nothing here).
+                    key: JSON.parse(p.wrapped_key),
+                    created: p.created_at * 1000,
+                    used: p.last_used_at ? p.last_used_at * 1000 : null,
+                })),
             });
         }
 
@@ -690,6 +861,71 @@ export async function handleApi(request: Request, env: ApiEnv): Promise<Response
                 ]);
                 return ok({});
             }
+        }
+
+        // Adding a passkey: a challenge, then the passkey made with it, with
+        // the password, and the journal key as the passkey wraps it.
+        if (path === '/api/passkeys/challenge' && method === 'POST') {
+            const rp = relyingParty(request);
+            if (!rp) return NO_PASSKEYS();
+            const have = await db.prepare('SELECT id FROM passkeys WHERE user_id = ?').bind(user.id).all<{ id: string }>();
+            if (have.results.length >= MAX_PASSKEYS) return fail('TOO_MANY_PASSKEYS', 'This account has as many passkeys as it can. Remove one first.', 409);
+            return ok({
+                challenge: await newChallenge(db, 'add', user.id),
+                rpId: rp.rpId,
+                userId: b64url(utf8(user.id)),
+                exclude: have.results.map(r => r.id),
+                algorithms: ALGORITHMS,
+            });
+        }
+
+        if (path === '/api/passkeys' && method === 'POST') {
+            if (!(await allowed(env.RL_AUTH, `password:${user.id}`))) return TOO_MANY();
+            const rp = relyingParty(request);
+            if (!rp) return NO_PASSKEYS();
+            const b = await body(request);
+            if (!b) return fail('BAD_REQUEST', 'Invalid request.', 400);
+            const locked = await lockedFor(db, user.username_key);
+            if (locked) return LOCKED(locked);
+            if (!(await matches(user, b.auth))) {
+                await miss(db, user.username_key);
+                return fail('WRONG_PASSWORD', 'Incorrect password.', 403);
+            }
+            const cdBytes = bytesOf(b.clientDataJSON, 4096);
+            const att = bytesOf(b.attestationObject, 16_384);
+            if (!cdBytes || !att || !isWrapped(b.key)) return fail('BAD_REQUEST', 'Invalid request.', 400);
+            const cd = clientData(cdBytes);
+            const notAdded = () => fail('PASSKEY_FAILED', 'That passkey couldn’t be added. Please try again.', 400);
+            if (!cd || cd.type !== 'webauthn.create' || cd.origin !== rp.origin || cd.crossOrigin) return notAdded();
+            if (!(await takeChallenge(db, cd.challenge, 'add', user.id))) return CHALLENGE_GONE();
+            let made;
+            try {
+                made = await readMade(att, rp.rpId);
+            } catch {
+                return notAdded();
+            }
+            const name = PROVIDERS[made.aaguid] ?? deviceName(request.headers.get('user-agent') ?? '');
+            const t = now();
+            const added = await db
+                .prepare(
+                    `INSERT INTO passkeys (id, user_id, alg, public_key, counter, name, wrapped_key, created_at)
+                     SELECT ?, ?, ?, ?, ?, ?, ?, ?
+                      WHERE (SELECT count(*) FROM passkeys WHERE user_id = ?) < ?
+                     ON CONFLICT(id) DO NOTHING`,
+                )
+                .bind(made.id, user.id, made.alg, JSON.stringify(made.jwk), made.counter, name, JSON.stringify({ iv: b.key.iv, data: b.key.data }), t, user.id, MAX_PASSKEYS)
+                .run();
+            if (!added.meta?.changes) return fail('PASSKEY_TAKEN', 'This passkey can’t be added again.', 409);
+            await clearMisses(db, user.username_key);
+            return ok({ passkey: { id: made.id, name, created: t * 1000, used: null } }, 201);
+        }
+
+        // Removing one. The passkey itself stays wherever it's kept until
+        // it's deleted there; here it no longer signs in.
+        const pk = /^\/api\/passkeys\/([A-Za-z0-9_-]{22,1400})$/.exec(path);
+        if (pk && method === 'DELETE') {
+            await db.prepare('DELETE FROM passkeys WHERE id = ? AND user_id = ?').bind(pk[1], user.id).run();
+            return ok(null, 204);
         }
 
         // Sign out one other device, or (with no id) every other one.
@@ -933,6 +1169,7 @@ function deleteAccount(db: D1Database, user: UserRow, by: 'self' | 'admin'): D1P
         db.prepare('DELETE FROM vaults WHERE user_id = ?').bind(user.id),
         db.prepare('DELETE FROM sessions WHERE user_id = ?').bind(user.id),
         db.prepare('DELETE FROM backup_codes WHERE user_id = ?').bind(user.id),
+        db.prepare('DELETE FROM passkeys WHERE user_id = ?').bind(user.id),
         db.prepare('DELETE FROM users WHERE id = ?').bind(user.id),
         db.prepare('DELETE FROM login_backoff WHERE account = ?').bind(user.username_key),
         db.prepare('INSERT INTO deletion_log (reason, user_created_at) VALUES (?, ?)').bind(by, user.created_at),

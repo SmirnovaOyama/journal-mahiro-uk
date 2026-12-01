@@ -116,6 +116,18 @@ export async function recoveryKeys(code: string): Promise<Keys | null> {
     return bytes ? split(bytes, 'oyama-journal/v1/recovery') : null;
 }
 
+/* ── from a passkey ─────────────────────────────────────────────────── */
+
+/** What a passkey is asked to work out its secret from (the PRF extension):
+ *  the same for every passkey, so any of them, asked on any device, works
+ *  out the same secret for itself. */
+export const PASSKEY_SALT = enc.encode('oyama-journal/v1/passkey-prf/0000');
+
+/** The key a passkey's secret makes, which wraps the journal key. */
+export async function passkeyKek(secret: ArrayBuffer | Uint8Array): Promise<CryptoKey> {
+    return (await split(secret, 'oyama-journal/v1/passkey')).kek;
+}
+
 /* ── the journal key ────────────────────────────────────────────────── */
 
 export interface Wrapped {

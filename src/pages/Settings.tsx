@@ -15,6 +15,7 @@ import { useAccount } from '../lib/account';
 import { AccountPage, AccountTile, DeleteAccountPage, DevicesPage, PasswordPage, RecoverPage, RecoveryKeyPage } from './Account';
 import { AdminPage } from './Admin';
 import { TwoFactorPage } from './TwoFactor';
+import { PasskeysPage } from './Passkeys';
 import { WeightPage } from './Weight';
 import { EssayPage } from './Essay';
 import { AuthorRow, CreditsPage, REPO } from './Credits';
@@ -450,6 +451,7 @@ export function Settings({ sub }: { sub?: SettingsSub }) {
     if (sub === 'password') return <PasswordPage />;
     if (sub === 'recovery-key') return <RecoveryKeyPage />;
     if (sub === 'two-factor') return <TwoFactorPage />;
+    if (sub === 'passkeys') return <PasskeysPage />;
     if (sub === 'weight') return <WeightPage />;
     if (sub === 'medicines') return <MedicinesPage />;
     if (sub === 'privacy') return <PrivacyPage />;

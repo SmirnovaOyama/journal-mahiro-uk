@@ -13,15 +13,19 @@ import {
     type SavedLog,
 } from './store';
 import {
+    b64url,
     forgetKeys,
     keepKey,
     keptKey,
     nameKey,
     newJournalKey,
     newRecoveryCode,
+    passkeyKek,
     passwordKeys,
+    PASSKEY_SALT,
     recoveryKeys,
     seal,
+    unb64url,
     unseal,
     unwrap,
     wrap,
@@ -382,16 +386,247 @@ export interface DeviceSession {
     current: boolean;
 }
 
+export interface Passkey {
+    id: string;
+    /** What it's kept in ("iCloud Keychain"), or the browser it was made in. */
+    name: string;
+    created: number;
+    used: number | null;
+}
+
 export interface AccountInfo {
     user: User;
     sessions: DeviceSession[];
     vault: { version: number; size: number; updated: number } | null;
     twoFactor: { on: boolean; backupCodes: number };
+    passkeys: Passkey[];
 }
 
 export const fetchAccount = () => api<AccountInfo>('/api/account');
 export const signOutDevice = (id: string) => api<void>(`/api/sessions/${encodeURIComponent(id)}`, { method: 'DELETE' });
 export const signOutOtherDevices = () => api<void>('/api/sessions', { method: 'DELETE' });
+
+/* ── passkeys ───────────────────────────────────────────────────────── */
+
+/* A passkey signs in without the password, and opens the journal too. The
+   server only checks its signature (worker/webauthn.ts); the journal key is
+   wrapped here by a secret the passkey works out on the device for this
+   site (WebAuthn's PRF extension), which is never sent anywhere. A passkey
+   that can't work one out (some older devices and password managers) can't
+   open an encrypted journal, so it isn't added. */
+
+type PrfOutputs = { enabled?: boolean; results?: { first?: ArrayBuffer } };
+const prfOf = (c: PublicKeyCredential) => (c.getClientExtensionResults() as { prf?: PrfOutputs }).prf;
+const prfAsk = { prf: { eval: { first: PASSKEY_SALT } } } as AuthenticationExtensionsClientInputs;
+const bytes = (b: ArrayBuffer) => b64url(new Uint8Array(b));
+
+/** Whether this browser can use passkeys at all, and isn't known to be
+ *  unable to work out their secret. */
+export async function passkeysHere(): Promise<boolean> {
+    if (typeof PublicKeyCredential === 'undefined' || !navigator.credentials) return false;
+    const pkc = PublicKeyCredential as unknown as { getClientCapabilities?: () => Promise<Record<string, boolean>> };
+    try {
+        const caps = await pkc.getClientCapabilities?.();
+        if (caps && caps['extension:prf'] === false) return false;
+    } catch {
+        /* can't tell: try */
+    }
+    return true;
+}
+
+/** Whether the browser can offer passkeys in the username field's own list. */
+export async function passkeyAutofill(): Promise<boolean> {
+    try {
+        return (await passkeysHere()) && !!(await PublicKeyCredential.isConditionalMediationAvailable?.());
+    } catch {
+        return false;
+    }
+}
+
+/** Tells the browser's passkey list that one is no use here, where it
+ *  listens, so it stops being offered. */
+function forgetPasskeyHere(rpId: string, id: string) {
+    const pkc = PublicKeyCredential as unknown as { signalUnknownCredential?: (o: { rpId: string; credentialId: string }) => Promise<void> };
+    void pkc.signalUnknownCredential?.({ rpId, credentialId: id }).catch(() => {});
+}
+
+/** What a passkey said when the person cancelled, or the browser refused. */
+function passkeyProblem(e: unknown): ApiError {
+    if (e instanceof ApiError) return e;
+    const name = (e as { name?: string })?.name;
+    if (name === 'AbortError' || name === 'NotAllowedError') return new ApiError('CANCELLED', '');
+    if (name === 'InvalidStateError') return new ApiError('PASSKEY_TAKEN', tr('A passkey for this account is already on this device.'));
+    if (name === 'SecurityError') return new ApiError('NO_PASSKEYS', tr('Passkeys aren’t available at this address.'));
+    return new ApiError('PASSKEY_FAILED', tr('That passkey didn’t work. Please try again, or sign in with your password.'));
+}
+
+const noSecret = () =>
+    new ApiError('NO_PRF', tr('This passkey can’t unlock an encrypted journal, so it can’t be used here. Try another password manager or device, or use your password.'));
+
+/** Adds a passkey to the account, made on this device (or a phone nearby).
+ *  The password is asked again: it's what vouches for the passkey. */
+export async function addPasskey(password: string): Promise<Passkey> {
+    const a = need();
+    // The password is checked here first, so no passkey is made for nothing.
+    const { pk, key } = await journalKeyFrom(password);
+    const opts = await api<{ challenge: string; rpId: string; userId: string; exclude: string[]; algorithms: number[] }>('/api/passkeys/challenge', {
+        method: 'POST',
+        body: {},
+    });
+    let cred: PublicKeyCredential;
+    try {
+        cred = (await navigator.credentials.create({
+            publicKey: {
+                challenge: unb64url(opts.challenge) as BufferSource,
+                rp: { id: opts.rpId, name: 'Oyama Journal' },
+                user: { id: unb64url(opts.userId) as BufferSource, name: a.user.username, displayName: a.user.username },
+                pubKeyCredParams: opts.algorithms.map(alg => ({ type: 'public-key' as const, alg })),
+                authenticatorSelection: { residentKey: 'required', requireResidentKey: true, userVerification: 'required' },
+                excludeCredentials: opts.exclude.map(id => ({ type: 'public-key' as const, id: unb64url(id) as BufferSource })),
+                attestation: 'none',
+                timeout: 180_000,
+                extensions: prfAsk,
+            },
+        })) as PublicKeyCredential;
+    } catch (e) {
+        throw passkeyProblem(e);
+    }
+    const id = bytes(cred.rawId);
+    const forget = () => forgetPasskeyHere(opts.rpId, id);
+    // Some give the secret as the passkey is made; others only say they can,
+    // and are asked for it once more.
+    let secret = prfOf(cred)?.results?.first;
+    if (!secret && prfOf(cred)?.enabled !== false) {
+        try {
+            const again = (await navigator.credentials.get({
+                publicKey: {
+                    challenge: globalThis.crypto.getRandomValues(new Uint8Array(32)),
+                    rpId: opts.rpId,
+                    allowCredentials: [{ type: 'public-key', id: cred.rawId }],
+                    userVerification: 'required',
+                    timeout: 180_000,
+                    extensions: prfAsk,
+                },
+            })) as PublicKeyCredential;
+            secret = prfOf(again)?.results?.first;
+        } catch (e) {
+            forget();
+            throw passkeyProblem(e);
+        }
+    }
+    if (!secret) {
+        forget();
+        throw noSecret();
+    }
+    const res = cred.response as AuthenticatorAttestationResponse;
+    try {
+        const r = await api<{ passkey: Passkey }>('/api/passkeys', {
+            method: 'POST',
+            body: {
+                auth: pk.auth,
+                clientDataJSON: bytes(res.clientDataJSON),
+                attestationObject: bytes(res.attestationObject),
+                key: await wrap(key, await passkeyKek(secret)),
+            },
+        });
+        return r.passkey;
+    } catch (e) {
+        forget();
+        throw e;
+    }
+}
+
+export const removePasskey = (id: string) => api<void>(`/api/passkeys/${encodeURIComponent(id)}`, { method: 'DELETE' });
+
+/** Signs in with a passkey. `signal` ends a wait in the username field's
+ *  list (`autofill`) when the person goes on another way. */
+export async function signInWithPasskey(opts: { autofill?: boolean; signal?: AbortSignal } = {}): Promise<void> {
+    const { challenge, rpId } = await api<{ challenge: string; rpId: string }>('/api/passkey/challenge', { method: 'POST', signedIn: false, body: {} });
+    let cred: PublicKeyCredential;
+    try {
+        cred = (await navigator.credentials.get({
+            ...(opts.autofill ? { mediation: 'conditional' as CredentialMediationRequirement } : {}),
+            signal: opts.signal,
+            publicKey: {
+                challenge: unb64url(challenge) as BufferSource,
+                rpId,
+                allowCredentials: [],
+                userVerification: 'required',
+                timeout: 180_000,
+                extensions: prfAsk,
+            },
+        })) as PublicKeyCredential;
+    } catch (e) {
+        throw passkeyProblem(e);
+    }
+    const secret = prfOf(cred)?.results?.first;
+    if (!secret) throw noSecret();
+    const res = cred.response as AuthenticatorAssertionResponse;
+    const id = bytes(cred.rawId);
+    let signed: { token: string; user: User; key: Wrapped };
+    try {
+        signed = await api('/api/passkey/sign-in', {
+            method: 'POST',
+            signedIn: false,
+            body: {
+                id,
+                clientDataJSON: bytes(res.clientDataJSON),
+                authenticatorData: bytes(res.authenticatorData),
+                signature: bytes(res.signature),
+                userHandle: res.userHandle ? bytes(res.userHandle) : null,
+            },
+        });
+    } catch (e) {
+        if (e instanceof ApiError && e.code === 'PASSKEY_UNKNOWN') forgetPasskeyHere(rpId, id);
+        throw e;
+    }
+    let key: CryptoKey;
+    try {
+        key = await unwrap(signed.key, await passkeyKek(secret));
+    } catch {
+        throw new ApiError('KEY', tr('Signed in, but couldn’t unlock your journal. Please try again.'));
+    }
+    made = null;
+    await begin(signed.token, signed.user, key);
+}
+
+/** Brings back a journal key this device lost, with a passkey instead of
+ *  the password. */
+export async function unlockWithPasskey(): Promise<void> {
+    const a = need();
+    const info = await api<{ passkeys: (Passkey & { key: Wrapped })[]; passkeyRp: string | null }>('/api/account');
+    if (!info.passkeys.length) throw new ApiError('NO_PASSKEYS', tr('This account has no passkeys yet.'));
+    const rpId = info.passkeyRp;
+    if (!rpId) throw new ApiError('NO_PASSKEYS', tr('Passkeys aren’t available at this address.'));
+    let cred: PublicKeyCredential;
+    try {
+        // Nothing is sent to the server: the passkey only works out its secret.
+        cred = (await navigator.credentials.get({
+            publicKey: {
+                challenge: globalThis.crypto.getRandomValues(new Uint8Array(32)),
+                rpId,
+                allowCredentials: info.passkeys.map(p => ({ type: 'public-key' as const, id: unb64url(p.id) as BufferSource })),
+                userVerification: 'required',
+                timeout: 180_000,
+                extensions: prfAsk,
+            },
+        })) as PublicKeyCredential;
+    } catch (e) {
+        throw passkeyProblem(e);
+    }
+    const secret = prfOf(cred)?.results?.first;
+    const mine = info.passkeys.find(p => p.id === bytes(cred.rawId));
+    if (!secret || !mine) throw noSecret();
+    let key: CryptoKey;
+    try {
+        key = await unwrap(mine.key, await passkeyKek(secret));
+    } catch {
+        throw noSecret();
+    }
+    await keepKey(a.user.id, key);
+    set({ status: 'waiting', error: null });
+    void syncNow();
+}
 
 /* ── two-step sign-in ───────────────────────────────────────────────── */
 
