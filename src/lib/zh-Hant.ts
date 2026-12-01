@@ -889,7 +889,6 @@ const zh: Record<string, string> = {
     'For information only, not advice. Start low, test what you have, and don’t use alone. ': '僅供參考，不是建議。從低劑量開始、檢驗手上的東西、不要獨自使用。',
     'If someone is unresponsive or breathing slowly, call emergency services.': '如果有人沒有反應或呼吸緩慢，請撥打急救電話。',
     'Introduction': '簡介',
-    'Skip': '略過',
     'Step {0} of {1}': '第 {0} 步，共 {1} 步',
     'Back': '返回',
     'Get started': '開始使用',

@@ -22,7 +22,7 @@ import type { Lang } from '../lib/i18n';
 
    It opens on the language, so the rest is read in the reader's own, and
    closes on the disclaimer, which has to be agreed to before the site
-   opens: Skip and Escape go to it rather than past it. Someone who saw the
+   opens: Escape goes to it rather than past it. Someone who saw the
    intro before the disclaimer was part of it is shown just that screen. */
 
 const SEEN_KEY = 'journal-onboarding-seen';
@@ -652,14 +652,6 @@ export function Onboarding() {
                     <span className="font-normal text-[var(--text)]">{'Oyama'}</span>{' '}
                     <span className="font-light text-[var(--text-muted)]">{'Journal'}</span>
                 </span>
-                <button
-                    type="button"
-                    onClick={skip}
-                    className={`ms-auto rounded-full px-3 py-1.5 text-sm text-[var(--text-muted)] hover:bg-[var(--surface-hover)] ${step === last ? 'invisible' : ''}`}
-                    tabIndex={step === last ? -1 : 0}
-                >
-                    {tr('Skip')}
-                </button>
             </div>
 
             {/* The screens and the button under them, as one group: on a
