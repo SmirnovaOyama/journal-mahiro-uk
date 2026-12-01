@@ -18,7 +18,8 @@ import { ChevronRight } from '../components/icons';
 import { KindList } from './Browse';
 import { tr } from '../lib/i18n';
 
-const QUICK = ['alcohol', 'cannabis', 'mdma', 'lsd', 'ketamine', 'cocaine', 'caffeine', 'mushrooms'];
+/* The quick links under the search, each legal to buy or be prescribed. */
+const QUICK = ['alcohol', 'caffeine', 'monster-energy', 'coffee', 'nicotine', 'estradiol-valerate', 'melatonin', 'ibuprofen'];
 
 /** The way to the emergency page: under a search for help, and under the
  *  kinds for anyone who came looking for it. */
