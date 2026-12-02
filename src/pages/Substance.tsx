@@ -32,7 +32,7 @@ import { Volumetric } from '../components/Volumetric';
 import { tooSmallToWeigh } from '../lib/volumetric';
 import { hrtLine, isHrt, sparkleFrom, toast } from '../lib/eggs';
 import { SongCard } from '../components/SongCard';
-import Doodle, { Route } from '../components/Doodle';
+import { Route } from '../components/Doodle';
 import { Fold } from '../components/Fold';
 import { WithMedicines } from './Medicines';
 import { REPO } from './Credits';
@@ -47,7 +47,7 @@ import Segmented from '../components/Segmented';
 import { RouteName } from '../components/RouteName';
 import { rowBleed } from '../components/SettingsListItem';
 import { ElapsedTimeline, Timeline } from '../components/Timeline';
-import { Alert, ChevronRight, Clover, External, Heart, Info, Plus, Share } from '../components/icons';
+import { ChevronRight, Clover, External, Heart, Info, Plus, Share } from '../components/icons';
 import { Waiting } from '../components/Waiting';
 import { Linked } from '../components/Linked';
 import { AiCite, Cite, citeNames, citeSentence, type CiteItem } from '../components/Cite';
@@ -344,16 +344,14 @@ function firstSentence(s: string) {
     return s;
 }
 
-/** A warning as hrt.mahiro.uk words one (components/DoseAdvisory.tsx there):
- *  a small alert in the warning colour and the sentence beside it, no box. */
-function Advisory({ children }: { children: React.ReactNode }) {
+/** A warning: its sentence on the warnings' warm sheet with a thin rule
+ *  down its side, and where it's from and the report just under it. */
+function Advisory({ children, meta }: { children: React.ReactNode; meta?: React.ReactNode }) {
     return (
-        <p className="flex items-start gap-2 text-sm">
-            <span className="icon-line">
-                <Alert size={16} strokeWidth={1.75} className="text-[var(--warning)]" />
-            </span>
-            <span className="min-w-0 [overflow-wrap:anywhere] text-[var(--warning)]">{children}</span>
-        </p>
+        <div className="advisory">
+            <p className="advisory-text">{children}</p>
+            {meta && <div className="advisory-meta">{meta}</div>}
+        </div>
     );
 }
 
@@ -774,7 +772,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                     )}
 
                     {(limited || unchecked || detail.advisory || detail.warnings?.length) && (
-                        <div className="mt-4 space-y-2">
+                        <div className="advisories mt-4">
                             {limited && (
                                 <Advisory>
                                     {tr('Little is known about this one. Treat any dose as stronger than you expect.')}
@@ -787,20 +785,22 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                 </Advisory>
                             )}
                             {detail.warnings?.map(w => (
-                                <div key={w.url + w.text.slice(0, 24)}>
-                                    <Advisory><Linked text={dataText(w.text)} /></Advisory>
-                                    <Cite className="!mt-1.5 ms-6" items={[{ name: citeSentence(dataText(w.source)), url: w.url }]} />
-                                    {w.report && (
-                                        <Link
-                                            to={{ page: 'report', id: w.report }}
-                                            className={`mt-1 ml-5 inline-flex items-center gap-1.5 text-sm no-underline text-[var(--text)] hover:underline`}
-                                        >
-                                            <Doodle name="report" size={1.75} />
-                                            {tr('Read the full report')}
-                                            <ChevronRight size={16} />
-                                        </Link>
-                                    )}
-                                </div>
+                                <Advisory
+                                    key={w.url + w.text.slice(0, 24)}
+                                    meta={
+                                        <>
+                                            <Cite className="!mt-0" items={[{ name: citeSentence(dataText(w.source)), url: w.url }]} />
+                                            {w.report && (
+                                                <Link to={{ page: 'report', id: w.report }} className="advisory-report">
+                                                    {tr('Read the full report')}
+                                                    <ChevronRight size={14} />
+                                                </Link>
+                                            )}
+                                        </>
+                                    }
+                                >
+                                    <Linked text={dataText(w.text)} />
+                                </Advisory>
                             ))}
                         </div>
                     )}
