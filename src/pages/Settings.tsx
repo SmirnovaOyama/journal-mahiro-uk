@@ -9,6 +9,7 @@ import { rowBleed, settingsSection } from '../components/SettingsListItem';
 import Switch from '../components/Switch';
 import Tabs, { useSwitchAnimation } from '../components/Tabs';
 import Tick from '../components/Tick';
+import { DangerAsk } from '../components/DangerAsk';
 import { ChevronRight, Database, External, Info, Sliders } from '../components/icons';
 import { showOnboardingAgain } from './Onboarding';
 import { useAccount } from '../lib/account';
@@ -91,8 +92,9 @@ const SwitchRow: React.FC<{ label: string; desc: string; checked: boolean; onCha
 };
 
 /** A row that clears something, asking first in a line under itself. */
-const ClearRow: React.FC<{ label: string; count: number; countText: string; onClear: () => void; warn?: string }> = ({
+const ClearRow: React.FC<{ label: string; ask: string; count: number; countText: string; onClear: () => void; warn?: string }> = ({
     label,
+    ask,
     count,
     countText,
     onClear,
@@ -110,23 +112,17 @@ const ClearRow: React.FC<{ label: string; count: number; countText: string; onCl
                 {count > 0 && <span className={`${rowValue} tabular-nums`}>{countText}</span>}
             </button>
             {asking && count > 0 && (
-                <div className="m-appear flex items-center justify-between gap-3 pb-3.5">
-                    <span className="text-sm">{warn ?? tr('This action can’t be undone.')}</span>
-                    <span className="flex gap-2">
-                        <button className="btn-secondary btn-sm" onClick={() => setAsking(false)} autoFocus>
-                            {tr('Keep it')}
-                        </button>
-                        <button
-                            className="btn-danger btn-sm"
-                            onClick={() => {
-                                onClear();
-                                setAsking(false);
-                            }}
-                        >
-                            {tr('Clear')}
-                        </button>
-                    </span>
-                </div>
+                <DangerAsk
+                    className="mb-3.5"
+                    title={ask}
+                    message={warn ?? tr('This action can’t be undone.')}
+                    action={tr('Clear')}
+                    onKeep={() => setAsking(false)}
+                    onConfirm={() => {
+                        onClear();
+                        setAsking(false);
+                    }}
+                />
             )}
         </div>
     );
@@ -335,6 +331,7 @@ export function Settings({ sub }: { sub?: SettingsSub }) {
                     </label>
                     <ClearRow
                         label={tr('Delete the journal')}
+                        ask={tr('Delete the journal?')}
                         count={count}
                         countText={count === 1 ? tr('1 dose') : tr('{0} doses', { 0: count })}
                         onClear={journal.clear}
@@ -342,6 +339,7 @@ export function Settings({ sub }: { sub?: SettingsSub }) {
                     />
                     <ClearRow
                         label={tr('Delete body weight')}
+                        ask={tr('Delete body weight?')}
                         count={wCount}
                         countText={wCount === 1 ? tr('1 weight') : tr('{0} weights', { 0: wCount })}
                         onClear={weights.clear}
@@ -364,12 +362,14 @@ export function Settings({ sub }: { sub?: SettingsSub }) {
                 <div className={section}>
                     <ClearRow
                         label={tr('Clear what I looked at')}
+                        ask={tr('Clear what I looked at?')}
                         count={recent.ids.length}
                         countText={tr('{0} substances', { 0: recent.ids.length })}
                         onClear={recent.clear}
                     />
                     <ClearRow
                         label={tr('Clear saved')}
+                        ask={tr('Clear saved?')}
                         count={saved.ids.length}
                         countText={tr('{0} substances', { 0: saved.ids.length })}
                         onClear={saved.clear}
