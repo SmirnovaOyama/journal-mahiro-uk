@@ -120,6 +120,14 @@ const zh: Record<string, string> = {
     'Overwhelming for most people, and the risk of serious harm climbs steeply.': '對多數人來說難以承受，嚴重傷害的風險急遽升高。',
     'Amount in {0}': '用量（{0}）',
     'Threshold {0}: below it most people feel little.': '閾值 {0}：低於此量多數人幾乎沒有感覺。',
+    'These levels are from {0}: amounts taken recreationally.': '這套分級出自 {0}，是娛樂用途的用量。',
+    'Its label gives at most {0} at a time and {1} a day.': '說明書最多一次 {0}，一天 {1}。',
+    'Its label gives at most {0} a day.': '說明書最多一天 {0}。',
+    'Its label gives at most {0} at a time.': '說明書最多一次 {0}。',
+    'Above the prescribed dose.': '超出處方劑量。',
+    'Above the label’s dose.': '超出說明書劑量。',
+    '{0}, above the prescribed dose': '{0}，超出處方劑量',
+    '{0}, above the label’s dose': '{0}，超出說明書劑量',
 
     // components/HrtEgg.tsx
     'Estradiol: the main estrogen.': '雌二醇：最主要的雌激素。',
