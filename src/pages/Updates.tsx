@@ -1,0 +1,123 @@
+import PageHeader, { PAGE_COLUMN } from '../components/PageHeader';
+import { dateLocale, tr } from '../lib/i18n';
+
+/* What has changed on the site, day by day, newest first: opened from
+   Settings, About. It is written here by hand, in the reader's words and not
+   the commit log's, and only what a reader would notice goes in. A new day is
+   a new entry at the top; each line is a tr() written out in full, so
+   scripts/check-i18n.mjs sees the ones still waiting for their Chinese. */
+
+interface Day {
+    /** The day, as 2026-12-02. */
+    date: string;
+    lines: string[];
+}
+
+const days = (): Day[] => [
+    {
+        date: '2026-12-02',
+        lines: [
+            tr('This update log.'),
+            tr('The tolerance chart explains how to read it, in a fold under the chart.'),
+            tr('Search results appear without moving.'),
+        ],
+    },
+    {
+        date: '2026-12-01',
+        lines: [
+            tr('A passkey signs in to an account and unlocks the journal.'),
+            tr('Dose levels say when they come from recreational use, and mark what is above the label.'),
+            tr('The introduction and Often looked up show substances that are legal to buy or be prescribed.'),
+        ],
+    },
+    {
+        date: '2026-11-30',
+        lines: [
+            tr('A session opens on the night’s chart, larger, and it can fill the screen.'),
+            tr('A session’s doses are grouped by product, in the colours of their curves.'),
+            tr('A whole session can be deleted.'),
+            tr('Some 730 more substances draw a curve, worked out from their timings and half-lives.'),
+            tr('33 reference profiles show sourced evidence for dose, timing and safety.'),
+            tr('Sugar, chlorphenamine, guaifenesin and SS Bron are in the catalogue.'),
+        ],
+    },
+    {
+        date: '2026-11-29',
+        lines: [
+            tr('A saved picture of a night can be given its own contents and colours.'),
+            tr('Sharing shows only the current session; weight and daily medicines are left out unless chosen.'),
+            tr('A site updated while a page is open asks to be reloaded.'),
+            tr('A dose added from inside a session joins it.'),
+            tr('Every substance’s Mixing section is complete, and what no source covers is labelled as AI’s estimate.'),
+            tr('A guide to reading a chemical structure.'),
+            tr('Tea, coffee, Monster Energy, vitamins, herbs, and 37 medicines for blood pressure and the heart are in the catalogue.'),
+        ],
+    },
+    {
+        date: '2026-11-28',
+        lines: [
+            tr('A structure opens on its own page, and the molecule turns in 3D.'),
+            tr('A night is saved as a picture in one tap, and a recent dose is logged again in two.'),
+            tr('A second dose of the same thing adds to the first.'),
+            tr('The introduction opens on the language and closes on the disclaimer.'),
+            tr('Water, oxygen, air and metformin are in the catalogue.'),
+        ],
+    },
+    {
+        date: '2026-11-27',
+        lines: [
+            tr('The site opens without a connection.'),
+            tr('A page for emergencies.'),
+            tr('A dose too small to weigh is worked out in a liquid, and logged in mL.'),
+            tr('Every substance has its own link preview.'),
+        ],
+    },
+    {
+        date: '2026-11-26',
+        lines: [
+            tr('The site speaks 正體中文 and 简体中文.'),
+            tr('Each substance says how it works, what it is used for and its side effects, and shows its formula.'),
+            tr('Case reports have their own pages.'),
+            tr('A session shows the tolerance its doses left.'),
+            tr('An essay, A Borrowed Spring, and the credits.'),
+        ],
+    },
+    {
+        date: '2026-11-25',
+        lines: [
+            tr('Oyama Journal opens: a reference, a mix checker and a dose journal.'),
+            tr('An account keeps the journal in sync across devices, encrypted end to end.'),
+            tr('Two-step sign-in.'),
+            tr('Body weight is logged beside the doses.'),
+        ],
+    },
+];
+
+/** A day as the reader's language writes it: 2 December 2026, 2026年12月2日. */
+const dayText = (date: string) =>
+    new Date(`${date}T00:00:00`).toLocaleDateString(dateLocale(), { day: 'numeric', month: 'long', year: 'numeric' });
+
+/** The newest day in the log, for the row that opens it. */
+export const latestUpdate = () => dayText(days()[0].date);
+
+export function UpdatesPage() {
+    return (
+        <div className="relative md:pb-32">
+            <PageHeader backTo title={tr('Update log')} />
+            <div className={`${PAGE_COLUMN} mt-3 space-y-8 pb-8`}>
+                {days().map(day => (
+                    <section key={day.date}>
+                        <h2 className="group-heading mb-2">
+                            <time dateTime={day.date}>{dayText(day.date)}</time>
+                        </h2>
+                        <ul className="space-y-2 text-sm leading-relaxed text-[var(--text)]">
+                            {day.lines.map(line => (
+                                <li key={line}>{line}</li>
+                            ))}
+                        </ul>
+                    </section>
+                ))}
+            </div>
+        </div>
+    );
+}

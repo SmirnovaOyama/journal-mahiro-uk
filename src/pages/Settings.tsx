@@ -19,6 +19,7 @@ import { PasskeysPage } from './Passkeys';
 import { WeightPage } from './Weight';
 import { EssayPage } from './Essay';
 import { AuthorRow, CreditsPage, REPO } from './Credits';
+import { UpdatesPage, latestUpdate } from './Updates';
 import { useWide } from '../hooks/useWide';
 import { LANG_NAMES, useLang, type LangChoice } from '../lib/lang';
 import { SettingsTile } from '../components/SettingsTile';
@@ -400,6 +401,7 @@ export function Settings({ sub }: { sub?: SettingsSub }) {
                 <div className={section}>
                     <LinkRow label="GitHub" value={tr('Source code')} href={REPO} />
                     <NavRow label={tr('Credits')} onClick={() => open('credits')} />
+                    <NavRow label={tr('Update log')} value={latestUpdate()} onClick={() => open('updates')} />
                     <NavRow label={tr('In an emergency')} onClick={() => go({ page: 'emergency' })} />
                     <NavRow label={tr('Disclaimer')} onClick={() => open('disclaimer')} />
                     <NavRow label={tr('Show the intro again')} onClick={showOnboardingAgain} />
@@ -458,6 +460,7 @@ export function Settings({ sub }: { sub?: SettingsSub }) {
     if (sub === 'features') return <FeaturesPage />;
     if (sub === 'essay') return <EssayPage />;
     if (sub === 'credits') return <CreditsPage />;
+    if (sub === 'updates') return <UpdatesPage />;
     if (sub === 'delete-account') return <DeleteAccountPage />;
     if (sub === 'recover') return <RecoverPage />;
     if (sub === 'admin' || sub === 'admin-overview' || sub === 'admin-accounts') return <AdminPage sub={sub} />;
