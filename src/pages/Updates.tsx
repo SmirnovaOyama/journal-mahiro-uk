@@ -20,6 +20,12 @@ const days = (): Day[] => [
             tr('This update log.'),
             tr('The tolerance chart explains how to read it, in a fold under the chart.'),
             tr('Search results appear without moving.'),
+            tr('A session’s full-screen button is a small label in the corner of its chart.'),
+            tr('Delete this session is an outlined button with a redrawn bin, and everything that can’t be undone asks first in the same quiet box.'),
+            tr('A substance’s warnings sit together on one warm sheet, easier to read and no longer loud.'),
+            tr('Sources everywhere are plain underlined links instead of chips.'),
+            tr('A session is no longer called a night.'),
+            tr('118 warnings that were half a sentence now say what to avoid and why.'),
         ],
     },
     {
@@ -33,7 +39,7 @@ const days = (): Day[] => [
     {
         date: '2026-11-30',
         lines: [
-            tr('A session opens on the night’s chart, larger, and it can fill the screen.'),
+            tr('A session opens on its chart, larger, and it can fill the screen.'),
             tr('A session’s doses are grouped by product, in the colours of their curves.'),
             tr('A whole session can be deleted.'),
             tr('Some 730 more substances draw a curve, worked out from their timings and half-lives.'),
@@ -44,7 +50,7 @@ const days = (): Day[] => [
     {
         date: '2026-11-29',
         lines: [
-            tr('A saved picture of a night can be given its own contents and colours.'),
+            tr('A saved picture of a session can be given its own contents and colours.'),
             tr('Sharing shows only the current session; weight and daily medicines are left out unless chosen.'),
             tr('A site updated while a page is open asks to be reloaded.'),
             tr('A dose added from inside a session joins it.'),
@@ -57,7 +63,7 @@ const days = (): Day[] => [
         date: '2026-11-28',
         lines: [
             tr('A structure opens on its own page, and the molecule turns in 3D.'),
-            tr('A night is saved as a picture in one tap, and a recent dose is logged again in two.'),
+            tr('A session is saved as a picture in one tap, and a recent dose is logged again in two.'),
             tr('A second dose of the same thing adds to the first.'),
             tr('The introduction opens on the language and closes on the disclaimer.'),
             tr('Water, oxygen, air and metformin are in the catalogue.'),
