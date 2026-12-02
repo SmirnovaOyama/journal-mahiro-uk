@@ -1123,19 +1123,17 @@ function DeleteSession({ s }: { s: Session }) {
         <section className="mt-10">
             {asking ? (
                 <div className="danger-ask m-appear" role="group" aria-label={tr('Delete this session')}>
-                    <div className="inline-prompt-text">
-                        <div className="inline-prompt-title">{tr('Delete this session')}</div>
-                        <div className="inline-prompt-message">
-                            {n === 1 ? tr('Its one dose goes with it. This can’t be undone.') : tr('All {0} doses in it go with it. This can’t be undone.', { 0: n })}
-                        </div>
+                    <div className="danger-ask-title">{tr('Delete this session?')}</div>
+                    <div className="danger-ask-message">
+                        {n === 1 ? tr('Its one dose goes with it. This can’t be undone.') : tr('All {0} doses in it go with it. This can’t be undone.', { 0: n })}
                     </div>
-                    <div className="inline-prompt-actions">
-                        <button type="button" className="btn-secondary btn-sm" onClick={keep} autoFocus>
+                    <div className="danger-ask-actions">
+                        <button type="button" className="btn-secondary" onClick={keep} autoFocus>
                             {tr('Keep it')}
                         </button>
                         <button
                             type="button"
-                            className="btn-danger btn-sm"
+                            className="btn-danger"
                             onClick={() => {
                                 removeSession(s.ingestions.map(i => i.id));
                                 go({ page: 'journal' }, { replace: true });

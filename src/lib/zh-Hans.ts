@@ -934,6 +934,7 @@ const zh: Record<string, string> = {
     'This action can’t be undone.': '此操作无法复原。',
     'Keep it': '保留',
     'Delete this session': '删除这个场次',
+    'Delete this session?': '删除这个场次？',
     'Its one dose goes with it. This can’t be undone.': '其中的 1 笔剂量会一并删除，无法复原。',
     'All {0} doses in it go with it. This can’t be undone.': '其中的 {0} 笔剂量会一并删除，无法复原。',
     'This file isn’t a journal exported from here or from PsychonautWiki Journal.': '此文件不是从这里或 PsychonautWiki Journal 导出的日志。',
