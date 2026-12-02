@@ -56,7 +56,7 @@ function PictureStyleRow() {
                         </span>
                         <span className={`mt-2.5 block text-sm font-medium ${style === k ? 'text-[var(--accent-ink)]' : 'text-[var(--text)]'}`}>{k === 'lines' ? tr('Timeline') : tr('Clock')}</span>
                         <span className={`mt-0.5 block text-xs ${muted}`}>
-                            {k === 'lines' ? tr('Each dose’s curve along the hours.') : tr('The night round a 24-hour dial.')}
+                            {k === 'lines' ? tr('Each dose’s curve along the hours.') : tr('The session round a 24-hour dial.')}
                         </span>
                     </button>
                 ))}

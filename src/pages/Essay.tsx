@@ -21,9 +21,9 @@ const picture = 'block h-auto w-full max-w-prose rounded-2xl';
 
 export function EssayPage() {
     const opening = [
-        tr('No hand reaches out for no reason. Some reach from curiosity, some from pain, and most because they are tired: of school, of work, of home, of a mind that will not go quiet. To want the world gentle for one night is nothing to be ashamed of. The wish is as old as we are. Wherever there have been people there has been wine, and smoke, and a leaf somebody chewed.'),
+        tr('No hand reaches out for no reason. Some reach from curiosity, some from pain, and most because they are tired: of school, of work, of home, of a mind that will not go quiet. To want the world gentle for a while is nothing to be ashamed of. The wish is as old as we are. Wherever there have been people there has been wine, and smoke, and a leaf somebody chewed.'),
         tr('The world has two ways of speaking about those who use. One says fallen. The other says free. Both are spoken loudly, and neither has ever once looked at you.'),
-        tr('Here there is no judging and no praising, only the four seasons. One dose is already a small year: the wind rises, the blossom opens, the cicadas sing, the leaves come down. All that a year holds, a single night holds too.'),
+        tr('Here there is no judging and no praising, only the four seasons. One dose is already a small year: the wind rises, the blossom opens, the cicadas sing, the leaves come down. All that a year holds, a single session holds too.'),
     ];
     const seasons: { heading: string; picture?: { src: string; alt: string }; paragraphs: string[] }[] = [
         {
@@ -69,7 +69,7 @@ export function EssayPage() {
                 tr('The grey of the day after is weather. It is not a verdict on you. On that day pass no judgment on your life, and decide nothing large. Drink water, eat, sleep, find someone to talk to.'),
                 tr('The darkest thought of that day is mostly the sound of leaves coming down, not your own voice. It comes suddenly, and as suddenly it goes. Wait for it to pass, and do not wait alone.'),
                 tr('And nothing that falls is wasted. Gong Zizhen wrote that fallen petals are not heartless things: they turn to spring soil, and shelter the flowers. So do leaves. The notes left by those who went ahead, the doses they got wrong, the words they did not finish: we gather them up, one by one, and lay them down as ground for whoever comes after.'),
-                tr('Your own worst night is the same. Write it down, and it is no longer only a wound. It is also a map.'),
+                tr('Your own worst time is the same. Write it down, and it is no longer only a wound. It is also a map.'),
             ],
         },
     ];

@@ -41,7 +41,7 @@ export const FEATURES: { group: string; items: { id: Feature; label: string; say
         group: 'In the dose form',
         items: [
             { id: 'lastTime', label: 'Notes from last time', says: 'Before you log a substance again, your notes from the last time are shown.' },
-            { id: 'limits', label: 'Limits', says: 'A maximum per night and a minimum gap between nights, set for each substance. The dose form warns you when a dose would go over.' },
+            { id: 'limits', label: 'Limits', says: 'A maximum per session and a minimum gap between sessions, set for each substance. The dose form warns you when a dose would go over.' },
             { id: 'medicines', label: 'Medicines I take every day', says: 'They’re treated as already taken in the mix checker, on substance pages and in the dose form.' },
             { id: 'lingering', label: 'Drugs still active', says: 'A dose from a few days ago is still checked against new doses while it’s in your body.' },
             { id: 'products', label: 'Products with several ingredients', says: 'A product’s ingredients are entered once from the box. After that, logging how many you took counts each ingredient.' },
@@ -59,7 +59,7 @@ export const FEATURES: { group: string; items: { id: Feature; label: string; say
                 label: 'Drugs of one kind added up',
                 says: 'When two different depressants or opioids, or two stimulants, are active at once, the session chart adds them up in a dashed line, each against its own common dose. An estimate.',
             },
-            { id: 'watch', label: 'Someone to watch over a night', says: 'Share a night with someone through a link, with check-ins. Turning this off stops sharing; links others send you still open.' },
+            { id: 'watch', label: 'Someone to watch over a session', says: 'Share a session with someone through a link, with check-ins. Turning this off stops sharing; links others send you still open.' },
         ],
     },
     {
@@ -86,7 +86,7 @@ export const FEATURES: { group: string; items: { id: Feature; label: string; say
             {
                 id: 'picture',
                 label: 'Save as image',
-                says: 'Save a night from your journal as an image in one tap, as a timeline or a clock. It’s made on your device and isn’t uploaded.',
+                says: 'Save a session from your journal as an image in one tap, as a timeline or a clock. It’s made on your device and isn’t uploaded.',
             },
         ],
     },

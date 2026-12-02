@@ -271,7 +271,7 @@ export function IngestionForm({
                 out.push({
                     key: 'limit-max',
                     tone: 'warning',
-                    text: tr('Your limit for {2} is {0} {1} per night. With this dose, you’d be at {3} {1}.', { 0: fmtAmount(limit.max), 1: limit.unit, 2: shown, 3: fmtAmount(total) }),
+                    text: tr('Your limit for {2} is {0} {1} per session. With this dose, you’d be at {3} {1}.', { 0: fmtAmount(limit.max), 1: limit.unit, 2: shown, 3: fmtAmount(total) }),
                 });
         }
         if (key && limit?.gap) {
@@ -280,7 +280,7 @@ export function IngestionForm({
                 out.push({
                     key: 'limit-gap',
                     tone: 'warning',
-                    text: tr('You set {0} days between nights of {1}. The last was {2} ago.', { 0: limit.gap, 1: shown, 2: formatMinutes(Math.max(1, Math.round((time - last) / 60000))) }),
+                    text: tr('You set {0} days between sessions of {1}. The last was {2} ago.', { 0: limit.gap, 1: shown, 2: formatMinutes(Math.max(1, Math.round((time - last) / 60000))) }),
                 });
         }
         if (paracetamol && paracetamol.mg > PARACETAMOL_DAY_MG)
