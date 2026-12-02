@@ -56,6 +56,7 @@ export type SettingsSub =
     | 'disclaimer'
     | 'essay'
     | 'credits'
+    | 'updates'
     | 'account'
     | 'password'
     | 'recovery-key'
@@ -82,6 +83,7 @@ const SETTINGS_SUBS: readonly SettingsSub[] = [
     'disclaimer',
     'essay',
     'credits',
+    'updates',
     'account',
     'password',
     'recovery-key',
