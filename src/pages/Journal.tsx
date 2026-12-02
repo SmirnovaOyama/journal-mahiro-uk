@@ -1147,7 +1147,7 @@ function DeleteSession({ s }: { s: Session }) {
                 </div>
             ) : (
                 <button ref={row} type="button" className="danger-pill" onClick={() => setAsking(true)}>
-                    <Trash size={18} className="shrink-0" />
+                    <Trash size={20} strokeWidth={1.5} className="shrink-0" />
                     {tr('Delete this session')}
                 </button>
             )}
