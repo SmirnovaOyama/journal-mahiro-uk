@@ -825,6 +825,14 @@ select:focus-visible,
     color: var(--danger);
     text-align: start;
 }
+:where(:root:not([data-input="touch"])) .danger-row:hover {
+    text-decoration: underline;
+    text-decoration-thickness: var(--hairline);
+    text-underline-offset: 0.25em;
+}
+.danger-row:active {
+    opacity: 0.7;
+}
 
 /* A dose field Save was refused for (components/DoseForm.tsx). The message
    under the fields says what's wrong; the field itself stays as it is, so
