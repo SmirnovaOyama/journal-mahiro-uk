@@ -20,6 +20,12 @@ const days = (): Day[] => [
             tr('This update log.'),
             tr('The tolerance chart explains how to read it, in a fold under the chart.'),
             tr('Search results appear without moving.'),
+            tr('A session’s full-screen button is a small label in the corner of its chart.'),
+            tr('Delete this session is an outlined button with a redrawn bin, and everything that can’t be undone asks first in the same quiet box.'),
+            tr('A substance’s warnings sit together on one warm sheet, easier to read and no longer loud.'),
+            tr('Sources everywhere are plain underlined links instead of chips.'),
+            tr('A session is no longer called a night.'),
+            tr('118 warnings that were half a sentence now say what to avoid and why.'),
         ],
     },
     {
