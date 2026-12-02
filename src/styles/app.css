@@ -246,6 +246,33 @@
   stroke: var(--chart-grid);
   stroke-width: 1;
 }
+/* The chart's own corner control (full screen): a small label in the axis
+   grey, like the clock times under the chart, on a pill of the page so the
+   grid line doesn't run through it. */
+.chart-corner-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 24px;
+  padding-inline: 8px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--chart-axis);
+  background: var(--bg);
+  transition: color 0.15s, background-color 0.15s;
+}
+.chart-corner-btn:hover,
+.chart-corner-btn:focus-visible {
+  color: var(--text);
+  background: var(--surface-hover);
+}
+@media (any-pointer: coarse) {
+  .chart-corner-btn.tap-target::after {
+    inset-inline: -4px;
+  }
+}
 .tl-axis {
   fill: var(--chart-axis);
   font-size: 12px;
