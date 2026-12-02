@@ -21,8 +21,6 @@ import { useAccount } from '../lib/account';
 import { isHrt, sparkleFrom, toast } from '../lib/eggs';
 import { courseFor, formatMinutes } from '../lib/time';
 import Doodle from '../components/Doodle';
-import PixelCat from '../components/PixelCat';
-import { usePixelCats } from '../contexts/PixelCatContext';
 import { WeightLog } from '../components/WeightLog';
 import { IngestionForm } from '../components/IngestionForm';
 import { DoseLink } from '../components/DoseLink';
@@ -520,7 +518,6 @@ const JOURNAL_TABS = [
 ] as const;
 
 function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: Map<string, IndexEntry>; view?: 'stats' | 'weight' }) {
-    const { showCats } = usePixelCats();
     const { data, add } = useJournal();
     const now = useNow();
     // Opened from a substance's Log: the way back to it.
@@ -658,8 +655,7 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
                     ) : count === 0 ? (
                         adding ? null : (
                             <div className="flex flex-col items-center text-center pt-6 pb-10">
-                                {/* As Saved's empty page: the cat when the cats are on. */}
-                                {showCats ? <PixelCat pose="loaf" size={96} /> : <Doodle name="notebook" size={4.5} />}
+                                <Doodle name="notebook" size={4.5} />
                                 <p className={`mt-4 text-sm font-medium ${on}`}>{tr('No doses logged yet')}</p>
                                 <p className={`mt-1 text-sm ${muted} max-w-xs`}>
                                     {tr('Log what you take and when. You’ll be warned if you redose too soon or take things that don’t mix. Your journal stays on this device unless you sign up to sync it.')}

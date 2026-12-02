@@ -240,7 +240,7 @@ export function Settings({ sub }: { sub?: SettingsSub }) {
                     />
                     <SwitchRow
                         label={tr('Pixel cats')}
-                        desc={tr('Show pixel cats on search and empty pages')}
+                        desc={tr('Show pixel cats on search')}
                         checked={showCats}
                         onChange={setShowCats}
                     />

@@ -28,7 +28,7 @@ const days = (): Day[] => [
             tr('118 warnings that were half a sentence now say what to avoid and why.'),
             tr('Mix gives its answer in a thin grey box, a size smaller, with each pair’s explanation in quieter text under it.'),
             tr('Often looked up on Search is a row of outlined chips.'),
-            tr('An empty journal shows the pixel cat when the cats are on, as Saved does.'),
+            tr('An empty Saved page has a line drawing, as an empty journal does.'),
             tr('Settings’ icons sit beside their names without a grey square.'),
         ],
     },

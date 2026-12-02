@@ -4,8 +4,6 @@ import { useSaved } from '../lib/store';
 import { useOpenedFromLink } from '../lib/router';
 import Doodle from '../components/Doodle';
 import { Link } from '../components/Link';
-import PixelCat from '../components/PixelCat';
-import { usePixelCats } from '../contexts/PixelCatContext';
 import PageHeader, { PAGE_COLUMN } from '../components/PageHeader';
 import { SubstanceRow } from '../components/SubstanceRow';
 import { tr } from '../lib/i18n';
@@ -13,7 +11,6 @@ import { tr } from '../lib/i18n';
 /** What's been saved on this device. */
 export function Saved({ byId }: { byId: Map<string, IndexEntry> }) {
     const saved = useSaved();
-    const { showCats } = usePixelCats();
     const fromLink = useOpenedFromLink();
     useEffect(() => {
         document.title = tr('Saved');
@@ -29,10 +26,10 @@ export function Saved({ byId }: { byId: Map<string, IndexEntry> }) {
             />
             <div className={`${PAGE_COLUMN} pb-8`}>
                 {list.length === 0 ? (
-                    // hrt.mahiro.uk's empty page: a drawing (or a cat, when the
-                    // cats are on), a bold line, a quiet one, and the one action.
+                    // hrt.mahiro.uk's empty page: a drawing, a bold line, a quiet
+                    // one, and the one action. A line drawing, as the journal's is.
                     <div className="flex flex-col items-center text-center pt-20 pb-8">
-                        {showCats ? <PixelCat pose="loaf" size={96} /> : <Doodle name="heart" size={4} />}
+                        <Doodle name="heart" size={4} />
                         <p className="mt-5 text-sm font-semibold">{tr('No saved substances yet')}</p>
                         <p className="mt-1 text-sm text-[var(--text-muted)] max-w-xs">
                             {tr('Tap the bookmark on any substance to keep it here.')}
