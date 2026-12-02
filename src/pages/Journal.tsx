@@ -42,7 +42,8 @@ import { loadKindOf, loads, stacks } from '../lib/curve';
 import { ToleranceChart } from '../components/ToleranceChart';
 import { SessionMark } from '../components/SessionMark';
 import { rowBleed } from '../components/SettingsListItem';
-import { ChevronDown, ChevronRight, Close, Heart, Plus } from '../components/icons';
+import { ChevronDown, ChevronRight, Close, Heart, Plus, Trash } from '../components/icons';
+import { DangerAsk } from '../components/DangerAsk';
 import { currentLang, dateLocale, isZh, phraseList, roaName, tr } from '../lib/i18n';
 import { toPageTop } from '../lib/scroll';
 import { SavePicture, usePictureLook, usePictureStyle, usePictures, withLook } from '../components/PictureExport';
@@ -1111,37 +1112,32 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
 function DeleteSession({ s }: { s: Session }) {
     const { removeSession } = useJournal();
     const [asking, setAsking] = useState(false);
+    const row = useRef<HTMLButtonElement>(null);
     const n = s.ingestions.length;
+    const keep = () => {
+        setAsking(false);
+        requestAnimationFrame(() => row.current?.focus());
+    };
+    /* At the foot of the page: an outlined button, and once pressed, the
+       question in its place, in the same outline. */
     return (
         <section className="mt-10">
-            <button
-                type="button"
-                className="inline-flex h-9 items-center gap-1 -ms-3 px-3 text-sm font-medium rounded-full text-[var(--danger)] hover:bg-[var(--surface-hover)]"
-                aria-expanded={asking}
-                onClick={() => setAsking(a => !a)}
-            >
-                <Close size={15} />
-                {tr('Delete this session')}
-            </button>
-            {asking && (
-                <div className="m-appear mt-2 flex flex-wrap items-center justify-between gap-3">
-                    <span className="text-sm">{n === 1 ? tr('Its one dose goes with it. This can’t be undone.') : tr('All {0} doses in it go with it. This can’t be undone.', { 0: n })}</span>
-                    <span className="flex gap-2">
-                        <button type="button" className="btn-secondary btn-sm" onClick={() => setAsking(false)} autoFocus>
-                            {tr('Keep it')}
-                        </button>
-                        <button
-                            type="button"
-                            className="btn-danger btn-sm"
-                            onClick={() => {
-                                removeSession(s.ingestions.map(i => i.id));
-                                go({ page: 'journal' }, { replace: true });
-                            }}
-                        >
-                            {tr('Delete')}
-                        </button>
-                    </span>
-                </div>
+            {asking ? (
+                <DangerAsk
+                    title={tr('Delete this session?')}
+                    message={n === 1 ? tr('Its one dose goes with it. This can’t be undone.') : tr('All {0} doses in it go with it. This can’t be undone.', { 0: n })}
+                    action={tr('Delete')}
+                    onKeep={keep}
+                    onConfirm={() => {
+                        removeSession(s.ingestions.map(i => i.id));
+                        go({ page: 'journal' }, { replace: true });
+                    }}
+                />
+            ) : (
+                <button ref={row} type="button" className="danger-pill" onClick={() => setAsking(true)}>
+                    <Trash size={20} strokeWidth={1.5} className="shrink-0" />
+                    {tr('Delete this session')}
+                </button>
             )}
         </section>
     );
