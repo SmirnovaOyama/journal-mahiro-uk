@@ -40,7 +40,7 @@ export function HrtEgg({ q }: { q: string }) {
         return () => window.clearTimeout(id);
     }, []);
     return (
-        <a ref={egg} href="https://hrt.mahiro.uk" target="_blank" rel="noreferrer" className="trans-egg m-appear mt-6 no-underline">
+        <a ref={egg} href="https://hrt.mahiro.uk" target="_blank" rel="noreferrer" className="trans-egg mt-6 no-underline">
             <span className="block text-sm font-semibold text-[var(--text)]">{line}</span>
             <span className="trans-curve" aria-hidden="true">
                 <svg viewBox={`0 0 ${W * FLAG.length} ${H}`} preserveAspectRatio="none">

@@ -230,7 +230,12 @@ const zh: Record<string, string> = {
     'back to normal': '已恢复正常',
     '90 days': '90 天',
     'Tolerance from the doses up to this session; press and slide along it to read any day': '截至此场次的剂量所留下的耐受性；按住并沿线滑动可读取任一天',
-    'For each dose up to this session: lighter until tolerance is back to normal, darker while it’s above half, which for caffeine and many others takes several days in a row of use. Things with the same active ingredient share a row.': '截至此场次的每一剂：颜色浅表示还有一些耐受，直到恢复正常；颜色深表示耐受在一半以上，咖啡因和很多东西都要连着用好几天才会到这一步。活性成分相同的东西合成一行。',
+    'How to read this chart': '如何读懂这张图',
+    'A lighter bar: some tolerance is left. It runs from a dose until tolerance is back to normal.': '浅色条：还有一些耐受。从一剂起，到耐受恢复正常为止。',
+    'A darker bar: tolerance is above half. For caffeine and many others that takes several days in a row of use.': '深色条：耐受在一半以上。咖啡因和很多东西都要连着用好几天才会到这一步。',
+    'The dotted line marked “here” is this session. One marked “now” is today.': '标着「此处」的虚线是这个场次，标着「现在」的是今天。',
+    'A row is one active ingredient. Things that share it share the row.': '一行是一种活性成分。成分相同的东西合成一行。',
+    'A press and a slide along the chart reads any one day.': '按住图表左右滑动，读出任意一天。',
     'No tolerance is documented for {0}.': '{0} 没有耐受性的资料。',
 
     // components/StackedBars.tsx

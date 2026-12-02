@@ -131,7 +131,7 @@ export function CareNote({ q }: { q: string }) {
     const hant = currentLang() === 'zh-Hant';
     const t = hant ? COPY.zhHant : zh ? COPY.zh : COPY.en;
     return (
-        <section className="care-note m-appear mt-6" aria-label={t.title}>
+        <section className="care-note mt-6" aria-label={t.title}>
             <div className="flex items-start gap-3">
                 <span className="shrink-0 -mt-1" aria-hidden="true">
                     <PixelCat pose="loaf" size={44} />
