@@ -4,7 +4,7 @@ import { KG_PER_LB, WEIGHT_KG_MAX, WEIGHT_KG_MIN, setWeightUnit, useWeight } fro
 import Doodle from './Doodle';
 import Segmented from './Segmented';
 import { useScrub } from './scrub';
-import { ChevronDown, Close, Plus } from './icons';
+import { ChevronDown, Plus, Trash } from './icons';
 import { dateLocale, tr } from '../lib/i18n';
 
 /* Body weight, beside the log and the stats: a line of every weighing, the
@@ -130,7 +130,7 @@ function WeightForm({
                         className="ms-auto inline-flex h-9 items-center gap-1 px-3 text-sm font-medium rounded-full text-[var(--danger)] hover:bg-[var(--surface-hover)]"
                         onClick={onDelete}
                     >
-                        <Close size={15} />
+                        <Trash size={18} strokeWidth={1.5} />
                         {tr('Delete')}
                     </button>
                 )}

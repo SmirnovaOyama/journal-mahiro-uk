@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import Choice from '../components/Choice';
 import PageHeader, { PAGE_COLUMN } from '../components/PageHeader';
 import { settingsSection } from '../components/SettingsListItem';
+import { DangerAsk } from '../components/DangerAsk';
 import Switch from '../components/Switch';
 import { tr } from '../lib/i18n';
 import { changeCode, hasOtherCode, inOtherBox, lockAfter, lockOff, lockOn, lockState, setLockAfter, setOtherCode, wipeDevice } from '../lib/kv';
@@ -281,17 +282,14 @@ export function PrivacyPage() {
                             <span className="text-sm text-[var(--danger)]">{tr('Erase everything on this device')}</span>
                         </button>
                         {erasing && (
-                            <div className="m-appear flex flex-wrap items-center justify-between gap-3 pb-3.5">
-                                <span className="text-sm">{tr('This action can’t be undone from here.')}</span>
-                                <span className="flex gap-2">
-                                    <button className="btn-secondary btn-sm" onClick={() => setErasing(false)} autoFocus>
-                                        {tr('Keep it')}
-                                    </button>
-                                    <button className="btn-danger btn-sm" onClick={() => void wipeDevice().then(() => window.location.replace('/'))}>
-                                        {tr('Erase')}
-                                    </button>
-                                </span>
-                            </div>
+                            <DangerAsk
+                                className="mb-3.5"
+                                title={tr('Erase everything on this device?')}
+                                message={tr('This action can’t be undone from here.')}
+                                action={tr('Erase')}
+                                onKeep={() => setErasing(false)}
+                                onConfirm={() => void wipeDevice().then(() => window.location.replace('/'))}
+                            />
                         )}
                     </div>
                     <p className={`mt-3 text-xs ${muted}`}>
