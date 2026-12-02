@@ -93,6 +93,11 @@ export interface DoseRow {
    *  much is drunk. */
   says?: Partial<Record<'below' | 'light' | 'common' | 'strong' | 'heavy', string>>;
   source?: string;
+  /** The most the medicine's label gives, in the row's unit, at one time
+   *  (`single`) and in a day (`daily`), where the levels themselves come
+   *  from recreational use (scripts/lib/prescribed.mjs). `otc`: sold
+   *  without a prescription, so the label is the packet's. */
+  prescribed?: { single?: number; daily?: number; otc?: boolean; note?: string; source: string; url: string };
   unit: string;
   threshold?: string;
   light?: string;

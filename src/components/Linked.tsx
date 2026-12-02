@@ -4,12 +4,14 @@ const ADDRESS = /(?:https?:\/\/|www\.)[^\s<>"']+/gi;
 /** What ends a sentence, not an address. */
 const TRAILING = /[.,;:!?)\]}]+$/;
 
-/** An address as it's read: its host, and its path when that's short. */
+/** An address as it's read: its host, and its path when that's short. A
+ *  long path is left off whole rather than cut with an ellipsis, so what's
+ *  shown is never half a word. */
 function shown(url: URL) {
     const host = url.host.replace(/^www\./, '');
     const path = (url.pathname + url.search).replace(/\/$/, '');
     if (!path) return host;
-    return path.length <= 28 ? host + path : `${host}/…`;
+    return path.length <= 28 ? host + path : host;
 }
 
 /** Text as it's written, with every web address in it a link that opens in a

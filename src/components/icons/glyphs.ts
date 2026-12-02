@@ -104,14 +104,17 @@ export const GLYPHS = {
         'M9.25 19.4c-1.55.1-3.05.05-4.55-.1-.1-1.5-.15-3-.05-4.55',
     ],
     close: ['M6.4 6.3c3.8 3.7 7.5 7.6 11.3 11.5', 'M17.6 6.5c-3.8 3.7-7.5 7.5-11.2 11.3'],
-    // Starts at the left tip, so it is written short leg first (.tick-draw).
-    check: ['M5.3 12.7c1.5 1.3 2.9 2.8 4.2 4.4 2.9-3.7 6-7.2 9.3-10.5'],
+    // Two straight legs at a right angle. Starts at the left tip, so it is
+    // written short leg first (.tick-draw).
+    check: ['M5 12.5 9.5 17 19 7.5'],
+    // A bin: a flat lid, a square handle on it, a body that narrows a little
+    // to a rounded foot, and two lines down it.
     trash: [
-        'M4.6 7.2c4.9-.3 9.9-.3 14.8.1',
-        'M9.5 6.9c0-1 .3-1.9 1.1-2.1.9-.15 1.8-.15 2.7 0 .7.2 1.1 1 1.1 2.1',
-        'M6.6 7.6c.3 3.8.7 7.6 1.1 11.3.1.7.7 1.2 1.4 1.2 1.9.1 3.9.1 5.8 0 .7-.05 1.2-.5 1.3-1.2.4-3.7.8-7.5 1.1-11.3',
-        'M10.3 11c0 2.2.1 4.4.1 6.4',
-        'M13.8 11.1c0 2.1-.1 4.2-.1 6.3',
+        'M4.6 7.1c4.9-.12 9.9-.12 14.8 0',
+        'M9.4 7V5.5c0-.6.45-1.05 1.05-1.05h3.1c.6 0 1.05.45 1.05 1.05V7',
+        'M6.4 7.3c.3 3.8.6 7.6.9 11.4.06.8.7 1.35 1.5 1.35h6.4c.8 0 1.44-.55 1.5-1.35.3-3.8.6-7.6.9-11.4',
+        'M10.2 11v5.6',
+        'M13.8 11v5.6',
     ],
     copy: [
         'M15.3 8.4c0-1.3 0-2.5-.1-3.7-3.2-.25-6.5-.2-9.7.05-.3 3.3-.3 6.6-.05 9.8 1.2.1 2.4.1 3.6.1',
@@ -226,7 +229,7 @@ export const GLYPHS = {
     alert: [circle, 'M12.05 7.9c.1 1.6.05 3.1-.05 4.7', { d: 'M12 16.2h.05', dot: true }],
     warning: [triangle, 'M12.05 9.7c.1 1.45.05 2.9-.05 4.35', { d: 'M12 16.75h.05', dot: true }],
     info: [circle, 'M12.05 11.2c.05 1.8.05 3.55-.05 5.3', { d: 'M12 7.9h.05', dot: true }],
-    'check-circle': [circle, 'M8.5 12.4c1 .9 1.9 1.85 2.75 2.85 1.4-1.9 2.85-3.6 4.45-5.3'],
+    'check-circle': [circle, 'M8.25 12.25 10.75 14.75 15.75 9.75'],
     // Off, or none: a ring struck through.
     off: [circle, 'M6.3 6.2c3.8 3.9 7.6 7.7 11.5 11.6'],
     // Waiting: three quarters of a ring, turned by .animate-spin.

@@ -18,7 +18,8 @@ import { ChevronRight } from '../components/icons';
 import { KindList } from './Browse';
 import { tr } from '../lib/i18n';
 
-const QUICK = ['alcohol', 'cannabis', 'mdma', 'lsd', 'ketamine', 'cocaine', 'caffeine', 'mushrooms'];
+/* The quick links under the search, each legal to buy or be prescribed. */
+const QUICK = ['alcohol', 'caffeine', 'monster-energy', 'coffee', 'nicotine', 'estradiol-valerate', 'melatonin', 'ibuprofen'];
 
 /** The way to the emergency page: under a search for help, and under the
  *  kinds for anyone who came looking for it. */
@@ -108,13 +109,13 @@ export function Home({ index, byId }: { index: IndexEntry[] | null; byId: Map<st
                 />
 
                 {help && (
-                    <div className="m-appear mt-4">
+                    <div className="mt-4">
                         <EmergencyRow />
                     </div>
                 )}
                 {care ? <CareNote q={q} /> : n55 ? <N55Egg /> : isHrtSearch(q) && <HrtEgg q={q} />}
                 {q.trim() ? (
-                    <section className="m-appear mt-6" aria-live="polite">
+                    <section className="mt-6" aria-live="polite">
                         {hits.length === 0 ? (
                             // After the check-in, "nothing called that" would only be cold.
                             !care && !n55 && !help && <div className="py-8">

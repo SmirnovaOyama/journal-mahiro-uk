@@ -220,7 +220,19 @@ function roaPriority(roaName, preferSublingual = false) {
   return 10;
 }
 
+/* TripSit's notes as whole sentences where they read as fragments: what to
+   avoid and why, so a warning says all of what it means. */
+const ADVISORY_WORDING = new Map([
+  ["Combining with any medications or substance contraindicated with MAOI's particuarly SSRI's, MDxx compounds and Amphetamines. Refer to http://wiki.tripsit.me/images/d/d6/TripSitDrugComboChart.gif for more info.", "Don't take it with any medicine or substance that mustn't be mixed with an MAOI, above all SSRIs, MDxx compounds such as MDMA, and amphetamines: together they can cause serotonin syndrome or a dangerous rise in blood pressure. TripSit's chart of drug combinations has more: http://wiki.tripsit.me/images/d/d6/TripSitDrugComboChart.gif"],
+  ["Combining with any medications or substance contraindicated with MAOI's particuarly SSRI's, MDxx compounds and Amphetamines. Refer to http://wiki.tripsit.me/wiki/Drug_combinations for more information.", "Don't take it with any medicine or substance that mustn't be mixed with an MAOI, above all SSRIs, MDxx compounds such as MDMA, and amphetamines: together they can cause serotonin syndrome or a dangerous rise in blood pressure. TripSit's page on drug combinations has more: http://wiki.tripsit.me/wiki/Drug_combinations"],
+]);
+
 function formatAdvisory(avoid, doseNote, toxicity) {
+  const said = formatAdvisoryAsGiven(avoid, doseNote, toxicity);
+  return ADVISORY_WORDING.get(said) ?? said;
+}
+
+function formatAdvisoryAsGiven(avoid, doseNote, toxicity) {
   if (avoid) {
     const clean = String(avoid).trim();
     if (/^(avoid|do not|never|caution|warning|be careful|combining|mixing)/i.test(clean)) {

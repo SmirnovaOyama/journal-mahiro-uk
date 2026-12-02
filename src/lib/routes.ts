@@ -56,6 +56,7 @@ export type SettingsSub =
     | 'disclaimer'
     | 'essay'
     | 'credits'
+    | 'updates'
     | 'account'
     | 'password'
     | 'recovery-key'
@@ -65,6 +66,7 @@ export type SettingsSub =
     | 'sync'
     | 'security'
     | 'two-factor'
+    | 'passkeys'
     | 'admin'
     | 'admin-overview'
     | 'admin-accounts';
@@ -81,6 +83,7 @@ const SETTINGS_SUBS: readonly SettingsSub[] = [
     'disclaimer',
     'essay',
     'credits',
+    'updates',
     'account',
     'password',
     'recovery-key',
@@ -90,6 +93,7 @@ const SETTINGS_SUBS: readonly SettingsSub[] = [
     'sync',
     'security',
     'two-factor',
+    'passkeys',
     'admin',
     'admin-overview',
     'admin-accounts',

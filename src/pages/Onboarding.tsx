@@ -22,7 +22,7 @@ import type { Lang } from '../lib/i18n';
 
    It opens on the language, so the rest is read in the reader's own, and
    closes on the disclaimer, which has to be agreed to before the site
-   opens: Skip and Escape go to it rather than past it. Someone who saw the
+   opens. There's no way past the screens but through them. Someone who saw the
    intro before the disclaimer was part of it is shown just that screen. */
 
 const SEEN_KEY = 'journal-onboarding-seen';
@@ -100,9 +100,9 @@ function useCycle(n: number, ms: number, active: boolean, from = 0) {
 function WelcomeStage() {
     const drift: [string, string, CSSProperties][] = [
         ['caffeine', 'tablet', { left: '6%', top: '10%', '--d': '9s', '--r0': '-8deg', '--r1': '4deg' } as CSSProperties],
-        ['lsd', 'blotter', { right: '4%', top: '6%', '--d': '11s', '--r0': '6deg', '--r1': '-4deg' } as CSSProperties],
-        ['mdma', 'capsule', { left: '2%', bottom: '8%', '--d': '10s', '--r0': '4deg', '--r1': '-6deg' } as CSSProperties],
-        ['mushrooms', 'capsule', { right: '6%', bottom: '10%', '--d': '12s', '--r0': '-5deg', '--r1': '5deg' } as CSSProperties],
+        ['estradiol-valerate', 'tablet', { right: '4%', top: '6%', '--d': '11s', '--r0': '6deg', '--r1': '-4deg' } as CSSProperties],
+        ['nicotine', 'tablet', { left: '2%', bottom: '8%', '--d': '10s', '--r0': '4deg', '--r1': '-6deg' } as CSSProperties],
+        ['melatonin', 'capsule', { right: '6%', bottom: '10%', '--d': '12s', '--r0': '-5deg', '--r1': '5deg' } as CSSProperties],
     ];
     return (
         <div className="relative h-full w-full">
@@ -125,15 +125,16 @@ function WelcomeStage() {
 }
 
 /* The substances the dose screen reads off one after another: each its own
-   route, unit, common band and scale, landing in a different band. Bands
-   are PsychonautWiki's common range for that route. */
+   route, unit, common band and scale, landing in a different band. All of
+   them legal to buy or be prescribed; the bands and scales are the common
+   range and scale each one's own page shows for that route. */
 const DOSES: { id: string; name: string; form: DosageForm; route: string; unit: string; band: [number, number]; domain: [number, number]; v: number }[] = [
-    { id: 'lsd', name: 'LSD', form: 'blotter', route: 'Sublingual', unit: 'µg', band: [75, 150], domain: [12, 405], v: 113 },
-    { id: 'caffeine', name: 'Caffeine', form: 'tablet', route: 'Oral', unit: 'mg', band: [50, 150], domain: [8, 800], v: 35 },
-    { id: 'mdma', name: 'MDMA', form: 'capsule', route: 'Oral', unit: 'mg', band: [80, 120], domain: [15, 300], v: 100 },
-    { id: 'alcohol', name: 'Alcohol', form: 'dropper', route: 'Oral', unit: 'g', band: [20, 30], domain: [4, 80], v: 36 },
-    { id: 'ketamine', name: 'Ketamine', form: 'spray', route: 'Insufflated', unit: 'mg', band: [30, 75], domain: [4, 300], v: 50 },
-    { id: '2c-b', name: '2C-B', form: 'tablet', route: 'Oral', unit: 'mg', band: [15, 25], domain: [4, 80], v: 12 },
+    { id: 'estradiol-valerate', name: 'Estradiol valerate', form: 'tablet', route: 'Oral', unit: 'mg', band: [2, 6], domain: [0.5, 10], v: 4 },
+    { id: 'caffeine', name: 'Caffeine', form: 'tablet', route: 'Oral', unit: 'mg', band: [50, 150], domain: [8, 675], v: 35 },
+    { id: 'nicotine', name: 'Nicotine', form: 'tablet', route: 'Buccal', unit: 'mg', band: [2, 4], domain: [0.16, 8.8], v: 5 },
+    { id: 'melatonin', name: 'Melatonin', form: 'capsule', route: 'Oral', unit: 'mg', band: [1, 3], domain: [0.2, 8.1], v: 2 },
+    { id: 'alcohol', name: 'Alcohol', form: 'dropper', route: 'Oral', unit: 'g', band: [20, 30], domain: [8, 66], v: 36 },
+    { id: 'l-theanine', name: 'L-Theanine', form: 'capsule', route: 'Oral', unit: 'mg', band: [175, 300], domain: [40, 675], v: 120 },
 ];
 const BANDS = {
     light: { name: 'Light', tone: 'text-[var(--status-info)]' },
@@ -226,11 +227,12 @@ function DoseStage({ active }: { active: boolean }) {
     );
 }
 
+/* Each verdict is the one the mix checker gives for that pair. */
 const PAIRS: [string, string, string, string, Verdict][] = [
-    ['alcohol', 'Alcohol', 'ketamine', 'Ketamine', 'Dangerous'],
-    ['mdma', 'MDMA', 'cannabis', 'Cannabis', 'Caution'],
-    ['lsd', 'LSD', 'mushrooms', 'Mushrooms', 'Synergy'],
-    ['caffeine', 'Caffeine', 'l-theanine', 'L-Theanine', 'Low risk'],
+    ['alcohol', 'Alcohol', 'diphenhydramine', 'Diphenhydramine', 'Dangerous'],
+    ['estradiol-valerate', 'Estradiol valerate', 'nicotine', 'Nicotine', 'Caution'],
+    ['estradiol-valerate', 'Estradiol valerate', 'cyproterone-acetate', 'Cyproterone acetate', 'Low risk'],
+    ['caffeine', 'Caffeine', 'alcohol', 'Alcohol', 'Caution'],
 ];
 const TONE: Record<string, string> = {
     danger: 'var(--danger)',
@@ -314,56 +316,48 @@ function MixStage({ active }: { active: boolean }) {
 type Dose = [substance: string, minutesAgo: number, course: [number, number, number, number], strength: number];
 const SESSIONS: { title: string; what: string; star?: boolean; doses: Dose[] }[] = [
     {
-        title: 'Saturday night',
-        what: 'MDMA and Cannabis',
-        star: true,
-        doses: [
-            ['MDMA', 150, [40, 90, 210, 330], 1],
-            ['Cannabis', 50, [10, 30, 100, 200], 0.7],
-        ],
-    },
-    {
-        title: 'Friday',
-        what: 'LSD and Cannabis',
-        doses: [
-            ['LSD', 300, [45, 150, 420, 660], 1],
-            ['Cannabis', 90, [10, 30, 100, 200], 0.5],
-        ],
-    },
-    {
-        title: 'Thursday',
-        what: 'Ketamine, taken twice',
-        doses: [
-            ['Ketamine', 100, [4, 12, 40, 80], 0.9],
-            ['Ketamine', 30, [4, 12, 40, 80], 0.6],
-        ],
-    },
-    {
-        title: 'Sunday afternoon',
-        what: 'Mushrooms and a Cannabis edible',
-        doses: [
-            ['Mushrooms', 130, [40, 100, 200, 360], 1],
-            ['Cannabis', 70, [60, 150, 330, 540], 0.6],
-        ],
-    },
-    {
         title: 'Monday',
         what: 'Caffeine, twice, and L-Theanine',
+        star: true,
         doses: [
             ['Caffeine', 200, [15, 45, 150, 300], 0.9],
             ['L-Theanine', 200, [30, 60, 180, 360], 0.7],
             ['Caffeine', 70, [15, 45, 150, 300], 0.6],
         ],
     },
+    {
+        title: 'Tuesday',
+        what: 'Estradiol valerate and Caffeine',
+        doses: [
+            ['Estradiol valerate', 300, [90, 210, 480, 1140], 0.8],
+            ['Caffeine', 150, [15, 45, 150, 300], 0.8],
+        ],
+    },
+    {
+        title: 'Friday night',
+        what: 'Alcohol, twice, and Nicotine',
+        doses: [
+            ['Alcohol', 130, [5, 35, 95, 180], 1],
+            ['Nicotine', 90, [10, 20, 35, 125], 0.6],
+            ['Alcohol', 50, [5, 35, 95, 180], 0.7],
+        ],
+    },
+    {
+        title: 'Sunday night',
+        what: 'Melatonin and L-Theanine',
+        doses: [
+            ['L-Theanine', 120, [30, 60, 180, 360], 0.6],
+            ['Melatonin', 60, [12, 57, 147, 297], 0.9],
+        ],
+    },
 ];
 /** Each substance keeps its colour from one session to the next. */
 const HUE: Record<string, string> = {
-    MDMA: PALETTE[0],
-    Cannabis: PALETTE[1],
-    LSD: PALETTE[4],
-    Ketamine: PALETTE[5],
-    Mushrooms: PALETTE[3],
+    'Estradiol valerate': PALETTE[0],
+    Nicotine: PALETTE[1],
     Caffeine: PALETTE[2],
+    Melatonin: PALETTE[3],
+    Alcohol: PALETTE[5],
     'L-Theanine': PALETTE[7],
 };
 
@@ -596,13 +590,11 @@ export function Onboarding() {
 
     const go = (n: number) => setStep(Math.max(0, Math.min(last, n)));
     const next = () => (step !== last ? go(step + 1) : agreed && finish());
-    const skip = () => go(last);
 
     useEffect(() => {
         const on = (e: KeyboardEvent) => {
             if (e.key === 'ArrowRight') go(step + 1);
             else if (e.key === 'ArrowLeft') go(step - 1);
-            else if (e.key === 'Escape') skip();
         };
         window.addEventListener('keydown', on);
         return () => window.removeEventListener('keydown', on);
@@ -652,14 +644,6 @@ export function Onboarding() {
                     <span className="font-normal text-[var(--text)]">{'Oyama'}</span>{' '}
                     <span className="font-light text-[var(--text-muted)]">{'Journal'}</span>
                 </span>
-                <button
-                    type="button"
-                    onClick={skip}
-                    className={`ms-auto rounded-full px-3 py-1.5 text-sm text-[var(--text-muted)] hover:bg-[var(--surface-hover)] ${step === last ? 'invisible' : ''}`}
-                    tabIndex={step === last ? -1 : 0}
-                >
-                    {tr('Skip')}
-                </button>
             </div>
 
             {/* The screens and the button under them, as one group: on a

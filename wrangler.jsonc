@@ -34,7 +34,9 @@
       "/watch/*",
       // The app's own name and line, in the visitor's language.
       "/manifest.webmanifest",
-      "/api/*"
+      "/api/*",
+      // The addresses that may use the site's passkeys (worker/index.ts).
+      "/.well-known/webauthn"
     ]
   },
   // Accounts: who they are, their signed-in devices, and each one's journal,

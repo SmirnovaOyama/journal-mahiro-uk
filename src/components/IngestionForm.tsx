@@ -15,7 +15,7 @@ import { CareNote } from './CareNote';
 import { isCareSearch } from '../lib/care';
 import { WaitMark } from './Waiting';
 import Switch from './Switch';
-import { Alert, ChevronDown, Clock, Close } from './icons';
+import { Alert, ChevronDown, Clock, Trash } from './icons';
 import { dateLocale, phraseList, tr } from '../lib/i18n';
 import { RouteName } from './RouteName';
 import { ClockDial } from './ClockDial';
@@ -754,7 +754,7 @@ export function IngestionForm({
                 </button>
                 {onDelete && (
                     <button type="button" className="ms-auto inline-flex h-9 items-center gap-1 px-3 text-sm font-medium rounded-full text-[var(--danger)] hover:bg-[var(--surface-hover)]" onClick={onDelete}>
-                        <Close size={15} />
+                        <Trash size={18} strokeWidth={1.5} />
                         {tr('Delete')}
                     </button>
                 )}

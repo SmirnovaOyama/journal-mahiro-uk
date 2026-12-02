@@ -343,3 +343,11 @@ export function traitsOf(e: IndexEntry): Set<Trait> {
     if (e.id === 'cocaine') out.add('cocaine');
     return out;
 }
+
+/** What does the work in it, for tolerance: a cup of tea, a can of Monster
+ *  and a cup of coffee are all caffeine, and each one's tolerance is the
+ *  others'. Anything else is its own. (A product of several ingredients
+ *  is already logged as its ingredients, so it needs nothing here.) */
+export function activeIngredientOf(id: string): string {
+    return id !== 'caffeine' && AI_TRAITS[id]?.includes('caffeine') ? 'caffeine' : id;
+}

@@ -1,11 +1,12 @@
 import type React from 'react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { DoseRow } from '../lib/data';
+import { Cite } from './Cite';
 import LevelRail from './LevelRail';
 import { Odometer } from './Odometer';
 import Tick from './Tick';
 import { fmt } from './SubstanceRow';
-import { dataText, tr } from '../lib/i18n';
+import { dataText, isZh, tr } from '../lib/i18n';
 import type { Wording } from '../lib/wording';
 
 type Band = 'below' | 'light' | 'common' | 'strong' | 'heavy';
@@ -44,6 +45,10 @@ const SUGAR_SAYS: Record<Band, string> = {
 };
 
 const ORDER: Exclude<Band, 'below'>[] = ['light', 'common', 'strong', 'heavy'];
+
+/* Sources whose levels are what people take for the effects, not what a
+   label gives: "Common" on zolpidem is 20 to 30 mg, its label's most 10. */
+const RECREATIONAL = /PsychonautWiki|TripSit|FreeODwiki/;
 
 function num(s?: string): number | null {
   const m = s?.match(/[\d.]+/);
@@ -144,6 +149,14 @@ export function DoseRuler({
   const band = bandOf(value);
   const inReportedBand = !reported || (band !== 'below' && !!inSegment(band, value));
   const bandLabel = inReportedBand ? name(band) : tr('Outside reported bands');
+  // The most the medicine's label gives (scripts/lib/prescribed.mjs): one
+  // dose is held against the most at one time, or else the most in a day.
+  const rx = reported ? undefined : row.prescribed;
+  const most = rx ? rx.single ?? rx.daily : undefined;
+  const above = (v: number) => most != null && v > most;
+  const amount = (n: number) => `${fmt(n)} ${row.unit}`;
+  // Chinese sentences follow one another with no space between.
+  const gap = isZh() ? '' : ' ';
   const tone = {
     below: 'text-[var(--text-muted)]',
     light: 'text-[var(--status-info)]',
@@ -234,12 +247,16 @@ export function DoseRuler({
           step={1}
           value={Math.round(at(value) * 1000)}
           aria-label={tr('Amount in {0}', { 0: row.unit })}
-          aria-valuetext={`${fmt(value)} ${row.unit}, ${bandLabel}`}
+          aria-valuetext={`${fmt(value)} ${row.unit}, ${bandLabel}${above(value) ? `, ${tr(rx!.otc ? 'Above the label’s dose.' : 'Above the prescribed dose.')}` : ''}`}
           onChange={(e) => setValue(valueAt(parseFloat(e.target.value) / 1000))}
         />
       </div>
 
       {!reported && <p className={`mt-3 text-sm ${muted}`}>
+        {/* Said first, in the text's own colour: "Common" isn't "what's prescribed". */}
+        {above(value) && (
+          <span className={`block ${on}`}>{tr(rx!.otc ? 'Above the label’s dose.' : 'Above the prescribed dose.')}</span>
+        )}
         {row.says?.[band] ? dataText(row.says[band]!) : tr(wording === 'sugar' ? SUGAR_SAYS[band] : BANDS[band].says)}
       </p>}
 
@@ -260,7 +277,11 @@ export function DoseRuler({
               <span className="flex min-w-0 items-center gap-3">
                 <span className="min-w-0">
                   <span className={`block text-sm ${here ? on : muted}`}>{name(b)}</span>
-                  <span className={`block text-xs tabular-nums ${muted}`}>{text}</span>
+                  <span className={`block text-xs tabular-nums ${muted}`}>
+                    {most != null && s[0] >= most
+                      ? tr(rx!.otc ? '{0}, above the label’s dose' : '{0}, above the prescribed dose', { 0: text })
+                      : text}
+                  </span>
                 </span>
               </span>
               <span className="px-2.5">
@@ -273,6 +294,26 @@ export function DoseRuler({
           <p className={`py-1.5 text-xs ${muted}`}>
             {reported ? tr('Reported threshold: {0}', { 0: row.threshold }) : tr('Threshold {0}: below it most people feel little.', { 0: row.threshold })}
           </p>
+        )}
+        {/* Whose levels these are, and beside them the label's own most. */}
+        {!reported && RECREATIONAL.test(row.source ?? '') && (
+          <div className={`py-1.5 text-xs ${muted}`}>
+            <p>
+              {tr('These levels are from {0}: amounts taken recreationally.', { 0: row.source ?? '' })}
+              {rx && (
+                <>
+                  {gap}
+                  {rx.single != null && rx.daily != null && rx.single !== rx.daily
+                    ? tr('Its label gives at most {0} at a time and {1} a day.', { 0: amount(rx.single), 1: amount(rx.daily) })
+                    : rx.daily != null
+                      ? tr('Its label gives at most {0} a day.', { 0: amount(rx.daily) })
+                      : tr('Its label gives at most {0} at a time.', { 0: amount(rx.single!) })}
+                  {rx.note && gap + dataText(rx.note)}
+                </>
+              )}
+            </p>
+            {rx && <Cite className="!mt-1.5" items={[{ name: dataText(rx.source), url: rx.url }]} />}
+          </div>
         )}
         {footer && <div className="pt-1.5">{footer}</div>}
       </div>
