@@ -321,7 +321,7 @@ export function SessionChart({ doses, now, height = H0, corner }: { doses: Chart
             {/* A small control in the top corner, above the curves' tallest
                 line; it steps aside while a moment is being read there. */}
             {corner && T === null && (
-                <div className="absolute -end-1.5 -top-3 z-10 flex" onPointerDown={e => e.stopPropagation()}>
+                <div className="absolute -end-2 -top-2.5 z-10 flex" onPointerDown={e => e.stopPropagation()}>
                     {corner}
                 </div>
             )}
@@ -346,11 +346,10 @@ export function SessionChartLarge({ doses, now, title, children }: { doses: Char
                     <button
                         type="button"
                         className="chart-corner-btn tap-target"
-                        aria-label={tr('Full screen')}
-                        title={tr('Full screen')}
                         onClick={() => setFull(true)}
                     >
-                        <Expand size={15} />
+                        <Expand size={13} />
+                        {tr('Full screen')}
                     </button>
                 }
             />
