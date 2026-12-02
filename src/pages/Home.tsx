@@ -177,7 +177,7 @@ export function Home({ index, byId }: { index: IndexEntry[] | null; byId: Map<st
                                 <h2 className="group-heading mb-3">{tr('Often looked up')}</h2>
                                 <div className="flex flex-wrap gap-2">
                                     {quick.map(e => (
-                                        <Link key={e.id} to={{ page: 'substance', id: e.id }} className="btn-secondary btn-sm no-underline">
+                                        <Link key={e.id} to={{ page: 'substance', id: e.id }} className="btn-outline btn-sm no-underline">
                                             {nameOf(e)}
                                         </Link>
                                     ))}
