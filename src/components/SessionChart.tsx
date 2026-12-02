@@ -318,10 +318,11 @@ export function SessionChart({ doses, now, height = H0, corner }: { doses: Chart
                     ))}
                 </div>
             )}
-            {/* A small control in the top corner, above the curves' tallest
-                line; it steps aside while a moment is being read there. */}
+            {/* A small control just inside the top right corner, under the top
+                line, where the curves have mostly come down by the end of the
+                span; it steps aside while a moment is being read. */}
             {corner && T === null && (
-                <div className="absolute -end-2 -top-2.5 z-10 flex" onPointerDown={e => e.stopPropagation()}>
+                <div className="absolute -end-2 top-7 z-10 flex" onPointerDown={e => e.stopPropagation()}>
                     {corner}
                 </div>
             )}
