@@ -18,7 +18,7 @@ const HARMS = [
 
 export function N55Egg() {
     return (
-        <section className="m-appear mt-6" aria-labelledby="n55-title">
+        <section className="mt-6" aria-labelledby="n55-title">
             <div className="flex items-center gap-3">
                 <PixelCat pose="donut" size={40} />
                 <h2 id="n55-title" className="text-base font-semibold text-[var(--text)]">

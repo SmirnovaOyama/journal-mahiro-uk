@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import type { Detail } from '../lib/data';
-import { dateLocale, isZh, phraseList, tr } from '../lib/i18n';
+import { dateLocale, phraseList, tr } from '../lib/i18n';
+import { ChevronDown } from './icons';
 import { activeIngredientOf } from '../lib/traits';
 import { useScrub } from './scrub';
 
@@ -120,6 +121,8 @@ export function ToleranceChart({
     const box = useRef<HTMLDivElement>(null);
     const [W, setW] = useState(600);
     const scrub = useScrub();
+    const [reading, setReading] = useState(false);
+    const readId = useId();
     useEffect(() => {
         const el = box.current;
         if (!el) return;
@@ -264,11 +267,48 @@ export function ToleranceChart({
                     )}
                 </div>
             )}
-            <p className="mt-2 px-4 md:px-6 text-xs text-[var(--text-muted)]">
-                {rows.length > 0 && tr('For each dose up to this session: lighter until tolerance is back to normal, darker while it’s above half, which for caffeine and many others takes several days in a row of use. Things with the same active ingredient share a row.')}
-                {rows.length > 0 && unknown.length > 0 && !isZh() && ' '}
-                {unknown.length > 0 && tr('No tolerance is documented for {0}.', { 0: phraseList(unknown.map(names)) })}
-            </p>
+            {rows.length > 0 && (
+                <div className="mt-1 px-4 md:px-6">
+                    <button
+                        type="button"
+                        className="inline-flex h-8 items-center gap-1 -ms-2.5 px-2.5 text-xs font-medium rounded-full text-[var(--text-muted)] hover:bg-[var(--surface-hover)]"
+                        aria-expanded={reading}
+                        aria-controls={readId}
+                        onClick={() => setReading(o => !o)}
+                    >
+                        {tr('How to read this chart')}
+                        <ChevronDown size={14} className={`chev ${reading ? 'rotate-180' : ''}`} />
+                    </button>
+                    <div className="disclosure" data-open={reading} id={readId} {...(reading ? {} : { inert: '' })}>
+                        <div className="disclosure-inner">
+                            <ul className="pt-1 pb-2 space-y-2 text-xs text-[var(--text-muted)]">
+                                {/* Each line's mark is the chart's own, in the first row's colour. */}
+                                <li className="flex items-start gap-3">
+                                    <span className="mt-[0.3125rem] h-2 w-7 shrink-0 rounded-full" style={{ background: rows[0].color, opacity: 0.35 }} aria-hidden="true" />
+                                    <span>{tr('A lighter bar: some tolerance is left. It runs from a dose until tolerance is back to normal.')}</span>
+                                </li>
+                                <li className="flex items-start gap-3">
+                                    <span className="mt-[0.3125rem] h-2 w-7 shrink-0 rounded-full" style={{ background: rows[0].color, opacity: 0.9 }} aria-hidden="true" />
+                                    <span>{tr('A darker bar: tolerance is above half. For caffeine and many others that takes several days in a row of use.')}</span>
+                                </li>
+                                <li className="flex items-start gap-3">
+                                    <svg width={28} height={18} className="shrink-0" aria-hidden="true">
+                                        <line x1={14} x2={14} y1={1} y2={17} className="tl-now" />
+                                    </svg>
+                                    <span>{tr('The dotted line marked “here” is this session. One marked “now” is today.')}</span>
+                                </li>
+                                <li className="ps-10">{tr('A row is one active ingredient. Things that share it share the row.')}</li>
+                                <li className="ps-10">{tr('A press and a slide along the chart reads any one day.')}</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            )}
+            {unknown.length > 0 && (
+                <p className="mt-2 px-4 md:px-6 text-xs text-[var(--text-muted)]">
+                    {tr('No tolerance is documented for {0}.', { 0: phraseList(unknown.map(names)) })}
+                </p>
+            )}
         </div>
     );
 }
