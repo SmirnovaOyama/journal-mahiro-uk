@@ -55,7 +55,7 @@ export function LastTimeNote({ last }: { last: LastTime }) {
             ))}
             <p>
                 <Link to={{ page: 'journal', session: last.session.id }} className={`text-xs ${muted} underline underline-offset-[3px]`}>
-                    {tr('Open that night')}
+                    {tr('Open that session')}
                 </Link>
             </p>
         </section>
@@ -190,7 +190,7 @@ export function LimitEditor({ id, unit: usual }: { id: string; unit?: string }) 
             <div className="flex flex-col gap-5">
                 <div>
                     <label className={label} htmlFor="limit-max">
-                        {tr('Maximum per night')}
+                        {tr('Maximum per session')}
                     </label>
                     <div className="flex flex-wrap items-end gap-x-3">
                         <input
@@ -217,7 +217,7 @@ export function LimitEditor({ id, unit: usual }: { id: string; unit?: string }) 
                 </div>
                 <div>
                     <label className={label} htmlFor="limit-gap">
-                        {tr('Days between nights')}
+                        {tr('Days between sessions')}
                     </label>
                     <input
                         id="limit-gap"

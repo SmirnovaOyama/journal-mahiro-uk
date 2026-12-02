@@ -381,7 +381,7 @@ const RULES: { when: (x: Set<Trait>, y: Set<Trait>) => boolean; verdict: ComboSt
   {
     when: (x, y) => (x.has('diuretic') && y.has('overheat')) || (y.has('diuretic') && x.has('overheat')),
     verdict: 'Caution',
-    note: () => tr('A diuretic dries the body out and can lower the sodium in the blood, and a long night on MDMA or a stimulant does both too. Sip water steadily, no more than about 500 mL an hour, have something salty or a sports drink, and get help for a headache, vomiting or confusion.'),
+    note: () => tr('A diuretic dries the body out and can lower the sodium in the blood, and hours on MDMA or a stimulant do both too. Sip water steadily, no more than about 500 mL an hour, have something salty or a sports drink, and get help for a headache, vomiting or confusion.'),
   },
   {
     // Not guanfacine or clonidine, which are prescribed with stimulants for ADHD.
@@ -424,7 +424,7 @@ const RULES: { when: (x: Set<Trait>, y: Set<Trait>) => boolean; verdict: ComboSt
   {
     when: (x, y) => (x.has('lactic') && y.has('overheat')) || (y.has('lactic') && x.has('overheat')),
     verdict: 'Caution',
-    note: () => tr('A long night on it, in the heat with little water, dries the body out and strains the kidneys, and metformin builds up when they slow. Eat, sip water steadily, and if you’re vomiting, ask a pharmacist whether to pause metformin.'),
+    note: () => tr('Hours on it, in the heat with little water, dries the body out and strains the kidneys, and metformin builds up when they slow. Eat, sip water steadily, and if you’re vomiting, ask a pharmacist whether to pause metformin.'),
   },
   {
     when: (x, y) => (x.has('lactic') && y.has('nsaid')) || (y.has('lactic') && x.has('nsaid')),
