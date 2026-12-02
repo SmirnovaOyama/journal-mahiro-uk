@@ -406,12 +406,12 @@ button.chip-static:hover {
 }
 
 .verdict {
-  margin-top: 36px;
+  margin-top: 24px;
 }
 /* The answer in a thin grey box, centred, outlined as .danger-ask is: it
    reads first without shouting. The pairs it comes from are listed under it. */
 .verdict-box {
-  padding: 20px 20px 22px;
+  padding: 16px 20px 18px;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   text-align: center;

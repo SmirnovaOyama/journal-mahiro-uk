@@ -171,7 +171,7 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
         <>
             <PageHeader title={tr('Mix')} backTo={fromLink} />
             <div className={`${PAGE_COLUMN} pb-8`}>
-                <p className="text-sm text-[var(--text-muted)] mb-4">
+                <p className="text-sm text-[var(--text-muted)] mb-3">
                     {tr('What are the risks of taking these together? Add everything you plan to take, including alcohol and any medication.')}
                 </p>
 
@@ -195,7 +195,7 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
                         </ul>
                     </section>
                 ) : !medicinesOn ? null : (
-                    <p className="-mt-2 mb-4 text-xs text-[var(--text-muted)]">
+                    <p className="-mt-1.5 mb-3 text-xs text-[var(--text-muted)]">
                         <Link to={{ page: 'settings', sub: 'medicines' }} className="underline underline-offset-[3px]">
                             {tr('Add the medicines you take every day')}
                         </Link>
@@ -224,11 +224,11 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
                 )}
 
                 {chosen.length > 0 && (
-                    <ul className="flex flex-wrap gap-2 mb-4" aria-label={tr('Added')}>
+                    <ul className="flex flex-wrap gap-1.5 mb-3" aria-label={tr('Added')}>
                         {chosen.map(e => (
                             <li
                                 key={e.id}
-                                className="m-appear inline-flex items-center gap-1.5 h-11 ps-2.5 pe-1 rounded-full border-(length:--hairline) border-[var(--border-strong)]"
+                                className="m-appear inline-flex items-center gap-1.5 h-9 ps-2.5 pe-0.5 rounded-full border-(length:--hairline) border-[var(--border-strong)]"
                             >
                                 <Molecule id={e.id} form={e.form} size="xs" />
                                 <Link
@@ -243,7 +243,7 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
                                     aria-label={tr('Remove {0}', { 0: nameOf(e) })}
                                     onClick={() => remove(e.id)}
                                 >
-                                    <Close size={18} />
+                                    <Close size={16} />
                                 </button>
                             </li>
                         ))}
