@@ -29,7 +29,7 @@ const days = (): Day[] => [
             tr('Mix gives its answer in a thin grey box, a size smaller, with each pair’s explanation in quieter text under it.'),
             tr('Often looked up on Search is a row of outlined chips.'),
             tr('An empty Saved page has a line drawing, as an empty journal does.'),
-            tr('Settings’ icons sit beside their names without a grey square.'),
+            tr('Settings’ icons sit in a thin outlined box instead of a grey square.'),
         ],
     },
     {

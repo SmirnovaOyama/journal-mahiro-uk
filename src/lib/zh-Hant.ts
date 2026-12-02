@@ -998,7 +998,7 @@ const zh: Record<string, string> = {
     'Mix gives its answer in a thin grey box, a size smaller, with each pair’s explanation in quieter text under it.': '混用的結論放進一個細灰框裡，字小了一號；每一對的說明在下面，用更安靜的字。',
     'Often looked up on Search is a row of outlined chips.': '搜尋頁「常被查詢」換成細描邊的膠囊。',
     'An empty Saved page has a line drawing, as an empty journal does.': '空的收藏頁換成線條畫，和空的日誌一樣。',
-    'Settings’ icons sit beside their names without a grey square.': '設定頁的圖示去掉了灰色底塊，直接放在名稱旁邊。',
+    'Settings’ icons sit in a thin outlined box instead of a grey square.': '設定頁的圖示從灰色底塊換成細線框。',
     'A passkey signs in to an account and unlocks the journal.': '通行密鑰可以登入帳號，也可以解鎖日誌。',
     'Dose levels say when they come from recreational use, and mark what is above the label.': '劑量分級會標明是否出自娛樂性使用，並標出超過仿單的部分。',
     'The introduction and Often looked up show substances that are legal to buy or be prescribed.': '介紹與「常被查詢」列出的是可合法購買或經處方取得的物質。',

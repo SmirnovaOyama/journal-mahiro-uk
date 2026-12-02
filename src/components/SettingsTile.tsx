@@ -35,11 +35,14 @@ export function SettingsTile({
             type="button"
             onClick={onClick}
             aria-expanded={expanded}
-            style={{ '--divider-inset': '2rem' } as React.CSSProperties}
+            style={{ '--divider-inset': '3rem' } as React.CSSProperties}
             className={`w-full min-h-14 flex items-center justify-between gap-4 py-3.5 text-start ${rowBleed}`}
         >
             <div className="flex min-w-0 items-center gap-3">
-                <Icon size={20} strokeWidth={1.75} className={`shrink-0 ${danger ? 'text-[var(--danger)]' : muted}`} />
+                {/* Its icon in a hairline box, outlined as the confirm boxes are, not filled. */}
+                <div className="grid h-9 w-9 shrink-0 place-items-center rounded-[var(--radius-md)] border border-[var(--border)]">
+                    <Icon size={20} strokeWidth={1.75} className={danger ? 'text-[var(--danger)]' : muted} />
+                </div>
                 <div className="min-w-0 text-start">
                     <p className={`text-sm font-medium ${danger ? 'text-[var(--danger)]' : 'text-[var(--text)]'}`}>{label}</p>
                     {hint && <p className={`text-xs mt-0.5 truncate ${hintTone ?? muted}`}>{hint}</p>}
