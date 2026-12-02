@@ -224,16 +224,19 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
                 )}
 
                 {chosen.length > 0 && (
-                    <ul className="flex flex-wrap gap-1.5 mb-3" aria-label={tr('Added')}>
+                    <ul className="grid grid-cols-2 gap-2 mb-3" aria-label={tr('Added')}>
                         {chosen.map(e => (
                             <li
                                 key={e.id}
-                                className="m-appear inline-flex items-center gap-1.5 h-9 ps-2.5 pe-0.5 rounded-full border-(length:--hairline) border-[var(--border-strong)]"
+                                className="m-appear flex items-center gap-1.5 min-w-0 h-9 ps-2.5 pe-0.5 rounded-full border-(length:--hairline) border-[var(--border-strong)]"
                             >
-                                <Molecule id={e.id} form={e.form} size="xs" />
+                                {/* One width for every drawing, so the names line up. */}
+                                <span className="shrink-0 w-7 flex justify-center overflow-hidden">
+                                    <Molecule id={e.id} form={e.form} size="xs" />
+                                </span>
                                 <Link
                                     to={{ page: 'substance', id: e.id }}
-                                    className="text-sm font-medium text-[var(--text)] no-underline"
+                                    className="flex-1 min-w-0 truncate text-sm font-medium text-[var(--text)] no-underline"
                                 >
                                     {nameOf(e)}
                                 </Link>
