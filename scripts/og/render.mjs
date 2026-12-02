@@ -8,6 +8,7 @@
 //   npm run og -- --only=lsd,mdma just those substances (and the rest)
 //   npm run og -- --out=<folder>  into another folder, to look before it's live
 //   npm run og -- --strict        fail if any substance's card is listed (below)
+//   npm run og -- --threads=2     draw on that many threads, not one per core
 //
 // Every substance's card is measured as it is drawn: a name cut short, a
 // line run into the foot or a drawing left no room is listed at the end.
@@ -23,12 +24,12 @@
 // Cloudflare's build runs it on every push (vite.config.ts), as does
 // `npm run deploy`.
 
-import { Resvg } from '@resvg/resvg-js';
 import { build } from 'esbuild';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { Worker } from 'node:worker_threads';
 import { readStructures } from '../lib/structures.mjs';
 import * as card from './card.mjs';
 import { missing } from './type.mjs';
@@ -141,11 +142,43 @@ async function embed(file) {
 // The logo as scripts/icons.py cuts it for the cards: at the size it is drawn.
 const logo = await embed(path.join(ROOT, 'scripts/og/pictures/logo.png'));
 
-/** Draws a card and writes its picture; gives back how its name was set. */
-async function shoot(kind, data, file) {
+// Setting a card (measuring its lines, writing its SVG) is quick and stays
+// here; drawing it to a PNG is slow, and goes to one of as many threads as
+// the machine has cores (draw.mjs). Cloudflare's build has two or four, and
+// draws every card on every push.
+const waiting = [];
+const failed = [];
+let unfinished = 0;
+let drawn = () => {};
+const threads = Array.from({ length: Math.max(1, Number(arg('threads')) || os.availableParallelism()) }, () => {
+    const w = new Worker(new URL('./draw.mjs', import.meta.url));
+    const next = () => {
+        const job = waiting.shift();
+        if (job) w.postMessage(job);
+        else w.idle = true;
+    };
+    w.on('message', err => {
+        if (err) failed.push(err);
+        if (--unfinished === 0) drawn();
+        next();
+    });
+    w.on('error', err => {
+        throw err;
+    });
+    w.idle = true;
+    return w;
+});
+
+/** Sets a card and has its picture drawn and written; gives back how its
+ *  name was set. */
+function shoot(kind, data, file) {
     const made = card[kind]({ host, logo, ...data });
-    const png = new Resvg(made.svg, { font: { fontFiles: made.fonts, loadSystemFonts: false, defaultFontFamily: 'Inter' } }).render().asPng();
-    await fs.writeFile(file, png);
+    unfinished++;
+    const free = threads.find(w => w.idle);
+    if (free) {
+        free.idle = false;
+        free.postMessage({ svg: made.svg, fonts: made.fonts, file });
+    } else waiting.push({ svg: made.svg, fonts: made.fonts, file });
     return made.set;
 }
 
@@ -241,7 +274,7 @@ for (const e of index) {
         },
         `${e.id}.png`,
     );
-    if (++n % 50 === 0) process.stdout.write(`${n} substance cards\n`);
+    if (++n % 1000 === 0) process.stdout.write(`${n} substance cards set\n`);
 }
 
 // And each one that has a Chinese name, again in each Chinese writing: a
@@ -271,7 +304,7 @@ for (const [lang, words, data, terms] of [
             },
             `${e.id}.${lang}.png`,
         );
-        if (++n % 50 === 0) process.stdout.write(`${n} substance cards\n`);
+        if (++n % 1000 === 0) process.stdout.write(`${n} substance cards set\n`);
     }
 }
 lib.speak('en', null);
@@ -297,6 +330,11 @@ if (!only.length || only.includes(lib.XUNXUN_ID)) {
     }
     lib.speak('en', null);
 }
+
+// Every card is set; wait for the last of them to be drawn.
+if (unfinished) await new Promise(done => (drawn = done));
+await Promise.all(threads.map(w => w.terminate()));
+if (failed.length) throw new Error(`${failed.length} card${failed.length > 1 ? 's' : ''} could not be drawn:\n  ${failed.join('\n  ')}`);
 
 await fs.rm(tmp, { recursive: true, force: true });
 console.log(`done: the site card, ${Object.keys(lib.VERDICT).length} mix cards, ${reports} report cards and ${n} substance cards in ${path.relative(ROOT, OUT) || OUT}`);
