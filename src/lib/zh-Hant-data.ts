@@ -1669,6 +1669,8 @@ const passages: Record<string, string> = {
     'Anti-inflammatory painkillers can strain the kidneys, and metformin builds up when they slow. The NHS lists them among what may not mix well with it: ask a pharmacist before taking them for more than a day or two.': '消炎止痛藥可能加重腎臟負擔，而腎臟一慢下來，二甲雙胍就會累積。英國國民保健署把它們列為可能和二甲雙胍相衝的藥：要連吃超過一兩天前，先問藥師。',
     'From the NHS and the FDA label.': '出自英國國民保健署（NHS）與美國 FDA 藥品說明書。',
     'FDA label': 'FDA 藥品說明書',
+    // A label's own note beside its maximum (scripts/lib/prescribed.mjs)
+    'Women start at 5 mg.': '女性起始劑量為 5 mg。',
     'Progynova label': '補佳樂說明書',
     'Estrofem label': '諾坤復說明書',
     'EMA SmPC': 'EMA 產品特性摘要',
