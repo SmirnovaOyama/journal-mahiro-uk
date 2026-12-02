@@ -995,36 +995,45 @@ input[type='search']::-webkit-search-cancel-button {
 }
 .cite-label {
   font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-weight: 500;
   margin-inline-end: 2px;
 }
 .cite-pill {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 3px;
   min-height: 24px;
-  padding: 3px 10px;
-  border-radius: var(--radius-full);
   font-weight: 500;
   color: var(--text-muted);
   text-decoration: none;
-  background: color-mix(in oklch, var(--text-muted) 7%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--text-muted) 16%, transparent);
   overflow-wrap: anywhere;
-  transition: background-color var(--duration-quick) var(--ease-standard), color var(--duration-quick) var(--ease-standard);
 }
 a.cite-pill {
   color: var(--text);
 }
-:where(:root:not([data-input='touch'])) a.cite-pill:hover {
-  background: color-mix(in oklch, var(--text-muted) 14%, transparent);
+/* A source with a page is underlined as the link it is, the line faint
+   until it's pointed at. */
+a.cite-pill > span:not(.cite-what):not(.cite-page) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in oklch, currentColor 35%, transparent);
+  transition: text-decoration-color var(--duration-quick) var(--ease-standard);
+}
+:where(:root:not([data-input='touch'])) a.cite-pill:hover > span {
+  text-decoration-color: currentColor;
+}
+/* Sources side by side, set apart by a dot rather than a chip each. */
+.cite-pill + .cite-pill::before {
+  content: '·';
+  margin-inline-end: 5px;
+  color: var(--text-muted);
+  text-decoration: none;
 }
 .cite-what {
   font-weight: 400;
   color: var(--text-muted);
-  padding-inline-end: 5px;
-  border-inline-end: 1px solid color-mix(in oklch, var(--text-muted) 25%, transparent);
+  padding-inline-end: 2px;
 }
 .cite-page {
   font-weight: 400;
@@ -1037,6 +1046,7 @@ a.cite-pill {
 .cite-arrow {
   flex-shrink: 0;
   color: var(--text-muted);
+  opacity: 0.8;
 }
 /* What an AI wrote: the same small card everywhere, tinted as the AI tag is. */
 .cite-ai {
@@ -1581,7 +1591,7 @@ a.cite-pill {
 }
 
 /* A substance's warnings (pages/Substance.tsx): one warm sheet, like paper
-   a little browned, each warning a paragraph on it with a thin rule down its
+   a little browned and faintly ruled on the slant, each warning a paragraph on it with a thin rule down its
    side, in a brown that reads as care rather than alarm. */
 .advisories {
   display: flex;
@@ -1589,7 +1599,13 @@ a.cite-pill {
   gap: 14px;
   padding: 14px 16px;
   border-radius: var(--radius-md);
-  background: color-mix(in oklch, var(--warning) 7%, var(--bg));
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0 6px,
+      color-mix(in oklch, var(--warning) 5%, transparent) 6px 7px
+    ),
+    color-mix(in oklch, var(--warning) 7%, var(--bg));
   box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--warning) 12%, transparent);
 }
 .advisory {
@@ -1634,39 +1650,13 @@ a.cite-pill {
 :where(:root:not([data-input='touch'])) .advisory-report:hover {
   text-decoration: underline;
 }
-/* On the warm sheet the source is a quiet line, not a chip: the label, then
-   the name underlined as the link it is. */
+/* On the warm sheet the source takes the sheet's brown. */
 .advisory-meta .cite {
-  gap: 6px;
   color: color-mix(in oklch, var(--warning) 35%, var(--text-muted));
 }
-.advisory-meta .cite-label {
-  font-weight: 500;
-  letter-spacing: 0;
-}
-.advisory-meta .cite-pill {
-  min-height: 24px;
-  padding: 0;
-  gap: 3px;
-  background: none;
-  box-shadow: none;
-  border-radius: 0;
-  font-weight: 500;
+.advisory-meta a.cite-pill {
   color: color-mix(in oklch, var(--warning) 50%, var(--text));
-}
-.advisory-meta a.cite-pill span:not(.cite-what):not(.cite-page) {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-  text-decoration-color: color-mix(in oklch, var(--warning) 40%, transparent);
-}
-:where(:root:not([data-input='touch'])) .advisory-meta a.cite-pill:hover {
-  background: none;
-}
-:where(:root:not([data-input='touch'])) .advisory-meta a.cite-pill:hover span {
-  text-decoration-color: currentColor;
 }
 .advisory-meta .cite-arrow {
   color: inherit;
-  opacity: 0.7;
 }
