@@ -998,6 +998,7 @@ const zh: Record<string, string> = {
     'Sources everywhere are plain underlined links instead of chips.': '全站的来源都改成带下划线的链接，不再是胶囊标签。',
     'A session is no longer called a night.': '场次不再称作“一晚”，一律叫“一场”。',
     '118 warnings that were half a sentence now say what to avoid and why.': '118 条只有半句话的警告已补全：要避免什么，以及为什么。',
+    'Mix gives its answer in a thin grey box, a size smaller, with each pair’s explanation in quieter text under it.': '混用的结论放进一个细灰框里，字小了一号；每一对的说明在下面，用更安静的字。',
     'A passkey signs in to an account and unlocks the journal.': '通行密钥可以登录账号，也可以解锁日志。',
     'Dose levels say when they come from recreational use, and mark what is above the label.': '剂量分级会标明是否出自娱乐性使用，并标出超过说明书的部分。',
     'The introduction and Often looked up show substances that are legal to buy or be prescribed.': '介绍与“常被查询”列出的是可合法购买或经处方取得的物质。',

@@ -406,30 +406,48 @@ button.chip-static:hover {
 }
 
 .verdict {
-  margin-top: 40px;
+  margin-top: 36px;
+}
+/* The answer in a thin grey box, centred, outlined as .danger-ask is: it
+   reads first without shouting. The pairs it comes from are listed under it. */
+.verdict-box {
+  padding: 20px 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  text-align: center;
 }
 .verdict-word {
-  font-size: 52px;
-  line-height: 1.05;
-  font-weight: 300;
-  letter-spacing: -0.035em;
-  margin-top: 6px;
-}
-@media (max-width: 420px) {
-  .verdict-word {
-    font-size: 40px;
-  }
+  font-size: 34px;
+  line-height: 1.15;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  margin-top: 4px;
 }
 .verdict-says {
-  margin-top: 10px;
-  font-size: 20px;
-  line-height: 26px;
-  letter-spacing: -0.01em;
-  max-width: 34rem;
+  margin: 6px auto 0;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--text-muted);
+  max-width: 30rem;
+  text-wrap: pretty;
 }
 .verdict-clover {
   display: block;
-  margin: 8px 0 -2px -6px;
+  margin: 8px auto -2px;
+}
+/* What one pair does, under its name: read as body text, a step quieter
+   than the name and its answer. */
+.pair-says {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+.verdict-foot {
+  margin-top: 24px;
+  padding-top: 14px;
+  border-top: var(--hairline) solid var(--border);
 }
 /* Ink: a drawing writes itself on, stroke by stroke, then its wash fills in. */
 .ink-draw path {

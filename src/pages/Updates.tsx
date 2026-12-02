@@ -26,6 +26,7 @@ const days = (): Day[] => [
             tr('Sources everywhere are plain underlined links instead of chips.'),
             tr('A session is no longer called a night.'),
             tr('118 warnings that were half a sentence now say what to avoid and why.'),
+            tr('Mix gives its answer in a thin grey box, a size smaller, with each pair’s explanation in quieter text under it.'),
         ],
     },
     {

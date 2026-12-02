@@ -228,7 +228,7 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
                         {chosen.map(e => (
                             <li
                                 key={e.id}
-                                className="m-appear inline-flex items-center gap-1.5 h-11 ps-2.5 pe-1 rounded-full bg-[var(--surface-muted)]"
+                                className="m-appear inline-flex items-center gap-1.5 h-11 ps-2.5 pe-1 rounded-full border-(length:--hairline) border-[var(--border-strong)]"
                             >
                                 <Molecule id={e.id} form={e.form} size="xs" />
                                 <Link
@@ -325,6 +325,7 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
 
                 {enough && ready && top && (
                     <section className="verdict m-appear" aria-live="polite">
+                        <div className="verdict-box">
                         <p className="group-heading">
                             {pairs.length === 1
                                 ? tr('Together')
@@ -346,8 +347,9 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
                                 ? tr('Checking this needs a connection, because {0} isn’t saved on this device. Don’t assume it’s safe until it’s checked.', { 0: namesOf(top.without!) })
                                 : tr(VERDICT[top.verdict].meaning)}
                         </p>
+                        </div>
 
-                        <div className="settings-section mt-7">
+                        <div className="settings-section mt-5">
                             {pairs.map(p => {
                                 const v = VERDICT[p.verdict];
                                 const note = p.note;
@@ -365,9 +367,9 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
                                             </span>
                                         </div>
                                         {p.daily && <p className="text-xs text-[var(--text-muted)] mt-0.5">{tr('You take {0} every day.', { 0: nameOf(p.b) })}</p>}
-                                        {note && <p className="text-sm mt-1"><Linked text={dataText(note)} /></p>}
+                                        {note && <p className="pair-says"><Linked text={dataText(note)} /></p>}
                                         {pairs.length > 1 && !note && !p.unchecked && (
-                                            <p className="text-sm mt-1">{tr(v.meaning)}</p>
+                                            <p className="pair-says">{tr(v.meaning)}</p>
                                         )}
                                         {!p.unchecked && p.source === 'AI' && (
                                             <AiCite className="!mt-2">
@@ -387,7 +389,7 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
                             })}
                         </div>
 
-                        <p className="footnote">
+                        <p className="footnote verdict-foot">
                             {tr('Mixing advice from TripSit and PsychonautWiki. Information, not medical advice. If someone is unresponsive or breathing slowly, call emergency services.')}{' '}
                             <Link to={{ page: 'emergency' }}>{tr('What to do until help comes')}</Link>
                         </p>
