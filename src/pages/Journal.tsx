@@ -1117,12 +1117,12 @@ function DeleteSession({ s }: { s: Session }) {
         setAsking(false);
         requestAnimationFrame(() => row.current?.focus());
     };
-    /* At the foot of the page, under a hairline of its own: a quiet row,
-       and once pressed, the question in its place. */
+    /* At the foot of the page: an outlined button, and once pressed, the
+       question in its place, in the same outline. */
     return (
-        <section className="mt-12 border-t border-[var(--border)]" style={{ borderTopWidth: 'var(--hairline)' }}>
+        <section className="mt-10">
             {asking ? (
-                <div className="inline-prompt m-appear" role="group" aria-label={tr('Delete this session')} style={{ borderBlock: 0 }}>
+                <div className="danger-ask m-appear" role="group" aria-label={tr('Delete this session')}>
                     <div className="inline-prompt-text">
                         <div className="inline-prompt-title">{tr('Delete this session')}</div>
                         <div className="inline-prompt-message">
@@ -1146,7 +1146,7 @@ function DeleteSession({ s }: { s: Session }) {
                     </div>
                 </div>
             ) : (
-                <button ref={row} type="button" className="danger-row" onClick={() => setAsking(true)}>
+                <button ref={row} type="button" className="danger-pill" onClick={() => setAsking(true)}>
                     <Trash size={18} className="shrink-0" />
                     {tr('Delete this session')}
                 </button>
