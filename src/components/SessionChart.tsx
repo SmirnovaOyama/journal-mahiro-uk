@@ -143,7 +143,7 @@ function justTaken(ds: ChartDose[], now: number) {
     return ds.reduce((t, d) => (d.time > t && d.time <= now + SOON ? d.time : t), now);
 }
 
-export function SessionChart({ doses, now, height = H0 }: { doses: ChartDose[]; now: number; height?: number }) {
+export function SessionChart({ doses, now, height = H0, corner }: { doses: ChartDose[]; now: number; height?: number; corner?: ReactNode }) {
     const H = Math.max(120, Math.round(height));
     const BASE = H - 36;
     const [box, setBox] = useState<HTMLDivElement | null>(null);
@@ -318,6 +318,13 @@ export function SessionChart({ doses, now, height = H0 }: { doses: ChartDose[]; 
                     ))}
                 </div>
             )}
+            {/* A small control in the top corner, above the curves' tallest
+                line; it steps aside while a moment is being read there. */}
+            {corner && T === null && (
+                <div className="absolute -end-1.5 -top-3 z-10 flex" onPointerDown={e => e.stopPropagation()}>
+                    {corner}
+                </div>
+            )}
         </div>
     );
 }
@@ -331,13 +338,22 @@ export function SessionChartLarge({ doses, now, title, children }: { doses: Char
     if (!doses.length) return null;
     return (
         <div>
-            <div className="flex justify-end -mb-1">
-                <button type="button" className={`${headerAction} tap-target -me-2.5`} onClick={() => setFull(true)}>
-                    <Expand size={16} />
-                    {tr('Full screen')}
-                </button>
-            </div>
-            <SessionChart doses={doses} now={now} height={280} />
+            <SessionChart
+                doses={doses}
+                now={now}
+                height={280}
+                corner={
+                    <button
+                        type="button"
+                        className="chart-corner-btn tap-target"
+                        aria-label={tr('Full screen')}
+                        title={tr('Full screen')}
+                        onClick={() => setFull(true)}
+                    >
+                        <Expand size={15} />
+                    </button>
+                }
+            />
             {children}
             {full && <ChartFullScreen doses={doses} now={now} title={title} onClose={() => setFull(false)} />}
         </div>

@@ -246,6 +246,29 @@
   stroke: var(--chart-grid);
   stroke-width: 1;
 }
+/* The chart's own corner control (full screen): an icon in the axis grey,
+   on a disc of the page so the grid line doesn't run through it. */
+.chart-corner-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  color: var(--chart-axis);
+  background: var(--bg);
+  transition: color 0.15s, background-color 0.15s;
+}
+.chart-corner-btn:hover,
+.chart-corner-btn:focus-visible {
+  color: var(--text);
+  background: var(--surface-hover);
+}
+@media (any-pointer: coarse) {
+  .chart-corner-btn.tap-target::after {
+    inset-inline: -8px;
+  }
+}
 .tl-axis {
   fill: var(--chart-axis);
   font-size: 12px;
