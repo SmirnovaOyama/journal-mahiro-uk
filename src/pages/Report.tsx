@@ -17,7 +17,10 @@ export type CaseReport = {
     /** A picture set above the last words. */
     closingPicture?: { src: string; alt: string; width: number; height: number };
     source: string;
-    url: string;
+    url?: string;
+    /** Where the original is, for the link at the foot: FreeODwiki's RP-74
+     *  where none is given. */
+    cite?: { name: string; page?: string };
     picture?: { src: string; alt: string; credit?: string };
     sections: { heading: string; icon?: DoodleName; paragraphs: string[] }[];
 };
@@ -118,7 +121,7 @@ export function Report({ id }: { id: string }) {
                                 ))}
                             </div>
                         )}
-                        <Cite label={tr('Original, in Chinese')} items={[{ name: 'FreeODwiki', page: 'RP-74', url: report.url }]} />
+                        <Cite label={tr('Original, in Chinese')} items={[{ ...(report.cite ?? { name: 'FreeODwiki', page: 'RP-74' }), url: report.url }]} />
                     </article>
                 ) : null}
             </div>

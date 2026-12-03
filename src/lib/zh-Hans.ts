@@ -1012,6 +1012,7 @@ const zh: Record<string, string> = {
     'Formula and CAS number': '化学式与 CAS 号',
     'Structure, formula and CAS number': '结构、化学式与 CAS 号',
     'A substance drawn as itself shows its CAS number under its formula, and tapping it copies it. Search finds a substance by its CAS number too.': '画的就是物质本身的条目，化学式下面多了一行 CAS 号，点一下就能复制；搜索也能直接输入 CAS 号找到物质。',
+    'Memantine and amantadine each carry a warning that opens one person’s own account, told in full: what a dose far past heavy did to them, the days it took to pass, and what to do if it has already happened.': '美金刚和金刚烷胺各多了一则警告，连到一篇完整转述的亲身经历：远超重度的剂量对当事人做了什么、花了几天才过去，以及万一已经发生该怎么办。',
     'On Mix, the substances you add are drawn as their structures and joined by bonds in the colour of each pair’s risk, with every pair in a block of that colour underneath.': '混用页里，加进来的物质画成结构式，两两之间用一根键连起来，键的颜色就是这一组的风险；下面每一组搭配各占一块同色的底。',
     'A substance’s Mixing section is a tidy grid of tiles, each with the other substance’s structure, grouped and coloured by risk in the same colours as the dose levels.': '物质页的“混用”改成整齐的格子，每格是对方的结构式和名字，按风险分组上色，颜色和剂量分级用的是同一套。',
     'Settings, General lets you choose each Christmas piece: which hat the cats wear (or none), the lights and the snow.': '“设置”的“一般”里可以一样一样挑圣诞装扮：猫猫戴哪顶帽子（或者不戴）、要不要彩灯、要不要小雪。',
