@@ -989,7 +989,7 @@ const zh: Record<string, string> = {
     'Source code': '源代码',
     // pages/Updates.tsx
     'Chinese text on a warning sheet is set flush to both edges on a phone too.': '手机上，警告纸上的中文现在左右两边都对齐了。',
-    'Mix’s search results, the substances you add and its answer appear without moving.': '混用页的搜索结果、加进来的物质和结论出现时不再移动。',
+    'Mix’s search results, the substances you add and its answer appear without moving, and so do the results when adding daily medicines.': '混用页的搜索结果、加进来的物质和结论出现时不再移动，加每天吃的药时的搜索结果也一样。',
     '69 mixing notes from TripSit’s chart that were still in English are in Chinese.': 'TripSit 混用表里原本还是英文的 69 条说明，现在有中文了。',
     'Every combination a source calls dangerous, unsafe or a caution can now say why, at length: the mechanism, what it looks like, what makes it worse and what to watch for.': '每一个被判为危险、不安全或小心的组合，现在都能详细说明原因：机制、看起来是什么样、什么会让它更糟，以及要留意什么。',
     'Update log': '更新日志',
