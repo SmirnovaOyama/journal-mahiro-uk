@@ -1678,3 +1678,40 @@ a.cite-pill > span:not(.cite-what):not(.cite-page) {
 .advisory-meta .cite-arrow {
   color: inherit;
 }
+
+/* Why a pair is dangerous (components/WhyPair.tsx): a quiet line under the
+   pair that opens the warnings' warm sheet, each part of the mechanism a
+   paragraph with its own small heading. */
+.why-pair {
+  margin-top: 8px;
+}
+.why-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  font-size: 13px;
+  font-weight: 500;
+  color: color-mix(in oklch, var(--warning) 60%, var(--text));
+  text-align: start;
+}
+.why-toggle .chev {
+  color: color-mix(in oklch, var(--warning) 45%, var(--text-muted));
+}
+:where(:root:not([data-input='touch'])) .why-toggle:hover .why-title {
+  text-decoration: underline;
+}
+.why-sheet {
+  margin-top: 8px;
+  gap: 12px;
+}
+.advisory-label {
+  margin: 0 0 3px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: color-mix(in oklch, var(--warning) 70%, var(--text));
+}
+.why-meta {
+  margin-top: 2px;
+}
