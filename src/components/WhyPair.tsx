@@ -14,10 +14,10 @@ import type { Mechanism } from '../lib/mechanisms';
 export default function WhyPair({ why, open: openByDefault = false }: { why: Mechanism; open?: boolean }) {
     const [open, setOpen] = useState(openByDefault);
     const parts: [string, string][] = [
-        [tr('What happens'), why.why()],
-        [tr('What it looks like'), why.signs()],
-        [tr('What makes it worse'), why.worse()],
-        [tr('What to watch for'), why.watch()],
+        [tr('Mechanism'), why.why()],
+        [tr('Clinical presentation'), why.signs()],
+        [tr('Risk factors'), why.worse()],
+        [tr('Warning signs and response'), why.watch()],
     ];
     return (
         <div className="why-pair">
@@ -37,7 +37,7 @@ export default function WhyPair({ why, open: openByDefault = false }: { why: Mec
                         <div className="advisory-meta why-meta">
                             <Cite
                                 className="!mt-0"
-                                label={tr('Mechanism described by')}
+                                label={tr('References')}
                                 // A source is named as it names itself; the two that
                                 // are a kind of source rather than a name are said in
                                 // the reader's language.

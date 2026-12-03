@@ -45,7 +45,7 @@ export interface Mechanism {
 const M: Mechanism[] = [
     {
         id: 'respiratory',
-        title: () => tr('Additive respiratory depression'),
+        title: () => tr('Synergistic respiratory depression'),
         why: () =>
             tr(
                 'Both substances suppress the brainstem respiratory centres, which normally raise breathing when carbon dioxide builds up in the blood. Because they act at different sites, their effects are synergistic rather than additive: the depth of sedation reached together is greater and less predictable than either dose alone would suggest. As the response to carbon dioxide weakens, the rate and depth of breathing fall at the same time, so oxygen falls while carbon dioxide rises. This is the mechanism behind most fatal overdoses, and in post-mortem series deaths attributed to one such drug alone are uncommon: a second depressant is usually present.',
@@ -66,7 +66,7 @@ const M: Mechanism[] = [
     },
     {
         id: 'airway',
-        title: () => tr('Loss of consciousness with an unprotected airway'),
+        title: () => tr('Loss of consciousness and aspiration'),
         why: () =>
             tr(
                 'Each substance causes ataxia and sedation, and each deepens the other, so consciousness can be lost at a point neither would reach alone. Both also provoke vomiting. The danger is the combination of the two: the gag and cough reflexes that normally keep stomach contents out of the lungs are suppressed, so someone who vomits while unresponsive can aspirate and suffocate without ever stopping breathing from the drugs themselves. Position, not dose, decides the outcome in many of these cases.',
@@ -108,7 +108,7 @@ const M: Mechanism[] = [
     },
     {
         id: 'maoi-pressor',
-        title: () => tr('Hypertensive crisis with an MAOI'),
+        title: () => tr('MAOI-associated hypertensive crisis'),
         why: () =>
             tr(
                 'Monoamine oxidase is the enzyme that breaks down noradrenaline, dopamine and serotonin inside the nerve terminal, and an MAOI stops it. Terminals therefore hold far more transmitter than usual. A substance that releases those stores, or blocks their reuptake, then empties an abnormally large reservoir at once. Noradrenaline floods peripheral alpha-1 receptors, blood vessels clamp down and blood pressure can climb to the point of bleeding into the brain. Where serotonin is released too, serotonin syndrome runs alongside it, and the two together are what make these pairs lethal.',
@@ -150,7 +150,7 @@ const M: Mechanism[] = [
     },
     {
         id: 'cardio-stimulant',
-        title: () => tr('Additive cardiovascular strain'),
+        title: () => tr('Additive cardiovascular load'),
         why: () =>
             tr(
                 'Both substances act on the sympathetic nervous system, releasing noradrenaline or preventing its reuptake. Heart rate and blood pressure rise, the heart\'s demand for oxygen rises with them, and coronary arteries narrow at the same time, so supply falls as demand climbs. Two such substances together do this more than either alone, and the dose-response is steep. The results seen clinically are arrhythmia, myocardial infarction with normal arteries, aortic dissection and haemorrhagic stroke. Body temperature rises too, because the same signalling raises heat production and reduces the ability to shed it.',
@@ -171,7 +171,7 @@ const M: Mechanism[] = [
     },
     {
         id: 'overheat',
-        title: () => tr('Hyperthermia and fluid imbalance'),
+        title: () => tr('Hyperthermia and hyponatraemia'),
         why: () =>
             tr(
                 'Serotonergic and sympathomimetic drugs raise the body\'s heat production and blunt its ability to lose heat, while exertion in a warm room adds more. Temperature can therefore climb well above what the setting alone would cause. Fluid loss through sweating runs alongside it, and the same drugs promote release of antidiuretic hormone, so water drunk to keep up is retained rather than passed. Drinking a lot of plain water on top of that dilutes the blood\'s sodium, and hyponatraemia causes the brain to swell. Both ends of this, overheating and dilution, have caused deaths.',
@@ -192,7 +192,7 @@ const M: Mechanism[] = [
     },
     {
         id: 'masking',
-        title: () => tr('One drug masking the other'),
+        title: () => tr('Masking effect'),
         why: () =>
             tr(
                 'A stimulant raises alertness and breathing rate and so hides how much a depressant is doing: the usual cues of being too far gone, drowsiness and clumsiness, are suppressed, and a larger amount of the depressant is taken than would otherwise feel tolerable. The two then clear at different rates. When the stimulant fades, often the shorter-acting of the pair, the depressant is left acting alone on a body that has taken more of it than it can handle, and respiratory depression can set in abruptly. The same masking runs the other way with alcohol: the sedation the body uses to gauge drunkenness is reduced, so more is drunk.',
@@ -213,7 +213,7 @@ const M: Mechanism[] = [
     },
     {
         id: 'lithium-psychedelic',
-        title: () => tr('Seizure and psychosis risk with lithium'),
+        title: () => tr('Lithium-associated seizure and psychosis'),
         why: () =>
             tr(
                 'Lithium alters neuronal excitability and intracellular signalling, and in combination with a classic psychedelic or a related serotonergic drug it has been associated with seizures and prolonged psychotic reactions. The mechanism is not fully established, but the association is drawn from a large body of reports, including an analysis of online experience reports which found seizures with psychedelics taken alongside lithium but not alongside lamotrigine, and published case reports of new-onset seizure. Lithium can also contribute to serotonin syndrome with other serotonergic drugs.',
@@ -234,7 +234,7 @@ const M: Mechanism[] = [
     },
     {
         id: 'psychedelic-stimulant',
-        title: () => tr('Anxiety, thought loops and strain together'),
+        title: () => tr('Anxiety and cardiovascular load'),
         why: () =>
             tr(
                 'The risk here is psychological first. A stimulant narrows attention and raises baseline anxiety through noradrenaline and dopamine, while a psychedelic amplifies whatever is salient through 5-HT2A agonism. Combined, an anxious thought is both magnified and held onto, which is what a thought loop is, and the experience becomes harder to steer. Paranoia and panic are commoner than with either alone, and in people predisposed to psychosis both mechanisms push the same way. Physically, both raise heart rate, blood pressure and temperature, and the long duration of a psychedelic means hours of that and of sleeplessness.',
@@ -276,7 +276,7 @@ const M: Mechanism[] = [
     },
     {
         id: 'anticholinergic',
-        title: () => tr('Anticholinergic load and delirium'),
+        title: () => tr('Anticholinergic toxicity and delirium'),
         why: () =>
             tr(
                 'Both substances block muscarinic acetylcholine receptors, and the effects add. Peripherally that means sweating cannot cool the body, the heart speeds up, the gut slows and the bladder does not empty; centrally it produces true delirium, which is different from intoxication in that the person is confused about where they are and may not recognise people, with hallucinations they cannot tell from reality. Because sweating is lost, body temperature can rise dangerously in a warm room. Older people and anyone on several prescribed anticholinergic medicines are much more susceptible.',
@@ -339,7 +339,7 @@ const M: Mechanism[] = [
     },
     {
         id: 'vasodilator',
-        title: () => tr('Collapse in blood pressure'),
+        title: () => tr('Severe hypotension'),
         why: () =>
             tr(
                 'Nitrates donate nitric oxide, and a PDE5 inhibitor prevents the breakdown of the cyclic GMP that nitric oxide produces. Together the signal is both amplified and prolonged, so blood vessels dilate profoundly and blood pressure can fall to a level that does not perfuse the brain or the heart. This is the reason the two are contraindicated together on every product label, and deaths are documented. Alpha-blockers and alcohol push in the same direction, more mildly.',
@@ -360,7 +360,7 @@ const M: Mechanism[] = [
     },
     {
         id: 'antabuse',
-        title: () => tr('Acetaldehyde reaction with alcohol'),
+        title: () => tr('Disulfiram–alcohol reaction'),
         why: () =>
             tr(
                 'Alcohol is broken down first to acetaldehyde and then, by aldehyde dehydrogenase, to acetate. Disulfiram and related compounds block that second enzyme, so acetaldehyde accumulates to many times its usual level. Acetaldehyde itself causes the reaction: intense flushing, a pounding heart, vomiting and a fall in blood pressure. The reaction is the intended deterrent effect of the medicine, but it is not trivial, and severe cases have caused cardiovascular collapse, arrhythmia and death.',
@@ -381,7 +381,7 @@ const M: Mechanism[] = [
     },
     {
         id: 'bleeding',
-        title: () => tr('Added bleeding risk'),
+        title: () => tr('Increased bleeding risk'),
         why: () =>
             tr(
                 'Both substances interfere with clotting, by different routes: anti-inflammatory painkillers block platelet aggregation and erode the stomach lining, SSRIs deplete the serotonin platelets use to clump, and anticoagulants slow the clotting cascade itself. Combining two of these multiplies rather than adds the risk, and the best documented consequence is bleeding from the upper gastrointestinal tract, which can be heavy and is sometimes the first sign of any problem. Alcohol adds to both the platelet effect and the damage to the stomach lining.',
@@ -402,7 +402,7 @@ const M: Mechanism[] = [
     },
     {
         id: 'liver',
-        title: () => tr('Added strain on the liver'),
+        title: () => tr('Additive hepatotoxicity'),
         why: () =>
             tr(
                 'Both substances are processed by the liver and both can injure it, by different mechanisms: paracetamol forms a toxic metabolite that is normally neutralised by glutathione, alcohol depletes glutathione while inducing the enzyme that makes that metabolite, and several other drugs cause direct hepatocellular injury. The result is that each lowers the threshold at which the other does harm, so injury can occur at amounts that would ordinarily be tolerated. Liver injury is usually silent until it is advanced, which is what makes the combination worth taking seriously.',
@@ -423,7 +423,7 @@ const M: Mechanism[] = [
     },
     {
         id: 'dissociative-stimulant',
-        title: () => tr('Hypermania and hidden intoxication'),
+        title: () => tr('Hypermanic state and masked intoxication'),
         why: () =>
             tr(
                 'A dissociative blocks NMDA receptors, which loosens the sense of the body and of time and raises blood pressure a little on its own; a stimulant drives noradrenaline and dopamine. Together they produce an activated, grandiose and poorly self-aware state that reports describe as hypermanic: judgement is impaired while energy and confidence are high, which is the combination behind most of the injuries here. The stimulant also hides how far the dissociative has gone, so more is taken than intended, and when it fades the dissociation is left unopposed. Heart rate and blood pressure rise from both.',
@@ -444,7 +444,7 @@ const M: Mechanism[] = [
     },
     {
         id: 'cannabis-stimulant',
-        title: () => tr('Anxiety and cardiac load with cannabis'),
+        title: () => tr('Cannabis-associated anxiety and cardiac load'),
         why: () =>
             tr(
                 'THC acts at CB1 receptors and raises heart rate by ten to thirty beats a minute on its own, while lowering blood pressure on standing; a stimulant raises both heart rate and blood pressure through noradrenaline. The cardiac work of the two is additive, and cases of arrhythmia and infarction after cannabis with a stimulant are reported. Psychologically each raises anxiety at higher doses, and cannabis amplifies whatever is already present, so the anxious, suspicious state a stimulant produces is magnified and held onto. Cannabis is also the commonest reason an otherwise manageable experience becomes frightening.',
@@ -465,7 +465,7 @@ const M: Mechanism[] = [
     },
     {
         id: 'lithium-levels',
-        title: () => tr('Lithium levels pushed out of range'),
+        title: () => tr('Altered lithium levels'),
         why: () =>
             tr(
                 'Lithium is not metabolised; it is cleared by the kidneys, and anything that changes how much sodium and water the kidneys handle changes lithium with it. The therapeutic range is narrow, so a modest shift becomes a clinical one. Dehydration, a low-salt diet, diuretics, anti-inflammatory painkillers and vomiting all raise the level towards toxicity; caffeine does the opposite, increasing clearance, so a regular intake that then stops abruptly can push the level up. Lithium can also contribute to serotonin syndrome alongside other serotonergic drugs, and raises seizure risk with drugs that lower the threshold.',
