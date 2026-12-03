@@ -65,10 +65,17 @@ const WAVE_MS = 7;
 let entrancePlayed = false;
 
 const LevelRail: React.FC<LevelRailProps> = ({ value, band, domain, label, tone = '', marks, zones, breakFrom, hop }) => {
-    const [still] = React.useState(() => entrancePlayed);
+    // Still from the start where the entrance has been seen, and still once
+    // it is over: a tick that then changes what it is (a shard that stops
+    // twitching as the amount leaves the broken stretch) must not rise in
+    // again, gone for the wave's delay first.
+    const [still, setStill] = React.useState(() => entrancePlayed);
     React.useEffect(() => {
         entrancePlayed = true;
-    }, []);
+        if (still) return;
+        const t = window.setTimeout(() => setStill(true), 1400);
+        return () => window.clearTimeout(t);
+    }, [still]);
     const [row, setRow] = React.useState<HTMLDivElement | null>(null);
     const { width } = useElementSize(row);
     const count = width ? Math.min(96, Math.max(24, Math.round(width / TICK_PITCH))) : 48;
@@ -87,6 +94,10 @@ const LevelRail: React.FC<LevelRailProps> = ({ value, band, domain, label, tone 
     const breakAt = breakFrom != null ? Math.ceil(at(breakFrom) * last) : Infinity;
     // The amount is in the broken stretch: its shards won't keep still.
     const live = breakFrom != null && value >= breakFrom;
+    // The entrance is over the moment the shards are set twitching.
+    React.useEffect(() => {
+        if (live) setStill(true);
+    }, [live]);
     const zoneStarts = zones?.map(z => Math.ceil(at(z.from) * last));
     const zoneOf = (i: number) => {
         if (!zones || !zoneStarts) return null;

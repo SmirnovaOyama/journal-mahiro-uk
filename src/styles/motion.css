@@ -671,7 +671,9 @@ path.ink-draw {
         translate: none;
     }
 }
-.rail-label.rail-hop {
+/* Over .rail-still, which stops the label's entrance, not this. */
+.rail-label.rail-flag.rail-hop,
+.rail-still .rail-label.rail-flag.rail-hop {
     animation: rail-hop 180ms steps(3, end) both;
     animation-delay: 0s !important;
 }
@@ -714,7 +716,8 @@ path.ink-draw {
     .tier-wash[data-on] {
         transition: none;
     }
-    .rail-label.rail-hop {
+    .rail-label.rail-flag.rail-hop,
+    .rail-still .rail-label.rail-flag.rail-hop {
         animation: none;
     }
 }
