@@ -26,6 +26,7 @@ const days = (): Day[] => [
             tr('Settings, General lets you choose each Christmas piece: which hat the cats wear (or none), the lights and the snow.'),
             tr('The dose ruler has six levels, each with its own colour: Threshold, Light, Common, Strong, Heavy and a new Extreme, where effects may become impossible to control and can threaten life. Past Extreme the scale is drawn broken.'),
             tr('In Chinese the level 常见 is now 中度.'),
+            tr('The list of levels under the dose ruler stays still as the amount moves, the level in use is washed in by pixel steps, and at Extreme the broken ticks twitch.'),
         ],
     },
     {

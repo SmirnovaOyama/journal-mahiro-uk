@@ -201,7 +201,6 @@ export function DoseRuler({
   // Chinese sentences follow one another with no space between.
   const gap = isZh() ? '' : ' ';
   const tone = TIER_TONE[band];
-  const broken = band === 'extreme';
   // Each level's run of ticks in its own colour.
   const zones = ORDER.flatMap((b) => (seg[b] ? [{ from: seg[b]![0], color: `var(--tier-${b})`, hatch: b === 'threshold' }] : []));
 
@@ -285,7 +284,7 @@ export function DoseRuler({
           setFollow(false);
         }}
       >
-        <LevelRail value={value} band={common} domain={domain} label={bandLabel} tone={inReportedBand ? tone : muted} zones={reported ? undefined : zones} breakFrom={extreme ?? undefined} />
+        <LevelRail value={value} band={common} domain={domain} label={bandLabel} tone={inReportedBand ? tone : muted} zones={reported ? undefined : zones} breakFrom={extreme ?? undefined} hop />
         <input
           type="range"
           className="sr-only"
@@ -299,14 +298,32 @@ export function DoseRuler({
         />
       </div>
 
-      {!reported && <p className={`mt-3 text-sm ${broken ? on : muted}`}>
-        {/* Said first, in the text's own colour: "Common" isn't "what's prescribed". */}
-        {/* Not at Extreme: what is said there is all there is to say. */}
-        {above(value) && !broken && (
-          <span className={`block ${on}`}>{tr(rx!.otc ? 'Above the label’s dose.' : 'Above the prescribed dose.')}</span>
-        )}
-        {band !== 'extreme' && band !== 'threshold' && row.says?.[band] ? dataText(row.says[band]!) : tr(band !== 'extreme' && band !== 'threshold' && wording === 'sugar' ? SUGAR_SAYS[band] : BANDS[band].says)}
-      </p>}
+      {/* What the level means. Every level's words lie in the one grid cell,
+          only the current one seen, so the block is as tall as its longest
+          and the list under it stays where it is while the amount moves. */}
+      {!reported && (
+        <div className="mt-3 grid text-sm">
+          {(['below', ...ORDER] as Band[]).map((b) => {
+            if (b !== 'below' && !seg[b]) return null;
+            const shown = b === band;
+            // Said first, in the text's own colour: "Common" isn't "what's
+            // prescribed". Not at Extreme: what is said there is all there is to say.
+            const over = b !== 'extreme' && (shown ? above(value) : most != null && b !== 'below' && seg[b]![1] > most);
+            return (
+              <p
+                key={b}
+                aria-hidden={!shown}
+                className={`col-start-1 row-start-1 ${shown ? '' : 'invisible'} ${b === 'extreme' ? on : muted}`}
+              >
+                {over && (
+                  <span className={`block ${on}`}>{tr(rx!.otc ? 'Above the label’s dose.' : 'Above the prescribed dose.')}</span>
+                )}
+                {b !== 'extreme' && b !== 'threshold' && row.says?.[b] ? dataText(row.says[b]!) : tr(b !== 'extreme' && b !== 'threshold' && wording === 'sugar' ? SUGAR_SAYS[b] : BANDS[b].says)}
+              </p>
+            );
+          })}
+        </div>
+      )}
 
       <div className="mt-2">
         {ORDER.map((b) => {
@@ -327,7 +344,8 @@ export function DoseRuler({
               {!reported && (
                 <span
                   aria-hidden="true"
-                  className={`tier-wash absolute inset-y-0 start-px end-0 rounded-e-[var(--radius-sm)] ${here ? 'opacity-100' : 'opacity-0'}`}
+                  className="tier-wash absolute inset-y-0 start-px end-0 rounded-e-[var(--radius-sm)]"
+                  data-on={here ? '' : undefined}
                   style={{ ['--tier' as string]: `var(--tier-${b})` }}
                 />
               )}
