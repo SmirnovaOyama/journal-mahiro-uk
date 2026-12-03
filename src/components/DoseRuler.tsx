@@ -8,7 +8,7 @@ import Tick from './Tick';
 import { fmt } from './SubstanceRow';
 import { dataText, isZh, tr } from '../lib/i18n';
 import type { Wording } from '../lib/wording';
-import { RECREATIONAL, TIER_TONE, extremeFrom } from '../lib/doseBands';
+import { RECREATIONAL, TIER_TONE, extremeFrom, stepOf } from '../lib/doseBands';
 
 type Band = 'below' | 'threshold' | 'light' | 'common' | 'strong' | 'heavy' | 'extreme';
 
@@ -78,15 +78,6 @@ function num(s?: string): number | null {
   return m ? parseFloat(m[0]) : null;
 }
 
-function niceStep(span: number): number {
-  // About 80 stops along the ruler: fine enough to land in any band, coarse
-  // enough that the number doesn't churn through decimals while dragging.
-  const raw = span / 80;
-  const p = 10 ** Math.floor(Math.log10(raw));
-  const n = raw / p;
-  return (n < 1.5 ? 1 : n < 3.5 ? 2 : n < 7.5 ? 5 : 10) * p;
-}
-
 /** How much, read the way hrt.mahiro.uk reads a level on its Overview: a
  *  label, the amount in large light numerals with its unit, and under it
  *  hrt's own LevelRail, the common band marked in the accent and the amount
@@ -142,11 +133,7 @@ export function DoseRuler({
     // by 1 mg and one of 200 mg by 2. Never finer than the source writes
     // its own doses (whole milligrams stay whole), nor coarser than the
     // ruler's span asks.
-    const bySpan = niceStep((row.domain?.[1] ?? hi) - lo);
-    const places10 = (n: number) => 10 ** -(String(n).split('.')[1]?.length ?? 0);
-    const step = seg.common
-      ? Math.min(bySpan, Math.max(niceStep((seg.common[0] / 60) * 80), Math.min(places10(seg.common[0]), places10(seg.common[1]))))
-      : bySpan;
+    const step = stepOf(row, lo, hi);
     // The reels keep one layout for the whole ruler: as many decimals as the
     // step needs, and room for the largest amount.
     const decimals = step >= 1 ? 0 : step >= 0.1 ? 1 : 2;

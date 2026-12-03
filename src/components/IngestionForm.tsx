@@ -189,6 +189,19 @@ export function IngestionForm({
             : null;
     const band = row && inRowUnit != null ? bandOf(row, inRowUnit) : null;
     const rail = useMemo(() => (row?.segments ? railOf(row) : null), [row]);
+    const railPress = useRef<number | null>(null);
+    const slideTo = (el: HTMLElement, clientX: number) => {
+        if (!rail || !row) return;
+        const r = el.getBoundingClientRect();
+        // The ticks run from 1px in at either end, log-spaced (LevelRail).
+        const p = Math.min(1, Math.max(0, (clientX - r.left - 1) / Math.max(1, r.width - 2)));
+        const [llo, lhi] = [Math.log10(rail.domain[0]), Math.log10(rail.domain[1])];
+        const raw = 10 ** (llo + p * (lhi - llo));
+        const v = Math.min(rail.hi, Math.max(rail.lo, Math.round(raw / rail.step) * rail.step));
+        const decimals = rail.step >= 1 ? 0 : rail.step >= 0.1 ? 1 : 2;
+        setDoseText(String(parseFloat(v.toFixed(decimals))));
+        if (unit !== row.unit) setUnit(row.unit);
+    };
 
     // ── what the journal already says ──
     const [matrix, setMatrix] = useState<ComboMatrix>();
@@ -597,7 +610,31 @@ export function IngestionForm({
                             ))}
                         </div>
                         {row?.segments && rail && inRowUnit != null && (
-                            <div className="mt-2">
+                            /* The rail takes the finger, as the dose ruler's does: a
+                               press moves the amount there, a drag carries it, in
+                               the unit its doses are given in. Sideways only, so
+                               the form still scrolls under a vertical swipe. */
+                            <div
+                                className="mt-2 cursor-grab select-none active:cursor-grabbing"
+                                style={{ touchAction: 'pan-y' }}
+                                onPointerDown={e => {
+                                    if (e.button !== 0) return;
+                                    window.getSelection()?.removeAllRanges();
+                                    (document.activeElement as HTMLElement | null)?.blur?.();
+                                    try {
+                                        e.currentTarget.setPointerCapture(e.pointerId);
+                                    } catch {
+                                        /* a pointer the browser has already let go of */
+                                    }
+                                    railPress.current = e.pointerId;
+                                    slideTo(e.currentTarget, e.clientX);
+                                }}
+                                onPointerMove={e => {
+                                    if (railPress.current === e.pointerId) slideTo(e.currentTarget, e.clientX);
+                                }}
+                                onPointerUp={() => (railPress.current = null)}
+                                onPointerCancel={() => (railPress.current = null)}
+                            >
                                 <LevelRail
                                     zones={rail.zones}
                                     domain={rail.domain}
