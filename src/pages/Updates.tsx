@@ -15,6 +15,13 @@ interface Day {
 
 const days = (): Day[] => [
     {
+        date: '2026-12-03',
+        lines: [
+            tr('Every combination a source calls dangerous, unsafe or a caution can now say why, at length: the mechanism, what it looks like, what makes it worse and what to watch for.'),
+            tr('69 mixing notes from TripSit’s chart that were still in English are in Chinese.'),
+        ],
+    },
+    {
         date: '2026-12-02',
         lines: [
             tr('This update log.'),

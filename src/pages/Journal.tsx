@@ -16,6 +16,8 @@ import {
     type Session,
 } from '../lib/journal';
 import { RANK, VERDICT, checkPair, type PairResult } from '../lib/mix';
+import { mechanismFor } from '../lib/mechanisms';
+import WhyPair from '../components/WhyPair';
 import { go, useOpenedFromLink } from '../lib/router';
 import { useAccount } from '../lib/account';
 import { isHrt, sparkleFrom, toast } from '../lib/eggs';
@@ -338,18 +340,23 @@ export function Interactions({ pairs }: { pairs: PairResult[] }) {
         <div className="settings-section">
             {shown.map(p => {
                 const v = VERDICT[p.verdict];
+                // Why it's serious, folded under the pair, the same text the
+                // mix checker gives (lib/mechanisms.ts).
+                const why = mechanismFor(p.a, p.b, p.verdict);
                 return (
-                    <Link
-                        key={`${p.a.id}+${p.b.id}`}
-                        to={{ page: 'mix', ids: [p.a.id, p.b.id] }}
-                        className={`w-full min-h-11 flex items-center gap-3 py-2 text-start no-underline ${rowBleed}`}
-                    >
-                        <span className={`flex-1 min-w-0 text-sm ${on}`}>
-                            {shownName(p.a)} + {shownName(p.b)}
-                        </span>
-                        <span className={`text-sm font-semibold shrink-0 ${TONE_TEXT[v.tone]}`}>{tr(v.label)}</span>
-                        <ChevronRight size={16} className={`${muted} shrink-0 opacity-70`} />
-                    </Link>
+                    <div key={`${p.a.id}+${p.b.id}`} className={why ? 'py-1' : ''}>
+                        <Link
+                            to={{ page: 'mix', ids: [p.a.id, p.b.id] }}
+                            className={`w-full min-h-11 flex items-center gap-3 py-2 text-start no-underline ${rowBleed}`}
+                        >
+                            <span className={`flex-1 min-w-0 text-sm ${on}`}>
+                                {shownName(p.a)} + {shownName(p.b)}
+                            </span>
+                            <span className={`text-sm font-semibold shrink-0 ${TONE_TEXT[v.tone]}`}>{tr(v.label)}</span>
+                            <ChevronRight size={16} className={`${muted} shrink-0 opacity-70`} />
+                        </Link>
+                        {why && <WhyPair why={why} />}
+                    </div>
                 );
             })}
             <div className={`pt-2 space-y-1 text-xs ${muted}`}>

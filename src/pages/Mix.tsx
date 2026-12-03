@@ -13,6 +13,8 @@ import { SubstanceRow } from '../components/SubstanceRow';
 import { ChevronRight, Clover, Close, Plus } from '../components/icons';
 import { Linked } from '../components/Linked';
 import { AiCite, Cite } from '../components/Cite';
+import WhyPair from '../components/WhyPair';
+import { mechanismFor } from '../lib/mechanisms';
 import { dataText, phraseList, tr } from '../lib/i18n';
 import { sessionsOf, useJournal } from '../lib/journal';
 import { courseFor } from '../lib/time';
@@ -380,6 +382,13 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
                                             </AiCite>
                                         )}
                                         {!p.unchecked && p.source !== 'AI' && sourceLine(p.source)}
+                                        {/* And why, at length: the mechanism, what it looks
+                                            like, what makes it worse and what to watch for.
+                                            Open from the start where there's one pair to read. */}
+                                        {!p.unchecked && (() => {
+                                            const why = mechanismFor(p.a, p.b, p.verdict);
+                                            return why ? <WhyPair why={why} open={pairs.length === 1} /> : null;
+                                        })()}
                                         {p.without && (
                                             <p className="text-xs text-[var(--text-muted)] mt-1">
                                                 {p.unchecked

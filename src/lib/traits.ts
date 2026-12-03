@@ -204,6 +204,12 @@ export const AI_TRAITS: Record<string, Trait[]> = {
     yohimbine: T('stimulant'),
     epinephrine: T('stimulant'),
     atomoxetine: T('stimulant'),
+    // The chart's own family pages (2C-x, 2C-T-x), which the catalogue files
+    // as Other with no traits of their own, so a mix with one of them read as
+    // nothing in particular. TripSit's chart warns of vasoconstriction and
+    // strain where the 2C-T-x compounds meet a stimulant, so they carry that.
+    '2c-x': T('psychedelic'),
+    '2c-t-x': T('psychedelic stimulant adrenergic'),
     // Caffeine, and what it's drunk in. Tea isn't a stimulant here, so a cup
     // of it with a psychedelic or a sedative isn't called Caution.
     caffeine: T('stimulant caffeine'),
