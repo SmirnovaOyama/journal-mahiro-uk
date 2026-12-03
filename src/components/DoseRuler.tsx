@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { DoseRow } from '../lib/data';
 import { Cite } from './Cite';
 import LevelRail from './LevelRail';
+import { PixelNumber } from './PixelNumber';
 import { Odometer } from './Odometer';
 import Tick from './Tick';
 import { fmt } from './SubstanceRow';
@@ -230,21 +231,28 @@ export function DoseRuler({
           highlighted (the digits are reels and never were selectable). */}
       <div className="mt-1.5 flex min-w-0 select-none flex-wrap items-baseline gap-x-3 gap-y-1">
         <span className="font-display inline-flex items-baseline gap-x-2 font-light leading-none tracking-[-0.035em] tabular-nums text-[length:var(--text-reading-sm-size)] sm:text-[length:var(--text-reading-md-size)] md:text-[length:var(--text-reading-size)]">
-          {/* At Extreme the number breaks as the scale does: cut across into
-              three bands knocked a pixel or two out of line, in its own ink
-              (no red). The bands are always there, in line until then, so
-              nothing is swapped as the amount crosses over. */}
-          <span className={`num-broken relative inline-block ${on}`} data-on={!reported && band === 'extreme' ? '' : undefined}>
-            <span className="num-band num-band-mid inline-block">
-              <Odometer value={value} decimals={model.decimals} places={model.places} instant={follow} />
-            </span>
-            {!reported && extreme != null &&
-              (['ghost-a', 'ghost-b', 'top', 'low'] as const).map((k) => (
+          {/* At Extreme the number is set in pixels, as the scale past it
+              is: three layers of the same squares, each showing some of
+              the digits' rows. The top rows keep the text's ink, the
+              middle ones take Strong's amber and the bottom ones Extreme's
+              crimson, and the rows are jolted sideways in bursts
+              (motion.css, .num-broken). */}
+          {!reported && band === 'extreme' ? (
+            <span className={`num-broken relative ${on}`} data-on="">
+              <span className="num-band num-band-mid">
+                <PixelNumber value={value} decimals={model.decimals} label={`${fmt(value)}`} />
+              </span>
+              {(['top', 'low'] as const).map((k) => (
                 <span key={k} aria-hidden="true" className={`num-band num-band-${k} absolute inset-0`}>
-                  <Odometer value={value} decimals={model.decimals} places={model.places} instant={follow} />
+                  <PixelNumber value={value} decimals={model.decimals} />
                 </span>
               ))}
-          </span>
+            </span>
+          ) : (
+            <span className={on}>
+              <Odometer value={value} decimals={model.decimals} places={model.places} instant={follow} />
+            </span>
+          )}
           <span className={`text-sm font-normal tracking-normal ${muted}`}>{row.unit}</span>
           <span className="sr-only">{bandLabel}</span>
         </span>

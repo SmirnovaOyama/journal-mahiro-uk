@@ -705,126 +705,89 @@ path.ink-draw {
         transform: none;
     }
 }
-/* The dose ruler's number at Extreme (components/DoseRuler.tsx): five
-   copies of it. Three each show one band across the digits: in line they
-   are one number, and at Extreme the middle band is knocked sideways and
-   takes Extreme's colour. Two more lie behind as ghosts, one in Extreme's
-   crimson and one in Strong's amber, pulled apart to either side like a
-   misregistered print. All of it jolts in whole steps, in bursts. The
-   digits themselves stay in their own ink and stay readable. */
+/* The dose ruler's number at Extreme (components/DoseRuler.tsx): set in
+   pixels (PixelNumber), three layers of the same squares, each showing
+   some of the digits' seven rows. The top three keep the text's ink, the
+   middle two take Strong's amber and the bottom two Extreme's crimson: the
+   colour rises into the number from below. At rest the rows are in line,
+   so the amount reads at a glance; in bursts they are jolted sideways by
+   whole squares (--px is one), each band its own way. */
 .num-broken {
-    isolation: isolate;
+    --px: calc(0.8em / 7);
+    display: inline-flex;
+    line-height: 0;
 }
-.num-broken:has(.num-band-top) .num-band-mid {
-    clip-path: inset(44% -12px 38% -12px);
+.num-band {
+    display: flex;
+}
+.num-band svg {
+    display: block;
 }
 .num-band-top {
-    clip-path: inset(-20% -12px 56% -12px);
+    clip-path: inset(-20% -1em 57.14% -1em);
 }
-.num-band-low {
-    clip-path: inset(62% -12px -20% -12px);
-}
-.num-band-ghost-a,
-.num-band-ghost-b {
-    z-index: -1;
-    opacity: 0;
-}
-.num-band-ghost-a {
-    color: var(--tier-extreme);
-}
-.num-band-ghost-b {
+.num-band-mid {
+    clip-path: inset(42.86% -1em 28.57% -1em);
     color: var(--tier-strong);
 }
-.num-broken[data-on] .num-band-mid {
-    transform: translateX(5px);
+.num-band-low {
+    clip-path: inset(71.43% -1em -20% -1em);
     color: var(--tier-extreme);
-}
-.num-broken[data-on] .num-band-ghost-a {
-    opacity: 0.9;
-    transform: translate(-4px, 1px);
-}
-.num-broken[data-on] .num-band-ghost-b {
-    opacity: 0.75;
-    transform: translate(4px, -1px);
 }
 @keyframes num-twitch {
     0%,
     100% {
         translate: 0 0;
     }
-    5% {
-        translate: 4px 0;
+    4% {
+        translate: var(--px) 0;
     }
-    10% {
-        translate: -9px 0;
+    8% {
+        translate: calc(var(--px) * -3) 0;
     }
-    15% {
-        translate: 2px 0;
+    12% {
+        translate: calc(var(--px) * 2) 0;
     }
-    20% {
+    16% {
         translate: 0 0;
     }
-    62% {
-        translate: -3px 0;
+    58% {
+        translate: calc(var(--px) * -1) 0;
     }
-    66% {
+    62% {
         translate: 0 0;
     }
 }
-@keyframes num-ghost {
-    0%,
-    100% {
-        translate: 0 0;
-    }
-    5% {
-        translate: -5px 2px;
-    }
-    10% {
-        translate: 6px -1px;
-    }
-    15% {
-        translate: -2px 0;
-    }
-    20% {
-        translate: 0 0;
-    }
-    62% {
-        translate: 3px 1px;
-    }
-    66% {
-        translate: 0 0;
-    }
-}
-/* Crossing into Extreme: one hard jolt of the whole number. */
+/* Crossing into Extreme: the number lands with one hard jolt. */
 @keyframes num-slam {
     0% {
-        transform: translateX(-7px) skewX(-8deg);
+        transform: translateX(calc(var(--px) * -3));
     }
     25% {
-        transform: translateX(6px) skewX(6deg);
+        transform: translateX(calc(var(--px) * 2));
     }
     50% {
-        transform: translateX(-3px);
+        transform: translateX(calc(var(--px) * -1));
     }
     75% {
-        transform: translateX(2px);
+        transform: translateX(var(--px));
     }
     100% {
         transform: none;
     }
 }
 @media (prefers-reduced-motion: no-preference) {
-    .num-broken[data-on] {
-        animation: num-slam 280ms steps(4, end);
+    .num-broken {
+        animation: num-slam 320ms steps(1, end);
     }
-    .num-broken[data-on] .num-band-mid {
-        animation: num-twitch 2200ms steps(1, end) infinite;
+    .num-band-mid {
+        animation: num-twitch 2400ms steps(1, end) infinite;
     }
-    .num-broken[data-on] .num-band-ghost-a {
-        animation: num-ghost 2200ms steps(1, end) infinite;
+    .num-band-low {
+        animation: num-twitch 2400ms steps(1, end) -120ms infinite reverse;
     }
-    .num-broken[data-on] .num-band-ghost-b {
-        animation: num-ghost 2200ms steps(1, end) infinite reverse;
+    .num-band-top {
+        animation: num-twitch 2400ms steps(1, end) -1300ms infinite;
     }
 }
 @media (prefers-reduced-motion: no-preference) {

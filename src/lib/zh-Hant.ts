@@ -1010,7 +1010,7 @@ const zh: Record<string, string> = {
     'In Chinese the level 常见 is now 中度.': '劑量分級裡的「常見」改稱「中度」。',
     'The list of levels under the dose ruler stays still as the amount moves, the level in use is washed in by pixel steps, and at Extreme the broken ticks twitch.': '拖動用量時，劑量尺下面的分級列表不再上下跳動；選中的那一級以像素分格的方式染上顏色；到了超重度，斷裂的刻度會抖動。',
     'No source charts an amount this large, so nothing here can say what it will do. Do not take it alone. If it has already been taken, get emergency help at once for confusion, seizures, trouble breathing or chest pain.': '沒有任何來源記載過這麼大的用量，這裡的資料無法告訴你會發生什麼。請不要獨自使用。如果已經服下，一旦出現意識模糊、抽搐、呼吸困難或胸痛，請立刻就醫。',
-    'At Extreme the dose ruler’s number is cut through with a slice out of line, with crimson and amber ghosts pulled apart behind it, and a warning under the level says not to take it alone and when to get emergency help.': '到了超重度，劑量尺上的大數字會被錯開一截，身後拉出緋紅和琥珀色的重影，這一級下面還會顯示警告：不要獨自使用，以及什麼情況要立刻就醫。',
+    'At Extreme the dose ruler’s number is set in pixels, amber and crimson rising into it from below, its rows jolting sideways in bursts, and a warning under the level says not to take it alone and when to get emergency help.': '到了超重度，劑量尺上的大數字會變成像素數字，琥珀色和緋紅從底部漫上來，每隔一陣各行左右錯動，這一級下面還會顯示警告：不要獨自使用，以及什麼情況要立刻就醫。',
     'Warning': '警告',
     'The amount you type when logging a dose is shown on the same coloured scale as the dose ruler, broken past Extreme, and sliding along the scale changes the amount.': '記錄用量時，輸入的數值會顯示在和劑量尺一樣的彩色刻度上，超過超重度後刻度呈斷裂狀；在刻度上滑動也可以直接改用量。',
     'Until 6 January the pixel cats wear Christmas hats with a sprig of holly, and each page’s title bar has a string of pixel lights and a little falling snow. It can be turned off in Settings, General.': '到 1 月 6 日為止，像素貓戴上了插著冬青的聖誕帽，每頁的標題列也掛起一串像素彩燈，飄著一點雪。可以在「設定」的「一般」裡關掉。',
