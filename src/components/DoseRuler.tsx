@@ -59,18 +59,35 @@ const ORDER: Exclude<Band, 'below'>[] = ['threshold', 'light', 'common', 'strong
 
 /* The level's colour, as a length of one spine down the left of the list:
    the ruler stood on end. Threshold's length is hatched, and Extreme's is
-   broken, as its ticks are. */
-function TierMark({ band }: { band: Exclude<Band, 'below'> }) {
+   broken, as its ticks are. The level the amount is in is marked as the
+   ruler marks the amount: one tick standing out from the scale, here out
+   of the spine toward the level's name, the other lengths drawn back. */
+function TierMark({ band, here }: { band: Exclude<Band, 'below'>; here: boolean }) {
   const tone = TIER_TONE[band];
+  const fade = `transition-opacity duration-200 ${here ? '' : 'opacity-45'}`;
+  const jut = (
+    <span
+      className={`tier-jut absolute top-[8px] h-[3px] bg-current ${band === 'extreme' ? 'start-[5px]' : 'start-1'}`}
+      style={{ width: here ? 11 : 0 }}
+    />
+  );
   if (band === 'extreme')
     return (
       <span aria-hidden="true" className={`absolute -inset-y-1.5 start-0 w-2 ${tone}`}>
-        {[[0, 0, 9], [2, 12, 5], [-1, 20, 11], [1, 34, 4], [0, 41, 7]].map(([dx, y, h], i) => (
-          <span key={i} className="absolute w-[3px] bg-current" style={{ left: dx + 1, top: y, height: h }} />
-        ))}
+        <span className={`absolute inset-0 ${fade}`}>
+          {[[0, 0, 9], [2, 12, 5], [-1, 20, 11], [1, 34, 4], [0, 41, 7]].map(([dx, y, h], i) => (
+            <span key={i} className="absolute w-[3px] bg-current" style={{ left: dx + 1, top: y, height: h }} />
+          ))}
+        </span>
+        <span className="absolute inset-x-0 top-1.5">{jut}</span>
       </span>
     );
-  return <span aria-hidden="true" className={`absolute -inset-y-1.5 start-px w-[3px] ${band === 'threshold' ? 'tier-hatch' : 'bg-current'} ${tone}`} />;
+  return (
+    <span aria-hidden="true" className={`absolute -inset-y-1.5 start-px w-[3px] ${tone}`}>
+      <span className={`absolute inset-0 ${band === 'threshold' ? 'tier-hatch' : 'bg-current'} ${fade}`} />
+      <span className="absolute start-0 top-1.5">{jut}</span>
+    </span>
+  );
 }
 
 function num(s?: string): number | null {
@@ -137,9 +154,16 @@ export function DoseRuler({
     const start = threshold ?? seg.light?.[0] ?? lo;
     const initial =
       row.commonEstimate ?? (seg.common ? (seg.common[0] + seg.common[1]) / 2 : (lo + hi) / 2);
-    // Stepped by the source's own ladder, not by the run past Extreme, and
-    // twice as finely as the ticks would ask: 1 mg where it was 2.
-    const step = niceStep(((row.domain?.[1] ?? seg.heavy?.[0] ?? hi) - lo) / 2);
+    // Stepped by the dose itself, not only by how long the ruler is: about
+    // a sixtieth of the least common dose, so a common dose of 70 mg moves
+    // by 1 mg and one of 200 mg by 2. Never finer than the source writes
+    // its own doses (whole milligrams stay whole), nor coarser than the
+    // ruler's span asks.
+    const bySpan = niceStep((row.domain?.[1] ?? hi) - lo);
+    const places10 = (n: number) => 10 ** -(String(n).split('.')[1]?.length ?? 0);
+    const step = seg.common
+      ? Math.min(bySpan, Math.max(niceStep((seg.common[0] / 60) * 80), Math.min(places10(seg.common[0]), places10(seg.common[1]))))
+      : bySpan;
     // The reels keep one layout for the whole ruler: as many decimals as the
     // step needs, and room for the largest amount.
     const decimals = step >= 1 ? 0 : step >= 0.1 ? 1 : 2;
@@ -293,7 +317,8 @@ export function DoseRuler({
 
       {!reported && <p className={`mt-3 text-sm ${broken ? on : muted}`}>
         {/* Said first, in the text's own colour: "Common" isn't "what's prescribed". */}
-        {above(value) && (
+        {/* Not at Extreme: what is said there is all there is to say. */}
+        {above(value) && !broken && (
           <span className={`block ${on}`}>{tr(rx!.otc ? 'Above the label’s dose.' : 'Above the prescribed dose.')}</span>
         )}
         {band !== 'extreme' && band !== 'threshold' && row.says?.[band] ? dataText(row.says[band]!) : tr(band !== 'extreme' && band !== 'threshold' && wording === 'sugar' ? SUGAR_SAYS[band] : BANDS[band].says)}
@@ -311,10 +336,11 @@ export function DoseRuler({
               type="button"
               key={b}
               onClick={() => setValue(target)}
+              aria-pressed={here}
               className="tap-target flex w-full items-center justify-between gap-3 py-1.5 text-start"
             >
-              <span className={`relative flex min-w-0 items-start gap-2.5 ${reported ? '' : 'ps-3.5'}`}>
-                {!reported && <TierMark band={b} />}
+              <span className={`relative flex min-w-0 items-start gap-2.5 ${reported ? '' : 'ps-5'}`}>
+                {!reported && <TierMark band={b} here={here} />}
                 <span className="min-w-0">
                   <span className={`block text-sm ${here ? on : muted}`}>{name(b)}</span>
                   <span className={`block text-xs tabular-nums ${muted}`}>
@@ -324,9 +350,12 @@ export function DoseRuler({
                   </span>
                 </span>
               </span>
-              <span className="px-2.5">
-                <Tick on={here} size={18} />
-              </span>
+              {/* Where the levels have no spine to mark the one, a tick does. */}
+              {reported && (
+                <span className="px-2.5">
+                  <Tick on={here} size={18} />
+                </span>
+              )}
             </button>
           );
         })}
