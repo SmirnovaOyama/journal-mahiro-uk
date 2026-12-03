@@ -21,7 +21,7 @@ const days = (): Day[] => [
             tr('69 mixing notes from TripSit’s chart that were still in English are in Chinese.'),
             tr('Chinese text on a warning sheet is set flush to both edges on a phone too.'),
             tr('Mix’s search results, the substances you add and its answer appear without moving, and so do the results when adding daily medicines.'),
-            tr('What’s still active from your journal is drawn on Mix like the substances already added, in a dashed outline, half as tall.'),
+            tr('What’s still active in your journal is one quiet line on Mix: Add, and its name.'),
         ],
     },
     {

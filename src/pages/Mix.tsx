@@ -10,7 +10,7 @@ import { CareNote } from '../components/CareNote';
 import { isCareSearch } from '../lib/care';
 import { rowBleed } from '../components/SettingsListItem';
 import { SubstanceRow } from '../components/SubstanceRow';
-import { ChevronRight, Clover, Close, Plus } from '../components/icons';
+import { ChevronRight, Clover, Close } from '../components/icons';
 import { Linked } from '../components/Linked';
 import { AiCite, Cite } from '../components/Cite';
 import WhyPair from '../components/WhyPair';
@@ -206,29 +206,19 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
                 )}
 
                 {activeOff.length > 0 && (
-                    <section className="mb-4" aria-label={tr('Still active, from your journal')}>
-                        <h2 className="group-heading mb-2">{tr('Still active, from your journal')}</h2>
-                        {/* Drawn as the ones already added, in a dashed line
-                            until they're put on the table. */}
-                        <ul className="grid grid-cols-2 gap-2">
-                            {activeOff.map(e => (
-                                <li key={e.id}>
-                                    <button
-                                        type="button"
-                                        onClick={() => add(e)}
-                                        aria-label={tr('Add {0}', { 0: nameOf(e) })}
-                                        className="w-full flex items-center gap-1.5 min-w-0 h-9 ps-2.5 pe-2.5 rounded-full border-(length:--hairline) border-dashed border-[var(--border-strong)] text-sm font-medium text-[var(--text)] hover:bg-[var(--surface-hover)]"
-                                    >
-                                        <span className="shrink-0 w-7 flex justify-center overflow-hidden">
-                                            <Molecule id={e.id} form={e.form} size="xs" />
-                                        </span>
-                                        <span className="flex-1 min-w-0 truncate text-start">{nameOf(e)}</span>
-                                        <Plus size={16} className="shrink-0 text-[var(--text-muted)]" />
-                                    </button>
-                                </li>
-                            ))}
-                        </ul>
-                    </section>
+                    <p className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm text-[var(--text-muted)]">
+                        <span>{tr('Still active in your journal:')}</span>
+                        {activeOff.map(e => (
+                            <button
+                                key={e.id}
+                                type="button"
+                                onClick={() => add(e)}
+                                className="font-medium text-[var(--text)] underline underline-offset-[3px]"
+                            >
+                                {tr('Add {0}', { 0: nameOf(e) })}
+                            </button>
+                        ))}
+                    </p>
                 )}
 
                 {chosen.length > 0 && (

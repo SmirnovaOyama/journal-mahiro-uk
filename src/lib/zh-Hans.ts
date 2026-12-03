@@ -867,7 +867,8 @@ const zh: Record<string, string> = {
     'Listed as a drug interaction on Wikidata': 'Wikidata 列为药物相互作用',
     'No source covers this pair, so AI worked this out from what each one does in the body. It may be wrong: ask a pharmacist before relying on it.': '没有任何来源提到此组合，这是 AI 依两者在体内的作用推估的，可能有误，依赖前请先问药师。',
     'Added': '已加入',
-    'Add {0}': '加入 {0}',
+    'Add {0}': '加入{0}',
+    'Still active in your journal:': '日志中还在起效：',
     'Remove {0}': '移除 {0}',
     'Add a substance': '新增物质',
     'Add another': '再加一种',
@@ -991,7 +992,7 @@ const zh: Record<string, string> = {
     // pages/Updates.tsx
     'Chinese text on a warning sheet is set flush to both edges on a phone too.': '手机上，警告纸上的中文现在左右两边都对齐了。',
     'Mix’s search results, the substances you add and its answer appear without moving, and so do the results when adding daily medicines.': '混用页的搜索结果、加进来的物质和结论出现时不再移动，加每天吃的药时的搜索结果也一样。',
-    'What’s still active from your journal is drawn on Mix like the substances already added, in a dashed outline, half as tall.': '混用页里日志中仍在作用的物质，画得和已加进来的一样，虚线框，矮了一截。',
+    'What’s still active in your journal is one quiet line on Mix: Add, and its name.': '混用页里日志中还在起效的，收成一句小字：加入，再跟它的名字。',
     '69 mixing notes from TripSit’s chart that were still in English are in Chinese.': 'TripSit 混用表里原本还是英文的 69 条说明，现在有中文了。',
     'Every combination a source calls dangerous, unsafe or a caution can now say why, at length: the mechanism, what it looks like, what makes it worse and what to watch for.': '每一个被判为危险、不安全或小心的组合，现在都能详细说明原因：机制、看起来是什么样、什么会让它更糟，以及要留意什么。',
     'Update log': '更新日志',
