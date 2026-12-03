@@ -1843,3 +1843,17 @@ a.cite-pill > span:not(.cite-what):not(.cite-page) {
   font-weight: 600;
   color: var(--text-muted);
 }
+
+/* A substance's CAS number under its formula (pages/Substance.tsx): plain
+   small text, tap to copy, marked only by the same faint dotted line. */
+.cas-copy {
+  color: inherit;
+  font: inherit;
+  cursor: copy;
+  border-radius: var(--radius-xs);
+  text-decoration: underline dotted color-mix(in oklch, var(--text-muted) 40%, transparent);
+  text-underline-offset: 3px;
+}
+.cas-copy:hover {
+  text-decoration-color: var(--accent);
+}

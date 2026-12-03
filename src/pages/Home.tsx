@@ -139,7 +139,7 @@ export function Home({ index, byId }: { index: IndexEntry[] | null; byId: Map<st
                                             key={h.entry.id}
                                             id={`hit-${h.entry.id}`}
                                             entry={h.entry}
-                                            sub={h.via ? tr('Also called {0}', { 0: h.via }) : undefined}
+                                            sub={h.cas ? tr('CAS {0}', { 0: h.cas }) : h.via ? tr('Also called {0}', { 0: h.via }) : undefined}
                                             active={i === active}
                                         />
                                     ))}

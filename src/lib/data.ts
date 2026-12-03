@@ -56,6 +56,8 @@ export interface IndexEntry {
   zhHans?: string;
   /** Other Chinese names, in traditional and simplified writing, to search by. */
   zhAliases?: string;
+  /** Its CAS Registry Number, to search by (scripts/cas.mjs). */
+  cas?: string;
   category: Category;
   form: DosageForm;
   status: string;
@@ -218,6 +220,9 @@ export interface Detail {
    *  (scripts/formulas.mjs): only where the drawing is of the substance itself. */
   formula?: string;
   molarMass?: number;
+  /** Its CAS Registry Number ("58-08-2"), for the compound drawn, where
+   *  Wikidata and PubChem agree on one (scripts/cas.mjs). */
+  cas?: string;
   summarySources?: string;
   summary: string;
   /** Its name in each Chinese writing, and the opening of its zh.wikipedia
@@ -378,6 +383,8 @@ export interface Hit {
   entry: IndexEntry;
   /** The alias that matched, when the name itself didn't. */
   via?: string;
+  /** The CAS number that matched, when it was one. */
+  cas?: string;
 }
 
 /** Ranked: exact name, then name prefix, then alias, then anywhere in the
@@ -390,8 +397,14 @@ export function search(index: IndexEntry[], query: string, limit = 50): Hit[] {
     const name = squash(entry.name);
     let score = 0;
     let via: string | undefined;
+    let cas: string | undefined;
     if (name === q) score = 100;
     else if (name.startsWith(q)) score = 80;
+    // A CAS number, typed with its hyphens or without: only the whole number.
+    else if (entry.cas && /^\d{5,10}$/.test(q) && squash(entry.cas) === q) {
+      score = 95;
+      cas = entry.cas;
+    }
     else {
       for (const a of aliasList(entry)) {
         const sa = squash(a);
@@ -420,7 +433,7 @@ export function search(index: IndexEntry[], query: string, limit = 50): Hit[] {
       if (!score && name.includes(q)) score = 40;
       if (!score && q.length >= 3 && squash(entry.chemicalClass).includes(q)) score = 15;
     }
-    if (score) scored.push({ hit: { entry, via }, score: score + entry.richness / 100 });
+    if (score) scored.push({ hit: { entry, via, cas }, score: score + entry.richness / 100 });
   }
   scored.sort((a, b) => b.score - a.score || a.hit.entry.name.localeCompare(b.hit.entry.name));
   return scored.slice(0, limit).map((s) => s.hit);

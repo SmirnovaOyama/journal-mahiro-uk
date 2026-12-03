@@ -86,7 +86,7 @@ export function MedicinesPage() {
                     <div className="settings-section mt-1" id="medicine-results" role="listbox">
                         {hits.length ? (
                             hits.map((h, i) => (
-                                <SubstanceRow key={h.entry.id} id={`med-${h.entry.id}`} entry={h.entry} sub={h.via ? tr('Also called {0}', { 0: h.via }) : undefined} active={i === active} onPick={add} />
+                                <SubstanceRow key={h.entry.id} id={`med-${h.entry.id}`} entry={h.entry} sub={h.cas ? tr('CAS {0}', { 0: h.cas }) : h.via ? tr('Also called {0}', { 0: h.via }) : undefined} active={i === active} onPick={add} />
                             ))
                         ) : (
                             <p className={`text-sm ${muted} py-3`}>{tr('No results for “{0}”.', { 0: q.trim() })}</p>
