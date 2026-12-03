@@ -207,7 +207,7 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
 
                 {activeOff.length > 0 && (
                     <p className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm text-[var(--text-muted)]">
-                        <span>{tr('Still active in your journal:')}</span>
+                        <span className="-me-2">{tr('Still active in your journal:')}</span>
                         {activeOff.map(e => (
                             <button
                                 key={e.id}
