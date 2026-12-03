@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { usePixelCats, type CatStyle } from '../contexts/PixelCatContext';
+import { useChristmas, type ChristmasParts } from '../lib/season';
+import PixelCat from '../components/PixelCat';
 import { go, useOpenedFromLink, type SettingsSub } from '../lib/router';
 import { formatWeight, useRecent, useSaved, useTheme, useWeight, type ThemeChoice } from '../lib/store';
 import { exportFile, merge, parseImport, useJournal, useWeights } from '../lib/journal';
@@ -129,6 +131,9 @@ const ClearRow: React.FC<{ label: string; ask: string; count: number; countText:
 };
 
 // Hard stops rather than a blend, in equal fifths, as hrt draws them.
+/** The hats the cats can wear in December, as drawn in PixelCat, and none. */
+const HAT_CHOICES: ChristmasParts['hat'][] = ['holly', 'slouch', 'small', 'none'];
+
 const CAT_STYLE_SWATCHES: { id: CatStyle; background: string }[] = [
     {
         id: 'flag',
@@ -142,6 +147,7 @@ const CAT_STYLE_SWATCHES: { id: CatStyle; background: string }[] = [
 export function Settings({ sub }: { sub?: SettingsSub }) {
     const { choice, setChoice } = useTheme();
     const { showCats, setShowCats, catStyle, setCatStyle } = usePixelCats();
+    const christmas = useChristmas();
     const recent = useRecent();
     const saved = useSaved();
     const journal = useJournal();
@@ -238,6 +244,62 @@ export function Settings({ sub }: { sub?: SettingsSub }) {
                         value={weight.kg ? formatWeight(weight.kg, weight.unit) : tr('Not set')}
                         onClick={() => open('weight')}
                     />
+                    {/* Only in the season: the rest of the year there is nothing to turn off. */}
+                    {christmas.season && (
+                        <SwitchRow
+                            label={tr('Christmas decorations')}
+                            desc={tr('Hats on the cats, pixel lights and a little snow, until 6 January')}
+                            checked={christmas.on}
+                            onChange={christmas.set}
+                        />
+                    )}
+                    {/* Each piece on its own, under the switch for the whole. */}
+                    {christmas.season && christmas.on && (
+                        <>
+                            <div className={`${rowBase} cursor-default`}>
+                                <span className={rowLabel}>{tr('Cats’ hat')}</span>
+                                <div className="flex items-center gap-2">
+                                    {HAT_CHOICES.map(id => {
+                                        const name = {
+                                            small: tr('Small hat'),
+                                            slouch: tr('Slouched hat'),
+                                            holly: tr('Hat with holly'),
+                                            none: tr('No hat'),
+                                        }[id];
+                                        const picked = christmas.parts.hat === id;
+                                        return (
+                                            <button
+                                                key={id}
+                                                onClick={() => christmas.setParts({ hat: id })}
+                                                aria-label={name}
+                                                title={name}
+                                                aria-pressed={picked}
+                                                className={`grid h-10 w-12 shrink-0 place-items-end justify-center rounded-[var(--radius-md)] border-(length:--hairline) pb-1.5 ${
+                                                    picked
+                                                        ? 'border-[var(--accent)] ring-1 ring-[var(--accent)]'
+                                                        : 'border-[var(--border)]'
+                                                }`}
+                                            >
+                                                <PixelCat pose="loaf" size={32} state="napping" hat={id === 'none' ? null : id} force />
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                            <SwitchRow
+                                label={tr('Pixel lights')}
+                                desc={tr('A string of lights along the top of each page')}
+                                checked={christmas.parts.lights}
+                                onChange={v => christmas.setParts({ lights: v })}
+                            />
+                            <SwitchRow
+                                label={tr('Pixel snow')}
+                                desc={tr('A little snow falling in each page’s title bar')}
+                                checked={christmas.parts.snow}
+                                onChange={v => christmas.setParts({ snow: v })}
+                            />
+                        </>
+                    )}
                     <SwitchRow
                         label={tr('Pixel cats')}
                         desc={tr('Show pixel cats on search')}
