@@ -41,6 +41,8 @@
     --tier-strong: #c9812e;
     --tier-heavy: #dc5252;
     --tier-extreme: #c42a4c;
+    /* Extreme's number and words: blood red, darker on paper so it reads. */
+    --blood: #b00018;
     /* The session chart's dashed sums (SessionChart): depressants a deep violet, stimulants a red, apart from any substance's colour. */
     --load-depressant: oklch(45% 0.15 280);
     --load-stimulant: oklch(55% 0.2 32);
@@ -317,6 +319,7 @@
     --tier-strong: #e9af70;
     --tier-heavy: #f17b7b;
     --tier-extreme: #d94362;
+    --blood: #f02a36;
     --load-depressant: oklch(74% 0.12 280);
     --load-stimulant: oklch(73% 0.16 32);
     --chart-line: oklch(72.5% 0.105 39);

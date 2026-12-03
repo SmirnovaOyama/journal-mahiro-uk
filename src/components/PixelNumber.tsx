@@ -39,11 +39,23 @@ export function PixelNumber({ value, decimals = 0, label }: { value: number; dec
             shapeRendering="crispEdges"
             fill="currentColor"
             className="inline-block align-baseline"
-            style={{ height: '0.8em', width: `${(w / 7) * 0.8}em` }}
+            style={{ height: '0.7em', width: `${(w / 7) * 0.7}em` }}
         >
             {cells.map(([cx, cy]) => (
                 <rect key={`${cx},${cy}`} x={cx} y={cy} width={1.02} height={1.02} />
             ))}
+        </svg>
+    );
+}
+
+/* The warning mark before Extreme's words: a triangle with its stroke and
+   dot, in the same squares as the number, in the text's colour. */
+const WARNING = ['00000100000', '00001110000', '00001010000', '00011011000', '00011011000', '00111011100', '00111111100', '01111011110', '01111111110', '11111111111'];
+
+export function PixelWarning() {
+    return (
+        <svg viewBox="0 0 11 10" aria-hidden="true" shapeRendering="crispEdges" fill="currentColor" className="me-1.5 inline-block" style={{ height: '0.95em', width: '1.045em', verticalAlign: '-0.12em' }}>
+            {WARNING.flatMap((line, y) => [...line].map((c, x) => (c === '1' ? <rect key={`${x},${y}`} x={x} y={y} width={1.02} height={1.02} /> : null)))}
         </svg>
     );
 }

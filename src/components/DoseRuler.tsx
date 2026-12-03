@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { DoseRow } from '../lib/data';
 import { Cite } from './Cite';
 import LevelRail from './LevelRail';
-import { PixelNumber } from './PixelNumber';
+import { PixelNumber, PixelWarning } from './PixelNumber';
 import { Odometer } from './Odometer';
 import Tick from './Tick';
 import { fmt } from './SubstanceRow';
@@ -58,23 +58,14 @@ const SUGAR_SAYS: Record<Exclude<Band, 'threshold' | 'extreme'>, string> = {
 
 const ORDER: Exclude<Band, 'below'>[] = ['threshold', 'light', 'common', 'strong', 'heavy', 'extreme'];
 
-/* The level's colour, as a length of one spine down the left of the list:
-   the ruler stood on end. Threshold's length is hatched, and Extreme's is
-   broken, as its ticks are. */
 const EXTREME_WARNING =
-  'No source charts an amount this large, so nothing here can say what it will do. Do not take it alone. If it has already been taken, get emergency help at once for confusion, seizures, trouble breathing or chest pain.';
+  'What is known is not enough to judge the risk of this amount reliably. Effects that are hard to predict and serious adverse reactions may occur, and it can threaten life. We strongly advise against taking this dose. If it has already been taken, get emergency help at once for confusion, seizures, trouble breathing or chest pain.';
 
+/* The level's colour, as a length of one spine down the left of the list:
+   the ruler stood on end, one unbroken line from Threshold to Extreme that
+   only changes colour as the levels rise. */
 function TierMark({ band }: { band: Exclude<Band, 'below'> }) {
-  const tone = TIER_TONE[band];
-  if (band === 'extreme')
-    return (
-      <span aria-hidden="true" className={`absolute -inset-y-1.5 start-0 w-2 ${tone}`}>
-        {[[0, 0, 9], [2, 12, 5], [-1, 20, 11], [1, 34, 4], [0, 41, 7]].map(([dx, y, h], i) => (
-          <span key={i} className="absolute w-[3px] bg-current" style={{ left: dx + 1, top: y, height: h }} />
-        ))}
-      </span>
-    );
-  return <span aria-hidden="true" className={`absolute -inset-y-1.5 start-px w-[3px] ${band === 'threshold' ? 'tier-hatch' : 'bg-current'} ${tone}`} />;
+  return <span aria-hidden="true" className={`absolute -inset-y-1.5 start-px w-[3px] bg-current ${TIER_TONE[band]}`} />;
 }
 
 function num(s?: string): number | null {
@@ -193,7 +184,7 @@ export function DoseRuler({
   const gap = isZh() ? '' : ' ';
   const tone = TIER_TONE[band];
   // Each level's run of ticks in its own colour.
-  const zones = ORDER.flatMap((b) => (seg[b] ? [{ from: seg[b]![0], color: `var(--tier-${b})`, hatch: b === 'threshold' }] : []));
+  const zones = ORDER.flatMap((b) => (seg[b] ? [{ from: seg[b]![0], color: `var(--tier-${b})` }] : []));
 
   // The slider runs along the same log scale the rail is drawn on.
   const [llo, lhi] = [Math.log10(domain[0]), Math.log10(domain[1])];
@@ -238,7 +229,7 @@ export function DoseRuler({
               crimson, and the rows are jolted sideways in bursts
               (motion.css, .num-broken). */}
           {!reported && band === 'extreme' ? (
-            <span className={`num-broken relative ${on}`} data-on="">
+            <span className="num-broken relative" data-on="">
               <span className="num-band num-band-mid">
                 <PixelNumber value={value} decimals={model.decimals} label={`${fmt(value)}`} />
               </span>
@@ -323,11 +314,12 @@ export function DoseRuler({
               <p
                 key={b}
                 aria-hidden={!shown}
-                className={`col-start-1 row-start-1 ${shown ? '' : 'invisible'} ${b === 'extreme' ? `${on} font-medium` : muted}`}
+                className={`col-start-1 row-start-1 ${shown ? '' : 'invisible'} ${b === 'extreme' ? 'font-medium text-[var(--blood)]' : muted}`}
               >
                 {over && (
                   <span className={`block ${on}`}>{tr(rx!.otc ? 'Above the label’s dose.' : 'Above the prescribed dose.')}</span>
                 )}
+                {b === 'extreme' && <PixelWarning />}
                 {b !== 'extreme' && b !== 'threshold' && row.says?.[b] ? dataText(row.says[b]!) : tr(b !== 'extreme' && b !== 'threshold' && wording === 'sugar' ? SUGAR_SAYS[b] : BANDS[b].says)}
               </p>
             );
@@ -399,8 +391,9 @@ export function DoseRuler({
         {!reported && RECREATIONAL.test(row.source ?? '') && (
           <div className={`py-1.5 text-xs ${muted}`}>
             <p>
-              {tr('These levels are from {0}: amounts taken recreationally.', { 0: row.source ?? '' })}
-              {extreme != null && gap + tr('Extreme is not one of its levels: here it begins at twice where Heavy does.')}
+              {extreme != null
+                ? tr('These levels come from {0}. On top of its levels, Oyama adds an “Extreme” level in the spirit of harm reduction, to make the risk plain and to keep very high doses from being taken blindly.', { 0: row.source ?? '' })
+                : tr('These levels are from {0}: amounts taken recreationally.', { 0: row.source ?? '' })}
               {rx && (
                 <>
                   {gap}

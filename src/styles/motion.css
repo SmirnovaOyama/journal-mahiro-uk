@@ -627,10 +627,6 @@ path.ink-draw {
         height var(--duration-base) var(--ease-standard),
         background-color var(--duration-base) var(--ease-standard);
 }
-.tier-hatch {
-    background: repeating-linear-gradient(135deg, currentColor 0 1.5px, transparent 1.5px 3px);
-    box-shadow: inset 0 0 0 1px currentColor;
-}
 /* The wash comes on as pixels do: wiped out from the spine in whole steps,
    its leading edge notched two pixels deep, and wiped back the same way,
    quicker. Clipped by a polygon that ends past the row, so at rest it is
@@ -706,16 +702,16 @@ path.ink-draw {
     }
 }
 /* The dose ruler's number at Extreme (components/DoseRuler.tsx): set in
-   pixels (PixelNumber), three layers of the same squares, each showing
-   some of the digits' seven rows. The top three keep the text's ink, the
-   middle two take Strong's amber and the bottom two Extreme's crimson: the
-   colour rises into the number from below. At rest the rows are in line,
-   so the amount reads at a glance; in bursts they are jolted sideways by
-   whole squares (--px is one), each band its own way. */
+   pixels (PixelNumber), as tall as the numerals it takes the place of, all
+   of it blood red. Three layers of the same squares each show some of the
+   digits' seven rows: at rest the rows are in line, so the amount reads at
+   a glance; in bursts they are jolted sideways by whole squares (--px is
+   one), each band its own way. */
 .num-broken {
-    --px: calc(0.8em / 7);
+    --px: calc(0.7em / 7);
     display: inline-flex;
     line-height: 0;
+    color: var(--blood);
 }
 .num-band {
     display: flex;
@@ -728,11 +724,9 @@ path.ink-draw {
 }
 .num-band-mid {
     clip-path: inset(42.86% -1em 28.57% -1em);
-    color: var(--tier-strong);
 }
 .num-band-low {
     clip-path: inset(71.43% -1em -20% -1em);
-    color: var(--tier-extreme);
 }
 @keyframes num-twitch {
     0%,
