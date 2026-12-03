@@ -8,7 +8,7 @@ import { useCallback, useSyncExternalStore } from 'react';
    and only lasts the season, so next December they come back once.
 
    Under that switch each piece can be chosen on its own: which hat the cats
-   wear (or none), the lights, the snow. Those choices are kept from year to
+   wear (or none), the lights, the snow, the tree. Those choices are kept from year to
    year, since a hat someone picked is still the hat they want next time. */
 
 const KEY = 'app-christmas';
@@ -20,9 +20,10 @@ export interface ChristmasParts {
     hat: HatStyle | 'none';
     lights: boolean;
     snow: boolean;
+    tree: boolean;
 }
 
-const DEFAULT_PARTS: ChristmasParts = { hat: 'holly', lights: true, snow: true };
+const DEFAULT_PARTS: ChristmasParts = { hat: 'holly', lights: true, snow: true, tree: true };
 const HATS: ChristmasParts['hat'][] = ['small', 'slouch', 'holly', 'none'];
 
 /** 1 December to 6 January, by the device's own calendar. */
@@ -74,6 +75,7 @@ function readParts(): ChristmasParts {
         hat: HATS.includes(saved.hat as ChristmasParts['hat']) ? (saved.hat as ChristmasParts['hat']) : DEFAULT_PARTS.hat,
         lights: typeof saved.lights === 'boolean' ? saved.lights : DEFAULT_PARTS.lights,
         snow: typeof saved.snow === 'boolean' ? saved.snow : DEFAULT_PARTS.snow,
+        tree: typeof saved.tree === 'boolean' ? saved.tree : DEFAULT_PARTS.tree,
     };
     return partsCache;
 }
@@ -111,6 +113,7 @@ export function useChristmas(): {
     hat: HatStyle | null;
     lights: boolean;
     snow: boolean;
+    tree: boolean;
 } {
     const on = useSyncExternalStore(subscribe, snapshot, () => false);
     const parts = useSyncExternalStore(subscribe, readParts, () => DEFAULT_PARTS);
@@ -124,5 +127,6 @@ export function useChristmas(): {
         hat: on && parts.hat !== 'none' ? parts.hat : null,
         lights: on && parts.lights,
         snow: on && parts.snow,
+        tree: on && parts.tree,
     };
 }

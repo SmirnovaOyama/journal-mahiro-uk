@@ -131,6 +131,9 @@
 
 .main-view {
     view-transition-name: main-view;
+    /* Its own stacking context, so the Christmas tree's z-index: -1 lands
+       between the page's background and its content rather than behind both. */
+    isolation: isolate;
 }
 
 ::view-transition-old(root),
@@ -1285,6 +1288,22 @@ path.ink-draw {
     }
     50% {
         opacity: 0;
+    }
+}
+
+/* The Christmas tree (PixelTree): faint, right in the lower corner, behind the
+   page. On a phone the presents rest on top of the tab bar. */
+.pixel-tree {
+    position: fixed;
+    right: 0;
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    z-index: -1;
+    opacity: 0.28;
+    pointer-events: none;
+}
+@media (min-width: 768px) {
+    .pixel-tree {
+        bottom: 0;
     }
 }
 

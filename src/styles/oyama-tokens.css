@@ -130,6 +130,12 @@
     --pixel-wire: #4d6b55;
     --pixel-gold: #e2ae45;
     --pixel-glint: rgba(255, 255, 255, 0.75);
+    /* The tree: the holly green for boughs, a pine edge, a bark brown. */
+    --pixel-bough-shade: #528a61;
+    --pixel-bough-edge: #3f6b4c;
+    --pixel-trunk: #9a6a50;
+    --pixel-trunk-edge: #734c39;
+    --pixel-gold-edge: #b98a2f;
 
     --space-0_5: 2px;
     --space-1: 4px;
@@ -366,6 +372,11 @@
     --pixel-wire: #3f5446;
     --pixel-gold: #c9993f;
     --pixel-glint: rgba(255, 255, 255, 0.5);
+    --pixel-bough-shade: #4c7a57;
+    --pixel-bough-edge: #36573f;
+    --pixel-trunk: #7d5643;
+    --pixel-trunk-edge: #5a3d30;
+    --pixel-gold-edge: #9c7a33;
     --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.5);
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(0, 0, 0, 0.3);
     --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.45);

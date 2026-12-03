@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
+import PixelTree from './components/PixelTree';
 import { PixelCatProvider } from './contexts/PixelCatContext';
 import { go, useRoute, type Route } from './lib/router';
 import { useIndex } from './lib/useIndex';
@@ -132,6 +133,8 @@ function AppContent() {
                     key={key}
                     className="main-view flex-1 flex flex-col overflow-y-auto scrollbar-hide scroll-pb-nav bg-[var(--bg)]"
                 >
+                    {/* The Christmas tree, behind the page and taken with it when pages slide. */}
+                    <PixelTree />
                     <div className="flex-1">
                         {route.page === 'emergency' ? (
                             // First, and whatever else failed: it needs nothing but itself.

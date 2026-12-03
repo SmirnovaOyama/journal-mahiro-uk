@@ -248,7 +248,7 @@ export function Settings({ sub }: { sub?: SettingsSub }) {
                     {christmas.season && (
                         <SwitchRow
                             label={tr('Christmas decorations')}
-                            desc={tr('Hats on the cats, pixel lights and a little snow, until 6 January')}
+                            desc={tr('Hats on the cats, lights, snow and a tree, until 6 January')}
                             checked={christmas.on}
                             onChange={christmas.set}
                         />
@@ -297,6 +297,12 @@ export function Settings({ sub }: { sub?: SettingsSub }) {
                                 desc={tr('A little snow falling in each page’s title bar')}
                                 checked={christmas.parts.snow}
                                 onChange={v => christmas.setParts({ snow: v })}
+                            />
+                            <SwitchRow
+                                label={tr('Christmas tree')}
+                                desc={tr('A faint pixel tree with presents behind each page')}
+                                checked={christmas.parts.tree}
+                                onChange={v => christmas.setParts({ tree: v })}
                             />
                         </>
                     )}
