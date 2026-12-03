@@ -359,7 +359,7 @@ function Advisory({ children, meta }: { children: React.ReactNode; meta?: React.
  *  titles its timeline. */
 function SectionTitle({ title, aside }: { title: string; aside?: React.ReactNode }) {
     return (
-        <div className="flex items-center justify-between gap-3 mb-1">
+        <div className="sticky-title flex items-center justify-between gap-3 mb-1">
             <h2 className="text-sm font-medium text-[var(--text)] truncate">{title}</h2>
             {aside}
         </div>
@@ -827,7 +827,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                     <>
                     {/* The routes sit beside the heading while they fit, and take a
                         line of their own under it when there are too many. */}
-                    <div className="mt-6 flex flex-wrap items-center justify-between gap-x-3 gap-y-3 mb-4">
+                    <div className="sticky-title mt-6 flex flex-wrap items-center justify-between gap-x-3 gap-y-3 mb-4">
                         {evidence && !dose ? (
                             <h2 className="text-sm font-semibold">{tr('How much')}</h2>
                         ) : <button

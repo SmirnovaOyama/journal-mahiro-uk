@@ -123,10 +123,27 @@ const PageHeader: React.FC<{
         return () => io.disconnect();
     }, [marker]);
 
+    // How tall the bar stands, for whatever holds under it while the page
+    // scrolls (.sticky-title: a section's title).
+    const [bar, setBar] = React.useState<HTMLDivElement | null>(null);
+    React.useLayoutEffect(() => {
+        if (!bar) return;
+        const root = document.documentElement;
+        const set = () => root.style.setProperty('--page-bar-h', `${Math.round(bar.getBoundingClientRect().height)}px`);
+        set();
+        const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(set);
+        ro?.observe(bar);
+        return () => {
+            ro?.disconnect();
+            root.style.removeProperty('--page-bar-h');
+        };
+    }, [bar]);
+
     return (
         <>
             <div ref={setMarker} aria-hidden="true" className="h-0" />
             <div
+                ref={setBar}
                 className={`glass glass-bar sticky top-0 z-20 transition-shadow ${scrolled ? 'shadow-[inset_0_calc(-1*var(--hairline))_0_var(--border)]' : ''}`}
             >
                 <PixelSnow />
