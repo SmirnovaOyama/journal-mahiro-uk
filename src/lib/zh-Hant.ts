@@ -951,6 +951,8 @@ const zh: Record<string, string> = {
     'Appearance': '外觀',
     'Body weight': '體重',
     'Pixel cats': '像素貓',
+    'Christmas decorations': '聖誕裝扮',
+    'Hats on the cats and a little pixel snow, until 6 January': '貓貓戴聖誕帽，標題列飄一點像素雪，到 1 月 6 日為止',
     'Show pixel cats on search': '在搜尋頁顯示像素貓',
     'Cat colours': '貓的顏色',
     'Flag': '旗幟',
@@ -985,6 +987,7 @@ const zh: Record<string, string> = {
     'Chemical structures': '化學結構',
     'Source code': '原始碼',
     // pages/Updates.tsx
+    'Until 6 January the pixel cats wear Christmas hats and a little pixel snow falls in each page’s title bar. It can be turned off in Settings, General.': '到 1 月 6 日為止，像素貓戴上了聖誕帽，每頁的標題列也會飄一點像素雪。可以在「設定」的「一般」裡關掉。',
     'Chinese text on a warning sheet is set flush to both edges on a phone too.': '手機上，警告紙上的中文現在左右兩邊都對齊了。',
     '69 mixing notes from TripSit’s chart that were still in English are in Chinese.': 'TripSit 混用表裡原本還是英文的 69 條說明，現在有中文了。',
     'Every combination a source calls dangerous, unsafe or a caution can now say why, at length: the mechanism, what it looks like, what makes it worse and what to watch for.': '每一個被判為危險、不安全或小心的組合，現在都能詳細說明原因：機制、看起來是什麼樣、什麼會讓它更糟，以及要留意什麼。',
