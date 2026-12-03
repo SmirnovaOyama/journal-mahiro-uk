@@ -57,6 +57,39 @@ const SUGAR_SAYS: Record<Exclude<Band, 'threshold' | 'extreme'>, string> = {
 
 const ORDER: Exclude<Band, 'below'>[] = ['threshold', 'light', 'common', 'strong', 'heavy', 'extreme'];
 
+const MARK = new URLSearchParams(location.search).get('mark') ?? 'ticks';
+
+/* The level's colour beside its name, drawn as the ruler draws it. */
+function TierMark({ band }: { band: Exclude<Band, 'below'> }) {
+  const tone = TIER_TONE[band];
+  if (MARK === 'ink') return null;
+  if (MARK === 'spine') {
+    if (band === 'extreme')
+      return (
+        <span aria-hidden="true" className={`absolute inset-y-0 start-0 w-2 ${tone}`}>
+          {[[0, 0, 7], [2, 10, 5], [-1, 18, 9], [1, 30, 4]].map(([dx, y, h], i) => (
+            <span key={i} className="absolute w-[3px] bg-current" style={{ left: dx + 1, top: y, height: h }} />
+          ))}
+        </span>
+      );
+    return <span aria-hidden="true" className={`absolute -inset-y-1.5 start-px w-[3px] ${band === 'threshold' ? 'tier-hatch' : 'bg-current'} ${tone}`} />;
+  }
+  if (MARK === 'dot') return <span aria-hidden="true" className={`mt-[5px] h-2.5 w-2.5 shrink-0 rounded-full ${band === 'threshold' ? 'tier-hatch' : 'bg-current'} ${tone}`} />;
+  // A few ticks of the ruler itself: leaning for Threshold, broken for Extreme.
+  const shards = [[9, 0], [4, 5], [12, -2], [0, 0], [6, 3]];
+  return (
+    <span aria-hidden="true" className={`mt-[3px] flex h-3.5 w-[18px] shrink-0 items-end justify-between ${tone}`}>
+      {shards.map(([h, up], i) =>
+        band === 'extreme' ? (
+          <span key={i} className="w-0.5 bg-current" style={{ height: h, translate: `0 ${-up}px` }} />
+        ) : (
+          <span key={i} className="h-2.5 w-[1.5px] rounded-full bg-current" style={{ rotate: band === 'threshold' ? '32deg' : undefined }} />
+        ),
+      )}
+    </span>
+  );
+}
+
 function num(s?: string): number | null {
   const m = s?.match(/[\d.]+/);
   return m ? parseFloat(m[0]) : null;
@@ -295,12 +328,10 @@ export function DoseRuler({
               onClick={() => setValue(target)}
               className="tap-target flex w-full items-center justify-between gap-3 py-1.5 text-start"
             >
-              <span className="flex min-w-0 items-start gap-2.5">
-                {/* The level's colour, as on the ticks above. */}
-                {/* Threshold's is hatched: barely a level. */}
-                {!reported && <span aria-hidden="true" className={`mt-[5px] h-2.5 w-2.5 shrink-0 rounded-full ${b === 'threshold' ? 'tier-hatch' : 'bg-current'} ${TIER_TONE[b]}`} />}
+              <span className={`relative flex min-w-0 items-start gap-2.5 ${MARK === 'spine' && !reported ? 'ps-3.5' : ''}`}>
+                {!reported && <TierMark band={b} />}
                 <span className="min-w-0">
-                  <span className={`block text-sm ${here ? on : muted}`}>{name(b)}</span>
+                  <span className={`block text-sm ${MARK === 'ink' && !reported ? `${TIER_TONE[b]} ${here ? 'font-semibold' : ''}` : here ? on : muted}`}>{name(b)}</span>
                   <span className={`block text-xs tabular-nums ${muted}`}>
                     {most != null && s[0] >= most
                       ? tr(rx!.otc ? '{0}, above the label’s dose' : '{0}, above the prescribed dose', { 0: text })
