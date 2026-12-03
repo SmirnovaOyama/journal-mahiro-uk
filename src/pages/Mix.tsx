@@ -10,7 +10,7 @@ import { CareNote } from '../components/CareNote';
 import { isCareSearch } from '../lib/care';
 import { rowBleed } from '../components/SettingsListItem';
 import { SubstanceRow } from '../components/SubstanceRow';
-import { ChevronRight, Clover, Close, Plus } from '../components/icons';
+import { ChevronRight, Clover, Close } from '../components/icons';
 import { Linked } from '../components/Linked';
 import { AiCite, Cite } from '../components/Cite';
 import WhyPair from '../components/WhyPair';
@@ -206,23 +206,19 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
                 )}
 
                 {activeOff.length > 0 && (
-                    <section className="mb-4" aria-label={tr('Still active, from your journal')}>
-                        <h2 className="group-heading mb-2">{tr('Still active, from your journal')}</h2>
-                        <ul className="flex flex-wrap gap-2">
-                            {activeOff.map(e => (
-                                <li key={e.id}>
-                                    <button
-                                        type="button"
-                                        onClick={() => add(e)}
-                                        className="inline-flex items-center gap-1.5 h-11 ps-3 pe-3.5 rounded-full border-(length:--hairline) border-[var(--border-strong)] text-sm font-medium text-[var(--text)] hover:bg-[var(--surface-hover)]"
-                                    >
-                                        <Plus size={16} />
-                                        {nameOf(e)}
-                                    </button>
-                                </li>
-                            ))}
-                        </ul>
-                    </section>
+                    <p className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm text-[var(--text-muted)]">
+                        <span className="-me-2">{tr('Still active in your journal:')}</span>
+                        {activeOff.map(e => (
+                            <button
+                                key={e.id}
+                                type="button"
+                                onClick={() => add(e)}
+                                className="font-medium text-[var(--text)] underline underline-offset-[3px]"
+                            >
+                                {tr('Add {0}', { 0: nameOf(e) })}
+                            </button>
+                        ))}
+                    </p>
                 )}
 
                 {chosen.length > 0 && (
@@ -230,7 +226,7 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
                         {chosen.map(e => (
                             <li
                                 key={e.id}
-                                className="m-appear flex items-center gap-1.5 min-w-0 h-9 ps-2.5 pe-0.5 rounded-full border-(length:--hairline) border-[var(--border-strong)]"
+                                className="flex items-center gap-1.5 min-w-0 h-9 ps-2.5 pe-0.5 rounded-full border-(length:--hairline) border-[var(--border-strong)]"
                             >
                                 {/* One width for every drawing, so the names line up. */}
                                 <span className="shrink-0 w-7 flex justify-center overflow-hidden">
@@ -268,7 +264,7 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
                 />
                 {isCareSearch(q) && <CareNote q={q} />}
                 {q.trim() && (hits.length > 0 || !isCareSearch(q)) && (
-                    <div className="settings-section mt-1 m-appear" id="mix-results" role="listbox">
+                    <div className="settings-section mt-1" id="mix-results" role="listbox">
                         {hits.length ? (
                             hits.map((h, i) => (
                                 <SubstanceRow
@@ -329,7 +325,7 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
                 )}
 
                 {enough && ready && top && (
-                    <section className="verdict m-appear" aria-live="polite">
+                    <section className="verdict" aria-live="polite">
                         <div className="verdict-box">
                         <p className="group-heading">
                             {pairs.length === 1

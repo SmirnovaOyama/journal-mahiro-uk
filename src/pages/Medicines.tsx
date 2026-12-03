@@ -83,7 +83,7 @@ export function MedicinesPage() {
                 />
                 {isCareSearch(q) && <CareNote q={q} />}
                 {q.trim() && (hits.length > 0 || !isCareSearch(q)) && (
-                    <div className="settings-section mt-1 m-appear" id="medicine-results" role="listbox">
+                    <div className="settings-section mt-1" id="medicine-results" role="listbox">
                         {hits.length ? (
                             hits.map((h, i) => (
                                 <SubstanceRow key={h.entry.id} id={`med-${h.entry.id}`} entry={h.entry} sub={h.via ? tr('Also called {0}', { 0: h.via }) : undefined} active={i === active} onPick={add} />
