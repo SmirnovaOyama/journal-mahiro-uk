@@ -705,41 +705,126 @@ path.ink-draw {
         transform: none;
     }
 }
-/* The dose ruler's number at Extreme (components/DoseRuler.tsx): three
-   copies of it, each showing one band across the digits. In line they are
-   one number; at Extreme the band through the middle is knocked sideways,
-   a slice out of line as the scale's ticks are, and twitches in whole
-   steps. The number stays in its own ink and stays readable. */
+/* The dose ruler's number at Extreme (components/DoseRuler.tsx): five
+   copies of it. Three each show one band across the digits: in line they
+   are one number, and at Extreme the middle band is knocked sideways and
+   takes Extreme's colour. Two more lie behind as ghosts, one in Extreme's
+   crimson and one in Strong's amber, pulled apart to either side like a
+   misregistered print. All of it jolts in whole steps, in bursts. The
+   digits themselves stay in their own ink and stay readable. */
+.num-broken {
+    isolation: isolate;
+}
 .num-broken:has(.num-band-top) .num-band-mid {
-    clip-path: inset(44% -8px 38% -8px);
+    clip-path: inset(44% -12px 38% -12px);
 }
 .num-band-top {
-    clip-path: inset(-20% -8px 56% -8px);
+    clip-path: inset(-20% -12px 56% -12px);
 }
 .num-band-low {
-    clip-path: inset(62% -8px -20% -8px);
+    clip-path: inset(62% -12px -20% -12px);
+}
+.num-band-ghost-a,
+.num-band-ghost-b {
+    z-index: -1;
+    opacity: 0;
+}
+.num-band-ghost-a {
+    color: var(--tier-extreme);
+}
+.num-band-ghost-b {
+    color: var(--tier-strong);
 }
 .num-broken[data-on] .num-band-mid {
-    transform: translateX(3px);
+    transform: translateX(5px);
+    color: var(--tier-extreme);
+}
+.num-broken[data-on] .num-band-ghost-a {
+    opacity: 0.9;
+    transform: translate(-4px, 1px);
+}
+.num-broken[data-on] .num-band-ghost-b {
+    opacity: 0.75;
+    transform: translate(4px, -1px);
 }
 @keyframes num-twitch {
     0%,
     100% {
         translate: 0 0;
     }
-    6% {
+    5% {
+        translate: 4px 0;
+    }
+    10% {
+        translate: -9px 0;
+    }
+    15% {
         translate: 2px 0;
     }
-    12% {
-        translate: -5px 0;
+    20% {
+        translate: 0 0;
     }
-    18% {
+    62% {
+        translate: -3px 0;
+    }
+    66% {
         translate: 0 0;
     }
 }
+@keyframes num-ghost {
+    0%,
+    100% {
+        translate: 0 0;
+    }
+    5% {
+        translate: -5px 2px;
+    }
+    10% {
+        translate: 6px -1px;
+    }
+    15% {
+        translate: -2px 0;
+    }
+    20% {
+        translate: 0 0;
+    }
+    62% {
+        translate: 3px 1px;
+    }
+    66% {
+        translate: 0 0;
+    }
+}
+/* Crossing into Extreme: one hard jolt of the whole number. */
+@keyframes num-slam {
+    0% {
+        transform: translateX(-7px) skewX(-8deg);
+    }
+    25% {
+        transform: translateX(6px) skewX(6deg);
+    }
+    50% {
+        transform: translateX(-3px);
+    }
+    75% {
+        transform: translateX(2px);
+    }
+    100% {
+        transform: none;
+    }
+}
 @media (prefers-reduced-motion: no-preference) {
+    .num-broken[data-on] {
+        animation: num-slam 280ms steps(4, end);
+    }
     .num-broken[data-on] .num-band-mid {
-        animation: num-twitch 2600ms steps(1, end) infinite;
+        animation: num-twitch 2200ms steps(1, end) infinite;
+    }
+    .num-broken[data-on] .num-band-ghost-a {
+        animation: num-ghost 2200ms steps(1, end) infinite;
+    }
+    .num-broken[data-on] .num-band-ghost-b {
+        animation: num-ghost 2200ms steps(1, end) infinite reverse;
     }
 }
 @media (prefers-reduced-motion: no-preference) {

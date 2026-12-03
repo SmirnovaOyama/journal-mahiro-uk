@@ -239,7 +239,7 @@ export function DoseRuler({
               <Odometer value={value} decimals={model.decimals} places={model.places} instant={follow} />
             </span>
             {!reported && extreme != null &&
-              (['top', 'low'] as const).map((k) => (
+              (['ghost-a', 'ghost-b', 'top', 'low'] as const).map((k) => (
                 <span key={k} aria-hidden="true" className={`num-band num-band-${k} absolute inset-0`}>
                   <Odometer value={value} decimals={model.decimals} places={model.places} instant={follow} />
                 </span>
