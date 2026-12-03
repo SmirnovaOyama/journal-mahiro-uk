@@ -137,7 +137,9 @@ export function DoseRuler({
     const start = threshold ?? seg.light?.[0] ?? lo;
     const initial =
       row.commonEstimate ?? (seg.common ? (seg.common[0] + seg.common[1]) / 2 : (lo + hi) / 2);
-    const step = niceStep(hi - lo);
+    // Stepped by the source's own ladder, not by the run past Extreme, and
+    // twice as finely as the ticks would ask: 1 mg where it was 2.
+    const step = niceStep(((row.domain?.[1] ?? seg.heavy?.[0] ?? hi) - lo) / 2);
     // The reels keep one layout for the whole ruler: as many decimals as the
     // step needs, and room for the largest amount.
     const decimals = step >= 1 ? 0 : step >= 0.1 ? 1 : 2;
