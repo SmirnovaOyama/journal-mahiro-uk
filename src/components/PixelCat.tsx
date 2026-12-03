@@ -1,6 +1,6 @@
 import React from 'react';
 import { usePixelCats, CatStyle, CatState } from '../contexts/PixelCatContext';
-import { useChristmas } from '../lib/season';
+import { useChristmas, HatStyle } from '../lib/season';
 
 // Pixel cats for empty states, drawn on a 26×15 grid. Horizontal bands echo the
 // trans pride flag (blue · pink · white · pink · blue).
@@ -551,7 +551,7 @@ const LOAF_ZZZ = [
 // on the ear that the twitch leaves still, so the twitching ear never clips it.
 export const HAT_ROWS = 4;
 
-export type HatStyle = 'small' | 'slouch' | 'holly';
+export type { HatStyle };
 
 const DONUT_HATS: Record<HatStyle, string[]> = {
     small: [
@@ -910,9 +910,6 @@ function hatPixels(grid: string[], cat: Set<string>): React.ReactNode[] {
     return out;
 }
 
-/** Which hat the cats wear: the slouch with a sprig of holly on the brim, as 寻寻 picked. */
-export const CAT_HAT: HatStyle = 'holly';
-
 interface PixelCatProps {
     pose?: CatPose;
     /** Rendered width in px. Height follows the 26:15 grid. */
@@ -932,12 +929,12 @@ interface PixelCatProps {
 
 const PixelCat: React.FC<PixelCatProps> = ({ pose = 'donut', size = 150, className = '', state, force = false, hat }) => {
     const { showCats, catStyle, catState } = usePixelCats();
-    const christmas = useChristmas().on;
+    const seasonHat = useChristmas().hat;
     const { body, silhouette, states, hats } = POSES[pose];
     if (!showCats && !force) return null;
     const solid = silhouetteOf([body, ...silhouette]);
     const activeLayers = states[state ?? catState];
-    const hatStyle = hat === undefined ? (christmas ? CAT_HAT : null) : hat;
+    const hatStyle = hat === undefined ? seasonHat : hat;
     // The hat needs room above the ears: the sprite grows upward, the cat
     // itself stays the size it always was.
     const top = hatStyle ? HAT_ROWS : 0;

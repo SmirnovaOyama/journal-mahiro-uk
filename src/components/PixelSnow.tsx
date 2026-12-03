@@ -40,7 +40,7 @@ function flakes(n: number) {
 const FLAKES = flakes(30);
 
 const PixelSnow: React.FC = () => {
-    const { on } = useChristmas();
+    const on = useChristmas().snow;
     if (!on) return null;
     return (
         <div className="pixel-snow" aria-hidden="true">

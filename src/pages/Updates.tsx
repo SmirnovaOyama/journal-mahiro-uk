@@ -21,6 +21,7 @@ const days = (): Day[] => [
             tr('69 mixing notes from TripSit’s chart that were still in English are in Chinese.'),
             tr('Chinese text on a warning sheet is set flush to both edges on a phone too.'),
             tr('Until 6 January the pixel cats wear Christmas hats with a sprig of holly, and each page’s title bar has a string of pixel lights and a little falling snow. It can be turned off in Settings, General.'),
+            tr('Settings, General lets you choose each Christmas piece: which hat the cats wear (or none), the lights and the snow.'),
         ],
     },
     {

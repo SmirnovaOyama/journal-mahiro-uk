@@ -36,7 +36,7 @@ function wire(): React.ReactNode[] {
 const WIRE = wire();
 
 const PixelLights: React.FC = () => {
-    const { on } = useChristmas();
+    const on = useChristmas().lights;
     const id = React.useId().replace(/:/g, '');
     if (!on) return null;
     const glint = (odd: boolean) =>
