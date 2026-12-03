@@ -32,6 +32,7 @@ const days = (): Day[] => [
             tr('On Mix, the substances you add are drawn as their structures and joined by bonds in the colour of each pair’s risk, with every pair in a block of that colour underneath.'),
             tr('A substance’s Mixing section is a tidy grid of tiles, each with the other substance’s structure, grouped and coloured by risk in the same colours as the dose levels.'),
             tr('A substance drawn as itself shows its CAS number under its formula, and tapping it copies it. Search finds a substance by its CAS number too.'),
+            tr('Memantine and amantadine each carry a warning that opens one person’s own account, told in full: what a dose far past heavy did to them, the days it took to pass, and what to do if it has already happened.'),
         ],
     },
     {
