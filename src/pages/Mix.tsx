@@ -230,7 +230,7 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
                         {chosen.map(e => (
                             <li
                                 key={e.id}
-                                className="m-appear flex items-center gap-1.5 min-w-0 h-9 ps-2.5 pe-0.5 rounded-full border-(length:--hairline) border-[var(--border-strong)]"
+                                className="flex items-center gap-1.5 min-w-0 h-9 ps-2.5 pe-0.5 rounded-full border-(length:--hairline) border-[var(--border-strong)]"
                             >
                                 {/* One width for every drawing, so the names line up. */}
                                 <span className="shrink-0 w-7 flex justify-center overflow-hidden">
@@ -268,7 +268,7 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
                 />
                 {isCareSearch(q) && <CareNote q={q} />}
                 {q.trim() && (hits.length > 0 || !isCareSearch(q)) && (
-                    <div className="settings-section mt-1 m-appear" id="mix-results" role="listbox">
+                    <div className="settings-section mt-1" id="mix-results" role="listbox">
                         {hits.length ? (
                             hits.map((h, i) => (
                                 <SubstanceRow
@@ -329,7 +329,7 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
                 )}
 
                 {enough && ready && top && (
-                    <section className="verdict m-appear" aria-live="polite">
+                    <section className="verdict" aria-live="polite">
                         <div className="verdict-box">
                         <p className="group-heading">
                             {pairs.length === 1
