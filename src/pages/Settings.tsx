@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { usePixelCats, type CatStyle } from '../contexts/PixelCatContext';
+import { useChristmas } from '../lib/season';
 import { go, useOpenedFromLink, type SettingsSub } from '../lib/router';
 import { formatWeight, useRecent, useSaved, useTheme, useWeight, type ThemeChoice } from '../lib/store';
 import { exportFile, merge, parseImport, useJournal, useWeights } from '../lib/journal';
@@ -142,6 +143,7 @@ const CAT_STYLE_SWATCHES: { id: CatStyle; background: string }[] = [
 export function Settings({ sub }: { sub?: SettingsSub }) {
     const { choice, setChoice } = useTheme();
     const { showCats, setShowCats, catStyle, setCatStyle } = usePixelCats();
+    const christmas = useChristmas();
     const recent = useRecent();
     const saved = useSaved();
     const journal = useJournal();
@@ -238,6 +240,15 @@ export function Settings({ sub }: { sub?: SettingsSub }) {
                         value={weight.kg ? formatWeight(weight.kg, weight.unit) : tr('Not set')}
                         onClick={() => open('weight')}
                     />
+                    {/* Only in the season: the rest of the year there is nothing to turn off. */}
+                    {christmas.season && (
+                        <SwitchRow
+                            label={tr('Christmas decorations')}
+                            desc={tr('Hats on the cats, pixel lights and a little snow, until 6 January')}
+                            checked={christmas.on}
+                            onChange={christmas.set}
+                        />
+                    )}
                     <SwitchRow
                         label={tr('Pixel cats')}
                         desc={tr('Show pixel cats on search')}
