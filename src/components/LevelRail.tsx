@@ -19,6 +19,8 @@ interface LevelRailProps {
     zones?: { from: number; color: string; hatch?: boolean }[];
     /** From this value on the scale is drawn broken: no level is charted there. */
     breakFrom?: number;
+    /** The label drops into place, in steps, each time it changes (the dose ruler's level). */
+    hop?: boolean;
 }
 
 /* The broken stretch, tick by tick: how tall, how far off the baseline, how
@@ -62,7 +64,7 @@ const WAVE_MS = 7;
 // every time the Overview is come back to.
 let entrancePlayed = false;
 
-const LevelRail: React.FC<LevelRailProps> = ({ value, band, domain, label, tone = '', marks, zones, breakFrom }) => {
+const LevelRail: React.FC<LevelRailProps> = ({ value, band, domain, label, tone = '', marks, zones, breakFrom, hop }) => {
     const [still] = React.useState(() => entrancePlayed);
     React.useEffect(() => {
         entrancePlayed = true;
@@ -83,6 +85,8 @@ const LevelRail: React.FC<LevelRailProps> = ({ value, band, domain, label, tone 
 
     // The first tick of the broken stretch, and each tick's zone colour.
     const breakAt = breakFrom != null ? Math.ceil(at(breakFrom) * last) : Infinity;
+    // The amount is in the broken stretch: its shards won't keep still.
+    const live = breakFrom != null && value >= breakFrom;
     const zoneStarts = zones?.map(z => Math.ceil(at(z.from) * last));
     const zoneOf = (i: number) => {
         if (!zones || !zoneStarts) return null;
@@ -107,7 +111,8 @@ const LevelRail: React.FC<LevelRailProps> = ({ value, band, domain, label, tone 
                 (.rail-flag), and lands once the wave has reached its tick. */}
             {label && (
                 <span
-                    className={`rail-label rail-flag absolute top-0 whitespace-nowrap text-xs font-semibold leading-none ${tone}`}
+                    key={hop ? label : undefined}
+                    className={`rail-label rail-flag ${hop ? 'rail-hop' : ''} absolute top-0 whitespace-nowrap text-xs font-semibold leading-none ${tone}`}
                     style={{
                         left: x(pos),
                         transform: `translateX(-${((pos / last) * 100).toFixed(2)}%)`,
@@ -133,13 +138,14 @@ const LevelRail: React.FC<LevelRailProps> = ({ value, band, domain, label, tone 
                                     h > 0 && (n === 1 || i !== cur) ? (
                                         <span
                                             key={n}
-                                            className={`rail-shard w-0.5 shrink-0 ${n === 1 ? 'absolute bottom-0' : ''}`}
+                                            className={`rail-shard w-0.5 shrink-0 ${live ? 'rail-shard-live' : ''} ${n === 1 ? 'absolute bottom-0' : ''}`}
                                             style={{
                                                 height: n === 1 ? Math.max(3, h - 3) : h,
                                                 left: n === 1 ? 'calc(50% + 2.5px)' : undefined,
                                                 translate: `${dx}px ${-up}px`,
                                                 backgroundColor: zone?.color ?? 'currentColor',
                                                 opacity: reached ? 1 : 0.55,
+                                                animationDelay: live ? `${-((k * 7 + n * 4) % 11) * 110}ms` : undefined,
                                             }}
                                         />
                                     ) : null,
@@ -177,7 +183,7 @@ const LevelRail: React.FC<LevelRailProps> = ({ value, band, domain, label, tone 
 
             {/* The reading: one tall tick in the status colour, wherever the value is. */}
             <span
-                className={`rail-tick pointer-events-none absolute bottom-[18px] h-[18px] w-[3px] -translate-x-1/2 rounded-full bg-current ${tone}`}
+                className={`rail-tick pointer-events-none absolute bottom-[18px] w-[3px] -translate-x-1/2 bg-current ${live ? 'h-[24px]' : 'h-[18px] rounded-full'} ${tone}`}
                 style={{ left: x(pos), animationDelay: `${cur * WAVE_MS}ms` }}
             />
 

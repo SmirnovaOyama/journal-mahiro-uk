@@ -1009,6 +1009,7 @@ const zh: Record<string, string> = {
     'Settings, General lets you choose each Christmas piece: which hat the cats wear (or none), the lights and the snow.': '“设置”的“一般”里可以一样一样挑圣诞装扮：猫猫戴哪顶帽子（或者不戴）、要不要彩灯、要不要小雪。',
     'The dose ruler has six levels, each with its own colour: Threshold, Light, Common, Strong, Heavy and a new Extreme, where effects may become impossible to control and can threaten life. Past Extreme the scale is drawn broken.': '剂量尺分成六级，各有自己的颜色：阈值、轻度、中度、强烈、重度，以及新增的超重度。到了超重度，可能出现难以控制的效应，甚至危及生命；刻度也会从这里开始断裂。',
     'In Chinese the level 常见 is now 中度.': '剂量分级里的“常见”改称“中度”。',
+    'The list of levels under the dose ruler stays still as the amount moves, the level in use is washed in by pixel steps, and at Extreme the broken ticks twitch.': '拖动用量时，剂量尺下面的分级列表不再上下跳动；选中的那一级以像素分格的方式染上颜色；到了超重度，断裂的刻度会抖动。',
     'Until 6 January the pixel cats wear Christmas hats with a sprig of holly, and each page’s title bar has a string of pixel lights and a little falling snow. It can be turned off in Settings, General.': '到 1 月 6 日为止，像素猫戴上了插着冬青的圣诞帽，每页的标题栏也挂起一串像素彩灯，飘着一点雪。可以在“设置”的“一般”里关掉。',
     'Chinese text on a warning sheet is set flush to both edges on a phone too.': '手机上，警告纸上的中文现在左右两边都对齐了。',
     'Mix’s search results, the substances you add and its answer appear without moving, and so do the results when adding daily medicines.': '混用页的搜索结果、加进来的物质和结论出现时不再移动，加每天吃的药时的搜索结果也一样。',
