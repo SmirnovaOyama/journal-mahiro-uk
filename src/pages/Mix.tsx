@@ -208,16 +208,22 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
                 {activeOff.length > 0 && (
                     <section className="mb-4" aria-label={tr('Still active, from your journal')}>
                         <h2 className="group-heading mb-2">{tr('Still active, from your journal')}</h2>
-                        <ul className="flex flex-wrap gap-2">
+                        {/* Drawn as the ones already added, in a dashed line
+                            until they're put on the table. */}
+                        <ul className="grid grid-cols-2 gap-2">
                             {activeOff.map(e => (
                                 <li key={e.id}>
                                     <button
                                         type="button"
                                         onClick={() => add(e)}
-                                        className="inline-flex items-center gap-1.5 h-11 ps-3 pe-3.5 rounded-full border-(length:--hairline) border-[var(--border-strong)] text-sm font-medium text-[var(--text)] hover:bg-[var(--surface-hover)]"
+                                        aria-label={tr('Add {0}', { 0: nameOf(e) })}
+                                        className="w-full flex items-center gap-1.5 min-w-0 h-9 ps-2.5 pe-2.5 rounded-full border-(length:--hairline) border-dashed border-[var(--border-strong)] text-sm font-medium text-[var(--text)] hover:bg-[var(--surface-hover)]"
                                     >
-                                        <Plus size={16} />
-                                        {nameOf(e)}
+                                        <span className="shrink-0 w-7 flex justify-center overflow-hidden">
+                                            <Molecule id={e.id} form={e.form} size="xs" />
+                                        </span>
+                                        <span className="flex-1 min-w-0 truncate text-start">{nameOf(e)}</span>
+                                        <Plus size={16} className="shrink-0 text-[var(--text-muted)]" />
                                     </button>
                                 </li>
                             ))}

@@ -864,6 +864,7 @@ const zh: Record<string, string> = {
     'Listed as a drug interaction on Wikidata': 'Wikidata 列為藥物交互作用',
     'No source covers this pair, so AI worked this out from what each one does in the body. It may be wrong: ask a pharmacist before relying on it.': '沒有任何來源提到此組合，這是 AI 依兩者在體內的作用推估的，可能有誤，依賴前請先問藥師。',
     'Added': '已加入',
+    'Add {0}': '加入 {0}',
     'Remove {0}': '移除 {0}',
     'Add a substance': '新增物質',
     'Add another': '再加一種',
@@ -987,6 +988,7 @@ const zh: Record<string, string> = {
     // pages/Updates.tsx
     'Chinese text on a warning sheet is set flush to both edges on a phone too.': '手機上，警告紙上的中文現在左右兩邊都對齊了。',
     'Mix’s search results, the substances you add and its answer appear without moving, and so do the results when adding daily medicines.': '混用頁的搜尋結果、加進來的物質和結論出現時不再移動，加每天吃的藥時的搜尋結果也一樣。',
+    'What’s still active from your journal is drawn on Mix like the substances already added, in a dashed outline, half as tall.': '混用頁裡日誌中仍在作用的物質，畫得和已加進來的一樣，虛線框，矮了一截。',
     '69 mixing notes from TripSit’s chart that were still in English are in Chinese.': 'TripSit 混用表裡原本還是英文的 69 條說明，現在有中文了。',
     'Every combination a source calls dangerous, unsafe or a caution can now say why, at length: the mechanism, what it looks like, what makes it worse and what to watch for.': '每一個被判為危險、不安全或小心的組合，現在都能詳細說明原因：機制、看起來是什麼樣、什麼會讓它更糟，以及要留意什麼。',
     'Update log': '更新日誌',
