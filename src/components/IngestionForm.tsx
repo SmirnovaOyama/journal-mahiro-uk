@@ -1,4 +1,4 @@
-import { TIER_TONE, extremeFrom } from '../lib/doseBands';
+import { TIER_TONE, extremeFrom, railOf } from '../lib/doseBands';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { loadCombos, loadDetail, search, type ComboMatrix, type Detail, type DoseRow, type IndexEntry, convertAmount, doseText as amountText, fmtAmount, fmtDose, isPerKg, nameOf, unitText } from '../lib/data';
 import { SESSION_GAP, sessionsOf, useJournal, type Ingestion, type Prefill } from '../lib/journal';
@@ -70,9 +70,10 @@ function whenText(t: number) {
     return `${new Date(t).toLocaleDateString(dateLocale(), { month: 'short', day: 'numeric' })} ${hm}`;
 }
 
-type Band = 'below' | 'light' | 'common' | 'strong' | 'heavy' | 'extreme';
+type Band = 'below' | 'threshold' | 'light' | 'common' | 'strong' | 'heavy' | 'extreme';
 const BAND_NAMES: Record<Band, string> = {
     below: 'Below threshold',
+    threshold: 'Threshold',
     light: 'Light',
     common: 'Common',
     strong: 'Strong',
@@ -92,7 +93,8 @@ export function bandOf(row: DoseRow, v: number): Band | null {
         const s = seg[b];
         if (s && v >= s[0]) return b;
     }
-    return seg.light && v < seg.light[0] ? 'below' : null;
+    if (!seg.light || v >= seg.light[0]) return null;
+    return railOf(row).threshold != null ? 'threshold' : 'below';
 }
 
 /** Same unit, written either way: μg (Greek mu) and µg (micro sign). */
@@ -186,6 +188,7 @@ export function IngestionForm({
             ? tr('{0} {1}/kg at {2}', { 0: fmtAmount(dose / weight.kg), 1: unit, 2: formatWeight(weight.kg, weight.unit) })
             : null;
     const band = row && inRowUnit != null ? bandOf(row, inRowUnit) : null;
+    const rail = useMemo(() => (row?.segments ? railOf(row) : null), [row]);
 
     // ── what the journal already says ──
     const [matrix, setMatrix] = useState<ComboMatrix>();
@@ -593,12 +596,15 @@ export function IngestionForm({
                                 </button>
                             ))}
                         </div>
-                        {row?.segments && inRowUnit != null && (
+                        {row?.segments && rail && inRowUnit != null && (
                             <div className="mt-2">
                                 <LevelRail
-                                    value={Math.max(inRowUnit, row.domain?.[0] ?? 0.001)}
+                                    zones={rail.zones}
+                                    domain={rail.domain}
+                                    breakFrom={rail.breakFrom}
+                                    hop
+                                    value={Math.min(Math.max(inRowUnit, rail.domain[0]), rail.domain[1])}
                                     band={row.segments.common ? { low: row.segments.common[0], high: row.segments.common[1] } : { low: inRowUnit, high: inRowUnit }}
-                                    domain={[Math.max(row.domain?.[0] ?? (row.segments.light?.[0] ?? 1) / 2, 1e-6), row.domain?.[1] ?? (row.segments.heavy?.[0] ?? row.segments.common?.[1] ?? inRowUnit * 2) * 1.6]}
                                     label={band ? tr(BAND_NAMES[band]) : undefined}
                                     tone={band ? BAND_TONE[band] : ''}
                                 />

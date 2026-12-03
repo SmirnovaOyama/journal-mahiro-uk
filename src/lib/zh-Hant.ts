@@ -1009,6 +1009,7 @@ const zh: Record<string, string> = {
     'The dose ruler has six levels, each with its own colour: Threshold, Light, Common, Strong, Heavy and a new Extreme, where effects may become impossible to control and can threaten life. Past Extreme the scale is drawn broken.': '劑量尺分成六級，各有自己的顏色：閾值、輕度、中度、強烈、重度，以及新增的超重度。到了超重度，可能出現難以控制的效應，甚至危及生命；刻度也會從這裡開始斷裂。',
     'In Chinese the level 常见 is now 中度.': '劑量分級裡的「常見」改稱「中度」。',
     'The list of levels under the dose ruler stays still as the amount moves, the level in use is washed in by pixel steps, and at Extreme the broken ticks twitch.': '拖動用量時，劑量尺下面的分級列表不再上下跳動；選中的那一級以像素分格的方式染上顏色；到了超重度，斷裂的刻度會抖動。',
+    'The amount you type when logging a dose is shown on the same coloured scale as the dose ruler, broken past Extreme.': '記錄用量時，輸入的數值會顯示在和劑量尺一樣的彩色刻度上，超過超重度後刻度呈斷裂狀。',
     'Until 6 January the pixel cats wear Christmas hats with a sprig of holly, and each page’s title bar has a string of pixel lights and a little falling snow. It can be turned off in Settings, General.': '到 1 月 6 日為止，像素貓戴上了插著冬青的聖誕帽，每頁的標題列也掛起一串像素彩燈，飄著一點雪。可以在「設定」的「一般」裡關掉。',
     'Chinese text on a warning sheet is set flush to both edges on a phone too.': '手機上，警告紙上的中文現在左右兩邊都對齊了。',
     'Mix’s search results, the substances you add and its answer appear without moving, and so do the results when adding daily medicines.': '混用頁的搜尋結果、加進來的物質和結論出現時不再移動，加每天吃的藥時的搜尋結果也一樣。',

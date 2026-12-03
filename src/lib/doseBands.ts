@@ -26,3 +26,21 @@ export const TIER_TONE = {
     heavy: 'text-[var(--tier-heavy)]',
     extreme: 'text-[var(--tier-extreme)]',
 } as const;
+
+/** A row's levels as the rail draws them outside the ruler (the log form):
+ *  each level's run of ticks in its colour, Threshold hatched, the scale
+ *  broken past Extreme and long enough to show it. */
+export function railOf(row: DoseRow): { zones: { from: number; color: string; hatch?: boolean }[]; domain: [number, number]; breakFrom?: number; threshold?: number } {
+    const seg = row.segments ?? {};
+    const extreme = extremeFrom(row);
+    const t = parseFloat(row.threshold ?? '');
+    const threshold = !row.says && Number.isFinite(t) && seg.light && t < seg.light[0] ? t : undefined;
+    const zones = [
+        ...(threshold != null ? [{ from: threshold, color: 'var(--tier-threshold)', hatch: true }] : []),
+        ...(['light', 'common', 'strong', 'heavy'] as const).flatMap(b => (seg[b] ? [{ from: seg[b]![0], color: `var(--tier-${b})` }] : [])),
+        ...(extreme != null ? [{ from: extreme, color: 'var(--tier-extreme)' }] : []),
+    ];
+    const lo = row.domain?.[0] ?? Math.max(0, (seg.light?.[0] ?? 0) * 0.8);
+    const hi = extreme != null ? extreme * 3 : (row.domain?.[1] ?? seg.heavy?.[1] ?? (seg.strong?.[1] ?? seg.common?.[1] ?? 1) * 1.3);
+    return { zones, domain: [Math.max(lo, hi / 400, 1e-6), hi], breakFrom: extreme ?? undefined, threshold };
+}

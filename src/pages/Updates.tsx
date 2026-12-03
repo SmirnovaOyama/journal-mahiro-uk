@@ -27,6 +27,7 @@ const days = (): Day[] => [
             tr('The dose ruler has six levels, each with its own colour: Threshold, Light, Common, Strong, Heavy and a new Extreme, where effects may become impossible to control and can threaten life. Past Extreme the scale is drawn broken.'),
             tr('In Chinese the level 常见 is now 中度.'),
             tr('The list of levels under the dose ruler stays still as the amount moves, the level in use is washed in by pixel steps, and at Extreme the broken ticks twitch.'),
+            tr('The amount you type when logging a dose is shown on the same coloured scale as the dose ruler, broken past Extreme.'),
             tr('On Mix, the substances you add are drawn as their structures and joined by bonds in the colour of each pair’s risk, with every pair in a block of that colour underneath.'),
             tr('A substance’s Mixing section is a tidy grid of tiles, each with the other substance’s structure, grouped and coloured by risk in the same colours as the dose levels.'),
         ],
