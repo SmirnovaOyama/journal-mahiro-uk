@@ -985,6 +985,7 @@ const zh: Record<string, string> = {
     'Chemical structures': '化學結構',
     'Source code': '原始碼',
     // pages/Updates.tsx
+    '69 mixing notes from TripSit’s chart that were still in English are in Chinese.': 'TripSit 混用表裡原本還是英文的 69 條說明，現在有中文了。',
     'Every combination a source calls dangerous, unsafe or a caution can now say why, at length: the mechanism, what it looks like, what makes it worse and what to watch for.': '每一個被判為危險、不安全或小心的組合，現在都能詳細說明原因：機制、看起來是什麼樣、什麼會讓它更糟，以及要留意什麼。',
     'Update log': '更新日誌',
     'This update log.': '這份更新日誌。',
