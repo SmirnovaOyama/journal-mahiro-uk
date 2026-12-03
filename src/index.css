@@ -226,6 +226,53 @@ h1.font-sans {
     width: 100%;
 }
 
+/* The app's own words can't be selected: a button, a tab, a row that opens
+   something, a chip, the title bar and the bars that move between pages. A
+   finger resting on one (or a mouse dragged across a menu) highlighted its
+   label in blue, which is how a web page behaves, not an app. A structure
+   drawing's atom letters go with them: they are part of a picture. On iOS a long
+   press on them no longer brings up the copy and look up callout either.
+   What there is to read or copy keeps the browser's selection: descriptions,
+   warnings, reports, dose tables, notes, sources, and every field. In the
+   base layer, so `select-text` on an element brings selection back. */
+@layer base {
+    button,
+    summary,
+    label,
+    select,
+    nav,
+    [role="button"],
+    [role="tab"],
+    [role="tablist"],
+    [role="switch"],
+    [role="option"],
+    [role="menuitem"],
+    [role="radio"],
+    [role="checkbox"],
+    [role="slider"],
+    .row-bleed,
+    .chip,
+    .segmented,
+    .glass-bar,
+    .sticky-title,
+    .group-heading,
+    .field-label,
+    .molecule,
+    .structure-badge {
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+    }
+    /* A field inside one of them (a label wrapping its input) still takes a caret. */
+    input,
+    textarea,
+    [contenteditable]:not([contenteditable="false"]) {
+        -webkit-user-select: text;
+        user-select: text;
+        -webkit-touch-callout: default;
+    }
+}
+
 /* Utilities */
 .scrollbar-hide::-webkit-scrollbar {
     display: none;
