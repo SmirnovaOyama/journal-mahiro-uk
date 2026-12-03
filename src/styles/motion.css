@@ -705,6 +705,43 @@ path.ink-draw {
         transform: none;
     }
 }
+/* The dose ruler's number at Extreme (components/DoseRuler.tsx): three
+   copies of it, each showing one band across the digits. In line they are
+   one number; at Extreme the band through the middle is knocked sideways,
+   a slice out of line as the scale's ticks are, and twitches in whole
+   steps. The number stays in its own ink and stays readable. */
+.num-broken:has(.num-band-top) .num-band-mid {
+    clip-path: inset(44% -8px 38% -8px);
+}
+.num-band-top {
+    clip-path: inset(-20% -8px 56% -8px);
+}
+.num-band-low {
+    clip-path: inset(62% -8px -20% -8px);
+}
+.num-broken[data-on] .num-band-mid {
+    transform: translateX(3px);
+}
+@keyframes num-twitch {
+    0%,
+    100% {
+        translate: 0 0;
+    }
+    6% {
+        translate: 2px 0;
+    }
+    12% {
+        translate: -5px 0;
+    }
+    18% {
+        translate: 0 0;
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .num-broken[data-on] .num-band-mid {
+        animation: num-twitch 2600ms steps(1, end) infinite;
+    }
+}
 @media (prefers-reduced-motion: no-preference) {
     .rail-shard.rail-shard-live,
     .rail-still .rail-shard.rail-shard-live {

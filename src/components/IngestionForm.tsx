@@ -1,4 +1,4 @@
-import { TIER_TONE, extremeFrom } from '../lib/doseBands';
+import { TIER_TONE, extremeFrom, railOf } from '../lib/doseBands';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { loadCombos, loadDetail, search, type ComboMatrix, type Detail, type DoseRow, type IndexEntry, convertAmount, doseText as amountText, fmtAmount, fmtDose, isPerKg, nameOf, unitText } from '../lib/data';
 import { SESSION_GAP, sessionsOf, useJournal, type Ingestion, type Prefill } from '../lib/journal';
@@ -70,9 +70,10 @@ function whenText(t: number) {
     return `${new Date(t).toLocaleDateString(dateLocale(), { month: 'short', day: 'numeric' })} ${hm}`;
 }
 
-type Band = 'below' | 'light' | 'common' | 'strong' | 'heavy' | 'extreme';
+type Band = 'below' | 'threshold' | 'light' | 'common' | 'strong' | 'heavy' | 'extreme';
 const BAND_NAMES: Record<Band, string> = {
     below: 'Below threshold',
+    threshold: 'Threshold',
     light: 'Light',
     common: 'Common',
     strong: 'Strong',
@@ -92,7 +93,8 @@ export function bandOf(row: DoseRow, v: number): Band | null {
         const s = seg[b];
         if (s && v >= s[0]) return b;
     }
-    return seg.light && v < seg.light[0] ? 'below' : null;
+    if (!seg.light || v >= seg.light[0]) return null;
+    return railOf(row).threshold != null ? 'threshold' : 'below';
 }
 
 /** Same unit, written either way: μg (Greek mu) and µg (micro sign). */
@@ -186,6 +188,20 @@ export function IngestionForm({
             ? tr('{0} {1}/kg at {2}', { 0: fmtAmount(dose / weight.kg), 1: unit, 2: formatWeight(weight.kg, weight.unit) })
             : null;
     const band = row && inRowUnit != null ? bandOf(row, inRowUnit) : null;
+    const rail = useMemo(() => (row?.segments ? railOf(row) : null), [row]);
+    const railPress = useRef<number | null>(null);
+    const slideTo = (el: HTMLElement, clientX: number) => {
+        if (!rail || !row) return;
+        const r = el.getBoundingClientRect();
+        // The ticks run from 1px in at either end, log-spaced (LevelRail).
+        const p = Math.min(1, Math.max(0, (clientX - r.left - 1) / Math.max(1, r.width - 2)));
+        const [llo, lhi] = [Math.log10(rail.domain[0]), Math.log10(rail.domain[1])];
+        const raw = 10 ** (llo + p * (lhi - llo));
+        const v = Math.min(rail.hi, Math.max(rail.lo, Math.round(raw / rail.step) * rail.step));
+        const decimals = rail.step >= 1 ? 0 : rail.step >= 0.1 ? 1 : 2;
+        setDoseText(String(parseFloat(v.toFixed(decimals))));
+        if (unit !== row.unit) setUnit(row.unit);
+    };
 
     // ── what the journal already says ──
     const [matrix, setMatrix] = useState<ComboMatrix>();
@@ -593,12 +609,39 @@ export function IngestionForm({
                                 </button>
                             ))}
                         </div>
-                        {row?.segments && inRowUnit != null && (
-                            <div className="mt-2">
+                        {row?.segments && rail && inRowUnit != null && (
+                            /* The rail takes the finger, as the dose ruler's does: a
+                               press moves the amount there, a drag carries it, in
+                               the unit its doses are given in. Sideways only, so
+                               the form still scrolls under a vertical swipe. */
+                            <div
+                                className="mt-2 cursor-grab select-none active:cursor-grabbing"
+                                style={{ touchAction: 'pan-y' }}
+                                onPointerDown={e => {
+                                    if (e.button !== 0) return;
+                                    window.getSelection()?.removeAllRanges();
+                                    (document.activeElement as HTMLElement | null)?.blur?.();
+                                    try {
+                                        e.currentTarget.setPointerCapture(e.pointerId);
+                                    } catch {
+                                        /* a pointer the browser has already let go of */
+                                    }
+                                    railPress.current = e.pointerId;
+                                    slideTo(e.currentTarget, e.clientX);
+                                }}
+                                onPointerMove={e => {
+                                    if (railPress.current === e.pointerId) slideTo(e.currentTarget, e.clientX);
+                                }}
+                                onPointerUp={() => (railPress.current = null)}
+                                onPointerCancel={() => (railPress.current = null)}
+                            >
                                 <LevelRail
-                                    value={Math.max(inRowUnit, row.domain?.[0] ?? 0.001)}
+                                    zones={rail.zones}
+                                    domain={rail.domain}
+                                    breakFrom={rail.breakFrom}
+                                    hop
+                                    value={Math.min(Math.max(inRowUnit, rail.domain[0]), rail.domain[1])}
                                     band={row.segments.common ? { low: row.segments.common[0], high: row.segments.common[1] } : { low: inRowUnit, high: inRowUnit }}
-                                    domain={[Math.max(row.domain?.[0] ?? (row.segments.light?.[0] ?? 1) / 2, 1e-6), row.domain?.[1] ?? (row.segments.heavy?.[0] ?? row.segments.common?.[1] ?? inRowUnit * 2) * 1.6]}
                                     label={band ? tr(BAND_NAMES[band]) : undefined}
                                     tone={band ? BAND_TONE[band] : ''}
                                 />

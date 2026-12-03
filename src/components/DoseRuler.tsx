@@ -8,7 +8,7 @@ import Tick from './Tick';
 import { fmt } from './SubstanceRow';
 import { dataText, isZh, tr } from '../lib/i18n';
 import type { Wording } from '../lib/wording';
-import { RECREATIONAL, TIER_TONE, extremeFrom } from '../lib/doseBands';
+import { RECREATIONAL, TIER_TONE, extremeFrom, stepOf } from '../lib/doseBands';
 
 type Band = 'below' | 'threshold' | 'light' | 'common' | 'strong' | 'heavy' | 'extreme';
 
@@ -60,6 +60,9 @@ const ORDER: Exclude<Band, 'below'>[] = ['threshold', 'light', 'common', 'strong
 /* The level's colour, as a length of one spine down the left of the list:
    the ruler stood on end. Threshold's length is hatched, and Extreme's is
    broken, as its ticks are. */
+const EXTREME_WARNING =
+  'No source charts an amount this large, so nothing here can say what it will do. Do not take it alone. If it has already been taken, get emergency help at once for confusion, seizures, trouble breathing or chest pain.';
+
 function TierMark({ band }: { band: Exclude<Band, 'below'> }) {
   const tone = TIER_TONE[band];
   if (band === 'extreme')
@@ -76,15 +79,6 @@ function TierMark({ band }: { band: Exclude<Band, 'below'> }) {
 function num(s?: string): number | null {
   const m = s?.match(/[\d.]+/);
   return m ? parseFloat(m[0]) : null;
-}
-
-function niceStep(span: number): number {
-  // About 80 stops along the ruler: fine enough to land in any band, coarse
-  // enough that the number doesn't churn through decimals while dragging.
-  const raw = span / 80;
-  const p = 10 ** Math.floor(Math.log10(raw));
-  const n = raw / p;
-  return (n < 1.5 ? 1 : n < 3.5 ? 2 : n < 7.5 ? 5 : 10) * p;
 }
 
 /** How much, read the way hrt.mahiro.uk reads a level on its Overview: a
@@ -142,11 +136,7 @@ export function DoseRuler({
     // by 1 mg and one of 200 mg by 2. Never finer than the source writes
     // its own doses (whole milligrams stay whole), nor coarser than the
     // ruler's span asks.
-    const bySpan = niceStep((row.domain?.[1] ?? hi) - lo);
-    const places10 = (n: number) => 10 ** -(String(n).split('.')[1]?.length ?? 0);
-    const step = seg.common
-      ? Math.min(bySpan, Math.max(niceStep((seg.common[0] / 60) * 80), Math.min(places10(seg.common[0]), places10(seg.common[1]))))
-      : bySpan;
+    const step = stepOf(row, lo, hi);
     // The reels keep one layout for the whole ruler: as many decimals as the
     // step needs, and room for the largest amount.
     const decimals = step >= 1 ? 0 : step >= 0.1 ? 1 : 2;
@@ -240,8 +230,20 @@ export function DoseRuler({
           highlighted (the digits are reels and never were selectable). */}
       <div className="mt-1.5 flex min-w-0 select-none flex-wrap items-baseline gap-x-3 gap-y-1">
         <span className="font-display inline-flex items-baseline gap-x-2 font-light leading-none tracking-[-0.035em] tabular-nums text-[length:var(--text-reading-sm-size)] sm:text-[length:var(--text-reading-md-size)] md:text-[length:var(--text-reading-size)]">
-          <span className={on}>
-            <Odometer value={value} decimals={model.decimals} places={model.places} instant={follow} />
+          {/* At Extreme the number breaks as the scale does: cut across into
+              three bands knocked a pixel or two out of line, in its own ink
+              (no red). The bands are always there, in line until then, so
+              nothing is swapped as the amount crosses over. */}
+          <span className={`num-broken relative inline-block ${on}`} data-on={!reported && band === 'extreme' ? '' : undefined}>
+            <span className="num-band num-band-mid inline-block">
+              <Odometer value={value} decimals={model.decimals} places={model.places} instant={follow} />
+            </span>
+            {!reported && extreme != null &&
+              (['top', 'low'] as const).map((k) => (
+                <span key={k} aria-hidden="true" className={`num-band num-band-${k} absolute inset-0`}>
+                  <Odometer value={value} decimals={model.decimals} places={model.places} instant={follow} />
+                </span>
+              ))}
           </span>
           <span className={`text-sm font-normal tracking-normal ${muted}`}>{row.unit}</span>
           <span className="sr-only">{bandLabel}</span>
@@ -313,7 +315,7 @@ export function DoseRuler({
               <p
                 key={b}
                 aria-hidden={!shown}
-                className={`col-start-1 row-start-1 ${shown ? '' : 'invisible'} ${b === 'extreme' ? on : muted}`}
+                className={`col-start-1 row-start-1 ${shown ? '' : 'invisible'} ${b === 'extreme' ? `${on} font-medium` : muted}`}
               >
                 {over && (
                   <span className={`block ${on}`}>{tr(rx!.otc ? 'Above the label’s dose.' : 'Above the prescribed dose.')}</span>
@@ -354,7 +356,7 @@ export function DoseRuler({
                 <span className="min-w-0">
                   <span className={`block text-sm transition-colors ${here ? `${on} ${reported ? '' : 'font-medium'}` : muted}`}>{name(b)}</span>
                   <span className={`block text-xs tabular-nums ${muted}`}>
-                    {most != null && s[0] >= most
+                    {b !== 'extreme' && most != null && s[0] >= most
                       ? tr(rx!.otc ? '{0}, above the label’s dose' : '{0}, above the prescribed dose', { 0: text })
                       : text}
                   </span>
@@ -369,6 +371,17 @@ export function DoseRuler({
             </button>
           );
         })}
+        {/* At Extreme, under its own row: the warnings' sheet (app.css,
+            .advisories) in Extreme's colour, saying what to do. The rows
+            above it stay where they are. */}
+        {!reported && band === 'extreme' && (
+          <div className="advisories advisory-unfold mb-2 mt-2" role="note" style={{ ['--warning' as string]: 'var(--tier-extreme)' }}>
+            <div className="advisory">
+              <p className="advisory-label">{tr('Warning')}</p>
+              <p className="advisory-text">{tr(EXTREME_WARNING)}</p>
+            </div>
+          </div>
+        )}
         {row.threshold && !seg.threshold && (
           <p className={`py-1.5 text-xs ${muted}`}>
             {reported ? tr('Reported threshold: {0}', { 0: row.threshold }) : tr('Threshold {0}: below it most people feel little.', { 0: row.threshold })}
