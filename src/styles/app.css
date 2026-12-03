@@ -408,21 +408,7 @@ button.chip-static:hover {
 .verdict {
   margin-top: 24px;
 }
-/* The answer in a thin grey box, centred, outlined as .danger-ask is: it
-   reads first without shouting. The pairs it comes from are listed under it. */
-.verdict-box {
-  padding: 16px 20px 18px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  text-align: center;
-}
-.verdict-word {
-  font-size: 34px;
-  line-height: 1.15;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  margin-top: 4px;
-}
+
 .verdict-says {
   margin: 6px auto 0;
   font-size: 15px;
@@ -430,10 +416,6 @@ button.chip-static:hover {
   color: var(--text-muted);
   max-width: 30rem;
   text-wrap: pretty;
-}
-.verdict-clover {
-  display: block;
-  margin: 8px auto -2px;
 }
 /* What one pair does, under its name: read as body text, a step quieter
    than the name and its answer. */
@@ -1721,4 +1703,149 @@ a.cite-pill > span:not(.cite-what):not(.cite-page) {
 }
 .why-meta {
   margin-top: 2px;
+}
+
+/* A mix verdict's colour, the dose levels' own set: one per verdict, so a
+   substance's page and the mix checker speak in the same colours. */
+.mix-dangerous { --mx: #c42a4c; }
+.mix-unsafe { --mx: #dc5252; }
+.mix-caution { --mx: #c9812e; }
+.mix-synergy { --mx: #3f78d0; }
+.mix-low { --mx: #4c9169; }
+.mix-unknown { --mx: #7d7d7d; }
+.dark .mix-dangerous { --mx: #d94362; }
+.dark .mix-unsafe { --mx: #f17b7b; }
+.dark .mix-caution { --mx: #e9af70; }
+.dark .mix-synergy { --mx: #79a9ed; }
+.dark .mix-low { --mx: #8ebd9d; }
+.dark .mix-unknown { --mx: #909090; }
+
+/* The substances drawn, each pair bonded in its verdict's colour. */
+.mixbond {
+  position: relative;
+  height: 112px;
+}
+.mixbond > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.mixbond-line {
+  stroke: var(--mx);
+  stroke-width: 3;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.mixbond-line.mix-synergy, .mixbond-line.mix-low { stroke-width: 2; }
+.mixbond-line.mix-unknown { stroke-width: 2; stroke-dasharray: 2 6; }
+.mixbond-node {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 104px;
+  transform: translate(-50%, -50%);
+}
+.mixbond-node .molecule { width: 56px; height: 56px; }
+.mixbond-name {
+  max-width: 100%;
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 500;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.mixbond-label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -135%);
+  font-size: 22px;
+  line-height: 1;
+  color: var(--mx);
+}
+.mixhero { text-align: center; }
+.mixhero-word {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 4px;
+}
+.mixhero-lead { font-size: 13px; color: var(--text-muted); }
+.mixhero-verdict { font-size: 26px; line-height: 1.2; color: var(--mx); }
+.mixpairs { display: grid; gap: 14px; margin-top: 22px; }
+.mixpair {
+  padding: 10px 12px 12px 14px;
+  border-inline-start: 3px solid var(--mx);
+  background: color-mix(in oklab, var(--mx) 7%, transparent);
+}
+.mixpair.mix-unknown {
+  border-image: repeating-linear-gradient(135deg, var(--mx) 0 1.5px, transparent 1.5px 3px) 1;
+}
+.mixpair-word { color: var(--mx); }
+
+/* A substance's mixes as tiles, a verdict to a block. */
+.mixt-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+}
+.mixt-key {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--mx);
+}
+.mix-unknown .mixt-key {
+  background: repeating-linear-gradient(135deg, var(--mx) 0 1.5px, transparent 1.5px 3px);
+  box-shadow: inset 0 0 0 1px var(--mx);
+}
+.mixt-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+.mixt-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 100%;
+  min-height: 78px;
+  padding: 8px 6px;
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--mx) 11%, transparent);
+  color: var(--text);
+  text-decoration: none;
+  text-align: center;
+}
+.mix-unknown .mixt-tile {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--mx) 40%, transparent);
+}
+.mixt-art { display: flex; height: 40px; align-items: center; }
+.mixt-count { font-weight: 400; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.mixt-says { font-size: 13px; line-height: 18px; color: var(--text-muted); }
+.mixt-name {
+  font-size: 13px;
+  line-height: 17px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.mixt-ai {
+  position: absolute;
+  top: 5px;
+  inset-inline-end: 7px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
 }

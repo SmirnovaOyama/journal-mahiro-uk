@@ -10,10 +10,11 @@ import { CareNote } from '../components/CareNote';
 import { isCareSearch } from '../lib/care';
 import { rowBleed } from '../components/SettingsListItem';
 import { SubstanceRow } from '../components/SubstanceRow';
-import { ChevronRight, Clover, Close } from '../components/icons';
+import { ChevronRight, Close } from '../components/icons';
 import { Linked } from '../components/Linked';
 import { AiCite, Cite } from '../components/Cite';
 import WhyPair from '../components/WhyPair';
+import { MixBond, mixTone } from '../components/MixBond';
 import { mechanismFor } from '../lib/mechanisms';
 import { dataText, phraseList, tr } from '../lib/i18n';
 import { sessionsOf, useJournal } from '../lib/journal';
@@ -29,13 +30,6 @@ const EXAMPLES: [string, string][] = [
     ['cannabis', 'mdma'],
 ];
 
-const TONE_TEXT: Record<string, string> = {
-    danger: 'text-[var(--danger)]',
-    warning: 'text-[var(--warning)]',
-    info: 'text-[var(--status-info)]',
-    positive: 'text-[var(--text-muted)]',
-    neutral: 'text-[var(--text-muted)]',
-};
 
 /** What the journal says is still working: the latest session's substances
  *  whose effects aren't over yet (six hours, when how long isn't known). */
@@ -294,7 +288,8 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
                                 const A = byId.get(a)!;
                                 const B = byId.get(b)!;
                                 const known = details[a] && details[b] && matrix;
-                                const v = known ? VERDICT[checkPair(A, B, details[a], details[b], matrix).verdict] : null;
+                                const verdict = known ? checkPair(A, B, details[a], details[b], matrix).verdict : null;
+                                const v = verdict ? VERDICT[verdict] : null;
                                 return (
                                     <Link
                                         key={a + b}
@@ -305,7 +300,7 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
                                         <span className="flex-1 min-w-0">
                                             {nameOf(A)} {tr('and')} {nameOf(B)}
                                         </span>
-                                        {v && <span className={`shrink-0 text-sm font-medium ${TONE_TEXT[v.tone]}`}>{tr(v.label)}</span>}
+                                        {v && verdict && <span className={`mixpair-word mix-${mixTone(verdict)} shrink-0 text-sm font-medium`}>{tr(v.label)}</span>}
                                         <ChevronRight size={18} className="shrink-0 text-[var(--text-muted)] opacity-70" />
                                     </Link>
                                 );
@@ -326,44 +321,38 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
 
                 {enough && ready && top && (
                     <section className="verdict" aria-live="polite">
-                        <div className="verdict-box">
-                        <p className="group-heading">
-                            {pairs.length === 1
-                                ? tr('Together')
-                                : tr('The most serious of {0} pairs', { 0: pairs.length })}
-                        </p>
-                        {VERDICT[top.verdict].tone === 'positive' && (
-                            <Clover
-                                key={top.verdict}
-                                size={72}
-                                strokeWidth={1.1}
-                                className="verdict-clover ink-draw tone-positive"
+                        <div className="mixhero">
+                            <MixBond
+                                nodes={[...chosen, ...daily.filter(m => !chosen.includes(m))]}
+                                edges={pairs}
+                                label={top.unchecked ? tr('Not checked') : tr(VERDICT[top.verdict].label)}
                             />
-                        )}
-                        <p className={`verdict-word tone-${VERDICT[top.verdict].tone}`}>
-                            {top.unchecked ? tr('Not checked') : tr(VERDICT[top.verdict].label)}
-                        </p>
-                        <p className="verdict-says">
-                            {top.unchecked
-                                ? tr('Checking this needs a connection, because {0} isn’t saved on this device. Don’t assume it’s safe until it’s checked.', { 0: namesOf(top.without!) })
-                                : tr(VERDICT[top.verdict].meaning)}
-                        </p>
+                            {pairs.length > 1 && (
+                                <p className="mixhero-word">
+                                    <span className="mixhero-lead">{tr('The most serious of {0} pairs', { 0: pairs.length })}</span>
+                                    <span className={`mixhero-verdict mix-${mixTone(top.verdict, top.unchecked)}`}>{top.unchecked ? tr('Not checked') : tr(VERDICT[top.verdict].label)}</span>
+                                </p>
+                            )}
+                            <p className="verdict-says">
+                                {top.unchecked
+                                    ? tr('Checking this needs a connection, because {0} isn’t saved on this device. Don’t assume it’s safe until it’s checked.', { 0: namesOf(top.without!) })
+                                    : tr(VERDICT[top.verdict].meaning)}
+                            </p>
                         </div>
 
-                        <div className="settings-section mt-5">
+                        <div className="mixpairs">
                             {pairs.map(p => {
                                 const v = VERDICT[p.verdict];
                                 const note = p.note;
                                 return (
-                                    <div className="py-3.5" key={p.a.id + p.b.id}>
+                                    <div className={`mixpair mix-${mixTone(p.verdict, p.unchecked)}`} key={p.a.id + p.b.id}>
                                         <div className="flex items-baseline justify-between gap-3">
                                             <span className="text-sm font-medium">
                                                 {nameOf(p.a)} {tr('with')} {nameOf(p.b)}
                                             </span>
                                             <span
-                                                className={`shrink-0 inline-flex items-center gap-1 text-xs font-semibold tone-${v.tone}`}
+                                                className="mixpair-word shrink-0 text-xs font-semibold"
                                             >
-                                                {v.tone === 'positive' && <Clover size={18} />}
                                                 {p.unchecked ? tr('Not checked') : tr(v.label)}
                                             </span>
                                         </div>

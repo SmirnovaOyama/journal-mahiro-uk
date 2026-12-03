@@ -24,6 +24,8 @@ const days = (): Day[] => [
             tr('What’s still active in your journal is one quiet line on Mix: Add, and its name.'),
             tr('Until 6 January the pixel cats wear Christmas hats with a sprig of holly, and each page’s title bar has a string of pixel lights and a little falling snow. It can be turned off in Settings, General.'),
             tr('Settings, General lets you choose each Christmas piece: which hat the cats wear (or none), the lights and the snow.'),
+            tr('On Mix, the substances you add are drawn as their structures and joined by bonds in the colour of each pair’s risk, with every pair in a block of that colour underneath.'),
+            tr('A substance’s Mixing section is a tidy grid of tiles, each with the other substance’s structure, grouped and coloured by risk in the same colours as the dose levels.'),
         ],
     },
     {

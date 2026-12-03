@@ -998,6 +998,8 @@ const zh: Record<string, string> = {
     'Chemical structures': '化學結構',
     'Source code': '原始碼',
     // pages/Updates.tsx
+    'On Mix, the substances you add are drawn as their structures and joined by bonds in the colour of each pair’s risk, with every pair in a block of that colour underneath.': '混用頁裡，加進來的物質畫成結構式，兩兩之間用一根鍵連起來，鍵的顏色就是這一組的風險；下面每一組搭配各佔一塊同色的底。',
+    'A substance’s Mixing section is a tidy grid of tiles, each with the other substance’s structure, grouped and coloured by risk in the same colours as the dose levels.': '物質頁的「混用」改成整齊的格子，每格是對方的結構式和名字，按風險分組上色，顏色和劑量分級用的是同一套。',
     'Settings, General lets you choose each Christmas piece: which hat the cats wear (or none), the lights and the snow.': '「設定」的「一般」裡可以一樣一樣挑聖誕裝扮：貓貓戴哪頂帽子（或者不戴）、要不要彩燈、要不要小雪。',
     'Until 6 January the pixel cats wear Christmas hats with a sprig of holly, and each page’s title bar has a string of pixel lights and a little falling snow. It can be turned off in Settings, General.': '到 1 月 6 日為止，像素貓戴上了插著冬青的聖誕帽，每頁的標題列也掛起一串像素彩燈，飄著一點雪。可以在「設定」的「一般」裡關掉。',
     'Chinese text on a warning sheet is set flush to both edges on a phone too.': '手機上，警告紙上的中文現在左右兩邊都對齊了。',
