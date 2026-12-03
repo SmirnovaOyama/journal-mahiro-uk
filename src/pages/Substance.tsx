@@ -702,6 +702,25 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                     {detail.molarMass != null && <span className={`text-xs ${muted}`}>{tr(', {0} g/mol', { 0: detail.molarMass })}</span>}
                                 </p>
                             )}
+                            {detail.cas && (
+                                <p className={`text-xs ${muted} mt-0.5`}>
+                                    <button
+                                        type="button"
+                                        className="cas-copy tabular-nums"
+                                        aria-label={tr('CAS number {0}, tap to copy', { 0: detail.cas })}
+                                        onClick={async () => {
+                                            try {
+                                                await navigator.clipboard.writeText(detail.cas!);
+                                                toast(tr('CAS number copied.'));
+                                            } catch {
+                                                /* no clipboard: the number is there to read */
+                                            }
+                                        }}
+                                    >
+                                        {tr('CAS {0}', { 0: detail.cas })}
+                                    </button>
+                                </p>
+                            )}
                             {detail.parts && detail.parts.length > 0 && <Parts parts={detail.parts} basis={detail.partsBasis} />}
                             {!detail.formula && !detail.parts && ai?.contains && ai.contains.length > 0 && (
                                 <p className="text-sm text-[var(--text)] mt-1">
@@ -733,12 +752,12 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                             ? [
                                                   { what: tr('Structure'), name: 'RDKit', url: 'https://www.rdkit.org/' },
                                                   ...(detail.formula
-                                                      ? [{ what: tr('Formula'), name: 'PubChem', url: `https://pubchem.ncbi.nlm.nih.gov/compound/${structure.cid}` }]
+                                                      ? [{ what: detail.cas ? tr('Formula and CAS number') : tr('Formula'), name: 'PubChem', url: `https://pubchem.ncbi.nlm.nih.gov/compound/${structure.cid}` }]
                                                       : []),
                                               ]
                                             : [
                                                   {
-                                                      what: detail.formula ? tr('Structure and formula') : tr('Structure'),
+                                                      what: detail.cas ? tr('Structure, formula and CAS number') : detail.formula ? tr('Structure and formula') : tr('Structure'),
                                                       name: 'PubChem',
                                                       url: `https://pubchem.ncbi.nlm.nih.gov/compound/${structure.cid}`,
                                                   },

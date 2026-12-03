@@ -265,7 +265,7 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
                                     key={h.entry.id}
                                     id={`mix-${h.entry.id}`}
                                     entry={h.entry}
-                                    sub={h.via ? tr('Also called {0}', { 0: h.via }) : undefined}
+                                    sub={h.cas ? tr('CAS {0}', { 0: h.cas }) : h.via ? tr('Also called {0}', { 0: h.via }) : undefined}
                                     active={i === active}
                                     onPick={add}
                                 />

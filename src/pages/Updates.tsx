@@ -31,6 +31,7 @@ const days = (): Day[] => [
             tr('The amount you type when logging a dose is shown on the same coloured scale as the dose ruler, broken past Extreme, and sliding along the scale changes the amount.'),
             tr('On Mix, the substances you add are drawn as their structures and joined by bonds in the colour of each pair’s risk, with every pair in a block of that colour underneath.'),
             tr('A substance’s Mixing section is a tidy grid of tiles, each with the other substance’s structure, grouped and coloured by risk in the same colours as the dose levels.'),
+            tr('A substance drawn as itself shows its CAS number under its formula, and tapping it copies it. Search finds a substance by its CAS number too.'),
         ],
     },
     {
