@@ -1,8 +1,11 @@
-/* A number set in pixels, five wide and seven tall a digit: what the dose
-   ruler's amount turns into at Extreme (DoseRuler.tsx), where the scale
-   itself is drawn as pixels knocked out of line. Drawn here, not a font,
-   so it is the same squares on every device. Sized by the text around it:
-   the digits stand as tall as the numerals they take the place of. */
+/* A number set in pixels, five wide and seven tall a digit: one of the two
+   settings of the dose ruler's amount at Extreme (DoseRuler.tsx), where the
+   scale itself is drawn as pixels knocked out of line. Drawn here, not a
+   font, so it is the same squares on every device. Sized by the text around
+   it: the digits stand as tall as the numerals they take the place of,
+   which in SF Pro, Roboto and Segoe UI alike is about seven tenths of an
+   em. */
+const HEIGHT_EM = 0.7;
 const GLYPHS: Record<string, string[]> = {
     '0': ['01110', '10001', '10001', '10001', '10001', '10001', '01110'],
     '1': ['00100', '01100', '00100', '00100', '00100', '00100', '01110'],
@@ -39,7 +42,7 @@ export function PixelNumber({ value, decimals = 0, label }: { value: number; dec
             shapeRendering="crispEdges"
             fill="currentColor"
             className="inline-block align-baseline"
-            style={{ height: '0.8em', width: `${(w / 7) * 0.8}em` }}
+            style={{ height: `${HEIGHT_EM}em`, width: `${(w / 7) * HEIGHT_EM}em` }}
         >
             {cells.map(([cx, cy]) => (
                 <rect key={`${cx},${cy}`} x={cx} y={cy} width={1.02} height={1.02} />

@@ -58,23 +58,28 @@ const SUGAR_SAYS: Record<Exclude<Band, 'threshold' | 'extreme'>, string> = {
 
 const ORDER: Exclude<Band, 'below'>[] = ['threshold', 'light', 'common', 'strong', 'heavy', 'extreme'];
 
-/* The level's colour, as a length of one spine down the left of the list:
-   the ruler stood on end. Threshold's length is hatched, and Extreme's is
-   broken, as its ticks are. */
+/* What the sheet under Extreme's row says: that the amount is advised
+   against, and what to do all the same. */
 const EXTREME_WARNING =
-  'No source charts an amount this large, so nothing here can say what it will do. Do not take it alone. If it has already been taken, get emergency help at once for confusion, seizures, trouble breathing or chest pain.';
+  'Too little is known to judge the risk of an amount this large, and taking it is strongly advised against. If it is taken all the same, do not be alone. If it has already been taken, get emergency help at once for confusion, seizures, trouble breathing or chest pain.';
 
+/* Two settings of the number at Extreme, to choose between: the page's own
+   numerals in Extreme's crimson, or with ?num=pixel in the address the
+   pixel digits (PixelNumber), as tall and in the same one colour. Whichever
+   isn't chosen goes, and this with it. */
+const PIXEL_NUMBER = typeof location !== 'undefined' && new URLSearchParams(location.search).get('num') === 'pixel';
+
+/* What is written at Extreme, the amount and the line under the ruler:
+   Extreme's crimson with a tenth of the text's own ink in it, which on the
+   dark page takes it from 4.2:1 to 5:1 against the page and leaves it the
+   same red to the eye. */
+const EXTREME_INK = 'text-[color-mix(in_oklab,var(--tier-extreme)_90%,var(--text))]';
+
+/* The level's colour, as a length of one spine down the left of the list:
+   the ruler stood on end. One line from Threshold to Extreme that only
+   changes colour; what breaks at Extreme breaks on the ruler itself. */
 function TierMark({ band }: { band: Exclude<Band, 'below'> }) {
-  const tone = TIER_TONE[band];
-  if (band === 'extreme')
-    return (
-      <span aria-hidden="true" className={`absolute -inset-y-1.5 start-0 w-2 ${tone}`}>
-        {[[0, 0, 9], [2, 12, 5], [-1, 20, 11], [1, 34, 4], [0, 41, 7]].map(([dx, y, h], i) => (
-          <span key={i} className="absolute w-[3px] bg-current" style={{ left: dx + 1, top: y, height: h }} />
-        ))}
-      </span>
-    );
-  return <span aria-hidden="true" className={`absolute -inset-y-1.5 start-px w-[3px] ${band === 'threshold' ? 'tier-hatch' : 'bg-current'} ${tone}`} />;
+  return <span aria-hidden="true" className={`absolute -inset-y-1.5 start-px w-[3px] bg-current ${TIER_TONE[band]}`} />;
 }
 
 function num(s?: string): number | null {
@@ -193,7 +198,7 @@ export function DoseRuler({
   const gap = isZh() ? '' : ' ';
   const tone = TIER_TONE[band];
   // Each level's run of ticks in its own colour.
-  const zones = ORDER.flatMap((b) => (seg[b] ? [{ from: seg[b]![0], color: `var(--tier-${b})`, hatch: b === 'threshold' }] : []));
+  const zones = ORDER.flatMap((b) => (seg[b] ? [{ from: seg[b]![0], color: `var(--tier-${b})` }] : []));
 
   // The slider runs along the same log scale the rail is drawn on.
   const [llo, lhi] = [Math.log10(domain[0]), Math.log10(domain[1])];
@@ -231,25 +236,15 @@ export function DoseRuler({
           highlighted (the digits are reels and never were selectable). */}
       <div className="mt-1.5 flex min-w-0 select-none flex-wrap items-baseline gap-x-3 gap-y-1">
         <span className="font-display inline-flex items-baseline gap-x-2 font-light leading-none tracking-[-0.035em] tabular-nums text-[length:var(--text-reading-sm-size)] sm:text-[length:var(--text-reading-md-size)] md:text-[length:var(--text-reading-size)]">
-          {/* At Extreme the number is set in pixels, as the scale past it
-              is: three layers of the same squares, each showing some of
-              the digits' rows. The top rows keep the text's ink, the
-              middle ones take Strong's amber and the bottom ones Extreme's
-              crimson, and the rows are jolted sideways in bursts
-              (motion.css, .num-broken). */}
-          {!reported && band === 'extreme' ? (
-            <span className={`num-broken relative ${on}`} data-on="">
-              <span className="num-band num-band-mid">
-                <PixelNumber value={value} decimals={model.decimals} label={`${fmt(value)}`} />
-              </span>
-              {(['top', 'low'] as const).map((k) => (
-                <span key={k} aria-hidden="true" className={`num-band num-band-${k} absolute inset-0`}>
-                  <PixelNumber value={value} decimals={model.decimals} />
-                </span>
-              ))}
+          {/* At Extreme the number is the size it is at any other amount,
+              and Extreme's crimson: it is the colour that says so, and the
+              breaking is the scale's. */}
+          {band === 'extreme' && PIXEL_NUMBER ? (
+            <span className={EXTREME_INK}>
+              <PixelNumber value={value} decimals={model.decimals} label={`${fmt(value)}`} />
             </span>
           ) : (
-            <span className={on}>
+            <span className={`transition-colors ${band === 'extreme' ? EXTREME_INK : on}`}>
               <Odometer value={value} decimals={model.decimals} places={model.places} instant={follow} />
             </span>
           )}
@@ -323,7 +318,7 @@ export function DoseRuler({
               <p
                 key={b}
                 aria-hidden={!shown}
-                className={`col-start-1 row-start-1 ${shown ? '' : 'invisible'} ${b === 'extreme' ? `${on} font-medium` : muted}`}
+                className={`col-start-1 row-start-1 ${shown ? '' : 'invisible'} ${b === 'extreme' ? `${EXTREME_INK} font-medium` : muted}`}
               >
                 {over && (
                   <span className={`block ${on}`}>{tr(rx!.otc ? 'Above the label’s dose.' : 'Above the prescribed dose.')}</span>
@@ -400,7 +395,7 @@ export function DoseRuler({
           <div className={`py-1.5 text-xs ${muted}`}>
             <p>
               {tr('These levels are from {0}: amounts taken recreationally.', { 0: row.source ?? '' })}
-              {extreme != null && gap + tr('Extreme is not one of its levels: here it begins at twice where Heavy does.')}
+              {extreme != null && gap + tr('Extreme is a level Oyama adds for harm reduction. The source has none: here it begins at twice where Heavy does.')}
               {rx && (
                 <>
                   {gap}
