@@ -119,6 +119,10 @@
     --pixel-berry: #c9403a;
     /* Snow on a near-white page: a pale sky blue, or white would vanish. */
     --pixel-snow: #bcd7ea;
+    /* Fairy lights: a dark pine wire, one gold among the cat and hat colours. */
+    --pixel-wire: #4d6b55;
+    --pixel-gold: #e2ae45;
+    --pixel-glint: rgba(255, 255, 255, 0.75);
 
     --space-0_5: 2px;
     --space-1: 4px;
@@ -346,6 +350,9 @@
     --pixel-holly: #5b8a66;
     --pixel-berry: #c0453e;
     --pixel-snow: rgba(228, 219, 222, 0.55);
+    --pixel-wire: #3f5446;
+    --pixel-gold: #c9993f;
+    --pixel-glint: rgba(255, 255, 255, 0.5);
     --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.5);
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(0, 0, 0, 0.3);
     --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.45);

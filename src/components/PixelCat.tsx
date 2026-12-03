@@ -910,8 +910,8 @@ function hatPixels(grid: string[], cat: Set<string>): React.ReactNode[] {
     return out;
 }
 
-/** Which hat the cats wear. One shape for now; the others stay for the gallery. */
-export const CAT_HAT: HatStyle = 'slouch';
+/** Which hat the cats wear: the slouch with a sprig of holly on the brim, as 寻寻 picked. */
+export const CAT_HAT: HatStyle = 'holly';
 
 interface PixelCatProps {
     pose?: CatPose;

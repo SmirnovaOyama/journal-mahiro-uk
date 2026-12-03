@@ -1083,6 +1083,29 @@ path.ink-draw {
     }
 }
 
+/* Christmas lights along the title bar's top edge (PixelLights). Alternate
+   bulbs catch the light in turn, in whole steps. */
+.pixel-lights {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    pointer-events: none;
+}
+.pixel-glint-a {
+    animation: pixel-glint 3.2s steps(1) infinite;
+}
+.pixel-glint-b {
+    animation: pixel-glint 3.2s steps(1) -1.6s infinite;
+}
+@keyframes pixel-glint {
+    0% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0;
+    }
+}
+
 /* ── reduced motion ─────────────────────────────────────────────────────────
    Everything still lands in the same end state; it just gets there at once.
    Collapsibles keep grid-template-rows, so they still open and close. */
@@ -1132,6 +1155,10 @@ path.ink-draw {
     .pixel-flake {
         animation: none;
         transform: translateY(var(--rest));
+    }
+    .pixel-glint-a,
+    .pixel-glint-b {
+        animation: none;
     }
     .px-ear-rest,
     .px-ear-twitch,

@@ -244,7 +244,7 @@ export function Settings({ sub }: { sub?: SettingsSub }) {
                     {christmas.season && (
                         <SwitchRow
                             label={tr('Christmas decorations')}
-                            desc={tr('Hats on the cats and a little pixel snow, until 6 January')}
+                            desc={tr('Hats on the cats, pixel lights and a little snow, until 6 January')}
                             checked={christmas.on}
                             onChange={christmas.set}
                         />
