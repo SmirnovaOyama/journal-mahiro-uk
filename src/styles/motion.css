@@ -627,6 +627,22 @@ path.ink-draw {
         height var(--duration-base) var(--ease-standard),
         background-color var(--duration-base) var(--ease-standard);
 }
+.tier-hatch {
+    background: repeating-linear-gradient(135deg, currentColor 0 1.5px, transparent 1.5px 3px);
+    box-shadow: inset 0 0 0 1px currentColor;
+}
+.tier-wash {
+    background: color-mix(in oklab, var(--tier) 14%, transparent);
+    transition: opacity var(--duration-base) var(--ease-standard);
+}
+.rail-shard {
+    animation: fade-in 320ms var(--ease-standard) both;
+    animation-delay: 420ms;
+    transition: opacity var(--duration-base) var(--ease-standard);
+}
+.rail-still .rail-shard {
+    animation: none;
+}
 .rail-still .rail-tick,
 .rail-still .rail-label {
     animation: none;
