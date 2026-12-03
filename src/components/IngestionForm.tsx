@@ -1,3 +1,4 @@
+import { TIER_TONE, extremeFrom } from '../lib/doseBands';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { loadCombos, loadDetail, search, type ComboMatrix, type Detail, type DoseRow, type IndexEntry, convertAmount, doseText as amountText, fmtAmount, fmtDose, isPerKg, nameOf, unitText } from '../lib/data';
 import { SESSION_GAP, sessionsOf, useJournal, type Ingestion, type Prefill } from '../lib/journal';
@@ -69,27 +70,24 @@ function whenText(t: number) {
     return `${new Date(t).toLocaleDateString(dateLocale(), { month: 'short', day: 'numeric' })} ${hm}`;
 }
 
-type Band = 'below' | 'light' | 'common' | 'strong' | 'heavy';
+type Band = 'below' | 'light' | 'common' | 'strong' | 'heavy' | 'extreme';
 const BAND_NAMES: Record<Band, string> = {
     below: 'Below threshold',
     light: 'Light',
     common: 'Common',
     strong: 'Strong',
     heavy: 'Heavy',
+    extreme: 'Extreme',
 };
-const BAND_TONE: Record<Band, string> = {
-    below: 'text-[var(--text-muted)]',
-    light: 'text-[var(--status-info)]',
-    common: 'text-[var(--accent-ink)]',
-    strong: 'text-[var(--warning)]',
-    heavy: 'text-[var(--danger)]',
-};
+const BAND_TONE: Record<Band, string> = TIER_TONE;
 
 export function bandOf(row: DoseRow, v: number): Band | null {
     const seg = row.segments;
     if (!seg) return null;
     const threshold = parseFloat(row.threshold ?? '');
     if (Number.isFinite(threshold) && v < threshold) return 'below';
+    const extreme = extremeFrom(row);
+    if (extreme != null && v >= extreme) return 'extreme';
     for (const b of ['heavy', 'strong', 'common', 'light'] as const) {
         const s = seg[b];
         if (s && v >= s[0]) return b;

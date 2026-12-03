@@ -338,7 +338,7 @@ export function Timeline({ row, wording = 'feel' }: { row: DurationRow; wording?
         const tmax = parseSpan(row.peak);
         return (
             <div>
-                <div className="flex items-center justify-between gap-3 mb-1">{title}</div>
+                <div className="sticky-title flex items-center justify-between gap-3 mb-1">{title}</div>
                 {estimate}
                 <div className="settings-section">
                     {tmax && (
@@ -369,7 +369,7 @@ export function Timeline({ row, wording = 'feel' }: { row: DurationRow; wording?
         ).filter(([, v]) => parseSpan(v));
         return (
             <div>
-                <div className="flex items-center justify-between gap-3 mb-1">{title}</div>
+                <div className="sticky-title flex items-center justify-between gap-3 mb-1">{title}</div>
                 {estimate}
                 {rows.length ? (
                     <div className="settings-section">
@@ -395,7 +395,7 @@ export function Timeline({ row, wording = 'feel' }: { row: DurationRow; wording?
 
     return (
         <div>
-            <div className="flex items-center justify-between gap-3 mb-1">
+            <div className="sticky-title flex items-center justify-between gap-3 mb-1">
                 {title}
                 {!relative && (
                     <button
@@ -525,7 +525,7 @@ export function ElapsedTimeline({ row, before }: { row: Omit<DurationRow, 'roa'>
 
     return (
         <div>
-            <h2 className="text-sm font-medium">{tr('How long')}</h2>
+            <h2 className="sticky-title text-sm font-medium">{tr('How long')}</h2>
             {before && <div className="mt-2">{before}</div>}
             <div className="settings-section mt-2">
                 {windows.map(([label, span]) => span && (

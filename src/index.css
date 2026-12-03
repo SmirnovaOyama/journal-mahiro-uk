@@ -350,6 +350,27 @@ select:focus-visible,
     }
 }
 
+/* A section's title on a long page (a substance's): it holds under the page
+   header while its own section scrolls by, and leaves with it. The same
+   glass as the bar, run out to the column's edges so text passes behind a
+   whole strip. Only where a PageHeader has said how tall it is. */
+.sticky-title {
+    position: sticky;
+    top: calc(var(--page-bar-h, 0px) - 1px);
+    z-index: 10;
+    margin-inline: -1.5rem;
+    padding-inline: 1.5rem;
+    padding-block: 0.5rem;
+    background-color: var(--surface-glass-bar);
+    -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(1.4);
+    backdrop-filter: blur(var(--blur-glass)) saturate(1.4);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .sticky-title {
+        background-color: var(--bg);
+    }
+}
+
 @layer components {
     /* Buttons are capsules, all of them: 36px, fully round at the ends. Primary
        is the one action a view exists for; tonal a strong second; secondary the

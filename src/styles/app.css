@@ -1707,18 +1707,12 @@ a.cite-pill > span:not(.cite-what):not(.cite-page) {
 
 /* A mix verdict's colour, the dose levels' own set: one per verdict, so a
    substance's page and the mix checker speak in the same colours. */
-.mix-dangerous { --mx: #c42a4c; }
-.mix-unsafe { --mx: #dc5252; }
-.mix-caution { --mx: #c9812e; }
-.mix-synergy { --mx: #3f78d0; }
-.mix-low { --mx: #4c9169; }
-.mix-unknown { --mx: #7d7d7d; }
-.dark .mix-dangerous { --mx: #d94362; }
-.dark .mix-unsafe { --mx: #f17b7b; }
-.dark .mix-caution { --mx: #e9af70; }
-.dark .mix-synergy { --mx: #79a9ed; }
-.dark .mix-low { --mx: #8ebd9d; }
-.dark .mix-unknown { --mx: #909090; }
+.mix-dangerous { --mx: var(--tier-extreme); }
+.mix-unsafe { --mx: var(--tier-heavy); }
+.mix-caution { --mx: var(--tier-strong); }
+.mix-synergy { --mx: var(--tier-common); }
+.mix-low { --mx: var(--tier-light); }
+.mix-unknown { --mx: var(--tier-threshold); }
 
 /* The substances drawn, each pair bonded in its verdict's colour. */
 .mixbond {

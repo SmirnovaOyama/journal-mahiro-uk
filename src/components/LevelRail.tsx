@@ -14,7 +14,34 @@ interface LevelRailProps {
     /** What to write under the band's two ends, when not the band's own values
      *  (the intro draws each substance's scale on one shared rail). */
     marks?: [React.ReactNode, React.ReactNode];
+    /** Runs of ticks in colours of their own, each from a value up to the
+     *  next one's (the dose ruler's levels). Without it, only the band is tinted. */
+    zones?: { from: number; color: string; hatch?: boolean }[];
+    /** From this value on the scale is drawn broken: no level is charted there. */
+    breakFrom?: number;
+    /** The label drops into place, in steps, each time it changes (the dose ruler's level). */
+    hop?: boolean;
 }
+
+/* The broken stretch, tick by tick: how tall, how far off the baseline, how
+   far sideways, or missing (0). Written out, not random, so it is the same
+   scale on every visit; square-ended, like pixels knocked out of line. */
+const SHARDS: [h: number, up: number, dx: number][] = [
+    [9, 0, 0],
+    [5, 7, 1],
+    [13, -3, 0],
+    [0, 0, 0],
+    [4, 11, -1],
+    [11, 2, 1],
+    [6, -4, 0],
+    [15, 4, 0],
+    [3, 1, 2],
+    [0, 0, 0],
+    [8, 9, -1],
+    [12, -2, 0],
+    [4, 5, 1],
+    [10, 0, -1],
+];
 
 // Roughly one tick per this many pixels, so the scale keeps the same grain on
 // a phone and across a wide desktop column.
@@ -37,7 +64,7 @@ const WAVE_MS = 7;
 // every time the Overview is come back to.
 let entrancePlayed = false;
 
-const LevelRail: React.FC<LevelRailProps> = ({ value, band, domain, label, tone = '', marks }) => {
+const LevelRail: React.FC<LevelRailProps> = ({ value, band, domain, label, tone = '', marks, zones, breakFrom, hop }) => {
     const [still] = React.useState(() => entrancePlayed);
     React.useEffect(() => {
         entrancePlayed = true;
@@ -56,6 +83,18 @@ const LevelRail: React.FC<LevelRailProps> = ({ value, band, domain, label, tone 
     const bandL = Math.ceil(at(band.low) * last);
     const bandR = Math.floor(at(band.high) * last);
 
+    // The first tick of the broken stretch, and each tick's zone colour.
+    const breakAt = breakFrom != null ? Math.ceil(at(breakFrom) * last) : Infinity;
+    // The amount is in the broken stretch: its shards won't keep still.
+    const live = breakFrom != null && value >= breakFrom;
+    const zoneStarts = zones?.map(z => Math.ceil(at(z.from) * last));
+    const zoneOf = (i: number) => {
+        if (!zones || !zoneStarts) return null;
+        let z: { color: string; hatch?: boolean } | null = null;
+        for (let n = 0; n < zones.length; n++) if (i >= zoneStarts[n]) z = zones[n];
+        return z;
+    };
+
     // Centre of tick i. Each tick sits in a 2px slot spread edge to edge.
     const x = (i: number) => `calc(1px + ${(i / last).toFixed(4)} * (100% - 2px))`;
 
@@ -72,7 +111,8 @@ const LevelRail: React.FC<LevelRailProps> = ({ value, band, domain, label, tone 
                 (.rail-flag), and lands once the wave has reached its tick. */}
             {label && (
                 <span
-                    className={`rail-label rail-flag absolute top-0 whitespace-nowrap text-xs font-semibold leading-none ${tone}`}
+                    key={hop ? label : undefined}
+                    className={`rail-label rail-flag ${hop ? 'rail-hop' : ''} absolute top-0 whitespace-nowrap text-xs font-semibold leading-none ${tone}`}
                     style={{
                         left: x(pos),
                         transform: `translateX(-${((pos / last) * 100).toFixed(2)}%)`,
@@ -86,6 +126,44 @@ const LevelRail: React.FC<LevelRailProps> = ({ value, band, domain, label, tone 
             <div ref={setRow} className="flex h-[18px] items-end justify-between">
                 {Array.from({ length: count }, (_, i) => {
                     const reached = i <= pos;
+                    const zone = zoneOf(i);
+                    if (i >= breakAt) {
+                        // Two shards to a slot, the second between this tick and
+                        // the next: broken, but as close-set as the ticks before it.
+                        const k = i - breakAt;
+                        const pair = [SHARDS[k % SHARDS.length], SHARDS[(k * 3 + 5) % SHARDS.length]];
+                        return (
+                            <span key={i} className="relative flex w-0.5 justify-center">
+                                {pair.map(([h, up, dx], n) =>
+                                    h > 0 && (n === 1 || i !== cur) ? (
+                                        <span
+                                            key={n}
+                                            className={`rail-shard w-0.5 shrink-0 ${live ? 'rail-shard-live' : ''} ${n === 1 ? 'absolute bottom-0' : ''}`}
+                                            style={{
+                                                height: n === 1 ? Math.max(3, h - 3) : h,
+                                                left: n === 1 ? 'calc(50% + 2.5px)' : undefined,
+                                                translate: `${dx}px ${-up}px`,
+                                                backgroundColor: zone?.color ?? 'currentColor',
+                                                opacity: reached ? 1 : 0.55,
+                                                animationDelay: live ? `${-((k * 7 + n * 4) % 11) * 110}ms` : undefined,
+                                            }}
+                                        />
+                                    ) : null,
+                                )}
+                            </span>
+                        );
+                    }
+                    if (zone && i !== cur) {
+                        return (
+                            <span key={i} className="flex w-0.5 justify-center">
+                                <span
+                                    className={`rail-tick rounded-full w-[1.5px] ${i >= bandL && i <= bandR ? 'h-[11px]' : zone.hatch ? 'h-[9px]' : 'h-2'}`}
+                                    // A hatched run leans: its ticks are a row of diagonal stripes.
+                                    style={{ animationDelay: `${i * WAVE_MS}ms`, backgroundColor: zone.color, opacity: reached ? 1 : 0.4, rotate: zone.hatch ? '32deg' : undefined }}
+                                />
+                            </span>
+                        );
+                    }
                     const look =
                         i === cur
                             ? 'h-2 w-[1.5px] bg-transparent'
@@ -105,7 +183,7 @@ const LevelRail: React.FC<LevelRailProps> = ({ value, band, domain, label, tone 
 
             {/* The reading: one tall tick in the status colour, wherever the value is. */}
             <span
-                className={`rail-tick pointer-events-none absolute bottom-[18px] h-[18px] w-[3px] -translate-x-1/2 rounded-full bg-current ${tone}`}
+                className={`rail-tick pointer-events-none absolute bottom-[18px] w-[3px] -translate-x-1/2 bg-current ${live ? 'h-[24px]' : 'h-[18px] rounded-full'} ${tone}`}
                 style={{ left: x(pos), animationDelay: `${cur * WAVE_MS}ms` }}
             />
 
@@ -117,7 +195,9 @@ const LevelRail: React.FC<LevelRailProps> = ({ value, band, domain, label, tone 
             ).map(([i, v], n) => (
                 <span
                     key={n}
-                    className="rail-label absolute bottom-0 -translate-x-1/2 text-xs font-medium leading-none tabular-nums text-[var(--text-muted)]"
+                    // Two ends too near for both numbers to sit centred: each
+                    // stands to its own side of its tick.
+                    className={`rail-label absolute bottom-0 ${bandR - bandL < 7 ? (n === 0 ? '-translate-x-full pe-0.5' : 'ps-0.5') : '-translate-x-1/2'} text-xs font-medium leading-none tabular-nums text-[var(--text-muted)]`}
                     style={{ left: x(i), animationDelay: `${i * WAVE_MS + 120}ms` }}
                 >
                     {v}
