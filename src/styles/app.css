@@ -1715,11 +1715,3 @@ a.cite-pill > span:not(.cite-what):not(.cite-page) {
 .why-meta {
   margin-top: 2px;
 }
-/* The mechanism's drawing, at the head of its sheet, in the sheet's own
-   brown and no larger than a line of its text is tall. */
-.why-figure {
-  width: 92px;
-  height: 55px;
-  margin: 2px 0 2px 12px;
-  color: color-mix(in oklch, var(--warning) 55%, var(--text));
-}
