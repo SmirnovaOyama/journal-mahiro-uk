@@ -197,7 +197,7 @@ function DoseStage({ active }: { active: boolean }) {
                 <Molecule id={x.id} form={x.form} size="sm" />
                 <div>
                     <p className="text-sm font-medium text-[var(--text)]">{tr(x.name)}</p>
-                    <p className="text-xs text-[var(--text-muted)]">{tr('{0}, in {1}', { 0: tr(x.route), 1: x.unit })}</p>
+                    <p className="text-xs text-[var(--text-muted)]">{tr(x.route)}</p>
                 </div>
             </div>
         );

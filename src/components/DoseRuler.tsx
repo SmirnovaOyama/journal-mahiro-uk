@@ -111,7 +111,7 @@ export function DoseRuler({
   aside?: (value: number) => React.ReactNode;
   /** Told the amount whenever it changes, so the page can log it. */
   onPick?: (v: number) => void;
-  /** The small label over the number, as "Estradiol" is on hrt's Overview. */
+  /** The small label over the number, as "Estradiol" is on hrt's Overview: the route. */
   label: string;
   /** What closes the block, as "Medication plan >" closes hrt's. */
   footer?: React.ReactNode;
@@ -234,7 +234,8 @@ export function DoseRuler({
 
   return (
     <div>
-      <p className={`text-xs font-medium ${muted}`}>{label}</p>
+      {/* The route alone: the unit stands beside the number. */}
+      {label && <p className={`text-xs font-medium ${muted}`}>{label}</p>}
       {/* A readout, not text: a drag along the rail that strays up over it,
           or a quick second press, must not leave the point and the unit
           highlighted (the digits are reels and never were selectable). */}

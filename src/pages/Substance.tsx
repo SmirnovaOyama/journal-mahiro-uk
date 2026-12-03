@@ -877,7 +877,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                             wording={wordingOf(detail)}
                             onPick={setPicked}
                             aside={v => weightAside(dose.unit, v)}
-                            label={roa ? tr('{0}, in {1}', { 0: roaName(roa), 1: dose.unit }) : dose.unit}
+                            label={roa ? roaName(roa) : ''}
                             footer={mixLink}
                         />
                     ) : ruler ? (
@@ -887,7 +887,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                             key={`${detail.id}-${roa}`}
                             row={ruler}
                             onPick={setPicked}
-                            label={roa ? tr('{0}, in {1}', { 0: roaName(roa), 1: ruler.unit }) : ruler.unit}
+                            label={roa ? roaName(roa) : ''}
                             footer={mixLink}
                             reported
                         />
