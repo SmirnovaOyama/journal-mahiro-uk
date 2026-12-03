@@ -123,19 +123,26 @@ const LevelRail: React.FC<LevelRailProps> = ({ value, band, domain, label, tone 
                     const reached = i <= pos;
                     const zone = zoneOf(i);
                     if (i >= breakAt) {
-                        const [h, up, dx] = SHARDS[(i - breakAt) % SHARDS.length];
+                        // Two shards to a slot, the second between this tick and
+                        // the next: broken, but as close-set as the ticks before it.
+                        const k = i - breakAt;
+                        const pair = [SHARDS[k % SHARDS.length], SHARDS[(k * 3 + 5) % SHARDS.length]];
                         return (
-                            <span key={i} className="flex w-0.5 justify-center">
-                                {h > 0 && i !== cur && (
-                                    <span
-                                        className="rail-shard w-0.5 shrink-0"
-                                        style={{
-                                            height: h,
-                                            translate: `${dx}px ${-up}px`,
-                                            backgroundColor: zone?.color ?? 'currentColor',
-                                            opacity: reached ? 1 : 0.55,
-                                        }}
-                                    />
+                            <span key={i} className="relative flex w-0.5 justify-center">
+                                {pair.map(([h, up, dx], n) =>
+                                    h > 0 && (n === 1 || i !== cur) ? (
+                                        <span
+                                            key={n}
+                                            className={`rail-shard w-0.5 shrink-0 ${n === 1 ? 'absolute bottom-0' : ''}`}
+                                            style={{
+                                                height: n === 1 ? Math.max(3, h - 3) : h,
+                                                left: n === 1 ? 'calc(50% + 2.5px)' : undefined,
+                                                translate: `${dx}px ${-up}px`,
+                                                backgroundColor: zone?.color ?? 'currentColor',
+                                                opacity: reached ? 1 : 0.55,
+                                            }}
+                                        />
+                                    ) : null,
                                 )}
                             </span>
                         );
