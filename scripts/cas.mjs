@@ -117,5 +117,6 @@ for (const e of index) {
     if (byId[e.id]) e.cas = byId[e.id];
 }
 await fs.writeFile(indexFile, JSON.stringify(index));
-await fs.writeFile(path.join(ROOT, 'scripts/.cache/cas-left.txt'), left.sort().join('\n') + '\n').catch(() => {});
+await fs.mkdir(path.join(ROOT, 'scripts/.cache'), { recursive: true });
+await fs.writeFile(path.join(ROOT, 'scripts/.cache/cas-left.txt'), left.sort().join('\n') + '\n');
 console.log(`${given} of ${index.length} substances have a CAS number; ${left.length} drawn as themselves have none (scripts/.cache/cas-left.txt).`);
