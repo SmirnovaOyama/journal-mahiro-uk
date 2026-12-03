@@ -1006,6 +1006,8 @@ const zh: Record<string, string> = {
     'Chemical structures': '化学结构',
     'Source code': '源代码',
     // pages/Updates.tsx
+    'On Mix, the substances you add are drawn as their structures and joined by bonds in the colour of each pair’s risk, with every pair in a block of that colour underneath.': '混用页里，加进来的物质画成结构式，两两之间用一根键连起来，键的颜色就是这一组的风险；下面每一组搭配各占一块同色的底。',
+    'A substance’s Mixing section is a tidy grid of tiles, each with the other substance’s structure, grouped and coloured by risk in the same colours as the dose levels.': '物质页的“混用”改成整齐的格子，每格是对方的结构式和名字，按风险分组上色，颜色和剂量分级用的是同一套。',
     'Settings, General lets you choose each Christmas piece: which hat the cats wear (or none), the lights and the snow.': '“设置”的“一般”里可以一样一样挑圣诞装扮：猫猫戴哪顶帽子（或者不戴）、要不要彩灯、要不要小雪。',
     'The dose ruler has six levels, each with its own colour: Threshold, Light, Common, Strong, Heavy and a new Extreme, where effects may become impossible to control and can threaten life. Past Extreme the scale is drawn broken.': '剂量尺分成六级，各有自己的颜色：阈值、轻度、中度、强烈、重度，以及新增的超重度。到了超重度，可能出现难以控制的效应，甚至危及生命；刻度也会从这里开始断裂。',
     'In Chinese the level 常见 is now 中度.': '剂量分级里的“常见”改称“中度”。',
