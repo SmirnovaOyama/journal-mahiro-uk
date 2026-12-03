@@ -5,7 +5,6 @@ import { Cite } from './Cite';
 import LevelRail from './LevelRail';
 import { Odometer } from './Odometer';
 import Tick from './Tick';
-import PixelCat from './PixelCat';
 import { fmt } from './SubstanceRow';
 import { dataText, isZh, tr } from '../lib/i18n';
 import type { Wording } from '../lib/wording';
@@ -60,37 +59,18 @@ const ORDER: Exclude<Band, 'below'>[] = ['threshold', 'light', 'common', 'strong
 
 /* The level's colour, as a length of one spine down the left of the list:
    the ruler stood on end. Threshold's length is hatched, and Extreme's is
-   broken, as its ticks are. The level the amount is in is marked as the
-   ruler marks the amount: one tick standing out from the scale, here out
-   of the spine toward the level's name, the other lengths drawn back. */
-const SEL = new URLSearchParams(location.search).get('sel') ?? 'jut';
-
-function TierMark({ band, here }: { band: Exclude<Band, 'below'>; here: boolean }) {
+   broken, as its ticks are. */
+function TierMark({ band }: { band: Exclude<Band, 'below'> }) {
   const tone = TIER_TONE[band];
-  const fade = `transition-opacity duration-200 ${here || SEL === 'wash' || SEL === 'cat' ? '' : 'opacity-45'}`;
-  const jut = (
-    <span
-      className={`tier-jut absolute top-[8px] h-[3px] bg-current ${band === 'extreme' ? 'start-[5px]' : 'start-1'}`}
-      style={{ width: here && SEL === 'jut' ? 11 : 0 }}
-    />
-  );
   if (band === 'extreme')
     return (
       <span aria-hidden="true" className={`absolute -inset-y-1.5 start-0 w-2 ${tone}`}>
-        <span className={`absolute inset-0 ${fade}`}>
-          {[[0, 0, 9], [2, 12, 5], [-1, 20, 11], [1, 34, 4], [0, 41, 7]].map(([dx, y, h], i) => (
-            <span key={i} className="absolute w-[3px] bg-current" style={{ left: dx + 1, top: y, height: h }} />
-          ))}
-        </span>
-        <span className="absolute inset-x-0 top-1.5">{jut}</span>
+        {[[0, 0, 9], [2, 12, 5], [-1, 20, 11], [1, 34, 4], [0, 41, 7]].map(([dx, y, h], i) => (
+          <span key={i} className="absolute w-[3px] bg-current" style={{ left: dx + 1, top: y, height: h }} />
+        ))}
       </span>
     );
-  return (
-    <span aria-hidden="true" className={`absolute -inset-y-1.5 start-px w-[3px] ${tone}`}>
-      <span className={`absolute inset-0 ${band === 'threshold' ? 'tier-hatch' : 'bg-current'} ${fade}`} />
-      <span className="absolute start-0 top-1.5">{jut}</span>
-    </span>
-  );
+  return <span aria-hidden="true" className={`absolute -inset-y-1.5 start-px w-[3px] ${band === 'threshold' ? 'tier-hatch' : 'bg-current'} ${tone}`} />;
 }
 
 function num(s?: string): number | null {
@@ -340,22 +320,29 @@ export function DoseRuler({
               key={b}
               onClick={() => setValue(target)}
               aria-pressed={here}
-              style={SEL === 'wash' && here && !reported ? { backgroundColor: `color-mix(in oklab, var(--tier-${b}) 13%, transparent)` } : undefined}
-              className="tap-target flex w-full items-center justify-between gap-3 py-1.5 text-start transition-colors"
+              className="tap-target relative flex w-full items-center justify-between gap-3 py-1.5 text-start"
             >
-              <span className={`relative flex min-w-0 items-start gap-2.5 ${reported ? '' : 'ps-5'}`}>
-                {!reported && <TierMark band={b} here={here} />}
+              {/* The level the amount is in: its row washed in its own colour,
+                  full at the spine and thinning away from it. */}
+              {!reported && (
+                <span
+                  aria-hidden="true"
+                  className={`tier-wash absolute inset-y-0 start-px end-0 rounded-e-[var(--radius-sm)] ${here ? 'opacity-100' : 'opacity-0'}`}
+                  style={{ ['--tier' as string]: `var(--tier-${b})` }}
+                />
+              )}
+              <span className={`relative flex min-w-0 items-start gap-2.5 ${reported ? '' : 'ps-4'}`}>
+                {!reported && <TierMark band={b} />}
                 <span className="min-w-0">
-                  <span className={`block text-sm ${here ? (SEL === 'ink' && !reported ? `font-semibold ${TIER_TONE[b]}` : on) : muted}`}>{name(b)}</span>
-                  <span className={`block text-xs tabular-nums ${SEL === 'ink' && here && !reported ? TIER_TONE[b] : muted}`}>
+                  <span className={`block text-sm transition-colors ${here ? `${on} ${reported ? '' : 'font-medium'}` : muted}`}>{name(b)}</span>
+                  <span className={`block text-xs tabular-nums ${muted}`}>
                     {most != null && s[0] >= most
                       ? tr(rx!.otc ? '{0}, above the label’s dose' : '{0}, above the prescribed dose', { 0: text })
                       : text}
                   </span>
                 </span>
               </span>
-              {SEL === 'cat' && here && !reported && <PixelCat pose="loaf" size={44} force hat={null} className="me-2 shrink-0" />}
-              {/* Where the levels have no spine to mark the one, a tick does. */}
+              {/* Where the levels have no colours to mark the one, a tick does. */}
               {reported && (
                 <span className="px-2.5">
                   <Tick on={here} size={18} />
