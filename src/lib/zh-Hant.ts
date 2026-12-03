@@ -1005,7 +1005,7 @@ const zh: Record<string, string> = {
     'Chemical structures': '化學結構',
     'Source code': '原始碼',
     // pages/Updates.tsx
-    'A faint pixel Christmas tree with presents under it stands behind the page, in the lower corner. It has its own switch in Settings, General.': '頁面後面的右下角多了一棵淡淡的像素聖誕樹，底下堆著禮物。「設定」的「一般」裡有它自己的開關。',
+    'A faint pixel Christmas tree with presents under it stands behind the page, in the lower corner. It has its own switch in Settings, General.': '頁面後面最右下角多了一棵淡淡的像素聖誕樹，底下堆著禮物。「設定」的「一般」裡有它自己的開關。',
     'CAS {0}': 'CAS 號 {0}',
     'CAS number {0}, tap to copy': 'CAS 號 {0}，點一下複製',
     'CAS number copied.': 'CAS 號已複製。',

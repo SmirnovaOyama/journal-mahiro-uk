@@ -1291,20 +1291,19 @@ path.ink-draw {
     }
 }
 
-/* The Christmas tree (PixelTree): faint, in the lower corner, behind the page.
-   On a phone it stands clear of the tab bar. */
+/* The Christmas tree (PixelTree): faint, right in the lower corner, behind the
+   page. On a phone the presents rest on top of the tab bar. */
 .pixel-tree {
     position: fixed;
-    right: 20px;
-    bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    right: 0;
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
     z-index: -1;
     opacity: 0.28;
     pointer-events: none;
 }
 @media (min-width: 768px) {
     .pixel-tree {
-        right: 32px;
-        bottom: 24px;
+        bottom: 0;
     }
 }
 
