@@ -30,6 +30,7 @@ const days = (): Day[] => [
             tr('Often looked up on Search is a row of outlined chips.'),
             tr('An empty Saved page has a line drawing, as an empty journal does.'),
             tr('Settings’ icons sit in a thin outlined box instead of a grey square.'),
+            tr('The General settings have a new icon of four tiles.'),
         ],
     },
     {

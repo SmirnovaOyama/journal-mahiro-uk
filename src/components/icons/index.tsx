@@ -21,6 +21,7 @@ export const Account = glyph('account', 'Account');
 export const Shield = glyph('shield', 'Shield');
 export const ShieldOff = glyph('shield-off', 'ShieldOff');
 export const Sliders = glyph('sliders', 'Sliders');
+export const General = glyph('general', 'General');
 
 // Actions
 export const Plus = glyph('plus', 'Plus');
