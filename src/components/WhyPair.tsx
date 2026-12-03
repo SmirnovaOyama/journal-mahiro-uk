@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { ChevronDown } from './icons';
 import { Cite } from './Cite';
-import MechanismFigure from './MechanismFigure';
 import { tr } from '../lib/i18n';
 import type { Mechanism } from '../lib/mechanisms';
 
@@ -29,7 +28,6 @@ export default function WhyPair({ why, open: openByDefault = false }: { why: Mec
             <div className="disclosure" data-open={open} {...(open ? {} : { inert: '' })}>
                 <div className="disclosure-inner">
                     <div className="advisories why-sheet">
-                        <MechanismFigure id={why.id} />
                         {parts.map(([label, text]) => (
                             <div className="advisory" key={label}>
                                 <p className="advisory-label">{label}</p>
