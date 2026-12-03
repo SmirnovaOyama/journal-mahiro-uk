@@ -634,7 +634,7 @@ path.ink-draw {
 /* The wash comes on as pixels do: wiped out from the spine in whole steps,
    its leading edge notched two pixels deep, and wiped back the same way,
    quicker. Clipped by a polygon that ends past the row, so at rest it is
-   the plain rounded strip. */
+   the plain square strip. */
 .tier-wash {
     --x: 0%;
     background: color-mix(in oklab, var(--tier) 14%, transparent);

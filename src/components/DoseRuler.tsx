@@ -344,7 +344,7 @@ export function DoseRuler({
               {!reported && (
                 <span
                   aria-hidden="true"
-                  className="tier-wash absolute inset-y-0 start-px end-0 rounded-e-[var(--radius-sm)]"
+                  className="tier-wash absolute inset-y-0 start-px end-0"
                   data-on={here ? '' : undefined}
                   style={{ ['--tier' as string]: `var(--tier-${b})` }}
                 />
