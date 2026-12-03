@@ -8,13 +8,19 @@ import Tick from './Tick';
 import { fmt } from './SubstanceRow';
 import { dataText, isZh, tr } from '../lib/i18n';
 import type { Wording } from '../lib/wording';
+import { RECREATIONAL, TIER_TONE, extremeFrom } from '../lib/doseBands';
 
-type Band = 'below' | 'light' | 'common' | 'strong' | 'heavy';
+type Band = 'below' | 'threshold' | 'light' | 'common' | 'strong' | 'heavy' | 'extreme';
 
 const BANDS: Record<Band, { label: string; says: string;}> = {
   below: {
     label: 'Below threshold',
     says: 'Most people feel little or nothing at this amount.',
+  },
+  /* From the threshold up to where Light begins. */
+  threshold: {
+    label: 'Threshold',
+    says: 'The first effects can just be felt.',
   },
   light: {
     label: 'Light',
@@ -32,11 +38,16 @@ const BANDS: Record<Band, { label: string; says: string;}> = {
     label: 'Heavy',
     says: 'Overwhelming for most people, and the risk of serious harm climbs steeply.',
   },
+  /* No source's level: where it starts is lib/doseBands.ts. */
+  extreme: {
+    label: 'Extreme',
+    says: 'Effects may become impossible to control, with severe adverse reactions that can threaten life.',
+  },
 };
 
 /* What each band means for glucose, which isn't felt: how far it lifts
    blood sugar (lib/wording.ts). */
-const SUGAR_SAYS: Record<Band, string> = {
+const SUGAR_SAYS: Record<Exclude<Band, 'threshold' | 'extreme'>, string> = {
     below: 'Too little to lift blood sugar much.',
     light: 'A small lift in blood sugar, as from a few sweets.',
     common: 'What a low blood sugar is treated with: 15 to 20 g, then check again after 15 minutes.',
@@ -44,11 +55,7 @@ const SUGAR_SAYS: Record<Band, string> = {
     heavy: 'As much as a glucose tolerance test gives (75 g) or more: blood sugar climbs high, more so with diabetes.',
 };
 
-const ORDER: Exclude<Band, 'below'>[] = ['light', 'common', 'strong', 'heavy'];
-
-/* Sources whose levels are what people take for the effects, not what a
-   label gives: "Common" on zolpidem is 20 to 30 mg, its label's most 10. */
-const RECREATIONAL = /PsychonautWiki|TripSit|FreeODwiki/;
+const ORDER: Exclude<Band, 'below'>[] = ['threshold', 'light', 'common', 'strong', 'heavy', 'extreme'];
 
 function num(s?: string): number | null {
   const m = s?.match(/[\d.]+/);
@@ -96,10 +103,21 @@ export function DoseRuler({
   const name = (b: Band) => tr(BANDS[b].label);
 
   const model = useMemo(() => {
-    const seg = row.segments ?? {};
+    // Extreme, where the ruler has it: Heavy then ends where it begins, and
+    // the ruler runs on far enough past it to be drawn broken.
+    const extreme = reported || wording === 'sugar' ? null : extremeFrom(row);
+    const seg: Partial<Record<Exclude<Band, 'below'>, [number, number]>> = { ...(row.segments ?? {}) };
+    if (extreme != null && seg.heavy) {
+      seg.heavy = [seg.heavy[0], extreme];
+      seg.extreme = [extreme, extreme * 3];
+    }
     const threshold = num(row.threshold);
+    // The threshold is a level of its own, up to where Light begins.
+    if (!reported && wording !== 'sugar' && !row.says && threshold != null && seg.light && threshold < seg.light[0]) {
+      seg.threshold = [threshold, seg.light[0]];
+    }
     const lo = row.domain?.[0] ?? Math.max(0, (seg.light?.[0] ?? 0) * 0.8);
-    const hi = row.domain?.[1] ?? seg.heavy?.[1] ?? (seg.strong?.[1] ?? 1) * 1.3;
+    const hi = seg.extreme?.[1] ?? row.domain?.[1] ?? seg.heavy?.[1] ?? (seg.strong?.[1] ?? 1) * 1.3;
     const start = threshold ?? seg.light?.[0] ?? lo;
     const initial =
       row.commonEstimate ?? (seg.common ? (seg.common[0] + seg.common[1]) / 2 : (lo + hi) / 2);
@@ -110,8 +128,8 @@ export function DoseRuler({
     const places = Math.max(decimals + 1, String(Math.round(hi * 10 ** decimals)).length);
     // LevelRail spaces its ticks logarithmically, so both ends stay above zero.
     const domain: [number, number] = [Math.max(lo, hi / 400, 1e-6), hi];
-    return { seg, threshold, lo, hi, start, initial, step, decimals, places, domain };
-  }, [row]);
+    return { seg, extreme, threshold, lo, hi, start, initial, step, decimals, places, domain };
+  }, [row, reported, wording]);
 
   const [value, setValue] = useState(model.initial);
   // While a finger drags along the rail the number is simply the value, every
@@ -128,7 +146,7 @@ export function DoseRuler({
     }
     setValue(model.initial);
   }, [model]);
-  const { seg, lo, hi, start, domain } = model;
+  const { seg, extreme, lo, hi, start, domain } = model;
   useEffect(() => {
     onPick?.(value);
   }, [value, onPick]);
@@ -157,13 +175,10 @@ export function DoseRuler({
   const amount = (n: number) => `${fmt(n)} ${row.unit}`;
   // Chinese sentences follow one another with no space between.
   const gap = isZh() ? '' : ' ';
-  const tone = {
-    below: 'text-[var(--text-muted)]',
-    light: 'text-[var(--status-info)]',
-    common: 'text-[var(--accent-ink)]',
-    strong: 'text-[var(--warning)]',
-    heavy: 'text-[var(--danger)]',
-  }[band];
+  const tone = TIER_TONE[band];
+  const broken = band === 'extreme';
+  // Each level's run of ticks in its own colour.
+  const zones = ORDER.flatMap((b) => (seg[b] ? [{ from: seg[b]![0], color: `var(--tier-${b})` }] : []));
 
   // The slider runs along the same log scale the rail is drawn on.
   const [llo, lhi] = [Math.log10(domain[0]), Math.log10(domain[1])];
@@ -180,7 +195,13 @@ export function DoseRuler({
   };
 
   const rangeText = (b: Exclude<Band, 'below'>) =>
-    ({ light: row.light, common: row.common, strong: row.strong, heavy: row.heavy })[b];
+    extreme != null && b === 'heavy'
+      ? `${fmt(seg.heavy![0])}–${fmt(extreme)} ${row.unit}`
+      : b === 'extreme'
+        ? extreme != null ? `${fmt(extreme)} ${row.unit}+` : undefined
+      : b === 'threshold'
+        ? seg.threshold ? `${fmt(seg.threshold[0])}–${fmt(seg.threshold[1])} ${row.unit}` : undefined
+        : ({ light: row.light, common: row.common, strong: row.strong, heavy: row.heavy })[b];
   const common = seg.common ? { low: seg.common[0], high: seg.common[1] } : { low: start, high: start };
 
   const muted = 'text-[var(--text-muted)]';
@@ -238,7 +259,7 @@ export function DoseRuler({
           setFollow(false);
         }}
       >
-        <LevelRail value={value} band={common} domain={domain} label={bandLabel} tone={inReportedBand ? tone : muted} />
+        <LevelRail value={value} band={common} domain={domain} label={bandLabel} tone={inReportedBand ? tone : muted} zones={reported ? undefined : zones} breakFrom={extreme ?? undefined} />
         <input
           type="range"
           className="sr-only"
@@ -252,12 +273,12 @@ export function DoseRuler({
         />
       </div>
 
-      {!reported && <p className={`mt-3 text-sm ${muted}`}>
+      {!reported && <p className={`mt-3 text-sm ${broken ? on : muted}`}>
         {/* Said first, in the text's own colour: "Common" isn't "what's prescribed". */}
         {above(value) && (
           <span className={`block ${on}`}>{tr(rx!.otc ? 'Above the label’s dose.' : 'Above the prescribed dose.')}</span>
         )}
-        {row.says?.[band] ? dataText(row.says[band]!) : tr(wording === 'sugar' ? SUGAR_SAYS[band] : BANDS[band].says)}
+        {band !== 'extreme' && band !== 'threshold' && row.says?.[band] ? dataText(row.says[band]!) : tr(band !== 'extreme' && band !== 'threshold' && wording === 'sugar' ? SUGAR_SAYS[band] : BANDS[band].says)}
       </p>}
 
       <div className="mt-2">
@@ -265,7 +286,7 @@ export function DoseRuler({
           const s = seg[b];
           const text = rangeText(b);
           if (!s || !text) return null;
-          const target = b === 'heavy' ? s[0] : (s[0] + s[1]) / 2;
+          const target = b === 'heavy' || b === 'extreme' ? s[0] : (s[0] + s[1]) / 2;
           const here = inReportedBand && band === b;
           return (
             <button
@@ -274,7 +295,9 @@ export function DoseRuler({
               onClick={() => setValue(target)}
               className="tap-target flex w-full items-center justify-between gap-3 py-1.5 text-start"
             >
-              <span className="flex min-w-0 items-center gap-3">
+              <span className="flex min-w-0 items-start gap-2.5">
+                {/* The level's colour, as on the ticks above. */}
+                {!reported && <span aria-hidden="true" className={`mt-[5px] h-2.5 w-2.5 shrink-0 rounded-full bg-current ${TIER_TONE[b]}`} />}
                 <span className="min-w-0">
                   <span className={`block text-sm ${here ? on : muted}`}>{name(b)}</span>
                   <span className={`block text-xs tabular-nums ${muted}`}>
@@ -290,7 +313,7 @@ export function DoseRuler({
             </button>
           );
         })}
-        {row.threshold && (
+        {row.threshold && !seg.threshold && (
           <p className={`py-1.5 text-xs ${muted}`}>
             {reported ? tr('Reported threshold: {0}', { 0: row.threshold }) : tr('Threshold {0}: below it most people feel little.', { 0: row.threshold })}
           </p>
@@ -300,6 +323,7 @@ export function DoseRuler({
           <div className={`py-1.5 text-xs ${muted}`}>
             <p>
               {tr('These levels are from {0}: amounts taken recreationally.', { 0: row.source ?? '' })}
+              {extreme != null && gap + tr('Extreme is not one of its levels: here it begins at twice where Heavy does.')}
               {rx && (
                 <>
                   {gap}

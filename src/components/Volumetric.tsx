@@ -17,10 +17,10 @@ import Segmented from './Segmented';
 
 type Band = 'light' | 'common' | 'strong' | 'heavy';
 const BANDS: { id: Band; label: string; tone: string }[] = [
-    { id: 'light', label: 'Light', tone: 'text-[var(--status-info)]' },
-    { id: 'common', label: 'Common', tone: 'text-[var(--accent-ink)]' },
-    { id: 'strong', label: 'Strong', tone: 'text-[var(--warning)]' },
-    { id: 'heavy', label: 'Heavy', tone: 'text-[var(--danger)]' },
+    { id: 'light', label: 'Light', tone: 'text-[var(--tier-light)]' },
+    { id: 'common', label: 'Common', tone: 'text-[var(--tier-common)]' },
+    { id: 'strong', label: 'Strong', tone: 'text-[var(--tier-strong)]' },
+    { id: 'heavy', label: 'Heavy', tone: 'text-[var(--tier-heavy)]' },
 ];
 
 const num = (s: string) => (s.trim() === '' ? NaN : Number(s.replace(',', '.')));

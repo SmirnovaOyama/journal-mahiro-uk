@@ -137,9 +137,9 @@ const DOSES: { id: string; name: string; form: DosageForm; route: string; unit: 
     { id: 'l-theanine', name: 'L-Theanine', form: 'capsule', route: 'Oral', unit: 'mg', band: [175, 300], domain: [40, 675], v: 120 },
 ];
 const BANDS = {
-    light: { name: 'Light', tone: 'text-[var(--status-info)]' },
-    common: { name: 'Common', tone: 'text-[var(--accent-ink)]' },
-    strong: { name: 'Strong', tone: 'text-[var(--warning)]' },
+    light: { name: 'Light', tone: 'text-[var(--tier-light)]' },
+    common: { name: 'Common', tone: 'text-[var(--tier-common)]' },
+    strong: { name: 'Strong', tone: 'text-[var(--tier-strong)]' },
 };
 /** Where `v` sits on a substance's scale, 0 at its left end to 1 at its right. */
 const along = (v: number, [lo, hi]: [number, number]) => Math.log(v / lo) / Math.log(hi / lo);

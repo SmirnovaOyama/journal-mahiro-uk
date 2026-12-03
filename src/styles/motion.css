@@ -627,6 +627,14 @@ path.ink-draw {
         height var(--duration-base) var(--ease-standard),
         background-color var(--duration-base) var(--ease-standard);
 }
+.rail-shard {
+    animation: fade-in 320ms var(--ease-standard) both;
+    animation-delay: 420ms;
+    transition: opacity var(--duration-base) var(--ease-standard);
+}
+.rail-still .rail-shard {
+    animation: none;
+}
 .rail-still .rail-tick,
 .rail-still .rail-label {
     animation: none;
