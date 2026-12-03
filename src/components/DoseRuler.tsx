@@ -322,8 +322,7 @@ export function DoseRuler({
               aria-pressed={here}
               className="tap-target relative flex w-full items-center justify-between gap-3 py-1.5 text-start"
             >
-              {/* The level the amount is in: its row washed in its own colour,
-                  full at the spine and thinning away from it. */}
+              {/* The level the amount is in: its row washed in its own colour. */}
               {!reported && (
                 <span
                   aria-hidden="true"

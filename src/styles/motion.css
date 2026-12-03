@@ -632,16 +632,8 @@ path.ink-draw {
     box-shadow: inset 0 0 0 1px currentColor;
 }
 .tier-wash {
-    background: linear-gradient(
-        to right,
-        color-mix(in oklab, var(--tier) 20%, transparent),
-        color-mix(in oklab, var(--tier) 7%, transparent) 55%,
-        transparent
-    );
+    background: color-mix(in oklab, var(--tier) 14%, transparent);
     transition: opacity var(--duration-base) var(--ease-standard);
-}
-[dir='rtl'] .tier-wash {
-    scale: -1 1;
 }
 .rail-shard {
     animation: fade-in 320ms var(--ease-standard) both;
