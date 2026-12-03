@@ -178,7 +178,7 @@ export function DoseRuler({
   const tone = TIER_TONE[band];
   const broken = band === 'extreme';
   // Each level's run of ticks in its own colour.
-  const zones = ORDER.flatMap((b) => (seg[b] ? [{ from: seg[b]![0], color: `var(--tier-${b})` }] : []));
+  const zones = ORDER.flatMap((b) => (seg[b] ? [{ from: seg[b]![0], color: `var(--tier-${b})`, hatch: b === 'threshold' }] : []));
 
   // The slider runs along the same log scale the rail is drawn on.
   const [llo, lhi] = [Math.log10(domain[0]), Math.log10(domain[1])];
@@ -297,7 +297,8 @@ export function DoseRuler({
             >
               <span className="flex min-w-0 items-start gap-2.5">
                 {/* The level's colour, as on the ticks above. */}
-                {!reported && <span aria-hidden="true" className={`mt-[5px] h-2.5 w-2.5 shrink-0 rounded-full bg-current ${TIER_TONE[b]}`} />}
+                {/* Threshold's is hatched: barely a level. */}
+                {!reported && <span aria-hidden="true" className={`mt-[5px] h-2.5 w-2.5 shrink-0 rounded-full ${b === 'threshold' ? 'tier-hatch' : 'bg-current'} ${TIER_TONE[b]}`} />}
                 <span className="min-w-0">
                   <span className={`block text-sm ${here ? on : muted}`}>{name(b)}</span>
                   <span className={`block text-xs tabular-nums ${muted}`}>

@@ -16,7 +16,7 @@ interface LevelRailProps {
     marks?: [React.ReactNode, React.ReactNode];
     /** Runs of ticks in colours of their own, each from a value up to the
      *  next one's (the dose ruler's levels). Without it, only the band is tinted. */
-    zones?: { from: number; color: string }[];
+    zones?: { from: number; color: string; hatch?: boolean }[];
     /** From this value on the scale is drawn broken: no level is charted there. */
     breakFrom?: number;
 }
@@ -86,9 +86,9 @@ const LevelRail: React.FC<LevelRailProps> = ({ value, band, domain, label, tone 
     const zoneStarts = zones?.map(z => Math.ceil(at(z.from) * last));
     const zoneOf = (i: number) => {
         if (!zones || !zoneStarts) return null;
-        let c: string | null = null;
-        for (let n = 0; n < zones.length; n++) if (i >= zoneStarts[n]) c = zones[n].color;
-        return c;
+        let z: { color: string; hatch?: boolean } | null = null;
+        for (let n = 0; n < zones.length; n++) if (i >= zoneStarts[n]) z = zones[n];
+        return z;
     };
 
     // Centre of tick i. Each tick sits in a 2px slot spread edge to edge.
@@ -132,7 +132,7 @@ const LevelRail: React.FC<LevelRailProps> = ({ value, band, domain, label, tone 
                                         style={{
                                             height: h,
                                             translate: `${dx}px ${-up}px`,
-                                            backgroundColor: zone ?? 'currentColor',
+                                            backgroundColor: zone?.color ?? 'currentColor',
                                             opacity: reached ? 1 : 0.55,
                                         }}
                                     />
@@ -144,8 +144,9 @@ const LevelRail: React.FC<LevelRailProps> = ({ value, band, domain, label, tone 
                         return (
                             <span key={i} className="flex w-0.5 justify-center">
                                 <span
-                                    className={`rail-tick rounded-full w-[1.5px] ${i >= bandL && i <= bandR ? 'h-[11px]' : 'h-2'}`}
-                                    style={{ animationDelay: `${i * WAVE_MS}ms`, backgroundColor: zone, opacity: reached ? 1 : 0.4 }}
+                                    className={`rail-tick rounded-full w-[1.5px] ${i >= bandL && i <= bandR ? 'h-[11px]' : zone.hatch ? 'h-[9px]' : 'h-2'}`}
+                                    // A hatched run leans: its ticks are a row of diagonal stripes.
+                                    style={{ animationDelay: `${i * WAVE_MS}ms`, backgroundColor: zone.color, opacity: reached ? 1 : 0.4, rotate: zone.hatch ? '32deg' : undefined }}
                                 />
                             </span>
                         );
