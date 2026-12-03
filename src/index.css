@@ -361,6 +361,7 @@ select:focus-visible,
     .btn-primary,
     .btn-tonal,
     .btn-secondary,
+    .btn-outline,
     .btn-danger,
     .btn-ghost {
         display: inline-flex;
@@ -404,6 +405,16 @@ select:focus-visible,
     :where(:root:not([data-input="touch"])) .btn-secondary:hover:not(:disabled) {
         background-color: var(--surface-pressed);
     }
+    /* A shortcut among others (Often looked up): outlined in a hairline, as
+       the substances on the Mix page are, so a row of them stays light. */
+    .btn-outline {
+        color: var(--text);
+        background-color: transparent;
+        box-shadow: inset 0 0 0 var(--hairline) var(--border-strong);
+    }
+    :where(:root:not([data-input="touch"])) .btn-outline:hover:not(:disabled) {
+        background-color: var(--surface-hover);
+    }
     /* Goes through with something that can't be taken back. Same shape and
        timing as .btn-primary; only the colour says so. */
     .btn-danger {
@@ -432,7 +443,7 @@ select:focus-visible,
     :where(:root:not([data-input="touch"])) .btn-ghost-accent:hover:not(:disabled) {
         background-color: var(--accent-subtle);
     }
-    :is(.btn-primary, .btn-tonal, .btn-secondary, .btn-danger).btn-sm {
+    :is(.btn-primary, .btn-tonal, .btn-secondary, .btn-outline, .btn-danger).btn-sm {
         height: 1.875rem;
         padding: 0 0.875rem;
         font-size: 0.9375rem;
@@ -441,6 +452,7 @@ select:focus-visible,
     .btn-primary:active:not(:disabled),
     .btn-tonal:active:not(:disabled),
     .btn-secondary:active:not(:disabled),
+    .btn-outline:active:not(:disabled),
     .btn-danger:active:not(:disabled),
     .btn-ghost:active:not(:disabled) {
         transform: scale(0.97);
@@ -880,6 +892,7 @@ select:focus-visible,
     .btn-primary,
     .btn-tonal,
     .btn-secondary,
+    .btn-outline,
     .btn-danger,
     .btn-ghost,
     .input-base,

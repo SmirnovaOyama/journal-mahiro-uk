@@ -26,6 +26,11 @@ const days = (): Day[] => [
             tr('Sources everywhere are plain underlined links instead of chips.'),
             tr('A session is no longer called a night.'),
             tr('118 warnings that were half a sentence now say what to avoid and why.'),
+            tr('Mix gives its answer in a thin grey box, a size smaller, with each pair’s explanation in quieter text under it.'),
+            tr('Often looked up on Search is a row of outlined chips.'),
+            tr('An empty Saved page has a line drawing, as an empty journal does.'),
+            tr('Settings’ icons sit in a thin outlined box instead of a grey square.'),
+            tr('The General settings have a new icon of four tiles.'),
         ],
     },
     {

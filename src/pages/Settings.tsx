@@ -10,7 +10,7 @@ import Switch from '../components/Switch';
 import Tabs, { useSwitchAnimation } from '../components/Tabs';
 import Tick from '../components/Tick';
 import { DangerAsk } from '../components/DangerAsk';
-import { ChevronRight, Database, External, Info, Sliders } from '../components/icons';
+import { ChevronRight, Database, External, General, Info } from '../components/icons';
 import { showOnboardingAgain } from './Onboarding';
 import { useAccount } from '../lib/account';
 import { AccountPage, AccountTile, DeleteAccountPage, DevicesPage, PasswordPage, RecoverPage, RecoveryKeyPage } from './Account';
@@ -210,7 +210,7 @@ export function Settings({ sub }: { sub?: SettingsSub }) {
         {
             id: 'general',
             label: tr('General'),
-            Icon: Sliders,
+            Icon: General,
             hint: tr('Language, appearance, body weight, pixel cats'),
         },
         { id: 'data', label: tr('Data'), Icon: Database, hint: tr('Journal, saved, looked at lately') },
@@ -240,7 +240,7 @@ export function Settings({ sub }: { sub?: SettingsSub }) {
                     />
                     <SwitchRow
                         label={tr('Pixel cats')}
-                        desc={tr('Show pixel cats on search and empty pages')}
+                        desc={tr('Show pixel cats on search')}
                         checked={showCats}
                         onChange={setShowCats}
                     />

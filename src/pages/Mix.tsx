@@ -171,7 +171,7 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
         <>
             <PageHeader title={tr('Mix')} backTo={fromLink} />
             <div className={`${PAGE_COLUMN} pb-8`}>
-                <p className="text-sm text-[var(--text-muted)] mb-4">
+                <p className="text-sm text-[var(--text-muted)] mb-3">
                     {tr('What are the risks of taking these together? Add everything you plan to take, including alcohol and any medication.')}
                 </p>
 
@@ -195,7 +195,7 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
                         </ul>
                     </section>
                 ) : !medicinesOn ? null : (
-                    <p className="-mt-2 mb-4 text-xs text-[var(--text-muted)]">
+                    <p className="-mt-1.5 mb-3 text-xs text-[var(--text-muted)]">
                         <Link to={{ page: 'settings', sub: 'medicines' }} className="underline underline-offset-[3px]">
                             {tr('Add the medicines you take every day')}
                         </Link>
@@ -224,16 +224,19 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
                 )}
 
                 {chosen.length > 0 && (
-                    <ul className="flex flex-wrap gap-2 mb-4" aria-label={tr('Added')}>
+                    <ul className="grid grid-cols-2 gap-2 mb-3" aria-label={tr('Added')}>
                         {chosen.map(e => (
                             <li
                                 key={e.id}
-                                className="m-appear inline-flex items-center gap-1.5 h-11 ps-2.5 pe-1 rounded-full bg-[var(--surface-muted)]"
+                                className="m-appear flex items-center gap-1.5 min-w-0 h-9 ps-2.5 pe-0.5 rounded-full border-(length:--hairline) border-[var(--border-strong)]"
                             >
-                                <Molecule id={e.id} form={e.form} size="xs" />
+                                {/* One width for every drawing, so the names line up. */}
+                                <span className="shrink-0 w-7 flex justify-center overflow-hidden">
+                                    <Molecule id={e.id} form={e.form} size="xs" />
+                                </span>
                                 <Link
                                     to={{ page: 'substance', id: e.id }}
-                                    className="text-sm font-medium text-[var(--text)] no-underline"
+                                    className="flex-1 min-w-0 truncate text-sm font-medium text-[var(--text)] no-underline"
                                 >
                                     {nameOf(e)}
                                 </Link>
@@ -243,7 +246,7 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
                                     aria-label={tr('Remove {0}', { 0: nameOf(e) })}
                                     onClick={() => remove(e.id)}
                                 >
-                                    <Close size={18} />
+                                    <Close size={16} />
                                 </button>
                             </li>
                         ))}
@@ -325,6 +328,7 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
 
                 {enough && ready && top && (
                     <section className="verdict m-appear" aria-live="polite">
+                        <div className="verdict-box">
                         <p className="group-heading">
                             {pairs.length === 1
                                 ? tr('Together')
@@ -346,8 +350,9 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
                                 ? tr('Checking this needs a connection, because {0} isn’t saved on this device. Don’t assume it’s safe until it’s checked.', { 0: namesOf(top.without!) })
                                 : tr(VERDICT[top.verdict].meaning)}
                         </p>
+                        </div>
 
-                        <div className="settings-section mt-7">
+                        <div className="settings-section mt-5">
                             {pairs.map(p => {
                                 const v = VERDICT[p.verdict];
                                 const note = p.note;
@@ -365,9 +370,9 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
                                             </span>
                                         </div>
                                         {p.daily && <p className="text-xs text-[var(--text-muted)] mt-0.5">{tr('You take {0} every day.', { 0: nameOf(p.b) })}</p>}
-                                        {note && <p className="text-sm mt-1"><Linked text={dataText(note)} /></p>}
+                                        {note && <p className="pair-says"><Linked text={dataText(note)} /></p>}
                                         {pairs.length > 1 && !note && !p.unchecked && (
-                                            <p className="text-sm mt-1">{tr(v.meaning)}</p>
+                                            <p className="pair-says">{tr(v.meaning)}</p>
                                         )}
                                         {!p.unchecked && p.source === 'AI' && (
                                             <AiCite className="!mt-2">
@@ -387,7 +392,7 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
                             })}
                         </div>
 
-                        <p className="footnote">
+                        <p className="footnote verdict-foot">
                             {tr('Mixing advice from TripSit and PsychonautWiki. Information, not medical advice. If someone is unresponsive or breathing slowly, call emergency services.')}{' '}
                             <Link to={{ page: 'emergency' }}>{tr('What to do until help comes')}</Link>
                         </p>

@@ -39,7 +39,8 @@ export function SettingsTile({
             className={`w-full min-h-14 flex items-center justify-between gap-4 py-3.5 text-start ${rowBleed}`}
         >
             <div className="flex min-w-0 items-center gap-3">
-                <div className="grid h-9 w-9 shrink-0 place-items-center rounded-[var(--radius-md)] bg-[var(--surface-muted)]">
+                {/* Its icon in a hairline box, outlined as the confirm boxes are, not filled. */}
+                <div className="grid h-9 w-9 shrink-0 place-items-center rounded-[var(--radius-md)] border border-[var(--border)]">
                     <Icon size={20} strokeWidth={1.75} className={danger ? 'text-[var(--danger)]' : muted} />
                 </div>
                 <div className="min-w-0 text-start">

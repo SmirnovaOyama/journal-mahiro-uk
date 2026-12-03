@@ -83,7 +83,16 @@ export const GLYPHS = {
     // Admin: a shield, a little lopsided, with a tick in it.
     shield: [shield, 'M8.9 12.3c.95.85 1.85 1.8 2.7 2.75 1.3-1.85 2.75-3.55 4.35-5.05'],
     'shield-off': [shield, 'M4.4 4.6c5.1 5 10.2 10.1 15.3 15.2'],
-    // The General settings group: two sliders.
+    // The General settings group: four tiles, one washed, for the settings
+    // gathered under it.
+    general: [
+        { d: 'M14.90 4.25h3.60q1.3 .02 1.32 1.3v3.60q-.02 1.3-1.32 1.3h-3.60q-1.3-.02-1.3-1.3v-3.55q.03-1.27 1.35-1.3', tint: true },
+        'M5.50 4.20h3.60q1.3 .02 1.32 1.3v3.60q-.02 1.3-1.32 1.3h-3.60q-1.3-.02-1.3-1.3v-3.55q.03-1.27 1.35-1.3',
+        'M14.90 4.25h3.60q1.3 .02 1.32 1.3v3.60q-.02 1.3-1.32 1.3h-3.60q-1.3-.02-1.3-1.3v-3.55q.03-1.27 1.35-1.3',
+        'M5.55 13.60h3.60q1.3 .02 1.32 1.3v3.60q-.02 1.3-1.32 1.3h-3.60q-1.3-.02-1.3-1.3v-3.55q.03-1.27 1.35-1.3',
+        'M14.90 13.60h3.60q1.3 .02 1.32 1.3v3.60q-.02 1.3-1.32 1.3h-3.60q-1.3-.02-1.3-1.3v-3.55q.03-1.27 1.35-1.3',
+    ],
+    // Two sliders (the General group's icon before its four tiles).
     sliders: [
         'M4.6 7.6c1.3-.05 2.6-.05 3.9 0',
         'M12.3 7.5c2.4-.05 4.8 0 7.1.1',
