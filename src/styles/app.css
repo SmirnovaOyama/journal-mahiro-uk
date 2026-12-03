@@ -1645,6 +1645,13 @@ a.cite-pill > span:not(.cite-what):not(.cite-page) {
     hyphens: auto;
   }
 }
+/* Chinese sets flush at any width: it has no word gaps to stretch, so
+   justification stays even on a phone, and a wrap that balances the lines
+   instead leaves a band of empty paper down the right of a long passage. */
+:where(:root:lang(zh-Hans), :root:lang(zh-Hant), :root:lang(zh-Hant-HK)) .advisory-text {
+  text-align: justify;
+  text-wrap: wrap;
+}
 .advisory-meta {
   margin-top: 8px;
   display: flex;
