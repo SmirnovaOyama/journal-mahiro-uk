@@ -1008,6 +1008,7 @@ const zh: Record<string, string> = {
     'Chemical structures': '化学结构',
     'Source code': '源代码',
     // pages/Updates.tsx
+    'Searching 酸奶葡萄 finds tianeptine.': '搜索“酸奶葡萄”可以找到噻奈普汀。',
     'A faint pixel Christmas tree with presents under it stands behind the page, in the lower corner. It has its own switch in Settings, General.': '页面后面最右下角多了一棵淡淡的像素圣诞树，底下堆着礼物。“设置”的“一般”里有它自己的开关。',
     'CAS {0}': 'CAS 号 {0}',
     'CAS number {0}, tap to copy': 'CAS 号 {0}，点一下复制',

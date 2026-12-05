@@ -15,6 +15,10 @@ interface Day {
 
 const days = (): Day[] => [
     {
+        date: '2026-12-05',
+        lines: [tr('Searching 酸奶葡萄 finds tianeptine.')],
+    },
+    {
         date: '2026-12-03',
         lines: [
             tr('Every combination a source calls dangerous, unsafe or a caution can now say why, at length: the mechanism, what it looks like, what makes it worse and what to watch for.'),
