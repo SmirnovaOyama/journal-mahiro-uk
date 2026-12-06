@@ -260,6 +260,7 @@ const zh: Record<string, string> = {
     'Tolerance does not develop at the same rate for every effect. Tolerance to the subjective effects may not be matched by tolerance to the toxic ones, so raising the dose narrows the margin of safety.': '各项效应的耐受形成速率并不一致，对主观效应的耐受未必伴随对毒性效应的同等耐受，增加剂量因而会缩小安全范围。',
     'Tolerance recedes with abstinence, after which the previous dose can cause an overdose.': '停用后耐受性随时间消退，此时沿用原剂量可致过量。',
     'The percentage here is an estimate derived from published data, where 0% denotes no tolerance and 100% full tolerance. It is not an individual measurement.': '此处的百分比为依据文献数据所作的估算，0% 表示无耐受，100% 表示完全耐受，并非个体实测值。',
+    'The higher the tolerance, the weaker the effect of a given dose and the larger the dose needed for the original effect. The lower the tolerance, the more sensitive the body is to the substance and the closer the effect of a given dose is to that of first use.': '耐受越高，同等剂量所产生的效应越弱，达到原有效应所需的剂量越大；耐受越低，机体对该物质越敏感，同等剂量的效应越接近初次使用时的水平。',
     'Above half': '耐受过半',
     'Some left': '部分耐受',
     'Down to half': '降到一半',

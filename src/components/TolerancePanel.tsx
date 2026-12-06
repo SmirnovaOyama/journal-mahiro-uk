@@ -195,6 +195,7 @@ export function TolerancePanel({
                     <div className="disclosure-inner">
                         <ul className={`pt-1 pb-1 space-y-2 text-sm leading-relaxed ${on}`}>
                             <li>{tr('Tolerance is a reduced response to the same dose after repeated or continued exposure to a substance, so that a higher dose is needed for the original effect. It arises from pharmacodynamic adaptation, such as receptor downregulation and desensitisation, and from pharmacokinetic adaptation, such as induction of metabolising enzymes.')}</li>
+                            <li>{tr('The higher the tolerance, the weaker the effect of a given dose and the larger the dose needed for the original effect. The lower the tolerance, the more sensitive the body is to the substance and the closer the effect of a given dose is to that of first use.')}</li>
                             <li>{tr('Tolerance does not develop at the same rate for every effect. Tolerance to the subjective effects may not be matched by tolerance to the toxic ones, so raising the dose narrows the margin of safety.')}</li>
                             <li>{tr('Tolerance recedes with abstinence, after which the previous dose can cause an overdose.')}</li>
                             <li>{tr('The percentage here is an estimate derived from published data, where 0% denotes no tolerance and 100% full tolerance. It is not an individual measurement.')}</li>
