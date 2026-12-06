@@ -552,14 +552,14 @@ const calName = (m: CalibrationMethod) => ({ off: tr('Off'), ou_kalman: 'OU-Kalm
 /** A few choices in one joined pill, as the Tracker's chart has its range. */
 function Pills<K extends string>({ options, value, onChange, label }: { options: readonly { id: K; label: string }[]; value: K; onChange: (k: K) => void; label: string }) {
     return (
-        <div role="group" aria-label={label} className="inline-flex shrink-0 rounded-full bg-[var(--surface-muted)] p-0.5">
+        <div role="group" aria-label={label} className="inline-flex shrink-0 gap-0.5">
             {options.map(o => (
                 <button
                     key={o.id}
                     type="button"
                     aria-pressed={o.id === value}
                     onClick={() => onChange(o.id)}
-                    className={`h-7 rounded-full px-3 text-xs font-medium tabular-nums transition-colors ${o.id === value ? 'bg-[var(--bg)] text-[var(--text)] shadow-[0_1px_2px_rgb(0_0_0/0.12)]' : 'text-[var(--text-muted)]'}`}
+                    className={`h-7 rounded-full px-3 text-xs font-medium tabular-nums transition-colors ${o.id === value ? 'bg-[var(--surface-muted)] text-[var(--text)]' : 'text-[var(--text-muted)]'}`}
                 >
                     {o.label}
                 </button>
@@ -681,17 +681,6 @@ export function HrtLog({ now, adding, setAdding }: { now: number; adding: boolea
         setNote(added ? (added === 1 ? tr('Added 1 record.') : tr('Added {0} records.', { 0: added })) : tr('Nothing new to import: everything in it is already here.'));
     };
 
-    const modePills = (
-        <Pills
-            label={tr('Kind of HRT')}
-            options={[
-                { id: 'transfem', label: tr('Feminizing') },
-                { id: 'transmasc', label: tr('Masculinizing') },
-            ]}
-            value={mode}
-            onChange={m => setSettings({ mode: m })}
-        />
-    );
     const importRow = (
         <div>
             <input
@@ -776,17 +765,16 @@ export function HrtLog({ now, adding, setAdding }: { now: number; adding: boolea
                             {tr('Write down your plan')}
                         </button>
                         {importRow}
+                        <button type="button" className="link-button text-sm" onClick={() => setSettings({ mode: masc ? 'transfem' : 'transmasc' })}>
+                            {masc ? tr('Tracking testosterone. Switch to estradiol') : tr('Tracking estradiol. Switch to testosterone')}
+                        </button>
                     </div>
                 </div>
             ) : (
                 <>
-                    {!sim && <div className="mb-6 flex justify-end">{modePills}</div>}
                     {sim && (
                         <section className="mb-8">
-                            <div className="flex items-center justify-between gap-3">
-                                <p className={`text-sm ${muted}`}>{masc ? tr('Estimated total testosterone') : tr('Estimated estradiol')}</p>
-                                {modePills}
-                            </div>
+                            <p className={`text-sm ${muted}`}>{masc ? tr('Estimated total testosterone') : tr('Estimated estradiol')}</p>
                             <div className="mt-3 flex items-baseline gap-2">
                                 <span className={`text-[44px] leading-none font-light tracking-tight tabular-nums ${on}`}>{current > 0 ? current.toFixed(masc ? 0 : 1) : '--'}</span>
                                 <span className={`text-sm ${muted}`}>{unit}</span>
@@ -1105,8 +1093,20 @@ export function HrtLog({ now, adding, setAdding }: { now: number; adding: boolea
                     )}
 
                     <section className="mb-8">
-                        <Fold title={tr('The model')} hint={tr('How the estimate is fitted to your blood tests')}>
+                        <Fold title={tr('The model')} hint={tr('Which hormone, and how the estimate is fitted to your blood tests')}>
                             <div className="flex flex-col gap-5 pb-4">
+                                <div>
+                                    <span className={label}>{tr('Hormone')}</span>
+                                    <Segmented
+                                        aria-label={tr('Hormone')}
+                                        options={[
+                                            { id: 'transfem', label: tr('Estradiol') },
+                                            { id: 'transmasc', label: tr('Testosterone') },
+                                        ]}
+                                        value={mode}
+                                        onChange={m => setSettings({ mode: m })}
+                                    />
+                                </div>
                                 <div className="flex flex-col">
                                     <span className={label}>{tr('Fit to blood tests with')}</span>
                                     <Choice label={tr('Fit to blood tests with')} options={CAL_METHODS.map(m => ({ id: m, label: calName(m) }))} value={settings.calibration} onChange={m => setSettings({ calibration: m })} />

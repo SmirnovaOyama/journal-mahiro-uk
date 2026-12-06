@@ -1862,8 +1862,6 @@ a.cite-pill > span:not(.cite-what):not(.cite-page) {
 .hrt-intro-draw {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-}
-.ob-screen[data-active='true'] .hrt-intro-draw {
   animation: hrt-intro-draw 1400ms cubic-bezier(0.3, 0.6, 0.2, 1) 200ms forwards;
 }
 @keyframes hrt-intro-draw {
