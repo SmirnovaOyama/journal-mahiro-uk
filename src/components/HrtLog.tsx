@@ -30,7 +30,9 @@ import { useWeight } from '../lib/store';
 import { toast } from '../lib/eggs';
 import { dateLocale, tr } from '../lib/i18n';
 import Choice from './Choice';
-import Doodle from './Doodle';
+import Doodle, { type DoodleName } from './Doodle';
+import { HrtIntro, hrtIntroSeen, markHrtIntroSeen } from './HrtIntro';
+import { setFeature, useFeature } from '../lib/features';
 import { Fold } from './Fold';
 import { HrtChart, type LevelPoint } from './HrtChart';
 import LevelRail from './LevelRail';
@@ -101,7 +103,6 @@ const trim = (n: number) => String(Number(n.toFixed(3)));
 const amountOf = (d: Pick<DoseEvent, 'route' | 'doseMG' | 'extras'>) =>
     d.route === Route.patchApply ? `${trim(d.extras[ExtraKey.releaseRateUGPerDay] ?? 0)} µg/${tr('day')}` : `${trim(d.doseMG)} mg`;
 const dateOf = (t: number) => new Date(t).toLocaleDateString(dateLocale(), { day: 'numeric', month: 'short', year: 'numeric' });
-const dayShort = (t: number) => new Date(t).toLocaleDateString(dateLocale(), { day: 'numeric', month: 'short' });
 const clockOf = (t: number) => new Date(t).toLocaleTimeString(dateLocale(), { hour: '2-digit', minute: '2-digit', hour12: false });
 function toLocalInput(t: number) {
     const d = new Date(t);
@@ -486,7 +487,7 @@ function SupplyForm({ mode, editing, onSave, onCancel, onDelete }: { mode: HrtMo
 
 /* ── a row that opens to its form ───────────────────────────────────── */
 
-function Row({ title, side, sub, open, onToggle, children }: { title: string; side?: string; sub?: string; open: boolean; onToggle: () => void; children: React.ReactNode }) {
+function Row({ title, side, sub, icon, open, onToggle, children }: { title: string; side?: string; sub?: string; icon?: DoodleName; open: boolean; onToggle: () => void; children: React.ReactNode }) {
     return (
         <div>
             <button
@@ -495,6 +496,7 @@ function Row({ title, side, sub, open, onToggle, children }: { title: string; si
                 aria-expanded={open}
                 className={`w-[calc(100%+1rem)] -mx-2 px-2 py-3 flex items-center gap-3 text-start rounded-[var(--radius-md)] hover:bg-[var(--surface-hover)] ${open ? 'bg-[var(--surface-hover)]' : ''}`}
             >
+                {icon && <Doodle name={icon} size={2} />}
                 <span className="flex-1 min-w-0">
                     <span className="flex items-baseline justify-between gap-3">
                         <span className={`text-sm font-medium ${on} min-w-0 break-words`}>{title}</span>
@@ -547,13 +549,40 @@ function sample(sim: SimulationResult | null, from: number, to: number, value: (
 const CAL_METHODS: CalibrationMethod[] = ['off', 'ou_kalman', 'ekf', 'mipd', 'bayes', 'mcmc'];
 const calName = (m: CalibrationMethod) => ({ off: tr('Off'), ou_kalman: 'OU-Kalman', ekf: 'EKF', mipd: 'Hybrid-MIPD', bayes: 'Full Bayes', mcmc: 'Personal PK (MCMC)' })[m];
 
-export function HrtLog({ now }: { now: number }) {
+/** A few choices in one joined pill, as the Tracker's chart has its range. */
+function Pills<K extends string>({ options, value, onChange, label }: { options: readonly { id: K; label: string }[]; value: K; onChange: (k: K) => void; label: string }) {
+    return (
+        <div role="group" aria-label={label} className="inline-flex shrink-0 rounded-full bg-[var(--surface-muted)] p-0.5">
+            {options.map(o => (
+                <button
+                    key={o.id}
+                    type="button"
+                    aria-pressed={o.id === value}
+                    onClick={() => onChange(o.id)}
+                    className={`h-7 rounded-full px-3 text-xs font-medium tabular-nums transition-colors ${o.id === value ? 'bg-[var(--bg)] text-[var(--text)] shadow-[0_1px_2px_rgb(0_0_0/0.12)]' : 'text-[var(--text-muted)]'}`}
+                >
+                    {o.label}
+                </button>
+            ))}
+        </div>
+    );
+}
+
+const routeDoodle = (r: Route): DoodleName => (r === Route.injection ? 'injection' : r === Route.gel ? 'gel' : r === Route.patchApply ? 'patchApply' : r === Route.sublingual ? 'sublingual' : 'oral') as DoodleName;
+
+export function HrtLog({ now, adding, setAdding }: { now: number; adding: boolean; setAdding: (v: boolean) => void }) {
+    const wanted = useFeature('hrt');
+    const [intro, setIntro] = useState(() => !hrtIntroSeen());
+    const endIntro = () => {
+        markHrtIntroSeen();
+        setIntro(false);
+    };
     const { hrt, settings, save, remove, setSettings, importTracker } = useHrt();
     const body = useWeight();
     const mode = settings.mode;
     const masc = mode === 'transmasc';
     const kg = body.kg ?? DEFAULT_KG;
-    const [form, setForm] = useState<null | 'dose' | 'plan' | 'lab' | 'supply'>(null);
+    const [form, setForm] = useState<null | 'plan' | 'lab' | 'supply'>(null);
     const [openRow, setOpenRow] = useState<string | null>(null);
     const [range, setRange] = useState<(typeof RANGES)[number]['id']>('7');
     const [showAll, setShowAll] = useState(false);
@@ -631,6 +660,14 @@ export function HrtLog({ now }: { now: number }) {
 
     const newestFirst = [...doses].reverse();
     const shownDoses = showAll ? newestFirst : newestFirst.slice(0, 5);
+    const dayGroups: { key: string; label: string; doses: typeof doses }[] = [];
+    for (const d of shownDoses) {
+        const at = new Date(d.timeH * H);
+        const key = `${at.getFullYear()}-${at.getMonth()}-${at.getDate()}`;
+        const last = dayGroups[dayGroups.length - 1];
+        if (last && last.key === key) last.doses.push(d);
+        else dayGroups.push({ key, label: at.toLocaleDateString(dateLocale(), { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }), doses: [d] });
+    }
     const labsNewest = [...labs].reverse();
     const empty = !doses.length && !plan.length && !labs.length && !supplies.length;
 
@@ -644,6 +681,17 @@ export function HrtLog({ now }: { now: number }) {
         setNote(added ? (added === 1 ? tr('Added 1 record.') : tr('Added {0} records.', { 0: added })) : tr('Nothing new to import: everything in it is already here.'));
     };
 
+    const modePills = (
+        <Pills
+            label={tr('Kind of HRT')}
+            options={[
+                { id: 'transfem', label: tr('Feminizing') },
+                { id: 'transmasc', label: tr('Masculinizing') },
+            ]}
+            value={mode}
+            onChange={m => setSettings({ mode: m })}
+        />
+    );
     const importRow = (
         <div>
             <input
@@ -668,42 +716,57 @@ export function HrtLog({ now }: { now: number }) {
         </div>
     );
 
-    return (
-        <div>
-            <div className="flex items-center justify-between gap-3 mb-6">
-                <button
-                    type="button"
-                    className={`inline-flex h-9 items-center gap-1.5 px-3.5 text-sm font-medium rounded-full ${form === 'dose' ? 'btn-secondary' : 'btn-primary'}`}
-                    aria-expanded={form === 'dose'}
-                    onClick={() => setForm(f => (f === 'dose' ? null : 'dose'))}
-                >
-                    {form !== 'dose' && <Plus size={16} />}
-                    {form === 'dose' ? tr('Close') : tr('Log a dose')}
+    if (!wanted)
+        return (
+            <div className="flex flex-col items-center text-center pt-6 pb-10">
+                <Doodle name="chart" size={4.5} />
+                <p className={`mt-4 text-sm font-medium ${on}`}>{tr('HRT is turned off')}</p>
+                <p className={`mt-1 text-sm ${muted} max-w-xs`}>{tr('Turn it on to log hormone therapy here and see the level your doses make. What you kept before is still here.')}</p>
+                <button type="button" className="btn-primary mt-5" onClick={() => setFeature('hrt', true)}>
+                    {tr('Turn on HRT')}
                 </button>
             </div>
+        );
 
-            <div className="disclosure" data-open={form === 'dose'} {...(form === 'dose' ? {} : { inert: '' })}>
+    return (
+        <div>
+            {intro && (
+                <HrtIntro
+                    mode={mode}
+                    onMode={m => setSettings({ mode: m })}
+                    onPlan={() => {
+                        endIntro();
+                        setForm('plan');
+                    }}
+                    onImport={() => {
+                        endIntro();
+                        file.current?.click();
+                    }}
+                    onClose={endIntro}
+                />
+            )}
+            <div className="disclosure" data-open={adding} {...(adding ? {} : { inert: '' })}>
                 <div className="disclosure-inner">
-                    {form === 'dose' && (
+                    {adding && (
                         <div className="pb-8">
                             <DoseForm
                                 key={mode}
                                 mode={mode}
                                 onSave={d => {
                                     save('doses', d);
-                                    setForm(null);
+                                    setAdding(false);
                                     toast(tr('Dose logged.'));
                                 }}
-                                onCancel={() => setForm(null)}
+                                onCancel={() => setAdding(false)}
                             />
                         </div>
                     )}
                 </div>
             </div>
 
-            {empty && form === null ? (
+            {empty && form === null && !adding ? (
                 <div className="flex flex-col items-center text-center pt-6 pb-10">
-                    <Doodle name="notebook" size={4.5} />
+                    <Doodle name="chart" size={4.5} />
                     <p className={`mt-4 text-sm font-medium ${on}`}>{tr('No HRT logged yet')}</p>
                     <p className={`mt-1 text-sm ${muted} max-w-xs`}>
                         {tr('Log your HRT doses to see the hormone level they produce, as Oyama’s HRT Tracker estimates it. Add blood tests to fit the estimate to you. It’s saved with your journal.')}
@@ -717,13 +780,21 @@ export function HrtLog({ now }: { now: number }) {
                 </div>
             ) : (
                 <>
+                    {!sim && <div className="mb-6 flex justify-end">{modePills}</div>}
                     {sim && (
-                        <section className="mb-9">
-                            <p className={`text-xs font-medium ${muted}`}>{masc ? tr('Estimated total testosterone') : tr('Estimated estradiol')}</p>
-                            <div className="mt-1 flex items-baseline gap-2">
+                        <section className="mb-8">
+                            <div className="flex items-center justify-between gap-3">
+                                <p className={`text-sm ${muted}`}>{masc ? tr('Estimated total testosterone') : tr('Estimated estradiol')}</p>
+                                {modePills}
+                            </div>
+                            <div className="mt-3 flex items-baseline gap-2">
                                 <span className={`text-[44px] leading-none font-light tracking-tight tabular-nums ${on}`}>{current > 0 ? current.toFixed(masc ? 0 : 1) : '--'}</span>
                                 <span className={`text-sm ${muted}`}>{unit}</span>
-                                {masc && current > 0 && <span className={`ms-auto text-sm tabular-nums ${muted}`}>{`${(current / 28.842).toFixed(1)} nmol/L`}</span>}
+                                {masc && current > 0 && (
+                                    <span className={`ms-auto whitespace-nowrap text-sm tabular-nums ${muted}`}>
+                                        <span className={on}>{(current / 28.842).toFixed(1)}</span> nmol/L
+                                    </span>
+                                )}
                                 {!masc && cpa >= CPA_MIN_NGML && (
                                     <span className={`ms-auto whitespace-nowrap text-sm tabular-nums ${muted}`}>
                                         CPA <span className={on}>{cpa.toFixed(1)}</span> ng/mL
@@ -761,6 +832,7 @@ export function HrtLog({ now }: { now: number }) {
                                     return (
                                         <div key={item.id}>
                                             <div className="flex items-center gap-3 py-3">
+                                                <Doodle name={routeDoodle(item.route)} size={2.25} asleep={st.kind !== 'due'} />
                                                 <button type="button" className="flex-1 min-w-0 text-start" aria-expanded={open} onClick={() => toggle(item.id)}>
                                                     <span className={`block text-sm font-medium ${on} break-words`}>{`${drugName(item.ester)} ${amountOf(item)}`}</span>
                                                     <span className={`mt-0.5 block text-xs ${muted}`}>
@@ -770,7 +842,7 @@ export function HrtLog({ now }: { now: number }) {
                                                 </button>
                                                 <button
                                                     type="button"
-                                                    className={`shrink-0 inline-flex h-9 items-center gap-1 px-3.5 text-sm font-medium rounded-full ${st.kind === 'due' ? 'bg-[var(--accent-subtle)] text-[var(--accent-ink)]' : `${muted} hover:bg-[var(--surface-hover)]`}`}
+                                                    className={`shrink-0 inline-flex h-9 items-center px-3 -me-3 text-sm font-medium rounded-full hover:bg-[var(--surface-hover)] ${st.kind === 'due' ? 'text-[var(--accent-ink)]' : muted}`}
                                                     onClick={() => {
                                                         save('doses', planEvent(item, newId(), Date.now()));
                                                         toast(tr('Dose logged.'));
@@ -837,10 +909,10 @@ export function HrtLog({ now }: { now: number }) {
                     )}
 
                     {sim && (
-                        <section className="mb-9">
+                        <section className="mb-9 border-t-(length:--hairline) border-[var(--border)] pt-6">
                             <div className="flex items-center justify-between gap-3">
-                                <h2 className="group-heading">{tr('Level over time')}</h2>
-                                <Segmented aria-label={tr('How far back')} options={RANGES} value={range} onChange={setRange} />
+                                <h2 className={`text-base font-medium ${on}`}>{tr('Level over time')}</h2>
+                                <Pills label={tr('How far back')} options={RANGES} value={range} onChange={setRange} />
                             </div>
                             <div className={`mt-3 flex items-center justify-between text-xs ${muted}`}>
                                 <span className="inline-flex flex-wrap items-center gap-x-1.5 gap-y-1">
@@ -990,34 +1062,40 @@ export function HrtLog({ now }: { now: number }) {
                     {doses.length > 0 && (
                         <section className="mb-8">
                             <h2 className="group-heading mb-1">{doses.length === 1 ? tr('1 dose') : tr('{0} doses', { 0: doses.length })}</h2>
-                            <div className="settings-section">
-                                {shownDoses.map(d => (
+                            {dayGroups.map(g => (
+                                <div key={g.key} className="mt-4 first:mt-2">
+                                    <p className={`text-xs tabular-nums ${muted}`}>{g.label}</p>
+                                    <div className="settings-section">
+                                        {g.doses.map(d => (
                                     <Row
-                                        key={d.id}
-                                        title={`${drugName(d.ester)} ${amountOf(d)}`}
-                                        side={`${dayShort(d.timeH * H)} ${clockOf(d.timeH * H)}`}
-                                        sub={[routeName(d.route), d.route === Route.sublingual ? tierName(d.extras[ExtraKey.sublingualTier] ?? 2) : '', d.route === Route.gel ? siteName(d.extras[ExtraKey.gelSite] ?? 0) : '']
-                                            .filter(Boolean)
-                                            .join(' · ')}
-                                        open={openRow === d.id}
-                                        onToggle={() => toggle(d.id)}
-                                    >
-                                        <DoseForm
-                                            mode={mode}
-                                            editing={d}
-                                            onSave={x => {
-                                                save('doses', x);
-                                                setOpenRow(null);
-                                            }}
-                                            onCancel={() => setOpenRow(null)}
-                                            onDelete={() => {
-                                                remove('doses', d.id);
-                                                setOpenRow(null);
-                                            }}
-                                        />
-                                    </Row>
-                                ))}
-                            </div>
+                                                key={d.id}
+                                                title={`${drugName(d.ester)} ${amountOf(d)}`}
+                                                side={clockOf(d.timeH * H)}
+                                                icon={routeDoodle(d.route)}
+                                                sub={[routeName(d.route), d.route === Route.sublingual ? tierName(d.extras[ExtraKey.sublingualTier] ?? 2) : '', d.route === Route.gel ? siteName(d.extras[ExtraKey.gelSite] ?? 0) : '']
+                                                    .filter(Boolean)
+                                                    .join(' · ')}
+                                                open={openRow === d.id}
+                                                onToggle={() => toggle(d.id)}
+                                            >
+                                                <DoseForm
+                                                    mode={mode}
+                                                    editing={d}
+                                                    onSave={x => {
+                                                        save('doses', x);
+                                                        setOpenRow(null);
+                                                    }}
+                                                    onCancel={() => setOpenRow(null)}
+                                                    onDelete={() => {
+                                                        remove('doses', d.id);
+                                                        setOpenRow(null);
+                                                    }}
+                                                />
+                                            </Row>
+        ))}
+                                    </div>
+                                </div>
+                            ))}
                             {newestFirst.length > 5 && (
                                 <button type="button" className="link-button mt-2 text-sm" onClick={() => setShowAll(a => !a)}>
                                     {showAll ? tr('Show fewer') : tr('Show all {0}', { 0: newestFirst.length })}
@@ -1029,18 +1107,6 @@ export function HrtLog({ now }: { now: number }) {
                     <section className="mb-8">
                         <Fold title={tr('The model')} hint={tr('How the estimate is fitted to your blood tests')}>
                             <div className="flex flex-col gap-5 pb-4">
-                                <div>
-                                    <span className={label}>{tr('Kind of HRT')}</span>
-                                    <Segmented
-                                        aria-label={tr('Kind of HRT')}
-                                        options={[
-                                            { id: 'transfem', label: tr('Feminizing') },
-                                            { id: 'transmasc', label: tr('Masculinizing') },
-                                        ]}
-                                        value={mode}
-                                        onChange={m => setSettings({ mode: m })}
-                                    />
-                                </div>
                                 <div className="flex flex-col">
                                     <span className={label}>{tr('Fit to blood tests with')}</span>
                                     <Choice label={tr('Fit to blood tests with')} options={CAL_METHODS.map(m => ({ id: m, label: calName(m) }))} value={settings.calibration} onChange={m => setSettings({ calibration: m })} />

@@ -540,6 +540,8 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
     const [product, setProduct] = useState<boolean | string>(false);
     const [onlyStarred, setOnlyStarred] = useState(false);
     const nowOn = useFeature('now');
+    const hrtOn = useFeature('hrt');
+    const [hrtAdding, setHrtAdding] = useState(false);
     const shareOn = useFeature('watch');
     const shared = useShare();
     const [matrix, setMatrix] = useState<ComboMatrix>();
@@ -587,6 +589,12 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
                                 {tr('Favourites')}
                             </button>
                         )}
+                        {view === 'hrt' && hrtOn && (
+                            <button type="button" className={`${hrtAdding ? headerAction : headerActionAccent} tap-target`} aria-expanded={hrtAdding} onClick={() => setHrtAdding(a => !a)}>
+                                {hrtAdding ? <Close size={16} /> : <Plus size={16} />}
+                                {hrtAdding ? tr('Close') : tr('Log')}
+                            </button>
+                        )}
                         {view !== 'weight' && view !== 'hrt' && (
                             <button
                                 type="button"
@@ -609,7 +617,7 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
                     like Settings': a strip across the column, straight under
                     the title, that the form opening below never moves. */}
                 <Tabs
-                    tabs={JOURNAL_TABS.map(x => ({ ...x, label: tr(x.label, undefined, x.id === 'log' ? 'tab' : undefined) }))}
+                    tabs={JOURNAL_TABS.filter(x => x.id !== 'hrt' || hrtOn || view === 'hrt').map(x => ({ ...x, label: tr(x.label, undefined, x.id === 'log' ? 'tab' : undefined) }))}
                     value={tab}
                     onChange={v => go(v === 'log' ? { page: 'journal' } : { page: 'journal', view: v }, { replace: true })}
                     className="mb-6"
@@ -658,7 +666,7 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
 
                 <div key={tab} className={anim}>
                     {view === 'hrt' ? (
-                        <HrtLog now={now} />
+                        <HrtLog now={now} adding={hrtAdding} setAdding={setHrtAdding} />
                     ) : view === 'weight' ? (
                         <WeightLog />
                     ) : view === 'stats' ? (

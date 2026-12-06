@@ -1,4 +1,5 @@
 import { mergeTrackerImport, parseTrackerFile } from '../lib/hrtData';
+import { setFeature } from '../lib/features';
 import React, { useEffect, useState } from 'react';
 import { usePixelCats, type CatStyle } from '../contexts/PixelCatContext';
 import { useChristmas, type ChristmasParts } from '../lib/season';
@@ -192,6 +193,7 @@ export function Settings({ sub }: { sub?: SettingsSub }) {
             if (tracker) {
                 const { next, added } = mergeTrackerImport(journal.data.hrt, tracker.hrt, journal.data.gone ?? {}, newId);
                 journal.replace({ ...journal.data, hrt: next });
+                setFeature('hrt', true);
                 setImportNote(
                     added ? tr('Added {0} HRT records from Oyama’s HRT Tracker. They’re under Journal, HRT.', { 0: added }) : tr('Nothing new to import: everything in it is already here.'),
                 );

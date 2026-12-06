@@ -48,7 +48,7 @@ export function HrtChart({
         return () => ro.disconnect();
     }, []);
 
-    const H = 220;
+    const H = 250;
     const LEFT = 40;
     const RIGHT = 20;
     const TOP = 14;
