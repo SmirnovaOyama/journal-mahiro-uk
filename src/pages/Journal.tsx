@@ -26,6 +26,7 @@ import Doodle from '../components/Doodle';
 import { WeightLog } from '../components/WeightLog';
 import { HrtLog } from '../components/HrtLog';
 import { Feelings, useSessionFeels } from '../components/Feelings';
+import { SummaryCopy } from '../components/SummaryCopy';
 import { IngestionForm } from '../components/IngestionForm';
 import { DoseLink } from '../components/DoseLink';
 import { useFeature } from '../lib/features';
@@ -1346,6 +1347,8 @@ function Stats({ byId, now }: { byId: Map<string, IndexEntry>; now: number }) {
             ) : (
                 <p className={`text-sm ${muted}`}>{tr('Nothing logged in this period.')}</p>
             )}
+
+            {(data.ingestions.length > 0 || (data.hrt?.doses.length ?? 0) > 0) && <SummaryCopy byId={byId} now={now} />}
         </div>
     );
 }

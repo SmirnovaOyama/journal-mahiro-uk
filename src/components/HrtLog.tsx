@@ -58,7 +58,7 @@ const DAY = 24 * H;
 /** With no body weight in Settings, the Tracker's own starting weight. */
 const DEFAULT_KG = 70;
 
-const drugName = (e: Ester): string =>
+export const drugName = (e: Ester): string =>
     ({
         [Ester.E2]: tr('Estradiol'),
         [Ester.EB]: tr('Estradiol benzoate'),
@@ -79,7 +79,7 @@ const drugName = (e: Ester): string =>
         [Ester.TU]: tr('Testosterone undecanoate'),
     })[e] ?? String(e);
 
-const routeName = (r: Route): string =>
+export const routeName = (r: Route): string =>
     ({
         [Route.injection]: tr('Injection'),
         [Route.oral]: tr('Oral'),
@@ -105,8 +105,8 @@ const freqName = (key: string): string => {
 
 const trim = (n: number) => String(Number(n.toFixed(3)));
 const trim1 = (n: number) => String(Number(n.toFixed(1)));
-const unitName = (u: LabResult['unit']) => (u === 'pg/ml' ? 'pg/mL' : u === 'pmol/l' ? 'pmol/L' : u === 'ng/dl' ? 'ng/dL' : 'nmol/L');
-const amountOf = (d: Pick<DoseEvent, 'route' | 'doseMG' | 'extras'>) =>
+export const unitName = (u: LabResult['unit']) => (u === 'pg/ml' ? 'pg/mL' : u === 'pmol/l' ? 'pmol/L' : u === 'ng/dl' ? 'ng/dL' : 'nmol/L');
+export const amountOf = (d: Pick<DoseEvent, 'route' | 'doseMG' | 'extras'>) =>
     d.route === Route.patchApply ? `${trim(d.extras[ExtraKey.releaseRateUGPerDay] ?? 0)} µg/${tr('day')}` : `${trim(d.doseMG)} mg`;
 const dateOf = (t: number) => new Date(t).toLocaleDateString(dateLocale(), { day: 'numeric', month: 'short', year: 'numeric' });
 const clockOf = (t: number) => new Date(t).toLocaleTimeString(dateLocale(), { hour: '2-digit', minute: '2-digit', hour12: false });
