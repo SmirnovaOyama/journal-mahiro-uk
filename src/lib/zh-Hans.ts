@@ -1035,6 +1035,7 @@ const zh: Record<string, string> = {
     // pages/Updates.tsx
     'Headings and labels across the site use plain terms: Duration, Onset, Recent, Popular, Daily medicines, First aid and the like.': '全站的标题和标签改用简洁的术语，例如持续时间、起效、最近浏览、热门、每日用药、急救指南。',
     'Settings, General lets you choose whether sessions are marked with solid dots or hollow rings.': '“设置”的“一般”里可以选每一场前面的标记用实心圆点还是空心圆环。',
+    'ISRIB is in the catalogue: what it does to the stress response, the animal studies behind it, and the amounts people report taking, which are nobody’s clinical dose.': '“目录”新增 ISRIB：它对压力反应做了什么、背后的动物实验，以及社群报告的用量，那些都不是任何人的临床剂量。',
     'Session marks': '场次标记',
     'Solid dots': '实心圆点',
     'Hollow rings': '空心圆环',

@@ -29,6 +29,7 @@ const days = (): Day[] => [
             tr('Each session in your journal is marked with a solid dot in each substance’s colour instead of a ring. Four or more sit round in a little pinwheel, up to ten, so every colour shows.'),
             tr('Settings, General lets you choose whether sessions are marked with solid dots or hollow rings.'),
             tr('Headings and labels across the site use plain terms: Duration, Onset, Recent, Popular, Daily medicines, First aid and the like.'),
+            tr('ISRIB is in the catalogue: what it does to the stress response, the animal studies behind it, and the amounts people report taking, which are nobody’s clinical dose.'),
         ],
     },
     {

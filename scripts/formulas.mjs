@@ -69,7 +69,10 @@ for (const f of files) {
     const file = path.join(DIR, f);
     const d = JSON.parse(await fs.readFile(file, 'utf8'));
     const s = structures[d.id];
-    const got = s?.role === 'self' ? known[s.cid] : null;
+    // RDKit's own, for a compound PubChem has no number for, kept on the
+    // drawing by scripts/draw-structures.mjs.
+    const drawn = s?.role === 'self' && !s.cid && s.formula ? { formula: s.formula, mass: s.mass } : null;
+    const got = s?.role === 'self' ? (drawn ?? known[s.cid]) : null;
     const before = JSON.stringify([d.formula, d.molarMass]);
     delete d.formula;
     delete d.molarMass;

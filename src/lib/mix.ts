@@ -146,7 +146,7 @@ function isBoilerplate(note?: string) {
   return !note || /^(documented .* interaction on|tripsit classification|listed as a significant drug interaction on wikidata)/i.test(note);
 }
 
-export type Source = 'PsychonautWiki' | 'TripSit' | 'Wikidata' | 'MtF.wiki' | 'ANSM' | 'FDA label' | 'Guess' | 'AI';
+export type Source = 'PsychonautWiki' | 'TripSit' | 'Wikidata' | 'MtF.wiki' | 'ANSM' | 'FDA label' | 'Community reports' | 'Guess' | 'AI';
 
 export interface PairResult {
   a: IndexEntry;
