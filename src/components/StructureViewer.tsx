@@ -562,7 +562,7 @@ export function StructurePage({ id, index }: { id: string; index: IndexEntry[] |
                 {(markup || shape) && (
                     <p className="mt-5 text-center">
                         <Link to={{ page: 'structures' }} className="guide-open">
-                            {tr('How to read a structure')}
+                            {tr('Reading structures')}
                             <ChevronRight size={16} className="rtl:-scale-x-100" />
                         </Link>
                     </p>

@@ -34,7 +34,7 @@ export function KeepNote() {
     };
     const touch = onTouch();
     return (
-        <section className="callout mb-8 space-y-2" aria-label={tr('Keeping your journal safe')}>
+        <section className="callout mb-8 space-y-2" aria-label={tr('Backup')}>
             <p className="font-medium text-[var(--text)]">
                 {touch ? tr('Add the journal to your Home Screen') : tr('Add the journal to your Dock')}
             </p>

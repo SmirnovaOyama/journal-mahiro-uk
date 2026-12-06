@@ -594,7 +594,7 @@ export function IngestionForm({
                             className={`input-base w-full text-lg tabular-nums ${doseText ? 'is-inked' : ''}`}
                             inputMode="decimal"
                             autoComplete="off"
-                            placeholder={tr('Leave empty if unknown')}
+                            placeholder={tr('Optional')}
                             value={doseText}
                             onChange={e => setDoseText(e.target.value)}
                             aria-invalid={!doseOk}

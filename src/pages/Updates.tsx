@@ -27,6 +27,7 @@ const days = (): Day[] => [
             tr('Stats ends with a summary to copy: the last 7 or 30 days as plain text, with numbered days in place of dates and none of your notes unless you ask for them.'),
             tr('Each session in your journal is marked with a solid dot in each substance’s colour instead of a ring. Four or more sit round in a little pinwheel, up to ten, so every colour shows.'),
             tr('Settings, General lets you choose whether sessions are marked with solid dots or hollow rings.'),
+            tr('Headings and labels across the site use plain terms: Duration, Onset, Recent, Popular, Daily medicines, First aid and the like.'),
         ],
     },
     {

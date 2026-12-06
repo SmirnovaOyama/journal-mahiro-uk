@@ -161,7 +161,7 @@ export function Home({ index, byId }: { index: IndexEntry[] | null; byId: Map<st
                         {recentList.length > 0 ? (
                             <section className="mt-8">
                                 <div className="flex items-center justify-between mb-1">
-                                    <h2 className="group-heading">{tr('Looked at lately')}</h2>
+                                    <h2 className="group-heading">{tr('Recent')}</h2>
                                     <button type="button" className={`${headerAction} -me-2.5 text-[var(--text-muted)]`} onClick={recent.clear}>
                                         {tr('Clear')}
                                     </button>
@@ -174,7 +174,7 @@ export function Home({ index, byId }: { index: IndexEntry[] | null; byId: Map<st
                             </section>
                         ) : (
                             <section className="mt-8">
-                                <h2 className="group-heading mb-3">{tr('Often looked up')}</h2>
+                                <h2 className="group-heading mb-3">{tr('Popular')}</h2>
                                 <div className="flex flex-wrap gap-2">
                                     {quick.map(e => (
                                         <Link key={e.id} to={{ page: 'substance', id: e.id }} className="btn-outline btn-sm no-underline">
@@ -186,11 +186,11 @@ export function Home({ index, byId }: { index: IndexEntry[] | null; byId: Map<st
                         )}
                         {/* Browsing by kind, under the search it narrows. */}
                         <section className="mt-10">
-                            <h2 className="group-heading mb-1">{tr('By kind')}</h2>
+                            <h2 className="group-heading mb-1">{tr('Categories')}</h2>
                             <KindList index={index} />
                         </section>
                         <section className="mt-10">
-                            <h2 className="group-heading mb-1">{tr('If something goes wrong')}</h2>
+                            <h2 className="group-heading mb-1">{tr('In an emergency')}</h2>
                             <EmergencyRow />
                         </section>
                     </>

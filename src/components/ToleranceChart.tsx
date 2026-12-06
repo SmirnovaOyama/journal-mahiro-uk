@@ -276,7 +276,7 @@ export function ToleranceChart({
                         aria-controls={readId}
                         onClick={() => setReading(o => !o)}
                     >
-                        {tr('How to read this chart')}
+                        {tr('About this chart')}
                         <ChevronDown size={14} className={`chev ${reading ? 'rotate-180' : ''}`} />
                     </button>
                     <div className="disclosure" data-open={reading} id={readId} {...(reading ? {} : { inert: '' })}>

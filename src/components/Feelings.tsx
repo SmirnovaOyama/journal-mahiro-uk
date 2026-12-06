@@ -195,7 +195,7 @@ export function Feelings({ s, sessions, live }: { s: Session; sessions: Session[
                     onClick={() => setOpen(true)}
                 >
                     <Plus size={16} />
-                    {tr('How it felt')}
+                    {tr('Add feeling')}
                 </button>
             )}
         </section>

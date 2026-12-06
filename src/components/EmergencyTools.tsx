@@ -123,7 +123,7 @@ export function CrewCard({ byId }: { byId?: Map<string, IndexEntry> }) {
         <section aria-labelledby="crew-card">
             <div className="flex items-center justify-between gap-3">
                 <h2 id="crew-card" className="text-lg font-semibold text-[var(--text)]">
-                    {tr('What was taken')}
+                    {tr('Doses taken')}
                 </h2>
                 <button type="button" className={toolButton} onClick={() => setLarge(true)}>
                     {tr('Show it large')}
@@ -136,7 +136,7 @@ export function CrewCard({ byId }: { byId?: Map<string, IndexEntry> }) {
                     <div className="mx-auto w-full max-w-2xl px-6 pt-[calc(1.25rem+env(safe-area-inset-top,0px))] pb-12">
                         <div className="mb-4 flex items-center justify-between gap-3">
                             <h2 id="crew-card-large" className="text-2xl font-semibold">
-                                {tr('What was taken')}
+                                {tr('Doses taken')}
                             </h2>
                             <button type="button" className="btn-ghost !size-11 !p-0" aria-label={tr('Close')} onClick={() => setLarge(false)} autoFocus>
                                 <Close size={24} />
@@ -259,7 +259,7 @@ export function Position() {
     return (
         <div className="mt-3">
             <button type="button" className={toolButton} onClick={ask} disabled={state === 'asking'}>
-                {state === 'asking' ? tr('Finding where you are…') : tr('Where am I?')}
+                {state === 'asking' ? tr('Finding where you are…') : tr('My location')}
             </button>
             {at && (
                 <p className="mt-2" role="status">

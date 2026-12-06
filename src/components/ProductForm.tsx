@@ -367,7 +367,7 @@ export function ProductForm({
                     </div>
                     <div>
                         <label className={label} htmlFor="product-count">
-                            {byMl ? tr('How much, in mL') : tr('How many')}
+                            {byMl ? tr('Volume (mL)') : tr('Quantity')}
                         </label>
                         <input
                             id="product-count"
@@ -441,7 +441,7 @@ export function ProductForm({
                     {mixIds.length > 1 && (
                         <p className="text-xs text-[var(--text-muted)]">
                             <Link to={{ page: 'mix', ids: mixIds }} className="underline underline-offset-[3px]">
-                                {tr('See how its ingredients mix')}
+                                {tr('Ingredient interactions')}
                             </Link>
                         </p>
                     )}

@@ -394,17 +394,17 @@ function Part({ mol, opts, name, says }: { mol: Mol; opts?: DrawOptions; name: s
 
 export function StructuresGuide() {
     useEffect(() => {
-        document.title = `${tr('How to read a structure')} · Oyama Journal`;
+        document.title = `${tr('Reading structures')} · Oyama Journal`;
     }, []);
 
-    const asDrawn = tr('As drawn');
-    const writtenOut = tr('Written out');
+    const asDrawn = tr('Skeletal formula');
+    const writtenOut = tr('Full structure');
     let n = 0;
     const next = () => ++n;
 
     return (
         <div className="relative md:pb-32">
-            <PageHeader backTo title={tr('How to read a structure')} />
+            <PageHeader backTo title={tr('Reading structures')} />
             <article className={`${PAGE_COLUMN} guide pb-16 text-[var(--text)]`}>
                 <header className="guide-hero">
                     <p>
@@ -413,7 +413,7 @@ export function StructuresGuide() {
                     <p>{tr('Read it from the top, a section at a time. Each rule builds on the one before, and at the end three real drawings from this site are read together, a step at a time.')}</p>
                 </header>
 
-                <Step n={next()} title={tr('A line is a bond')}>
+                <Step n={next()} title={tr('Bonds')}>
                     <p>{tr('Atoms are the tiny pieces everything is made of. Two atoms holding on to each other is called a bond, and every line in the drawing is one bond.')}</p>
                     <p>
                         {tr('There are about a hundred kinds of atom, each with a short name of one or two letters: C for carbon, H for hydrogen, O for oxygen, N for nitrogen. Almost every drug is built from just these four, with now and then a few others. A molecule is a group of atoms held together by bonds, and a substance is a great many of the same molecule.')}
@@ -421,7 +421,7 @@ export function StructuresGuide() {
                     <p>{tr('Writing every atom out takes room and hides the shape, so chemists keep only the lines, the skeleton of the molecule. That is why this kind of drawing is called a skeletal formula.')}</p>
                 </Step>
 
-                <Step n={next()} title={tr('Every corner is a carbon')}>
+                <Step n={next()} title={tr('Carbon atoms')}>
                     <p>
                         {tr('Wherever a line bends, or stops without a letter, there is a carbon atom (C). These molecules have so much carbon that writing every C would only clutter the drawing, so it is left out. The zigzag below has four ends and corners: four carbons in a row.')}
                     </p>
@@ -443,7 +443,7 @@ export function StructuresGuide() {
                     </Figure>
                 </Step>
 
-                <Step n={next()} title={tr('The hydrogens are hidden')}>
+                <Step n={next()} title={tr('Implicit hydrogens')}>
                     <p>
                         {tr('Each kind of atom always holds the same number of bonds, and carbon always holds four. Where fewer than four lines meet at a corner, the rest are hydrogens (H), and they are not drawn. A carbon at the end of a line has one line, so it carries three hydrogens; one in the middle has two lines, and two hydrogens.')}
                     </p>
@@ -456,7 +456,7 @@ export function StructuresGuide() {
                         </Pane>
                     </Figure>
                     <div>
-                        <h3 className="group-heading">{tr('How many bonds each atom holds')}</h3>
+                        <h3 className="group-heading">{tr('Valence')}</h3>
                         <ul className="guide-rows">
                             {(
                                 [
@@ -480,7 +480,7 @@ export function StructuresGuide() {
                     <p>{tr('The four numbers in the table are worth remembering. With them alone you can rebuild every hidden atom in a drawing.')}</p>
                 </Step>
 
-                <Step n={next()} title={tr('Letters are other atoms')}>
+                <Step n={next()} title={tr('Heteroatoms')}>
                     <p>
                         {tr('An atom that isn’t carbon is written as its letter, and the hydrogens on it are written right beside it: OH is an oxygen with one hydrogen, NH₂ a nitrogen with two.')}
                     </p>
@@ -508,7 +508,7 @@ export function StructuresGuide() {
                     <p>{tr('F, Cl, Br and I hold one bond each, just as H does, so they always sit at the end of a line.')}</p>
                 </Step>
 
-                <Step n={next()} title={tr('Two or three lines: a double or triple bond')}>
+                <Step n={next()} title={tr('Multiple bonds')}>
                     <p>
                         {tr('Sometimes two atoms share two bonds, drawn as two lines side by side, or even three. These still count towards the four bonds a carbon holds, so the more lines, the fewer hydrogens are left.')}
                     </p>
@@ -528,7 +528,7 @@ export function StructuresGuide() {
                     </p>
                 </Step>
 
-                <Step n={next()} title={tr('A closed shape is a ring')}>
+                <Step n={next()} title={tr('Rings')}>
                     <p>{tr('When the lines close into a shape, the atoms form a ring. A hexagon with no letters is six carbons holding hands in a circle.')}</p>
                     <Figure>
                         <Pane caption={tr('Six carbons in a ring')}>
@@ -551,7 +551,7 @@ export function StructuresGuide() {
                     </Figure>
                 </Step>
 
-                <Step n={next()} title={tr('Small parts that come up again and again')}>
+                <Step n={next()} title={tr('Functional groups')}>
                     <p>
                         {tr('A few little groups of atoms turn up in drug after drug. Chemists call them functional groups. Knowing them by sight is like knowing common words: you start reading whole pieces at a glance instead of atom by atom.')}
                     </p>
@@ -605,7 +605,7 @@ export function StructuresGuide() {
                     </p>
                 </Step>
 
-                <Step n={next()} title={tr('The formula counts the atoms')}>
+                <Step n={next()} title={tr('Molecular formula')}>
                     <p>
                         {tr('On a substance’s page you will often see a line like C₈H₁₀N₄O₂. That is its molecular formula: which atoms are in the molecule and how many of each, the small number coming after its letter. A letter with no number is just one.')}
                     </p>
@@ -658,7 +658,7 @@ export function StructuresGuide() {
                     </p>
                 </Step>
 
-                <Step n={next()} title={tr('Try it: caffeine')}>
+                <Step n={next()} title={tr('Example: caffeine')}>
                     <p>{tr('Here is caffeine as this site draws it. Tap each step to see it marked:')}</p>
                     <Walkthrough id="caffeine" steps={CAFFEINE} formula="C8H10N4O2" label={tr('Caffeine', undefined, 'structure guide')} />
                     <Link to={{ page: 'substance', id: 'caffeine', structure: true }} className="guide-link">
@@ -667,7 +667,7 @@ export function StructuresGuide() {
                     </Link>
                 </Step>
 
-                <Step n={next()} title={tr('Try it: amphetamine')}>
+                <Step n={next()} title={tr('Example: amphetamine')}>
                     <p>{tr('One more, with a ring, a chain and an amine: the shape shared by a whole family of stimulants.')}</p>
                     <Walkthrough id="amphetamine" steps={AMPHETAMINE} formula="C9H13N" label={tr('Amphetamine', undefined, 'structure guide')} />
                     <Link to={{ page: 'substance', id: 'amphetamine', structure: true }} className="guide-link">
@@ -676,7 +676,7 @@ export function StructuresGuide() {
                     </Link>
                 </Step>
 
-                <Step n={next()} title={tr('Try it: estradiol valerate')}>
+                <Step n={next()} title={tr('Example: estradiol valerate')}>
                     <p>{tr('A bigger one: four rings, many wedges, and a tail. Big drawings are read the same way, one part at a time.')}</p>
                     <Walkthrough id="estradiol-valerate" steps={ESTRADIOL_VALERATE} formula="C23H32O3" scale={1.05} label={tr('Estradiol valerate', undefined, 'structure guide')} />
                     <Link to={{ page: 'substance', id: 'estradiol-valerate', structure: true }} className="guide-link">
@@ -693,7 +693,7 @@ export function StructuresGuide() {
                     <p>{tr('Drag to turn it and pinch to bring it closer. The hydrogens button hides them, which leaves the same skeleton as the flat drawing.')}</p>
                 </Step>
 
-                <Step n={next()} title={tr('What a drawing can’t tell you')}>
+                <Step n={next()} title={tr('Limitations')}>
                     <p>
                         {tr('A drawing says what a substance is, not how strong it is or how safe. Two molecules that look almost alike can act very differently, and one atom moved can make a drug many times stronger: some of the most dangerous drugs differ from milder ones by a line or a letter.')}
                     </p>
@@ -719,7 +719,7 @@ export function StructuresGuide() {
 
                 <section className="guide-step" aria-labelledby="guide-words">
                     <h2 id="guide-words" className="guide-heading">
-                        {tr('Words you may meet')}
+                        {tr('Glossary')}
                     </h2>
                     <dl className="guide-words">
                         {(

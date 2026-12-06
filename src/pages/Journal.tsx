@@ -1451,7 +1451,7 @@ function SubstanceHistory({ id, byId }: { id: string; byId: Map<string, IndexEnt
                         </section>
 
                         <section>
-                            <h2 className="group-heading mb-1">{tr('Every dose')}</h2>
+                            <h2 className="group-heading mb-1">{tr('All doses')}</h2>
                             <div className="settings-section">
                                 {doses.map(i => (
                                     <Link
