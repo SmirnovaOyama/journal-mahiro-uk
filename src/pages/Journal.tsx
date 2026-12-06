@@ -25,6 +25,7 @@ import { courseFor, formatMinutes } from '../lib/time';
 import Doodle from '../components/Doodle';
 import { WeightLog } from '../components/WeightLog';
 import { HrtLog } from '../components/HrtLog';
+import { Feelings, useSessionFeels } from '../components/Feelings';
 import { IngestionForm } from '../components/IngestionForm';
 import { DoseLink } from '../components/DoseLink';
 import { useFeature } from '../lib/features';
@@ -794,6 +795,7 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
         if (s && !s.ingestions.some(i => i.id === id)) go({ page: 'journal', session: s.id }, { replace: true });
     }, [s, id]);
     const meta = (s && data.meta?.[s.id]) || {};
+    const felt = useSessionFeels(s, sessions);
     const details = useDetails(s ? s.ingestions : [], byId);
     // Every dose that may still leave tolerance at the session: up to its
     // end, from far enough back for the longest reset (2.5 months) to reach it.
@@ -1019,10 +1021,13 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
                 />
 
                 {/* The night itself first: drawn large, and over the whole screen on a tap. */}
-                <SessionChartLarge doses={chartDoses(s, details, color)} now={now} title={meta.title || dayLabel(s.start)}>
+                <SessionChartLarge doses={chartDoses(s, details, color)} now={now} title={meta.title || dayLabel(s.start)} marks={felt}>
                     <AlcoholLine s={s} now={now} />
                     <ParacetamolLine doses={s.ingestions} now={now} />
                 </SessionChartLarge>
+
+                {/* How it felt along the way, marked on the chart above. */}
+                <Feelings s={s} sessions={sessions} live={live} />
 
                 {/* What was taken and the tolerance it leaves come next. */}
                 <section className="mt-8">
