@@ -18,7 +18,11 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 /* What to draw: the compound's name as the page gives it, its PubChem CID
    (for the page's link, and so fetch-structures knows the drawing is of
-   the same compound), and its SMILES with every stereocentre. */
+   the same compound), and its SMILES with every stereocentre. With `cid:
+   null`, for a compound PubChem has no number for, the formula and weight
+   RDKit works out are kept on the drawing (scripts/formulas.mjs uses them),
+   and a `cas` given here is the page's CAS number (scripts/cas.mjs), which
+   PubChem and Wikidata can't be asked to agree on without a compound. */
 const LOCAL = {
     // White sugar: α-D-glucopyranosyl-(1→2)-β-D-fructofuranoside.
     sugar: {
@@ -43,6 +47,17 @@ const LOCAL = {
     // drawn as sold: racemic, with no stereocentre marked.
     chlorphenamine: { name: 'Chlorphenamine', cid: 2725, role: 'self', smiles: 'CN(C)CCC(c1ccc(Cl)cc1)c1ccccn1' }, // SOYKEARSMXGVTM-UHFFFAOYSA-N
     guaifenesin: { name: 'Guaifenesin', cid: 3516, role: 'self', smiles: 'COc1ccccc1OCC(O)CO' }, // HSRJKNPTNIJEKV-UHFFFAOYSA-N
+    // The eIF2B activator (scripts/lib/isrib.mjs), drawn as the trans
+    // isomer, the active one. No CID: PubChem wasn't reachable to settle
+    // which of its entries is this compound, so the page credits RDKit for
+    // the formula too. HWEWXFZNGOSYKH-HKUYNNGSSA-N
+    isrib: {
+        name: 'trans-ISRIB',
+        cid: null,
+        role: 'self',
+        cas: '1597403-47-8',
+        smiles: 'O=C(COc1ccc(Cl)cc1)N[C@H]1CC[C@@H](NC(=O)COc1ccc(Cl)cc1)CC1',
+    },
 };
 
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(LOCAL);
@@ -50,10 +65,20 @@ const all = await readStructures(ROOT);
 for (const id of ids) {
     const want = LOCAL[id];
     if (!want) throw new Error(`nothing to draw for ${id}: add it to LOCAL`);
-    const molfile = execFileSync('python3', [path.join(ROOT, 'scripts/draw-structure.py'), want.smiles], { encoding: 'utf8' });
-    const mol = parseMolfile(molfile);
+    const out = execFileSync('python3', [path.join(ROOT, 'scripts/draw-structure.py'), want.smiles], { encoding: 'utf8' });
+    const props = /^#props (\S+) ([\d.]+)$/m.exec(out);
+    const mol = parseMolfile(out);
     if (!mol) throw new Error(`no drawing for ${id}`);
-    all[id] = { cid: want.cid, name: want.name, role: want.role, drawn: 'RDKit', ...mol };
-    console.log(`${id}: ${mol.a.length} atoms, ${mol.b.length} bonds`);
+    all[id] = {
+        cid: want.cid,
+        name: want.name,
+        role: want.role,
+        drawn: 'RDKit',
+        // Only where PubChem has no compound to ask: with a CID its own
+        // answers stand (scripts/formulas.mjs, scripts/cas.mjs).
+        ...(want.cid ? {} : { formula: props?.[1], mass: Number(props?.[2]) || undefined, cas: want.cas }),
+        ...mol,
+    };
+    console.log(`${id}: ${mol.a.length} atoms, ${mol.b.length} bonds${want.cid ? '' : `, ${props?.[1]} ${props?.[2]} g/mol`}`);
 }
 await writeStructures(ROOT, all);

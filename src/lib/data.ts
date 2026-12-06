@@ -146,8 +146,9 @@ export interface Combination {
   ai?: true;
   /** The source a pair written by hand is from (estradiol valerate's,
    *  MtF.wiki; avizafone's, the French label it has; chlorphenamine's,
-   *  its US over-the-counter label). */
-  from?: 'MtF.wiki' | 'ANSM' | 'FDA label';
+   *  its US over-the-counter label; ISRIB's, what the community reports,
+   *  since it has no label anywhere). */
+  from?: 'MtF.wiki' | 'ANSM' | 'FDA label' | 'Community reports';
 }
 
 /** A few sentences quoted from an article, and where they are in it. */

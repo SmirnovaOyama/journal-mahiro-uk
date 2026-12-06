@@ -10,6 +10,11 @@
 // that compound. Every number must pass its check digit. Where they don't
 // agree, or either has none, the substance is left without one.
 //
+// A compound PubChem has no number for (ISRIB) can't be asked about at all:
+// its number is written by hand beside its drawing in
+// scripts/draw-structures.mjs, from the source its entry names, and still
+// has to pass its check digit.
+//
 // The answers are kept in scripts/data/cas.json, by compound, and committed,
 // so running the data sync again never loses them: only compounds not in it
 // yet are asked about. A number corrected by hand there stays.
@@ -99,7 +104,10 @@ for (const f of (await fs.readdir(DIR)).filter(f => f.endsWith('.json'))) {
     const file = path.join(DIR, f);
     const d = JSON.parse(await fs.readFile(file, 'utf8'));
     const s = structures[d.id];
-    const cas = s?.role === 'self' && s.cid ? table[String(s.cid)] : null;
+    // Where PubChem has no compound for it, the two sources can't be asked
+    // to agree: the number is the one written by hand beside its drawing
+    // (scripts/draw-structures.mjs), from the source the entry names.
+    const cas = s?.role === 'self' ? (s.cid ? table[String(s.cid)] : (s.cas ?? null)) : null;
     const before = d.cas;
     delete d.cas;
     if (cas && isCas(cas)) {

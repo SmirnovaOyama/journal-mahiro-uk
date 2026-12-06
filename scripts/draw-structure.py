@@ -1,6 +1,8 @@
 """A molecule's 2D drawing from its SMILES, worked out here with RDKit
 rather than fetched from PubChem: prints a V2000 molfile, with bonds about
-1 unit long as PubChem's are, and wedges at each stereocentre.
+1 unit long as PubChem's are, and wedges at each stereocentre, and after it
+one line of its formula and weight, for a compound PubChem has no number
+for (scripts/draw-structures.mjs reads it).
 
     python3 scripts/draw-structure.py 'SMILES'
 
@@ -10,12 +12,13 @@ scripts/draw-structures.mjs runs it. Needs RDKit: pip install rdkit
 import sys
 
 from rdkit import Chem
-from rdkit.Chem import rdDepictor
+from rdkit.Chem import Descriptors, rdDepictor, rdMolDescriptors
 
 smiles = sys.argv[1]
 mol = Chem.MolFromSmiles(smiles)
 if mol is None:
     sys.exit(f"not a SMILES RDKit can read: {smiles}")
+parsed = mol
 
 # CoordGen lays out rings and their links the way chemists draw them, ring
 # systems upright and chains in zigzags; then the drawing is turned so its
@@ -43,3 +46,6 @@ for b in mol.GetBonds():
     if b.GetBeginAtom().GetAtomicNum() == 1 or b.GetEndAtom().GetAtomicNum() == 1:
         b.SetBondDir(Chem.BondDir.NONE)
 print(Chem.MolToMolBlock(mol, forceV3000=False))
+# The formula and weight of the molecule as drawn, for formulas.mjs to use
+# where there is no PubChem compound to ask about.
+print(f"#props {rdMolDescriptors.CalcMolFormula(parsed)} {Descriptors.MolWt(parsed):.2f}")

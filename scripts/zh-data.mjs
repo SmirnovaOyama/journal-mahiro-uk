@@ -81,6 +81,7 @@ const TAIWAN = {
     avizafone: '阿維扎封',
     chlorphenamine: '氯苯那敏',
     guaifenesin: '愈創甘油醚',
+    isrib: 'ISRIB',
     'black-tea': '紅茶',
     // The mood stabiliser, which no Wikidata label gave a Chinese name.
     lithium: '鋰鹽',
@@ -169,6 +170,7 @@ const MAINLAND = {
     avizafone: '阿维扎封',
     chlorphenamine: '氯苯那敏',
     guaifenesin: '愈创甘油醚',
+    isrib: 'ISRIB',
     'black-tea': '红茶',
     lithium: '锂盐',
     'green-tea': '绿茶',
@@ -362,6 +364,11 @@ const HAND_OTHER = {
         search: '愈創甘油醚, 愈创甘油醚, 愈創木酚甘油醚, 愈创木酚甘油醚, 甘油愈創木酯, 甘油愈创木酯, 祛痰藥, 祛痰药, 化痰藥, 化痰药, 止咳糖漿, 止咳糖浆, 白兔, 白兔糖漿, 白兔糖浆, 白兔口服液',
         hant: '愈創木酚甘油醚, 甘油愈創木酯',
         hans: '愈创木酚甘油醚, 甘油愈创木酯',
+    },
+    isrib: {
+        search: 'ISRIB, 整合壓力反應抑制劑, 综合应激反应抑制剂, 壓力反應抑制劑, 应激反应抑制剂, 反式 ISRIB, A15, ISRIB-A15, eIF2B, eIF2α, 益智藥, 益智药, 聰明藥, 聪明药, 腦霧, 脑雾, 腦損傷, 脑损伤, 腦外傷, 脑外伤, 腦震盪, 脑震荡, 記憶增強, 记忆增强, 認知增強, 认知增强',
+        hant: '整合壓力反應抑制劑, 反式 ISRIB',
+        hans: '综合应激反应抑制剂, 反式 ISRIB',
     },
     avizafone: {
         search: '阿維扎封, 阿维扎封, 前藥, 前药, 地西泮前藥, 地西泮前药, 安定前藥, 安定前药, 水溶性地西泮, 賴氨酸地西泮, 赖氨酸地西泮, 神經毒劑, 神经毒剂, 神經性毒劑, 神经性毒剂, 沙林, 索曼, 塔崩, 自動注射器, 自动注射器, 解毒劑, 解毒剂, 阿托平, 阿托品, 氯解磷定, 苯二氮平類, 苯二氮䓬类',

@@ -1006,6 +1006,7 @@ const zh: Record<string, string> = {
     'Source code': '原始碼',
     // pages/Updates.tsx
     'Settings, General lets you choose whether sessions are marked with solid dots or hollow rings.': '「設定」的「一般」裡可以選每一場前面的標記用實心圓點還是空心圓環。',
+    'ISRIB is in the catalogue: what it does to the stress response, the animal studies behind it, and the amounts people report taking, which are nobody’s clinical dose.': '「目錄」新增 ISRIB：它對壓力反應做了什麼、背後的動物實驗，以及社群報告的用量，那些都不是任何人的臨床劑量。',
     'Session marks': '場次標記',
     'Solid dots': '實心圓點',
     'Hollow rings': '空心圓環',
