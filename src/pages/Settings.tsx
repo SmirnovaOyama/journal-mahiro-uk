@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { usePixelCats, type CatStyle } from '../contexts/PixelCatContext';
 import { useChristmas, type ChristmasParts } from '../lib/season';
+import { setMarkStyle, useMarkStyle, type MarkStyle } from '../lib/session-mark';
+import { SessionMark } from '../components/SessionMark';
 import PixelCat from '../components/PixelCat';
 import { go, useOpenedFromLink, type SettingsSub } from '../lib/router';
 import { formatWeight, useRecent, useSaved, useTheme, useWeight, type ThemeChoice } from '../lib/store';
-import { exportFile, merge, parseImport, useJournal, useWeights } from '../lib/journal';
+import { exportFile, merge, PALETTE, parseImport, useJournal, useWeights } from '../lib/journal';
 import { loadIndex, resolveName } from '../lib/data';
 import PageHeader, { PAGE_COLUMN } from '../components/PageHeader';
 import { rowBleed, settingsSection } from '../components/SettingsListItem';
@@ -132,6 +134,8 @@ const ClearRow: React.FC<{ label: string; ask: string; count: number; countText:
 
 // Hard stops rather than a blend, in equal fifths, as hrt draws them.
 /** The hats the cats can wear in December, as drawn in PixelCat, and none. */
+/** Four of the journal's colours, for the session mark choice. */
+const MARK_SAMPLE = PALETTE.slice(0, 4);
 const HAT_CHOICES: ChristmasParts['hat'][] = ['holly', 'slouch', 'small', 'none'];
 
 const CAT_STYLE_SWATCHES: { id: CatStyle; background: string }[] = [
@@ -146,6 +150,7 @@ const CAT_STYLE_SWATCHES: { id: CatStyle; background: string }[] = [
 
 export function Settings({ sub }: { sub?: SettingsSub }) {
     const { choice, setChoice } = useTheme();
+    const markStyle = useMarkStyle();
     const { showCats, setShowCats, catStyle, setCatStyle } = usePixelCats();
     const christmas = useChristmas();
     const recent = useRecent();
@@ -239,6 +244,30 @@ export function Settings({ sub }: { sub?: SettingsSub }) {
                         value={themeLabel(choice)}
                         onClick={() => open('appearance')}
                     />
+                    {/* Drawn as they'd look, so the choice is seen rather than named. */}
+                    <div className={`${rowBase} cursor-default`}>
+                        <span className={rowLabel}>{tr('Session marks')}</span>
+                        <div className="flex items-center gap-2">
+                            {(['solid', 'ring'] as MarkStyle[]).map(id => {
+                                const name = id === 'solid' ? tr('Solid dots') : tr('Hollow rings');
+                                const picked = markStyle === id;
+                                return (
+                                    <button
+                                        key={id}
+                                        onClick={() => setMarkStyle(id)}
+                                        aria-label={name}
+                                        title={name}
+                                        aria-pressed={picked}
+                                        className={`grid h-10 w-12 shrink-0 place-items-center rounded-[var(--radius-md)] border-(length:--hairline) ${
+                                            picked ? 'border-[var(--accent)] ring-1 ring-[var(--accent)]' : 'border-[var(--border)]'
+                                        }`}
+                                    >
+                                        <SessionMark look={id} colors={MARK_SAMPLE} />
+                                    </button>
+                                );
+                            })}
+                        </div>
+                    </div>
                     <NavRow
                         label={tr('Body weight')}
                         value={weight.kg ? formatWeight(weight.kg, weight.unit) : tr('Not set')}

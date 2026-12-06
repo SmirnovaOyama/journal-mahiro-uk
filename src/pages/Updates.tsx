@@ -16,7 +16,7 @@ interface Day {
 const days = (): Day[] => [
     {
         date: '2026-12-06',
-        lines: [tr('Each session in your journal is marked with a solid dot in each substance’s colour instead of a ring. Four or more sit round in a little pinwheel, up to ten, so every colour shows.')],
+        lines: [tr('Each session in your journal is marked with a solid dot in each substance’s colour instead of a ring. Four or more sit round in a little pinwheel, up to ten, so every colour shows.'), tr('Settings, General lets you choose whether sessions are marked with solid dots or hollow rings.')],
     },
     {
         date: '2026-12-05',

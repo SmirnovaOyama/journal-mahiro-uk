@@ -1,18 +1,25 @@
 import { useId } from 'react';
+import { useMarkStyle, type MarkStyle } from '../lib/session-mark';
 
 /* A session's mark: what was taken, as a solid disc in each substance's
    colour, the first taken on the left. Two or three sit in a row, each
    tucked a little under the next; four or more sit round the centre as a
    pinwheel, smaller the more there are, each under one neighbour and over the other, so every colour
    shows as much as the rest. A thin cut of the page's own colour keeps each
-   disc's edge clear where they meet. It was a ring in each colour before. */
+   disc's edge clear where they meet. Settings can make them hollow rings
+   instead, laid out the same way: each ring's inside is the page's colour,
+   so the one on top hides what it covers. */
 
 /** Past this the discs would be specks. */
 const MAX = 10;
 const GAP = 1.5;
 
+const RING = 2.25;
+
 /** A session's mark: a disc in each colour, in a row (four or more in a pinwheel). */
-export function SessionMark({ colors, size = 28 }: { colors: string[]; size?: number }) {
+export function SessionMark({ colors, size = 28, look }: { colors: string[]; size?: number; look?: MarkStyle }) {
+    const chosen = useMarkStyle();
+    const ring = (look ?? chosen) === 'ring';
     const clip = 'sm' + useId().replace(/[^\w-]/g, '');
     const shown = colors.length ? colors.slice(0, MAX) : ['var(--border-strong)'];
     const n = shown.length;
@@ -55,6 +62,19 @@ export function SessionMark({ colors, size = 28 }: { colors: string[]; size?: nu
     }
     const disc = (k: number, clipPath?: string) => {
         const cut = k > 0 || !!clipPath;
+        if (ring)
+            return (
+                <circle
+                    key={clipPath ? 'top' : k}
+                    cx={at[k][0]}
+                    cy={at[k][1]}
+                    r={r - RING / 2}
+                    fill="var(--bg)"
+                    stroke={shown[k]}
+                    strokeWidth={RING}
+                    clipPath={clipPath}
+                />
+            );
         return (
             <circle
                 key={clipPath ? 'top' : k}
