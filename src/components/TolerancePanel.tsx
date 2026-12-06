@@ -1,0 +1,247 @@
+import { useMemo, useState } from 'react';
+import type { IndexEntry } from '../lib/data';
+import { useJournal } from '../lib/journal';
+import { useDetails } from '../lib/useIndex';
+import { dataText, dateLocale, phraseList, tr } from '../lib/i18n';
+import { ASSUMED_BUILD, dayNo, levelAt, runOf, seriesOf, untilLevel } from '../lib/tolerance';
+import { toleranceRows } from './ToleranceChart';
+import { HrtChart } from './HrtChart';
+import LevelRail from './LevelRail';
+import Segmented from './Segmented';
+
+/* The journal's Tolerance tab: for one active ingredient at a time, how
+   tolerant the doses so far are estimated to have left you (lib/tolerance.ts),
+   laid out as the HRT tab lays out a hormone level. The number now on a
+   scale whose upper half is "above half"; the level over the last weeks and
+   how it fades from here if nothing more is taken; the days it passes half
+   and is gone; the days it was used, as a calendar; and what the data
+   itself says about building and fading. */
+
+const DAY = 86_400_000;
+const muted = 'text-[var(--text-muted)]';
+const on = 'text-[var(--text)]';
+const RANGES = [
+    { id: '30', label: '30 d' },
+    { id: '90', label: '90 d' },
+] as const;
+const WEEKS = 12;
+
+const dayText = (t: number, now: number) =>
+    new Date(t).toLocaleDateString(dateLocale(), { day: 'numeric', month: 'short', ...(new Date(t).getFullYear() !== new Date(now).getFullYear() ? { year: 'numeric' } : {}) });
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** The days something was used, the last twelve weeks: a column a week,
+ *  Monday at the top, today the last square. */
+function UseCalendar({ times, now }: { times: number[]; now: number }) {
+    const used = new Map<number, number>();
+    for (const t of times) used.set(dayNo(t), (used.get(dayNo(t)) ?? 0) + 1);
+    const today = dayNo(now);
+    // Monday of this week, then back.
+    const weekday = (new Date(now).getDay() + 6) % 7;
+    const first = today - weekday - (WEEKS - 1) * 7;
+    const midnight = new Date(now);
+    midnight.setHours(0, 0, 0, 0);
+    const dateOf = (d: number) => new Date(midnight.getTime() + (d - today) * DAY + DAY / 2);
+    return (
+        <div dir="ltr" className="grid gap-1" style={{ gridTemplateColumns: `repeat(${WEEKS}, minmax(0, 1fr))` }} role="img" aria-label={tr('The days it was used in the last twelve weeks')}>
+            {Array.from({ length: WEEKS }, (_, w) => {
+                const monday = dateOf(first + w * 7);
+                const sunday = dateOf(first + w * 7 + 6);
+                // The week a month begins in says so.
+                const month = w === 0 || sunday.getDate() <= 7 ? (sunday.getDate() <= 7 ? sunday : monday).toLocaleDateString(dateLocale(), { month: 'short' }) : '';
+                return (
+                    <div key={w} className="flex flex-col gap-1">
+                        <span className={`h-4 whitespace-nowrap text-xs leading-none ${muted}`}>{month}</span>
+                        {Array.from({ length: 7 }, (_, i) => {
+                            const d = first + w * 7 + i;
+                            const n = used.get(d) ?? 0;
+                            return (
+                                <span
+                                    key={i}
+                                    className={`aspect-square rounded-[3px] ${d > today ? '' : n ? 'bg-[var(--accent)]' : 'bg-[var(--surface-muted)]'} ${d === today ? 'outline outline-1 outline-offset-1 outline-[var(--text-muted)]' : ''}`}
+                                    style={n ? { opacity: n > 1 ? 1 : 0.6 } : undefined}
+                                />
+                            );
+                        })}
+                    </div>
+                );
+            })}
+        </div>
+    );
+}
+
+export function TolerancePanel({
+    byId,
+    now,
+    names,
+    since,
+}: {
+    byId: Map<string, IndexEntry>;
+    now: number;
+    names: (substance: string) => string;
+    /** "3 h", "5 days". */
+    since: (t: number, now: number) => string;
+}) {
+    const { data } = useJournal();
+    const [range, setRange] = useState<(typeof RANGES)[number]['id']>('30');
+    const [picked, setPicked] = useState<string | null>(null);
+    // Far enough back for the slowest to have faded (2.5 months) before the
+    // chart's first day.
+    const doses = useMemo(() => data.ingestions.filter(i => i.time <= now && i.time >= now - 200 * DAY), [data.ingestions, now]);
+    const ids = useMemo(() => [...new Set(doses.map(i => i.substance).filter(s => byId.has(s)))], [doses, byId]);
+    const details = useDetails(ids);
+
+    const { rows: all, unknown } = useMemo(() => toleranceRows(doses, details, now), [doses, details, now]);
+    const rows = all
+        .map(r => ({ ...r, level: levelAt(r.steps, r.tol, now), last: r.times[r.times.length - 1] }))
+        .filter(r => r.level > 0 || r.last >= now - 90 * DAY)
+        .sort((a, b) => b.level - a.level || b.last - a.last);
+    const r = rows.find(x => x.id === picked) ?? rows[0];
+
+    if (!r)
+        return (
+            <p className={`text-sm ${muted}`}>
+                {unknown.length ? tr('No tolerance is documented for {0}.', { 0: phraseList(unknown.map(names)) }) : tr('Nothing logged in this period.')}
+            </p>
+        );
+
+    const pct = Math.round(r.level * 100);
+    const lastStep = r.steps[r.steps.length - 1];
+    const halfOn = lastStep.t + untilLevel(lastStep.level, 0.5, r.tol);
+    const goneOn = lastStep.t + untilLevel(lastStep.level, 0, r.tol);
+    // Days in a row up to today, or up to yesterday while today has none yet.
+    const run = Math.max(runOf(r.times, now), runOf(r.times, now - DAY));
+    const days = Number(range);
+    const from = now - days * DAY;
+    const to = now + Math.max(7, days / 3) * DAY;
+    const past = seriesOf(r.steps, r.tol, from, now);
+    const ahead = seriesOf(r.steps, r.tol, now, to, 60);
+    const usedDays = new Set(r.times.filter(t => t >= now - 30 * DAY).map(dayNo)).size;
+    const status = r.level > 0.5 ? tr('Above half') : r.level > 0 ? tr('Some left') : tr('Back to normal');
+
+    const t = details[r.id]?.tolerance ?? r.sources.map(x => details[x]?.tolerance).find(Boolean);
+    const stage = (label: string) => t?.milestones?.find(m => m.label === label)?.value;
+    const after = (v: string) => (/\d/.test(v) ? tr('After about {0}', { 0: dataText(v) }) : cap(dataText(v)));
+    const buildText = stage('Full tolerance') ?? t?.buildUp;
+    const halfText = stage('Half tolerance');
+    const resetText = stage('Baseline') ?? t?.reset;
+    const cross = (t?.crossTolerances ?? []).flatMap(c => c.items);
+
+    const facts: [string, string][] = [
+        ...(r.level > 0.5 ? [[tr('Down to half'), dayText(halfOn, now)] as [string, string]] : []),
+        r.level > 0 ? [tr('Back to normal'), dayText(goneOn, now)] : [tr('Back to normal'), tr('since {0}', { 0: dayText(goneOn, now) })],
+        [tr('Last taken'), tr('{0} ago', { 0: since(r.last, now) })],
+        [tr('Used in the last 30 days'), usedDays === 1 ? tr('1 day') : tr('{0} days', { 0: usedDays })],
+        ...(r.sources.length > 1 || r.sources[0] !== r.id ? [[tr('Taken as'), phraseList(r.sources.map(names))] as [string, string]] : []),
+    ];
+
+    return (
+        <div>
+            {rows.length > 1 && (
+                <Segmented className="mb-7" aria-label={tr('Substance')} options={rows.map(x => ({ id: x.id, label: names(x.id) }))} value={r.id} onChange={setPicked} />
+            )}
+
+            <section className="mb-8">
+                <p className={`text-sm ${muted}`}>{tr('Estimated tolerance')}</p>
+                <div className="mt-3 flex items-baseline gap-2">
+                    <span className={`text-[44px] leading-none font-light tracking-tight tabular-nums ${on}`}>{pct}</span>
+                    <span className={`text-sm ${muted}`}>%</span>
+                    {run > 0 && (
+                        <span className={`ms-auto whitespace-nowrap text-sm tabular-nums ${muted}`}>
+                            {tr('Streak')} <span className={on}>{run === 1 ? tr('1 day') : tr('{0} days', { 0: run })}</span>
+                        </span>
+                    )}
+                </div>
+                <div className="mt-7">
+                    <LevelRail key={r.id} linear value={pct} band={{ low: 50, high: 100 }} domain={[0, 100]} label={status} tone="text-[var(--accent-ink)]" />
+                </div>
+            </section>
+
+            <section className="mb-9 border-t-(length:--hairline) border-[var(--border)] pt-6">
+                <div className="flex items-center justify-between gap-3">
+                    <h2 className={`text-base font-medium ${on}`}>{tr('Tolerance (predicted)')}</h2>
+                    <div role="group" aria-label={tr('How far back')} className="inline-flex shrink-0 gap-0.5">
+                        {RANGES.map(o => (
+                            <button
+                                key={o.id}
+                                type="button"
+                                aria-pressed={o.id === range}
+                                onClick={() => setRange(o.id)}
+                                className={`h-7 rounded-full px-3 text-xs font-medium tabular-nums transition-colors ${o.id === range ? 'bg-[var(--surface-muted)] text-[var(--text)]' : muted}`}
+                            >
+                                {o.label}
+                            </button>
+                        ))}
+                    </div>
+                </div>
+                <div className="mt-3">
+                    <HrtChart
+                        key={`${r.id}:${range}`}
+                        past={past}
+                        ahead={ahead}
+                        labs={[]}
+                        band={{ low: 50, high: 100 }}
+                        unit="%"
+                        decimals={0}
+                        now={now}
+                        from={from}
+                        to={to}
+                        max={100}
+                        aheadNote={tr('if nothing more is taken')}
+                        label={tr('Estimated tolerance over time; press and slide along it to read it')}
+                    />
+                </div>
+            </section>
+
+            <section className="mb-9 border-t-(length:--hairline) border-[var(--border)]">
+                {facts.map(([k, v]) => (
+                    <div key={k} className="flex items-center justify-between gap-4 border-b-(length:--hairline) border-[var(--border)] py-4">
+                        <span className={`text-sm ${on}`}>{k}</span>
+                        <span className={`text-end text-sm tabular-nums ${muted}`}>{v}</span>
+                    </div>
+                ))}
+            </section>
+
+            <section className="mb-9">
+                <h2 className={`mb-4 text-base font-medium ${on}`}>{tr('Days used')}</h2>
+                <UseCalendar times={r.times} now={now} />
+            </section>
+
+            {(buildText || halfText || resetText || cross.length > 0) && (
+                <section className="mb-4">
+                    <h2 className={`mb-1 text-base font-medium ${on}`}>{tr('From the data')}</h2>
+                    <dl>
+                        {buildText && (
+                            <div className="fact-row">
+                                <dt>{tr('Builds up')}</dt>
+                                <dd>{cap(dataText(buildText))}</dd>
+                            </div>
+                        )}
+                        {halfText && (
+                            <div className="fact-row">
+                                <dt>{tr('Down to half')}</dt>
+                                <dd>{after(halfText)}</dd>
+                            </div>
+                        )}
+                        {resetText && (
+                            <div className="fact-row">
+                                <dt>{tr('Back to normal')}</dt>
+                                <dd>{after(resetText)}</dd>
+                            </div>
+                        )}
+                        {cross.length > 0 && (
+                            <div className="fact-row">
+                                <dt>{tr('Also lowers the effect of')}</dt>
+                                <dd>{cross.map(dataText).join(tr(', '))}</dd>
+                            </div>
+                        )}
+                    </dl>
+                    {r.tol.build === null && (
+                        <p className={`mt-3 text-xs ${muted}`}>{tr('The data gives no number of days for building up, so the estimate takes {0} days in a row as full.', { 0: ASSUMED_BUILD })}</p>
+                    )}
+                </section>
+            )}
+            {unknown.length > 0 && <p className={`mt-6 text-xs ${muted}`}>{tr('No tolerance is documented for {0}.', { 0: phraseList(unknown.map(names)) })}</p>}
+        </div>
+    );
+}

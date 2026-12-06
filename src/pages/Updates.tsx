@@ -17,7 +17,7 @@ const days = (): Day[] => [
     {
         date: '2026-12-06',
         lines: [
-            tr('Journal has a Tolerance tab: how tolerant each thing you take has left you today, how many days in a row you’ve used it, and when it drops to half and back to normal.'),
+            tr('Journal has a Tolerance tab: an estimate of how tolerant each thing you take has left you, as a percentage on a curve that runs ahead to show it fading, with the days it drops to half and is back to normal, and a calendar of the days you used it.'),
             tr('Journal has an HRT tab with what Oyama’s HRT Tracker does: log estradiol, testosterone, cyproterone and other HRT doses and see the estimated hormone level now and over time, on the Tracker’s own model.'),
             tr('Write down an HRT plan and each day’s doses show under Today, logged with one press; the curve is drawn ahead as the plan would carry it.'),
             tr('Blood test results are drawn on the HRT curve and the estimate is fitted to them, with the Tracker’s methods to choose from.'),

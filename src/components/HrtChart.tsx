@@ -26,6 +26,9 @@ export function HrtChart({
     now,
     from,
     to,
+    max,
+    aheadNote,
+    label,
 }: {
     past: LevelPoint[];
     ahead: LevelPoint[];
@@ -36,6 +39,12 @@ export function HrtChart({
     now: number;
     from: number;
     to: number;
+    /** The top of the scale, where it is fixed (a percentage). */
+    max?: number;
+    /** What a reading ahead of now is said to depend on, and the chart's name,
+     *  where they aren't the HRT plan's and level's. */
+    aheadNote?: string;
+    label?: string;
 }) {
     const box = useRef<HTMLDivElement>(null);
     const [W, setW] = useState(600);
@@ -57,7 +66,7 @@ export function HrtChart({
     const all = [...past, ...ahead];
     const seen = labs.filter(l => l.t >= from && l.t <= to);
     // The scale ends on a round number a little over the highest thing drawn.
-    const peak = Math.max(band.high * 1.1, ...all.map(p => p.v), ...seen.map(p => p.v));
+    const peak = max ?? Math.max(band.high * 1.1, ...all.map(p => p.v), ...seen.map(p => p.v));
     const step = [10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000].find(s => peak / s <= 4.5) ?? 5000;
     const top = Math.ceil(peak / step) * step;
     const grid = Array.from({ length: Math.round(top / step) + 1 }, (_, i) => i * step);
@@ -134,7 +143,7 @@ export function HrtChart({
 
     return (
         <div ref={box} className="relative -mx-4 md:-mx-6 cursor-crosshair" style={{ touchAction: 'pan-y' }} {...scrub.handlers}>
-            <svg width={W} height={H} className="block tabular-nums select-none" style={{ overflow: 'visible' }} role="img" aria-label={tr('Estimated level over time; press and slide along it to read it')}>
+            <svg width={W} height={H} className="block tabular-nums select-none" style={{ overflow: 'visible' }} role="img" aria-label={label ?? tr('Estimated level over time; press and slide along it to read it')}>
                 <rect x={LEFT} width={plotW} y={y(band.high)} height={Math.max(0, y(band.low) - y(band.high))} fill="var(--accent)" opacity={0.07} />
                 {grid.map(g => (
                     <g key={g}>
@@ -179,7 +188,7 @@ export function HrtChart({
             {hit && (
                 <div className="chart-readout pointer-events-none absolute top-1" style={onRight ? { left: hx + 10 } : { right: W - hx + 10 }} aria-live="polite">
                     <p className="font-medium tabular-nums text-[var(--text)]">{`${fmt(hit.v)} ${unit}`}</p>
-                    <p className="whitespace-nowrap text-[var(--text-muted)]">{`${dayOf(hit.t)}, ${clockOf(hit.t)}${hit.t > now ? `, ${tr('if the plan is kept')}` : ''}`}</p>
+                    <p className="whitespace-nowrap text-[var(--text-muted)]">{`${dayOf(hit.t)}, ${clockOf(hit.t)}${hit.t > now ? `, ${aheadNote ?? tr('if the plan is kept')}` : ''}`}</p>
                 </div>
             )}
         </div>

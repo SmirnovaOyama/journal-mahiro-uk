@@ -4,6 +4,7 @@ import { dateLocale, phraseList, tr } from '../lib/i18n';
 import { ChevronDown } from './icons';
 import { activeIngredientOf } from '../lib/traits';
 import { useScrub } from './scrub';
+import { stepsOf, untilLevel, type Step } from '../lib/tolerance';
 
 /* What tolerance the doses up to a session left, as PsychonautWiki Journal
    draws it under a session, in Oyama's hand: one row for each thing that
@@ -12,13 +13,9 @@ import { useScrub } from './scrub';
    others': a can of Monster and a cup of green tea are one row, caffeine,
    with where it came from beside the name.
 
-   From each dose the bar is lighter until tolerance is back to normal (the
-   data's "Baseline"). It is darker, tolerance above half, only once it has
-   had the time to build that the data gives ("Within 1 - 4 days of daily
-   use": four days in a row), and then until it is halved ("Half
-   tolerance"), taking the longer end of each range. Where tolerance comes
-   at once (a psychedelic), every dose is darker; where the data only says
-   "with prolonged use", it is never drawn darker, as no number says when.
+   The bars are the estimate's (lib/tolerance.ts): lighter from each dose
+   until what it left has faded to nothing, darker while the level is above
+   half, which for most things takes days of use in a row.
    Doses close together run into one bar. A dotted upright marks the session
    ("here"), and another today, when that's later and on the chart.
 
@@ -79,12 +76,6 @@ export function toleranceOf(d?: Detail): { half: number; reset: number; build: n
     return { half: half && half < reset ? half : reset / 2, reset, build };
 }
 
-/** The day a time falls on, counted from 1970 in the reader's own time. */
-const dayNo = (t: number) => {
-    const d = new Date(t);
-    return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY);
-};
-
 /** Spans that touch or overlap, as one. */
 function merge(spans: [number, number][]): [number, number][] {
     const out: [number, number][] = [];
@@ -102,20 +93,13 @@ export interface ToleranceRow {
     /** What it came in, each once, the earliest first. */
     sources: string[];
     tol: NonNullable<ReturnType<typeof toleranceOf>>;
-    /** Each dose's time, oldest first. */
+    /** Each dose's time, oldest first, and the estimated level after each. */
     times: number[];
+    steps: Step[];
     /** Above half, and some tolerance left: spans of time. */
     full: [number, number][];
     half: [number, number][];
     first: number;
-}
-
-/** Days of use in a row up to the day t falls on (0 when nothing that day). */
-export function runOf(times: number[], t: number): number {
-    const days = new Set(times.map(dayNo));
-    let n = 0;
-    for (let d = dayNo(t); days.has(d); d--) n++;
-    return n;
 }
 
 /** Each active ingredient's tolerance from the doses up to `until`, and
@@ -142,10 +126,11 @@ export function toleranceRows(doses: ToleranceDose[], details: Record<string, De
             if (sources.some(x => details[x])) unknown.push(id);
             continue;
         }
-        // Above half only once it has had its days in a row to build.
-        const full = tol.build === null ? [] : merge(times.filter(t => runOf(times, t) >= tol.build!).map(t => [t, t + tol.half]));
-        const half = merge(times.map(t => [t, t + tol.reset]));
-        rows.push({ id, sources, tol, times, full, half, first: times[0] });
+        // The estimate's (lib/tolerance.ts): above half, and any left at all.
+        const steps = stepsOf(times, tol);
+        const full = merge(steps.filter(x => x.level > 0.5).map(x => [x.t, x.t + untilLevel(x.level, 0.5, tol)]));
+        const half = merge(steps.map(x => [x.t, x.t + untilLevel(x.level, 0, tol)]));
+        rows.push({ id, sources, tol, times, steps, full, half, first: times[0] });
     }
     rows.sort((a, b) => a.first - b.first);
     return { rows, unknown };
