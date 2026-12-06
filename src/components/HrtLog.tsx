@@ -926,22 +926,7 @@ export function HrtLog({ now, adding, setAdding }: { now: number; adding: boolea
                                 <h2 className={`text-base font-medium ${on}`}>{tr('Level over time (predicted)')}</h2>
                                 <Pills label={tr('How far back')} options={RANGES} value={range} onChange={setRange} />
                             </div>
-                            <div className={`mt-3 flex items-center justify-between text-xs ${muted}`}>
-                                <span className="inline-flex flex-wrap items-center gap-x-1.5 gap-y-1">
-                                    <span className="inline-block h-0.5 w-4 rounded-full bg-[var(--accent)]" />
-                                    {masc ? tr('Testosterone') : tr('Estradiol')}
-                                    <span className="ms-3 inline-block h-2.5 w-4 rounded-sm bg-[var(--accent)] opacity-15" />
-                                    {tr('Target')}
-                                    {ahead.length > 1 && (
-                                        <>
-                                            <span className="ms-3 inline-block h-0 w-4 border-t-2 border-dashed border-[var(--accent)] opacity-70" />
-                                            {tr('If the plan is kept')}
-                                        </>
-                                    )}
-                                </span>
-                                {!masc && calibration.method !== 'off' && calibration.n > 0 && <span className="tabular-nums">{tr('Calibration ×{0}', { 0: factor(nowH).toFixed(2) })}</span>}
-                            </div>
-                            <div className="mt-1">
+                            <div className="mt-3">
                                 <HrtChart past={past} ahead={ahead} labs={labDots} band={band} unit={unit} decimals={masc ? 0 : 1} now={now} from={from} to={to} />
                             </div>
                         </section>
