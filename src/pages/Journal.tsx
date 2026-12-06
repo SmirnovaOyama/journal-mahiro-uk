@@ -42,12 +42,12 @@ import { ShowMore } from '../components/ShowMore';
 import { KeepNote } from '../components/KeepNote';
 import { LoadSwatch, SessionChart, SessionChartLarge, loadColor, loadName, whereEach, type ChartDose } from '../components/SessionChart';
 import { loadKindOf, loads, stacks } from '../lib/curve';
-import { ToleranceChart } from '../components/ToleranceChart';
+import { ToleranceChart, runOf, toleranceRows } from '../components/ToleranceChart';
 import { SessionMark } from '../components/SessionMark';
 import { rowBleed } from '../components/SettingsListItem';
 import { ChevronDown, ChevronRight, Close, Heart, Plus, Trash } from '../components/icons';
 import { DangerAsk } from '../components/DangerAsk';
-import { currentLang, dateLocale, isZh, phraseList, roaName, tr } from '../lib/i18n';
+import { currentLang, dataText, dateLocale, isZh, phraseList, roaName, tr } from '../lib/i18n';
 import { toPageTop } from '../lib/scroll';
 import { SavePicture, usePictureLook, usePictureStyle, usePictures, withLook } from '../components/PictureExport';
 import type { NightPicture as Picture, Status } from '../lib/picture';
@@ -510,7 +510,7 @@ export function Journal({
     index: IndexEntry[] | null;
     byId: Map<string, IndexEntry>;
     session?: string;
-    view?: 'stats' | 'weight' | 'hrt';
+    view?: 'stats' | 'tolerance' | 'weight' | 'hrt';
     substance?: string;
 }) {
     if (substance) return <SubstanceHistory id={substance} byId={byId} />;
@@ -518,15 +518,16 @@ export function Journal({
     return <JournalHome index={index} byId={byId} view={view} />;
 }
 
-const JOURNAL_TAB_ORDER = ['log', 'stats', 'weight', 'hrt'] as const;
+const JOURNAL_TAB_ORDER = ['log', 'stats', 'tolerance', 'weight', 'hrt'] as const;
 const JOURNAL_TABS = [
     { id: 'log', label: 'Log' },
     { id: 'stats', label: 'Stats' },
+    { id: 'tolerance', label: 'Tolerance' },
     { id: 'weight', label: 'Weight' },
     { id: 'hrt', label: 'HRT' },
 ] as const;
 
-function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: Map<string, IndexEntry>; view?: 'stats' | 'weight' | 'hrt' }) {
+function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: Map<string, IndexEntry>; view?: 'stats' | 'tolerance' | 'weight' | 'hrt' }) {
     const { data, add } = useJournal();
     const now = useNow();
     // Opened from a substance's Log: the way back to it.
@@ -671,6 +672,8 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
                         <WeightLog />
                     ) : view === 'stats' ? (
                         <Stats byId={byId} now={now} />
+                    ) : view === 'tolerance' ? (
+                        <TolerancePanel byId={byId} now={now} />
                     ) : count === 0 ? (
                         adding ? null : (
                             <div className="flex flex-col items-center text-center pt-6 pb-10">
@@ -1341,6 +1344,133 @@ function Stats({ byId, now }: { byId: Map<string, IndexEntry>; now: number }) {
             ) : (
                 <p className={`text-sm ${muted}`}>{tr('Nothing logged in this period.')}</p>
             )}
+        </div>
+    );
+}
+
+/* ── tolerance ──────────────────────────────────────────────────────── */
+
+const DAY_MS = 86_400_000;
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const shortDay = (t: number) => new Date(t).toLocaleDateString(dateLocale(), { day: 'numeric', month: 'short' });
+
+/** Where each active ingredient's tolerance stands today, from every dose:
+ *  the chart a session has, drawn up to now, then for each one how far it
+ *  is, how it got there and when it wears off, and what the data says about
+ *  how it builds and fades. */
+function TolerancePanel({ byId, now }: { byId: Map<string, IndexEntry>; now: number }) {
+    const { data } = useJournal();
+    const [range, setRange] = useState<'30' | '90'>('30');
+    const days = Number(range);
+    // Far enough back for the longest reset (2.5 months) to reach today.
+    const before = useMemo(() => data.ingestions.filter(i => i.time <= now && i.time >= now - (days + 80) * DAY_MS), [data.ingestions, now, days]);
+    const details = useDetails(before, byId);
+    const color = (x: string) => colorOf(data, x);
+    const names = (x: string) => nameOf(x, before, byId);
+    const start = now - days * DAY_MS;
+    const within = (spans: [number, number][], t: number) => spans.find(([a, b]) => t >= a && t < b);
+    const LEVEL = { full: 0, some: 1, normal: 2 } as const;
+    const rows = toleranceRows(before, details, now)
+        .rows.filter(r => r.half.some(([, b]) => b > start))
+        .map(r => {
+            const full = within(r.full, now);
+            const half = within(r.half, now);
+            const level: keyof typeof LEVEL = full ? 'full' : half ? 'some' : 'normal';
+            const last = r.times[r.times.length - 1];
+            // Days in a row up to today, or up to yesterday while today has none yet.
+            const run = Math.max(runOf(r.times, now), runOf(r.times, now - DAY_MS));
+            const used = new Set(r.times.filter(t => t >= start).map(t => new Date(t).toDateString())).size;
+            const normalSince = Math.max(...r.half.map(([, b]) => b).filter(b => b <= now));
+            return { ...r, level, last, run, used, next: full ? full[1] : half ? half[1] : normalSince };
+        })
+        .sort((a, b) => LEVEL[a.level] - LEVEL[b.level] || b.last - a.last);
+
+    return (
+        <div>
+            <Segmented
+                className="mb-6"
+                aria-label={tr('Over', undefined, 'range')}
+                options={[
+                    { id: '30', label: tr('30 days') },
+                    { id: '90', label: tr('90 days') },
+                ]}
+                value={range}
+                onChange={setRange}
+            />
+            {before.length === 0 ? (
+                <p className={`text-sm ${muted}`}>{tr('Nothing logged in this period.')}</p>
+            ) : (
+                <section className="mb-9">
+                    <ToleranceChart doses={before} details={details} here={now} now={now} days={days} colors={color} names={names} atNow />
+                </section>
+            )}
+            {rows.map(r => {
+                const ms = details[r.id]?.tolerance ?? r.sources.map(x => details[x]?.tolerance).find(Boolean);
+                const halfAfter = ms?.milestones?.find(m => m.label === 'Half tolerance')?.value;
+                const resetAfter = ms?.milestones?.find(m => m.label === 'Baseline')?.value ?? ms?.reset;
+                const buildText = ms?.milestones?.find(m => m.label === 'Full tolerance')?.value ?? ms?.buildUp;
+                const after = (v: string) => (/\d/.test(v) ? tr('After about {0}', { 0: dataText(v) }) : cap(dataText(v)));
+                return (
+                    <section key={r.id} className="mb-9">
+                        <h2 className="group-heading mb-1">{names(r.id)}</h2>
+                        <p className="font-display font-light text-[2rem] leading-tight tracking-[-0.02em] text-[var(--text)]">
+                            {r.level === 'full' ? tr('Above half') : r.level === 'some' ? tr('Some left') : tr('Back to normal')}
+                        </p>
+                        <div className="mt-3 mb-4 grid grid-cols-3 gap-3">
+                            {[
+                                [r.tol.build && r.run < r.tol.build ? `${r.run}/${r.tol.build}` : String(r.run), tr('days in a row')],
+                                [String(r.used), tr('used in the last {0} days', { 0: days })],
+                                [shortDay(r.next), r.level === 'full' ? tr('down to half') : r.level === 'some' ? tr('normal again') : tr('normal since')],
+                            ].map(([v, l]) => (
+                                <div key={l}>
+                                    <div className="font-display font-light text-[1.5rem] leading-tight tracking-[-0.02em] tabular-nums whitespace-nowrap text-[var(--text)]">{v}</div>
+                                    <div className={`mt-0.5 text-xs ${muted}`}>{l}</div>
+                                </div>
+                            ))}
+                        </div>
+                        <dl>
+                            {(r.sources.length > 1 || r.sources[0] !== r.id) && (
+                                <div className="fact-row">
+                                    <dt>{tr('Taken as')}</dt>
+                                    <dd>{phraseList(r.sources.map(names))}</dd>
+                                </div>
+                            )}
+                            <div className="fact-row">
+                                <dt>{tr('Above half')}</dt>
+                                <dd>
+                                    {r.tol.build === 0
+                                        ? tr('From the first dose')
+                                        : r.tol.build
+                                          ? tr('After {0} days in a row', { 0: r.tol.build })
+                                          : buildText
+                                            ? cap(dataText(buildText))
+                                            : '–'}
+                                </dd>
+                            </div>
+                            {halfAfter && (
+                                <div className="fact-row">
+                                    <dt>{tr('Down to half')}</dt>
+                                    <dd>{after(halfAfter)}</dd>
+                                </div>
+                            )}
+                            {resetAfter && (
+                                <div className="fact-row">
+                                    <dt>{tr('Back to normal')}</dt>
+                                    <dd>{after(resetAfter)}</dd>
+                                </div>
+                            )}
+                            {ms?.crossTolerances
+                                ?.filter(c => c.items.length)
+                                .map(c => (
+                                    <div className="fact-row" key={c.group}>
+                                        <dt>{tr('Also lowers the effect of')}</dt>
+                                        <dd>{c.items.map(dataText).join(tr(', '))}</dd>
+                                    </div>
+                                ))}
+                        </dl>
+                    </section>
+                );
+            })}
         </div>
     );
 }
