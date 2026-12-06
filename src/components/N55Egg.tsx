@@ -22,7 +22,7 @@ export function N55Egg() {
             <div className="flex items-center gap-3">
                 <PixelCat pose="donut" size={40} />
                 <h2 id="n55-title" className="text-base font-semibold text-[var(--text)]">
-                    {tr('What a pregabalin OD does')}
+                    {tr('Pregabalin overdose')}
                 </h2>
             </div>
             <ul className="n55-list mt-3 text-sm leading-relaxed text-[var(--text)]">

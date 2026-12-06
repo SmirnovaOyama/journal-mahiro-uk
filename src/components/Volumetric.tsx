@@ -193,7 +193,7 @@ export function Volumetric({ row, substance, name, benzo }: { row: DoseRow; subs
                                         })
                                     }
                                 >
-                                    {tr('Save this liquid to the journal')}
+                                    {tr('Save to journal')}
                                 </button>
                             )}
                         </div>

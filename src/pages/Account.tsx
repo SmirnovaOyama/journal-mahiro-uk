@@ -246,7 +246,7 @@ function SyncPart({ s, info }: { s: AccountState; info: AccountInfo | null }) {
                 </p>
             </section>
             <section>
-                <span className={sectionLabel}>{tr('In your account')}</span>
+                <span className={sectionLabel}>{tr('Account data')}</span>
                 <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
                     <dt className={muted}>{tr('What syncs')}</dt>
                     <dd className={on}>{tr('Your journal, its notes and ratings, and your saved substances')}</dd>
@@ -415,7 +415,7 @@ function SignedIn({ s, sub }: { s: AccountState; sub: SettingsSub }) {
     const hints: Record<Part, string> = {
         sync: syncLine(s),
         security: info?.twoFactor.on ? tr('Two-step sign-in is on') : tr('Password, passkeys, two-step sign-in'),
-        devices: devices ? tr('{0} signed in', { 0: devices }) : tr('Where you’re signed in'),
+        devices: devices ? tr('{0} signed in', { 0: devices }) : tr('Signed-in devices'),
     };
 
     return (
@@ -891,7 +891,7 @@ export function DeleteAccountPage() {
                 <ErrorLine error={error} />
                 <Field label={tr('Password')} type="password" value={password} onChange={setPassword} autoComplete="current-password" autoFocus />
                 <Submit busy={busy} busyLabel={tr('Deleting…')} danger>
-                    {tr('Delete my account')}
+                    {tr('Delete account')}
                 </Submit>
             </form>
         </NeedsAccount>

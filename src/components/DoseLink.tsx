@@ -30,7 +30,7 @@ export function DoseLink({ i }: { i: Ingestion }) {
     return (
         <div className="mt-4">
             <button type="button" className={`link-button text-sm !text-[var(--text-muted)]`} aria-expanded={open} onClick={() => setOpen(o => !o)}>
-                {tr('A link that logs this dose again')}
+                {tr('Dose link')}
             </button>
             {open && (
                 <div className="m-appear mt-3">

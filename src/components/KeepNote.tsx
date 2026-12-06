@@ -36,7 +36,7 @@ export function KeepNote() {
     return (
         <section className="callout mb-8 space-y-2" aria-label={tr('Backup')}>
             <p className="font-medium text-[var(--text)]">
-                {touch ? tr('Add the journal to your Home Screen') : tr('Add the journal to your Dock')}
+                {touch ? tr('Add to Home Screen') : tr('Add to Dock')}
             </p>
             <p>
                 {tr('In a Safari tab, Safari deletes this site’s data, including your journal, after 7 days of browsing without a visit. The Home Screen app is counted separately, but it starts empty: it doesn’t share this tab’s data.')}

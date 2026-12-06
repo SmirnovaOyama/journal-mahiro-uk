@@ -473,7 +473,7 @@ export function Settings({ sub }: { sub?: SettingsSub }) {
                 <div className={section}>
                     <ClearRow
                         label={tr('Clear what I looked at')}
-                        ask={tr('Clear what I looked at?')}
+                        ask={tr('Clear browsing history?')}
                         count={recent.ids.length}
                         countText={tr('{0} substances', { 0: recent.ids.length })}
                         onClear={recent.clear}

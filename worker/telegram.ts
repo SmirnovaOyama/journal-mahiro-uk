@@ -75,7 +75,7 @@ function help(): string {
         '',
         `/mix mdma tramadol — ${tr('Interaction risks')}`,
         `/dose ketamine — ${tr('A common dose, and how long it lasts')}`,
-        `/emergency — ${tr('When to call, which number, and what to do until help arrives')}`,
+        `/emergency — ${tr('Emergency numbers and first aid')}`,
         '',
         tr('Information, not medical advice.'),
         SITE.origin,

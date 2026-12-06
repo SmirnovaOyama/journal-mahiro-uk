@@ -260,7 +260,7 @@ export function ToleranceChart({
                                     <span className="font-medium" style={{ color: r.color }}>
                                         {names(r.id)}
                                     </span>
-                                    {within(r.full, T) ? tr('tolerance above half') : within(r.half, T) ? tr('some tolerance left') : tr('back to normal')}
+                                    {within(r.full, T) ? tr('over half') : within(r.half, T) ? tr('partial') : tr('back to normal')}
                                 </p>
                             ))}
                         </div>

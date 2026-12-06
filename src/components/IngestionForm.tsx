@@ -667,7 +667,7 @@ export function IngestionForm({
                             </button>
                         ))}
                         <label className="mt-3 flex items-center justify-between gap-3 text-sm text-[var(--text)]">
-                            <span>{tr('It’s a guess')}</span>
+                            <span>{tr('Estimate')}</span>
                             <Switch checked={estimate} onChange={setEstimate} label={tr('The amount is a guess')} />
                         </label>
                     </div>

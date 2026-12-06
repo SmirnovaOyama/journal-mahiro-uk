@@ -176,7 +176,7 @@ function AccountRow({ u, me, open, onToggle, onChanged }: { u: AdminUser; me: st
                             disabled={!!busy || !u.devices || (self && u.devices <= 1)}
                             onClick={() => void run('out', () => adminSignOut(u.id))}
                         >
-                            {busy === 'out' ? tr('Signing out…') : self ? tr('Sign out my other devices') : tr('Sign out everywhere')}
+                            {busy === 'out' ? tr('Signing out…') : self ? tr('Sign out all other devices') : tr('Sign out everywhere')}
                         </button>
                         {(u.locked > 0 || u.misses > 0) && (
                             <button type="button" className="btn-secondary btn-sm" disabled={!!busy} onClick={() => void run('unlock', () => adminUnlock(u.id))}>
@@ -217,7 +217,7 @@ function AccountRow({ u, me, open, onToggle, onChanged }: { u: AdminUser; me: st
                             </p>
                             <div className="space-y-1.5">
                                 <label htmlFor={pwId} className="block text-xs font-semibold text-[var(--text-muted)]">
-                                    {tr('Your password, to be sure it’s you')}
+                                    {tr('Current password')}
                                 </label>
                                 <input
                                     id={pwId}

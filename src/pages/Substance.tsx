@@ -475,7 +475,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                     <p className="text-sm text-[var(--text-muted)] mt-1">
                         {tr('It may be spelled differently here. ')}
                         <Link to={{ page: 'home' }} move="none">
-                            {tr('Search for it')}
+                            {tr('Search')}
                         </Link>
                     </p>
                 </div>

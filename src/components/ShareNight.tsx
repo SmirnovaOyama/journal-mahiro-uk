@@ -120,7 +120,7 @@ function ShareOptions({ value, onChange }: { value: ShareWhat; onChange: (v: Sha
                 </p>
             </div>
             <div className={row}>
-                <label htmlFor="share-weight" className="text-sm text-[var(--text)]">{tr('Your body weight')}</label>
+                <label htmlFor="share-weight" className="text-sm text-[var(--text)]">{tr('Weight')}</label>
                 <Switch id="share-weight" checked={!!value.withWeight} onChange={v => onChange({ ...value, withWeight: v })} />
             </div>
             <div className={row}>

@@ -126,7 +126,7 @@ export function CrewCard({ byId }: { byId?: Map<string, IndexEntry> }) {
                     {tr('Doses taken')}
                 </h2>
                 <button type="button" className={toolButton} onClick={() => setLarge(true)}>
-                    {tr('Show it large')}
+                    {tr('Enlarge')}
                 </button>
             </div>
             <p className={`text-sm ${muted} mt-0.5 mb-2`}>{tr('Your journal from the last 24 hours on this device, to show paramedics or read out on the call.')}</p>
@@ -230,7 +230,7 @@ export function ReadAloud({ lines }: { lines: string[] }) {
     };
     return (
         <button type="button" className={`${toolButton} mt-2`} aria-pressed={on} onClick={on ? stop : start}>
-            {on ? tr('Stop reading') : tr('Read it aloud')}
+            {on ? tr('Stop reading') : tr('Read aloud')}
         </button>
     );
 }

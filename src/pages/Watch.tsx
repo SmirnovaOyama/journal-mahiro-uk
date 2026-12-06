@@ -62,7 +62,7 @@ export function Watch({ id, byId }: { id: string; byId: Map<string, IndexEntry> 
     const told = useRef(0);
 
     useEffect(() => {
-        document.title = tr('Watching over a session');
+        document.title = tr('Session watch');
         loadCombos()
             .then(setMatrix)
             .catch(() => {});
@@ -124,13 +124,13 @@ export function Watch({ id, byId }: { id: string; byId: Map<string, IndexEntry> 
     }, [missed, due, alerts, night]);
 
     const who = night?.name;
-    const title = who ? tr('Watching over {0}', { 0: who }) : tr('Watching over a session');
+    const title = who ? tr('Watching over {0}', { 0: who }) : tr('Session watch');
     const local = (substance: string, name: string) => (byId.get(substance) ? nameOf(byId.get(substance)!) : name);
 
     if (state === 'gone' || state === 'key' || (state !== 'ok' && !night))
         return (
             <div>
-                <PageHeader title={tr('Watching over a session')} />
+                <PageHeader title={tr('Session watch')} />
                 <div className={`${PAGE_COLUMN} mt-3 pb-12 text-base leading-7`}>
                     <p className="font-semibold text-[var(--text)]">
                         {state === 'gone'

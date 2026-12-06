@@ -168,7 +168,7 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
             <PageHeader title={tr('Mix')} backTo={fromLink} />
             <div className={`${PAGE_COLUMN} pb-8`}>
                 <p className="text-sm text-[var(--text-muted)] mb-3">
-                    {tr('What are the risks of taking these together? Add everything you plan to take, including alcohol and any medication.')}
+                    {tr('Add everything you plan to take, alcohol and medicines included.')}
                 </p>
 
                 {daily.length > 0 ? (

@@ -299,7 +299,7 @@ function DoseForm({
             {patch && (
                 <div>
                     <label className={label} htmlFor="hrt-wear">
-                        {tr('Worn for')}
+                        {tr('Wear time')}
                     </label>
                     <div className="flex items-center gap-3">
                         <input id="hrt-wear" className="input-base flex-1 tabular-nums is-inked" inputMode="decimal" value={wear} onChange={e => setWear(e.target.value)} />

@@ -29,7 +29,7 @@ function EmergencyRow() {
             <Link to={{ page: 'emergency' }} className={`w-full min-h-14 flex items-center gap-3 py-2.5 text-start no-underline ${rowBleed}`}>
                 <span className="flex-1 min-w-0">
                     <span className="block text-sm font-medium text-[var(--text)]">{tr('In an emergency')}</span>
-                    <span className="mt-0.5 block text-xs text-[var(--text-muted)]">{tr('When to call, which number, and what to do until help arrives')}</span>
+                    <span className="mt-0.5 block text-xs text-[var(--text-muted)]">{tr('Emergency numbers and first aid')}</span>
                 </span>
                 <ChevronRight size={18} className="shrink-0 text-[var(--text-muted)] opacity-70" />
             </Link>
@@ -190,7 +190,7 @@ export function Home({ index, byId }: { index: IndexEntry[] | null; byId: Map<st
                             <KindList index={index} />
                         </section>
                         <section className="mt-10">
-                            <h2 className="group-heading mb-1">{tr('In an emergency')}</h2>
+                            <h2 className="group-heading mb-1">{tr('Help')}</h2>
                             <EmergencyRow />
                         </section>
                     </>
