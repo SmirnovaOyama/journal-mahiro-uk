@@ -69,7 +69,7 @@ export function Volumetric({ row, substance, name, benzo }: { row: DoseRow; subs
     return (
         <section className="mt-7" aria-labelledby="volumetric-title">
             <h3 id="volumetric-title" className="group-heading mb-2">
-                {tr('Measuring it in a liquid')}
+                {tr('Volumetric dosing')}
             </h3>
             <p className="text-sm leading-relaxed max-w-prose">
                 {common
@@ -193,7 +193,7 @@ export function Volumetric({ row, substance, name, benzo }: { row: DoseRow; subs
                                         })
                                     }
                                 >
-                                    {tr('Save this liquid to the journal')}
+                                    {tr('Save to journal')}
                                 </button>
                             )}
                         </div>

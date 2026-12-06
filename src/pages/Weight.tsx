@@ -104,7 +104,7 @@ export function WeightPage() {
                             back();
                         }}
                     >
-                        {tr('Forget my weight')}
+                        {tr('Clear weight')}
                     </button>
                 )}
             </form>

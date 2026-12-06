@@ -55,7 +55,7 @@ export function LastTimeNote({ last }: { last: LastTime }) {
             ))}
             <p>
                 <Link to={{ page: 'journal', session: last.session.id }} className={`text-xs ${muted} underline underline-offset-[3px]`}>
-                    {tr('Open that session')}
+                    {tr('Open session')}
                 </Link>
             </p>
         </section>
@@ -217,7 +217,7 @@ export function LimitEditor({ id, unit: usual }: { id: string; unit?: string }) 
                 </div>
                 <div>
                     <label className={label} htmlFor="limit-gap">
-                        {tr('Days between sessions')}
+                        {tr('Interval (days)')}
                     </label>
                     <input
                         id="limit-gap"

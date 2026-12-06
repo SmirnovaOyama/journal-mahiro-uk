@@ -41,7 +41,7 @@ const WHAT: Said<string> = {
 /** Each stanza under the section of a substance's page it answers; `title` is said through tr(). */
 const SECTIONS: ({ title: string } & Said<string[]>)[] = [
     {
-        title: 'How long',
+        title: 'Duration',
         zhHant: ['紅牆綠瓦，冬夜深了。', '參宿四懸在簷上，', '一點將熄未熄的紅。', '都說它終將成為別的星辰，', '那光，至今未至。'],
         en: ['Red walls, green tiles, deep winter night.', 'Betelgeuse hangs over the eaves,', 'a red ember, almost out, not out.', 'They say it will become another star.', 'That light has not arrived.'],
     },

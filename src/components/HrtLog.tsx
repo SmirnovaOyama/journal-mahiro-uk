@@ -299,7 +299,7 @@ function DoseForm({
             {patch && (
                 <div>
                     <label className={label} htmlFor="hrt-wear">
-                        {tr('Worn for')}
+                        {tr('Wear time')}
                     </label>
                     <div className="flex items-center gap-3">
                         <input id="hrt-wear" className="input-base flex-1 tabular-nums is-inked" inputMode="decimal" value={wear} onChange={e => setWear(e.target.value)} />
@@ -479,7 +479,7 @@ function SupplyForm({ mode, editing, onSave, onCancel, onDelete }: { mode: HrtMo
             )}
             <div>
                 <label className={label} htmlFor="hrt-supply-count">
-                    {tr('How many you have now')}
+                    {tr('In stock')}
                 </label>
                 <div className="flex items-center gap-3">
                     <input id="hrt-supply-count" className={`input-base flex-1 text-lg tabular-nums ${count ? 'is-inked' : ''}`} inputMode="decimal" value={count} onChange={e => setCount(e.target.value)} />
@@ -809,7 +809,7 @@ export function HrtLog({ now, adding, setAdding }: { now: number; adding: boolea
                     <p className={`mt-4 text-sm font-medium ${on}`}>{tr('No HRT logged yet')}</p>
                     <div className="mt-5 flex flex-col items-center gap-3">
                         <button type="button" className="btn-primary" onClick={() => setForm('plan')}>
-                            {tr('Write down your plan')}
+                            {tr('Add plan')}
                         </button>
                         {importRow}
                         <button type="button" className="link-button text-sm" onClick={() => setSettings({ mode: masc ? 'transfem' : 'transmasc' })}>
@@ -955,7 +955,7 @@ export function HrtLog({ now, adding, setAdding }: { now: number; adding: boolea
                         <section className="mb-9 border-t-(length:--hairline) border-[var(--border)] pt-6">
                             <div className="flex items-center justify-between gap-3">
                                 <h2 className={`text-base font-medium ${on}`}>{tr('Level over time (predicted)')}</h2>
-                                <Pills label={tr('How far back')} options={RANGES} value={range} onChange={setRange} />
+                                <Pills label={tr('Range')} options={RANGES} value={range} onChange={setRange} />
                             </div>
                             <div className="mt-3">
                                 <HrtChart past={past} ahead={ahead} labs={labDots} band={band} unit={unit} decimals={masc ? 0 : 1} now={now} from={from} to={to} />

@@ -152,7 +152,7 @@ export function PrivacyPage() {
                         {locked && (
                             <>
                                 <div className="py-3.5">
-                                    <span className={label}>{tr('Require the code')}</span>
+                                    <span className={label}>{tr('Lock after')}</span>
                                     <div className="flex flex-col">
                                         <Choice
                                             options={AFTER.map(o => ({ id: o.id, label: tr(o.label) }))}
@@ -161,7 +161,7 @@ export function PrivacyPage() {
                                                 setLockAfter(Number(v));
                                                 again();
                                             }}
-                                            label={tr('Require the code')}
+                                            label={tr('Lock after')}
                                         />
                                     </div>
                                 </div>
@@ -230,16 +230,16 @@ export function PrivacyPage() {
 
                 {/* ── a plain name and icon ── */}
                 <section>
-                    <h2 className="group-heading mb-1">{tr('A discreet name and icon')}</h2>
+                    <h2 className="group-heading mb-1">{tr('Disguise')}</h2>
                     <div className={settingsSection}>
                         <div className={row}>
                             <span>
-                                <span className="block text-sm text-[var(--text)]">{tr('Use a different name for the site')}</span>
+                                <span className="block text-sm text-[var(--text)]">{tr('Custom site name')}</span>
                                 <span className={`block text-xs ${muted} mt-0.5`}>{tr('Shown in the tab, the browser history and on the Home Screen, with a plain grey icon.')}</span>
                             </span>
                             <Switch
                                 checked={!!quiet}
-                                label={tr('Use a different name for the site')}
+                                label={tr('Custom site name')}
                                 onChange={next => {
                                     const q = next ? { name: name.trim() || tr('Notes') } : null;
                                     setQuiet(q);

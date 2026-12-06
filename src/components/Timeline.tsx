@@ -314,7 +314,7 @@ export function Timeline({ row, wording = 'feel' }: { row: DurationRow; wording?
     }, [drawn]);
     const total = parseSpan(row.total);
     const span = (x: NonNullable<ReturnType<typeof parseSpan>>) => formatSpan(x);
-    const title = <h2 className="text-sm font-medium text-[var(--text)] truncate">{tr('How long')}</h2>;
+    const title = <h2 className="text-sm font-medium text-[var(--text)] truncate">{tr('Duration')}</h2>;
 
     // A guessed shape is still drawn, said to be an estimate, with the
     // timings the source does give listed under it rather than clock times.
@@ -434,19 +434,19 @@ export function Timeline({ row, wording = 'feel' }: { row: DurationRow; wording?
             {relative ? (
                 <div className="settings-section mt-2">
                     <div className="fact-row">
-                        <span>{tr('You’ll start to feel it')}</span>
+                        <span>{tr('Onset')}</span>
                         <span className="tabular">
                             {s.onset ? tr('after {0}', { 0: span(s.onset) }) : tr('at once')}
                         </span>
                     </div>
                     {s.peak && (
                         <div className="fact-row">
-                            <span>{tr('Strongest for')}</span>
+                            <span>{tr('Peak duration')}</span>
                             <span className="tabular">{span(s.peak)}</span>
                         </div>
                     )}
                     <div className="fact-row">
-                        <span>{tr('Over after')}</span>
+                        <span>{tr('Total duration')}</span>
                         <span className="tabular">{total ? span(total) : formatMinutes(course.over)}</span>
                     </div>
                     {s.afterEffects && (
@@ -461,7 +461,7 @@ export function Timeline({ row, wording = 'feel' }: { row: DurationRow; wording?
             ) : (
                 <div className="settings-section mt-2">
                     <div className="fact-row">
-                        <span>{absorb ? tr('Starts to be absorbed') : sugar ? tr('Blood sugar starts to rise') : level ? tr('Starts acting') : tr('You’ll start to feel it')}</span>
+                        <span>{absorb ? tr('Starts to be absorbed') : sugar ? tr('Blood sugar starts to rise') : level ? tr('Starts acting') : tr('Onset')}</span>
                         <span className="tabular">
                             {tr('around {0}', { 0: at(start, course.firstEffects) })}
                             {s.onset && (
@@ -525,7 +525,7 @@ export function ElapsedTimeline({ row, before }: { row: Omit<DurationRow, 'roa'>
 
     return (
         <div>
-            <h2 className="sticky-title text-sm font-medium">{tr('How long')}</h2>
+            <h2 className="sticky-title text-sm font-medium">{tr('Duration')}</h2>
             {before && <div className="mt-2">{before}</div>}
             <div className="settings-section mt-2">
                 {windows.map(([label, span]) => span && (

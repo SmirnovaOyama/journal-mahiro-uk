@@ -168,7 +168,7 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
             <PageHeader title={tr('Mix')} backTo={fromLink} />
             <div className={`${PAGE_COLUMN} pb-8`}>
                 <p className="text-sm text-[var(--text-muted)] mb-3">
-                    {tr('What are the risks of taking these together? Add everything you plan to take, including alcohol and any medication.')}
+                    {tr('Add everything you plan to take, alcohol and medicines included.')}
                 </p>
 
                 {daily.length > 0 ? (
@@ -193,7 +193,7 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
                 ) : !medicinesOn ? null : (
                     <p className="-mt-1.5 mb-3 text-xs text-[var(--text-muted)]">
                         <Link to={{ page: 'settings', sub: 'medicines' }} className="underline underline-offset-[3px]">
-                            {tr('Add the medicines you take every day')}
+                            {tr('Add daily medicines')}
                         </Link>
                         {tr(', and every check will include them.')}
                     </p>
@@ -201,7 +201,7 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
 
                 {activeOff.length > 0 && (
                     <p className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm text-[var(--text-muted)]">
-                        <span className="-me-2">{tr('Still active in your journal:')}</span>
+                        <span className="-me-2">{tr('Still active:')}</span>
                         {activeOff.map(e => (
                             <button
                                 key={e.id}
@@ -388,7 +388,7 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
 
                         <p className="footnote verdict-foot">
                             {tr('Mixing advice from TripSit and PsychonautWiki. Information, not medical advice. If someone is unresponsive or breathing slowly, call emergency services.')}{' '}
-                            <Link to={{ page: 'emergency' }}>{tr('What to do until help comes')}</Link>
+                            <Link to={{ page: 'emergency' }}>{tr('First aid')}</Link>
                         </p>
                     </section>
                 )}

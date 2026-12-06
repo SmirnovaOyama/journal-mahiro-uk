@@ -105,9 +105,9 @@ function ShareOptions({ value, onChange }: { value: ShareWhat; onChange: (v: Sha
         <div className="mt-4 space-y-3">
             <div>
                 <div className={row}>
-                    <span className="text-sm text-[var(--text)]">{tr('What they see')}</span>
+                    <span className="text-sm text-[var(--text)]">{tr('Shared content')}</span>
                     <Segmented
-                        aria-label={tr('What they see')}
+                        aria-label={tr('Shared content')}
                         options={SCOPES.map(o => ({ id: o.id, label: tr(o.label) }))}
                         value={scope}
                         onChange={v => onChange({ ...value, scope: v as ShareScope })}
@@ -120,11 +120,11 @@ function ShareOptions({ value, onChange }: { value: ShareWhat; onChange: (v: Sha
                 </p>
             </div>
             <div className={row}>
-                <label htmlFor="share-weight" className="text-sm text-[var(--text)]">{tr('Your body weight')}</label>
+                <label htmlFor="share-weight" className="text-sm text-[var(--text)]">{tr('Weight')}</label>
                 <Switch id="share-weight" checked={!!value.withWeight} onChange={v => onChange({ ...value, withWeight: v })} />
             </div>
             <div className={row}>
-                <label htmlFor="share-medicines" className="text-sm text-[var(--text)]">{tr('Medicines you take every day')}</label>
+                <label htmlFor="share-medicines" className="text-sm text-[var(--text)]">{tr('Daily medicines')}</label>
                 <Switch id="share-medicines" checked={!!value.withMedicines} onChange={v => onChange({ ...value, withMedicines: v })} />
             </div>
             <p className={`text-xs ${muted}`}>{tr('Either can help paramedics if something goes wrong.')}</p>
@@ -143,7 +143,7 @@ export function ShareNight(_: { byId: Map<string, IndexEntry> }) {
         return (
             <section className="mt-10" aria-labelledby="share-night">
                 <h2 id="share-night" className="group-heading mb-1">
-                    {tr('Someone to watch over this session')}
+                    {tr('Request a watcher')}
                 </h2>
                 <p className={`text-sm ${muted}`}>
                     {tr('A link for someone you trust. They’ll see what you log in this session, how far along each dose is, and whether you’ve checked in. It’s encrypted on this device, and the key is in the link: the server keeps a copy it can’t read for 12 hours.')}
@@ -166,9 +166,9 @@ export function ShareNight(_: { byId: Map<string, IndexEntry> }) {
             </p>
             <ShareOptions value={share} onChange={setShareWhat} />
             <div className="mt-4 flex items-center justify-between gap-3">
-                <span className="text-sm text-[var(--text)]">{tr('Ask me to check in')}</span>
+                <span className="text-sm text-[var(--text)]">{tr('Check-in reminders')}</span>
                 <Segmented
-                    aria-label={tr('Ask me to check in')}
+                    aria-label={tr('Check-in reminders')}
                     options={EVERY.map(o => ({ id: o.id, label: tr(o.label, undefined, 'every') }))}
                     value={String(share.every) as (typeof EVERY)[number]['id']}
                     onChange={v => setCheckInEvery(Number(v))}

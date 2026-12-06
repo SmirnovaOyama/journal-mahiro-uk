@@ -300,7 +300,7 @@ export function Settings({ sub }: { sub?: SettingsSub }) {
                     {christmas.season && christmas.on && (
                         <>
                             <div className={`${rowBase} cursor-default`}>
-                                <span className={rowLabel}>{tr('Cats’ hat')}</span>
+                                <span className={rowLabel}>{tr('Hat')}</span>
                                 <div className="flex items-center gap-2">
                                     {HAT_CHOICES.map(id => {
                                         const name = {
@@ -395,7 +395,7 @@ export function Settings({ sub }: { sub?: SettingsSub }) {
             <div className={section}>
                 {features.on('medicines') && (
                     <NavRow
-                        label={tr('Medicines I take every day')}
+                        label={tr('Daily medicines')}
                         value={medCount ? String(medCount) : tr('None')}
                         onClick={() => open('medicines')}
                     />
@@ -473,7 +473,7 @@ export function Settings({ sub }: { sub?: SettingsSub }) {
                 <div className={section}>
                     <ClearRow
                         label={tr('Clear what I looked at')}
-                        ask={tr('Clear what I looked at?')}
+                        ask={tr('Clear browsing history?')}
                         count={recent.ids.length}
                         countText={tr('{0} substances', { 0: recent.ids.length })}
                         onClear={recent.clear}
@@ -517,7 +517,7 @@ export function Settings({ sub }: { sub?: SettingsSub }) {
                     <NavRow label={tr('Disclaimer')} onClick={() => open('disclaimer')} />
                     <NavRow label={tr('Show the intro again')} onClick={showOnboardingAgain} />
                     <NavRow label={tr('A Borrowed Spring')} value={tr('Essay')} onClick={() => open('essay')} />
-                    <NavRow label={tr('How to read a structure')} value={tr('Guide')} onClick={() => go({ page: 'structures' })} />
+                    <NavRow label={tr('Reading structures')} value={tr('Guide')} onClick={() => go({ page: 'structures' })} />
                 </div>
             </div>
             <div>
@@ -654,7 +654,7 @@ export function Settings({ sub }: { sub?: SettingsSub }) {
                     <p className="text-[var(--danger)]">
                         {tr('If someone is unresponsive, breathing slowly or not at all, or having a seizure, call emergency services now.')}{' '}
                         <Link to={{ page: 'emergency' }} className="underline underline-offset-[3px]">
-                            {tr('What to do until help comes')}
+                            {tr('First aid')}
                         </Link>
                     </p>
                 </div>
