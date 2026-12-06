@@ -24,6 +24,7 @@ import { isHrt, sparkleFrom, toast } from '../lib/eggs';
 import { courseFor, formatMinutes } from '../lib/time';
 import Doodle from '../components/Doodle';
 import { WeightLog } from '../components/WeightLog';
+import { HrtLog } from '../components/HrtLog';
 import { IngestionForm } from '../components/IngestionForm';
 import { DoseLink } from '../components/DoseLink';
 import { useFeature } from '../lib/features';
@@ -509,7 +510,7 @@ export function Journal({
     index: IndexEntry[] | null;
     byId: Map<string, IndexEntry>;
     session?: string;
-    view?: 'stats' | 'weight';
+    view?: 'stats' | 'weight' | 'hrt';
     substance?: string;
 }) {
     if (substance) return <SubstanceHistory id={substance} byId={byId} />;
@@ -517,14 +518,15 @@ export function Journal({
     return <JournalHome index={index} byId={byId} view={view} />;
 }
 
-const JOURNAL_TAB_ORDER = ['log', 'stats', 'weight'] as const;
+const JOURNAL_TAB_ORDER = ['log', 'stats', 'weight', 'hrt'] as const;
 const JOURNAL_TABS = [
     { id: 'log', label: 'Log' },
     { id: 'stats', label: 'Stats' },
     { id: 'weight', label: 'Weight' },
+    { id: 'hrt', label: 'HRT' },
 ] as const;
 
-function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: Map<string, IndexEntry>; view?: 'stats' | 'weight' }) {
+function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: Map<string, IndexEntry>; view?: 'stats' | 'weight' | 'hrt' }) {
     const { data, add } = useJournal();
     const now = useNow();
     // Opened from a substance's Log: the way back to it.
@@ -585,7 +587,7 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
                                 {tr('Favourites')}
                             </button>
                         )}
-                        {view !== 'weight' && (
+                        {view !== 'weight' && view !== 'hrt' && (
                             <button
                                 type="button"
                                 className={`${adding ? headerAction : headerActionAccent} tap-target`}
@@ -655,7 +657,9 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
                 </div>
 
                 <div key={tab} className={anim}>
-                    {view === 'weight' ? (
+                    {view === 'hrt' ? (
+                        <HrtLog now={now} />
+                    ) : view === 'weight' ? (
                         <WeightLog />
                     ) : view === 'stats' ? (
                         <Stats byId={byId} now={now} />

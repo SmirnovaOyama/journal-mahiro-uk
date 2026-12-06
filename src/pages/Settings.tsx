@@ -1,10 +1,11 @@
+import { mergeTrackerImport, parseTrackerFile } from '../lib/hrtData';
 import React, { useEffect, useState } from 'react';
 import { usePixelCats, type CatStyle } from '../contexts/PixelCatContext';
 import { useChristmas, type ChristmasParts } from '../lib/season';
 import PixelCat from '../components/PixelCat';
 import { go, useOpenedFromLink, type SettingsSub } from '../lib/router';
 import { formatWeight, useRecent, useSaved, useTheme, useWeight, type ThemeChoice } from '../lib/store';
-import { exportFile, merge, parseImport, useJournal, useWeights } from '../lib/journal';
+import { exportFile, merge, newId, parseImport, useJournal, useWeights } from '../lib/journal';
 import { loadIndex, resolveName } from '../lib/data';
 import PageHeader, { PAGE_COLUMN } from '../components/PageHeader';
 import { rowBleed, settingsSection } from '../components/SettingsListItem';
@@ -180,7 +181,18 @@ export function Settings({ sub }: { sub?: SettingsSub }) {
             return e ? { id: e.id, name: e.name } : undefined;
         });
         if (!parsed) {
-            setImportNote(tr('This file isn’t a journal exported from here or from PsychonautWiki Journal.'));
+            // Or a file from Oyama's HRT Tracker: its records go under Journal, HRT.
+            const tracker = parseTrackerFile(text, newId);
+            if (tracker === 'locked') return setImportNote(tr('This file is locked with a password. Export it from the HRT Tracker without one, then import it here.'));
+            if (tracker) {
+                const { next, added } = mergeTrackerImport(journal.data.hrt, tracker.hrt, journal.data.gone ?? {}, newId);
+                journal.replace({ ...journal.data, hrt: next });
+                setImportNote(
+                    added ? tr('Added {0} HRT records from Oyama’s HRT Tracker. They’re under Journal, HRT.', { 0: added }) : tr('Nothing new to import: everything in it is already here.'),
+                );
+                return;
+            }
+            setImportNote(tr('This file isn’t a journal exported from here, from PsychonautWiki Journal or from Oyama’s HRT Tracker.'));
             return;
         }
         const { next, added, addedWeights } = merge(journal.data, parsed);

@@ -15,6 +15,16 @@ interface Day {
 
 const days = (): Day[] => [
     {
+        date: '2026-12-06',
+        lines: [
+            tr('Journal has an HRT tab with what Oyama’s HRT Tracker does: log estradiol, testosterone, cyproterone and other HRT doses and see the estimated hormone level now and over time, on the Tracker’s own model.'),
+            tr('Write down an HRT plan and each day’s doses show under Today, logged with one press; the curve is drawn ahead as the plan would carry it.'),
+            tr('Blood test results are drawn on the HRT curve and the estimate is fitted to them, with the Tracker’s methods to choose from.'),
+            tr('Say how much of each HRT medicine you have, and logged doses are taken off it, with the day it runs out.'),
+            tr('A file exported from Oyama’s HRT Tracker can be imported, from the HRT tab or from Settings, Data.'),
+        ],
+    },
+    {
         date: '2026-12-05',
         lines: [tr('Searching 酸奶葡萄 finds tianeptine.')],
     },
