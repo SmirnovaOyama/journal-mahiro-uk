@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import './setup';
 import { emptyJournal, syncMerge } from '../src/lib/journal';
-import { cleanHrt, mergeTrackerImport, parseTrackerFile } from '../src/lib/hrtData';
+import { cleanHrt, mergeTrackerImport, parseTrackerFile, unlockTrackerFile, unpackTrackerFile } from '../src/lib/hrtData';
 import { interpolateConcentration_E2, runSimulation } from '../src/hrt/domain';
 
 const nowH = Date.now() / 3600_000;
@@ -55,4 +55,30 @@ test('syncing keeps HRT from both devices, the newer edit, and nothing deleted',
     assert.equal(m.hrt!.doses.find(d => d.id === 'x')!.doseMG, 4);
     // The other way round gives the same.
     assert.deepEqual(syncMerge(b as never, a as never).hrt, m.hrt);
+});
+
+test('a Tracker file locked with a password opens with it, and only with it', async () => {
+    // Locked the way the Tracker's src/domain/crypto.ts locks an export.
+    const inside = JSON.stringify({ events: [dose('a', 1), dose('b', 2)], labResults: [] });
+    const b64 = (u: Uint8Array) => btoa(String.fromCharCode(...u));
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode('hunter2'), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 600000 }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt']);
+    const data = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(inside)));
+    const file = JSON.stringify({ encrypted: true, iv: b64(iv), salt: b64(salt), iter: 600000, data: b64(data) });
+
+    assert.equal(parseTrackerFile(file, id), 'locked');
+    assert.equal(await unlockTrackerFile(file, 'wrong'), null);
+    const plain = await unlockTrackerFile(file, 'hunter2');
+    assert.equal(plain, inside);
+    const parsed = parseTrackerFile(plain!, id);
+    assert.ok(parsed && parsed !== 'locked' && parsed.hrt.doses.length === 2);
+});
+
+test('a Tracker file packed small is unpacked, and a plain one is left alone', async () => {
+    const inside = JSON.stringify({ events: [dose('a', 1)], labResults: [] });
+    const gz = new Uint8Array(await new Response(new Blob([inside]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+    assert.equal(await unpackTrackerFile(JSON.stringify({ c: btoa(String.fromCharCode(...gz)) })), inside);
+    assert.equal(await unpackTrackerFile(inside), inside);
 });

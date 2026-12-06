@@ -2200,7 +2200,6 @@ const zh: Record<string, string> = {
     'Your recent cyproterone dose looks a bit high. More doesn’t block testosterone any better, and the risk builds up gradually.': '最近 CPA 的用量看起来有点高，再加量并不会更好地压低睾酮，风险却会慢慢累积。',
     'Your recent estradiol and cyproterone doses both look a bit high. Estradiol mainly adds some clotting risk, while cyproterone’s risk builds up over time.': '最近雌二醇和 CPA 的用量看起来都有点高。雌二醇偏高主要牵涉血栓方面的风险，CPA 偏高的风险会随时间慢慢累积。',
     'The estimate could be off: a blood test is the way to know.': '也可能是估算不准，去验一次血才知道。',
-    'This file is locked with a password. Export it from the HRT Tracker without one, then import it here.': '此文件有密码保护。请在 HRT Tracker 不设密码重新导出，再导入这里。',
     'This file isn’t an export from Oyama’s HRT Tracker.': '此文件不是 Oyama’s HRT Tracker 导出的文件。',
     'This file isn’t a journal exported from here, from PsychonautWiki Journal or from Oyama’s HRT Tracker.': '此文件不是从这里、PsychonautWiki Journal 或 Oyama’s HRT Tracker 导出的。',
     'Added {0} HRT records from Oyama’s HRT Tracker. They’re under Journal, HRT.': '已从 Oyama’s HRT Tracker 加入 {0} 笔 HRT 记录，在“日志”的 HRT 标签页。',
@@ -2349,6 +2348,10 @@ const zh: Record<string, string> = {
     '{n} h|hrt': '{n} 小时',
     '{n} d|hrt': '{n} 天',
     'Real measurements pull the model onto your own metabolism|hrt': '真实的化验值会把模型校准到你自己的代谢上',
+    'This file is locked with a password.': '这个文件有密码保护。',
+    'Wrong password.': '密码不对。',
+    'Open': '打开',
+    'This file is locked with a password. Import it under Journal, HRT, where the password can be entered.': '这个文件有密码保护。请到“日志”的 HRT 导入，那里可以输入密码。',
 };
 
 export default zh;

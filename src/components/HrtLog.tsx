@@ -27,7 +27,7 @@ import {
 import { FREQUENCIES, PLAN_DRUGS, draftToItem, frequencyKey, planEvent, planStatus, regimensFromPlan, usualFor, type PlanItem } from '../hrt/plan';
 import { defaultPack, detectRegimens, dosesAhead, packKindsFor, packUnitMG, supplyStatus, type Pack, type Supply } from '../hrt/regimen';
 import { newId, useHrt } from '../lib/journal';
-import { parseTrackerFile, type HrtMode } from '../lib/hrtData';
+import { parseTrackerFile, unlockTrackerFile, unpackTrackerFile, type HrtMode } from '../lib/hrtData';
 import { useWeight } from '../lib/store';
 import { toast } from '../lib/eggs';
 import { dateLocale, tr } from '../lib/i18n';
@@ -690,14 +690,30 @@ export function HrtLog({ now, adding, setAdding }: { now: number; adding: boolea
               : [ht(`cal.${settings.calibration}`), `×${calibration.scale.toFixed(2)}`, calibration.fitErrPct !== null ? `±${calibration.fitErrPct.toFixed(0)}%` : null].filter(Boolean).join(', ');
     const empty = !doses.length && !plan.length && !labs.length && !supplies.length;
 
-    const doImport = async (f: File) => {
-        const parsed = parseTrackerFile(await f.text(), newId);
-        if (parsed === 'locked') return setNote(tr('This file is locked with a password. Export it from the HRT Tracker without one, then import it here.'));
+    // A file locked with a password waits here for it.
+    const [locked, setLocked] = useState<string | null>(null);
+    const [pass, setPass] = useState('');
+    const importText = async (packed: string) => {
+        const text = await unpackTrackerFile(packed);
+        const parsed = parseTrackerFile(text, newId);
+        if (parsed === 'locked') {
+            setLocked(text);
+            setPass('');
+            return setNote(tr('This file is locked with a password.'));
+        }
+        setLocked(null);
         if (!parsed) return setNote(tr('This file isn’t an export from Oyama’s HRT Tracker.'));
         const added = importTracker(parsed.hrt);
         if (!hrt.settings && parsed.hrt.settings) setSettings(parsed.hrt.settings);
         if (parsed.weightKg && body.kg == null) body.save(parsed.weightKg, body.unit);
         setNote(added ? (added === 1 ? tr('Added 1 record.') : tr('Added {0} records.', { 0: added })) : tr('Nothing new to import: everything in it is already here.'));
+    };
+    const doImport = async (f: File) => importText(await f.text());
+    const unlock = async () => {
+        if (!locked || !pass) return;
+        const plain = await unlockTrackerFile(locked, pass);
+        if (plain === null) return setNote(tr('Wrong password.'));
+        await importText(plain);
     };
 
     const importRow = (
@@ -720,6 +736,20 @@ export function HrtLog({ now, adding, setAdding }: { now: number; adding: boolea
                 <p className={`mt-1.5 text-xs ${muted}`} aria-live="polite">
                     {note}
                 </p>
+            )}
+            {locked !== null && (
+                <form
+                    className="mt-2 flex items-center gap-2"
+                    onSubmit={e => {
+                        e.preventDefault();
+                        void unlock();
+                    }}
+                >
+                    <input type="password" className="input-base w-44 is-inked" autoComplete="off" aria-label={tr('Password')} placeholder={tr('Password')} value={pass} onChange={e => setPass(e.target.value)} />
+                    <button type="submit" className="btn-secondary btn-sm" disabled={!pass}>
+                        {tr('Open')}
+                    </button>
+                </form>
             )}
         </div>
     );
@@ -955,6 +985,7 @@ export function HrtLog({ now, adding, setAdding }: { now: number; adding: boolea
                                     </span>
                                 </button>
                             ))}
+                            <div className="pt-5">{importRow}</div>
                         </section>
                     )}
                     {page === 'labs' && calOpen && (
@@ -1236,7 +1267,6 @@ export function HrtLog({ now, adding, setAdding }: { now: number; adding: boolea
                                     {tr('The same model as Oyama’s HRT Tracker')}
                                     <External size={14} />
                                 </a>
-                                {importRow}
                             </div>
                         </>
                     </section>

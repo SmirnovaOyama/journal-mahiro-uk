@@ -170,8 +170,8 @@ export interface TrackerImport {
 
 /** Reads a file exported from Oyama's HRT Tracker: its records export (v2,
  *  both modes; or v1, one flat list) or its complete backup. Returns null for
- *  anything else, and 'locked' for a file exported with a password, which
- *  only the Tracker can open. */
+ *  anything else, and 'locked' for a file exported with a password: that one
+ *  goes through unlockTrackerFile first. */
 export function parseTrackerFile(text: string, newId: () => string): TrackerImport | 'locked' | null {
     let raw: Record<string, unknown>;
     try {
@@ -267,4 +267,49 @@ export function mergeTrackerImport(
         },
         added,
     };
+}
+
+const fromB64 = (b64: string) => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+
+/** Opens a Tracker export locked with a password (PBKDF2-SHA256 into AES-GCM,
+ *  as the Tracker's src/domain/crypto.ts writes it), giving the text inside,
+ *  or null when the password is wrong or the file isn't one. */
+export async function unlockTrackerFile(text: string, password: string): Promise<string | null> {
+    try {
+        const bundle = JSON.parse(text) as { iv: string; salt: string; data: string; iter?: unknown };
+        // The count is the file's to state, so it is held to what the Tracker has ever written.
+        const iter = typeof bundle.iter === 'number' && Number.isSafeInteger(bundle.iter) && bundle.iter >= 100000 && bundle.iter <= 1000000 ? bundle.iter : 100000;
+        const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+        const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: fromB64(bundle.salt), iterations: iter }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+        const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64(bundle.iv) }, key, fromB64(bundle.data));
+        return new TextDecoder().decode(plain);
+    } catch {
+        return null;
+    }
+}
+
+/** The Tracker also writes an export packed small, as {"c": gzip in base64}.
+ *  Gives the text inside one, and any other text back as it is. Stops at
+ *  32 MB unpacked, well past any real export. */
+export async function unpackTrackerFile(text: string): Promise<string> {
+    try {
+        const raw = JSON.parse(text) as { c?: unknown };
+        if (!raw || typeof raw.c !== 'string' || typeof DecompressionStream === 'undefined') return text;
+        const reader = new Blob([fromB64(raw.c)]).stream().pipeThrough(new DecompressionStream('gzip')).getReader();
+        const parts: Uint8Array[] = [];
+        let size = 0;
+        for (;;) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            size += value.length;
+            if (size > 32 * 1024 * 1024) {
+                await reader.cancel();
+                return text;
+            }
+            parts.push(value);
+        }
+        return await new Blob(parts).text();
+    } catch {
+        return text;
+    }
 }
