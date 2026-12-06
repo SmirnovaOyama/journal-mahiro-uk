@@ -1,6 +1,7 @@
 import { useCallback, useSyncExternalStore } from 'react';
 import { go } from './router';
 import { kv } from './kv';
+import { DEFAULT_HRT_SETTINGS, cleanHrt, emptyHrt, mergeHrt, mergeTrackerImport, type HrtData, type HrtSettings } from './hrtData';
 
 /* The journal: what was taken, how much, how and when. Kept in this
    browser (localStorage). With an account it's also kept there, encrypted
@@ -70,6 +71,9 @@ export interface JournalData {
     meta?: Record<string, SessionMeta>;
     /** Deleted doses: id to when, ms. */
     gone?: Record<string, number>;
+    /** HRT, as the HRT Tracker keeps it (lib/hrtData.ts). Its deleted
+     *  records go in `gone` too. */
+    hrt?: HrtData;
 }
 
 export const RATINGS = ['-', '±', '+', '++', '+++', '++++'] as const;
@@ -112,6 +116,7 @@ export function cleanJournal(raw: unknown): JournalData {
         colors: obj(d.colors) as Record<string, string>,
         meta: obj(d.meta) as Record<string, SessionMeta>,
         gone: obj(d.gone) as Record<string, number>,
+        ...(cleanHrt(d.hrt) ? { hrt: cleanHrt(d.hrt) } : {}),
     };
 }
 
@@ -228,7 +233,7 @@ export function useJournal() {
         for (const i of data.ingestions) gone[i.id] = t;
         const meta: Record<string, SessionMeta> = {};
         for (const k of Object.keys(data.meta ?? {})) meta[k] = { at: t };
-        commit({ ...empty(), weights: data.weights, meta, gone });
+        commit({ ...empty(), weights: data.weights, hrt: data.hrt, meta, gone });
     }, []);
     const replace = useCallback((next: JournalData) => commit(next), []);
     return { data: snapshot, add, update, remove, removeSession, setColor, setMeta, clear, replace };
@@ -258,6 +263,47 @@ export function useWeights() {
         commit({ ...data, weights: [], gone });
     }, []);
     return { weights: snapshot.weights ?? [], add, update, remove, clear };
+}
+
+const EMPTY_HRT = emptyHrt();
+type HrtList = 'doses' | 'labs' | 'plan' | 'supplies';
+
+/** HRT: doses, blood tests, the plan and what's on hand, in the same record
+ *  as the journal, so it syncs, exports and imports with it. */
+export function useHrt() {
+    const snapshot = useSyncExternalStore(subscribe, () => data);
+    const hrt = snapshot.hrt ?? EMPTY_HRT;
+    const put = useCallback((next: Partial<HrtData>, gone?: Record<string, number>) => {
+        commit({ ...data, hrt: { ...(data.hrt ?? emptyHrt()), ...next }, ...(gone ? { gone } : {}) });
+    }, []);
+    /** Adds it, or puts it in place of the one with its id. */
+    const save = useCallback(
+        <K extends HrtList>(list: K, item: HrtData[K][number]) => {
+            const cur = (data.hrt ?? emptyHrt())[list] as { id: string }[];
+            const stamped = { ...item, at: Date.now() };
+            const next = cur.some(x => x.id === item.id) ? cur.map(x => (x.id === item.id ? stamped : x)) : [...cur, stamped];
+            put({ [list]: next } as Partial<HrtData>);
+        },
+        [put],
+    );
+    const remove = useCallback(
+        (list: HrtList, id: string) => {
+            const cur = (data.hrt ?? emptyHrt())[list] as { id: string }[];
+            put({ [list]: cur.filter(x => x.id !== id) } as Partial<HrtData>, { ...(data.gone ?? {}), [id]: Date.now() });
+        },
+        [put],
+    );
+    const setSettings = useCallback(
+        (patch: Partial<HrtSettings>) => put({ settings: { ...DEFAULT_HRT_SETTINGS, ...(data.hrt?.settings ?? {}), ...patch, at: Date.now() } }),
+        [put],
+    );
+    /** What a file from the HRT Tracker brought; returns how many records were new. */
+    const importTracker = useCallback((from: HrtData) => {
+        const { next, added } = mergeTrackerImport(data.hrt, from, data.gone ?? {}, newId);
+        commit({ ...data, hrt: next });
+        return added;
+    }, []);
+    return { hrt, settings: hrt.settings ?? DEFAULT_HRT_SETTINGS, save, remove, setSettings, importTracker };
 }
 
 export const colorOf = (d: JournalData, substance: string) => d.colors[substance] ?? PALETTE[0];
@@ -297,7 +343,8 @@ export function syncMerge(local: JournalData, remote: JournalData): JournalData 
         if (!r || (m.at ?? 0) > (r.at ?? 0)) meta[k] = m;
     }
 
-    let next: JournalData = { v: 1, ingestions, weights, colors: { ...remote.colors }, meta, gone };
+    const hrt = mergeHrt(local.hrt, remote.hrt, gone);
+    let next: JournalData = { v: 1, ingestions, weights, colors: { ...remote.colors }, meta, gone, ...(hrt ? { hrt } : {}) };
     const taken = new Set(Object.values(next.colors));
     for (const [sub, color] of Object.entries(local.colors)) {
         if (next.colors[sub]) continue;
@@ -407,7 +454,8 @@ export function parseImport(text: string, resolve: (name: string) => { id: strin
     if (Array.isArray(r.ingestions)) {
         const ingestions = (r.ingestions as unknown[]).filter(valid);
         const weights = Array.isArray(r.weights) ? (r.weights as unknown[]).filter(validWeight) : [];
-        return { v: 1, ingestions, weights, colors: (r.colors as Record<string, string>) ?? {}, meta: (r.meta as Record<string, SessionMeta>) ?? {} };
+        const hrt = cleanHrt(r.hrt);
+        return { v: 1, ingestions, weights, colors: (r.colors as Record<string, string>) ?? {}, meta: (r.meta as Record<string, SessionMeta>) ?? {}, ...(hrt ? { hrt } : {}) };
     }
     // PsychonautWiki Journal: experiences, each with its ingestions.
     if (Array.isArray(r.experiences)) {
@@ -488,7 +536,8 @@ export function merge(into: JournalData, from: JournalData): { next: JournalData
         addedWeights++;
     }
     weights.sort(byTime);
-    return { next: { ...next, weights, meta: { ...meta, ...(into.meta ?? {}) } }, added, addedWeights };
+    const hrt = from.hrt ? mergeTrackerImport(into.hrt, from.hrt, into.gone ?? {}, newId, t).next : into.hrt;
+    return { next: { ...next, weights, meta: { ...meta, ...(into.meta ?? {}) }, ...(hrt ? { hrt } : {}) }, added, addedWeights };
 }
 
 /* ── logging from elsewhere ─────────────────────────────────────────── */

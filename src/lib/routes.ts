@@ -38,7 +38,7 @@ export type Route =
     /** The dose form, filled in from the address: /log/caffeine/100mg/oral.
      *  Nothing is logged until Log it is pressed. */
     | { page: 'log'; id?: string; dose?: number; unit?: string; route?: string }
-    | { page: 'journal'; session?: string; view?: 'stats' | 'weight'; substance?: string }
+    | { page: 'journal'; session?: string; view?: 'stats' | 'weight' | 'hrt'; substance?: string }
     | { page: 'settings'; sub?: SettingsSub };
 
 /** Settings' own pages: its three groups, the pages a row opens, and the
@@ -126,6 +126,7 @@ export function parse(path: string): Route {
     if (parts[0] === 'journal') {
         if (parts[1] === 'stats') return { page: 'journal', view: 'stats' };
         if (parts[1] === 'weight') return { page: 'journal', view: 'weight' };
+        if (parts[1] === 'hrt') return { page: 'journal', view: 'hrt' };
         if (parts[1] === 'substance' && parts[2]) return { page: 'journal', substance: parts[2] };
         return parts[1] ? { page: 'journal', session: parts[1] } : { page: 'journal' };
     }

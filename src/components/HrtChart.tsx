@@ -1,0 +1,187 @@
+import { useEffect, useRef, useState } from 'react';
+import { useScrub } from './scrub';
+import { dateLocale, tr } from '../lib/i18n';
+
+/* The hormone level over time, as the HRT Tracker draws it: the estimate as
+   one line up to now, what the plan would make of the days ahead as a
+   dashed one, the reference band shaded behind, and each blood test a dot
+   where it was measured. Read by sliding along it. */
+
+export interface LevelPoint {
+    /** ms since 1970 */
+    t: number;
+    v: number;
+}
+
+const dayOf = (t: number) => new Date(t).toLocaleDateString(dateLocale(), { day: 'numeric', month: 'short' });
+const clockOf = (t: number) => new Date(t).toLocaleTimeString(dateLocale(), { hour: '2-digit', minute: '2-digit', hour12: false });
+
+export function HrtChart({
+    past,
+    ahead,
+    labs,
+    band,
+    unit,
+    decimals,
+    now,
+    from,
+    to,
+}: {
+    past: LevelPoint[];
+    ahead: LevelPoint[];
+    labs: LevelPoint[];
+    band: { low: number; high: number };
+    unit: string;
+    decimals: number;
+    now: number;
+    from: number;
+    to: number;
+}) {
+    const box = useRef<HTMLDivElement>(null);
+    const [W, setW] = useState(600);
+    const scrub = useScrub();
+    useEffect(() => {
+        const el = box.current;
+        if (!el) return;
+        const ro = new ResizeObserver(([e]) => setW(Math.max(240, Math.round(e.contentRect.width))));
+        ro.observe(el);
+        return () => ro.disconnect();
+    }, []);
+
+    const H = 250;
+    const LEFT = 40;
+    const RIGHT = 20;
+    const TOP = 14;
+    const BASE = H - 26;
+    const plotW = W - LEFT - RIGHT;
+    const all = [...past, ...ahead];
+    const seen = labs.filter(l => l.t >= from && l.t <= to);
+    // The scale ends on a round number a little over the highest thing drawn.
+    const peak = Math.max(band.high * 1.1, ...all.map(p => p.v), ...seen.map(p => p.v));
+    const step = [10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000].find(s => peak / s <= 4.5) ?? 5000;
+    const top = Math.ceil(peak / step) * step;
+    const grid = Array.from({ length: Math.round(top / step) + 1 }, (_, i) => i * step);
+    const x = (t: number) => LEFT + ((t - from) / Math.max(1, to - from)) * plotW;
+    const y = (v: number) => BASE - (Math.min(v, top) / top) * (BASE - TOP);
+    const path = (pts: LevelPoint[]) => pts.map((p, i) => `${i ? 'L' : 'M'}${x(p.t).toFixed(1)},${y(p.v).toFixed(1)}`).join(' ');
+
+    // Days along the bottom, as many as fit without touching.
+    const DAY = 86400_000;
+    const days = (to - from) / DAY;
+    const every = [1, 2, 3, 5, 7, 10, 14, 21, 30, 60, 90].find(n => days / n <= Math.max(2, Math.floor(plotW / 60))) ?? 120;
+    const first = new Date(from);
+    first.setHours(24, 0, 0, 0);
+    const ticks: number[] = [];
+    for (let t = first.getTime(); t < to; t += every * DAY) if (Math.abs(x(t) - x(now)) > 30 && x(t) > LEFT + 18 && x(t) < LEFT + plotW - 18) ticks.push(t);
+
+    // Doses taken every day swing up and down each day: over a long stretch
+    // that is a scribble, so there each day is drawn as its span, trough to
+    // peak, with a line through its average.
+    let turns = 0;
+    for (let i = 2; i < all.length; i++) if ((all[i].v - all[i - 1].v) * (all[i - 1].v - all[i - 2].v) < 0) turns++;
+    const dense = turns > 2 && plotW / (turns / 2) < 12;
+    const spans = (pts: LevelPoint[]) => {
+        const out: { t: number; lo: number; hi: number; mean: number }[] = [];
+        const bucket = Math.max(DAY, ((to - from) / plotW) * 3);
+        let i = 0;
+        while (i < pts.length) {
+            const start = pts[i].t;
+            let lo = Infinity;
+            let hi = -Infinity;
+            let sum = 0;
+            let n = 0;
+            let last = start;
+            while (i < pts.length && pts[i].t < start + bucket) {
+                lo = Math.min(lo, pts[i].v);
+                hi = Math.max(hi, pts[i].v);
+                sum += pts[i].v;
+                last = pts[i].t;
+                n++;
+                i++;
+            }
+            out.push({ t: (start + last) / 2, lo, hi, mean: sum / n });
+        }
+        return out;
+    };
+    const area = (sp: ReturnType<typeof spans>) =>
+        sp.length < 2
+            ? ''
+            : `${sp.map((p, i) => `${i ? 'L' : 'M'}${x(p.t).toFixed(1)},${y(p.hi).toFixed(1)}`).join(' ')} ${[...sp]
+                  .reverse()
+                  .map(p => `L${x(p.t).toFixed(1)},${y(p.lo).toFixed(1)}`)
+                  .join(' ')} Z`;
+    const mean = (sp: ReturnType<typeof spans>) => sp.map(p => ({ t: p.t, v: p.mean }));
+    const pastSpans = dense ? spans(past) : [];
+    const aheadSpans = dense ? spans(ahead) : [];
+    const pastLine = dense ? mean(pastSpans) : past;
+    const aheadLine = dense ? mean(aheadSpans) : ahead;
+
+    const cx = scrub.x === null ? null : Math.min(LEFT + plotW, Math.max(LEFT, scrub.x));
+    let hit: LevelPoint | null = null;
+    if (cx !== null && all.length) {
+        let best = Infinity;
+        for (const p of all) {
+            const d = Math.abs(x(p.t) - cx);
+            if (d < best) {
+                best = d;
+                hit = p;
+            }
+        }
+    }
+    const hx = hit ? x(hit.t) : 0;
+    const onRight = hx < W / 2;
+    const fmt = (v: number) => v.toFixed(decimals);
+
+    return (
+        <div ref={box} className="relative -mx-4 md:-mx-6 cursor-crosshair" style={{ touchAction: 'pan-y' }} {...scrub.handlers}>
+            <svg width={W} height={H} className="block tabular-nums select-none" style={{ overflow: 'visible' }} role="img" aria-label={tr('Estimated level over time; press and slide along it to read it')}>
+                <rect x={LEFT} width={plotW} y={y(band.high)} height={Math.max(0, y(band.low) - y(band.high))} fill="var(--accent)" opacity={0.07} />
+                {grid.map(g => (
+                    <g key={g}>
+                        <line x1={LEFT} x2={LEFT + plotW} y1={y(g)} y2={y(g)} className="tl-grid" opacity={g === 0 ? 1 : 0.55} />
+                        <text x={LEFT - 8} y={y(g) + 4} className="tl-axis" textAnchor="end">
+                            {g}
+                        </text>
+                    </g>
+                ))}
+                {ticks.map(t => (
+                    <text key={t} x={x(t)} y={H - 8} className="tl-axis" textAnchor="middle">
+                        {dayOf(t)}
+                    </text>
+                ))}
+                {now > from && now < to && (
+                    <>
+                        <line x1={x(now)} x2={x(now)} y1={TOP} y2={BASE} stroke="var(--text-muted)" strokeWidth={1} strokeDasharray="2 3" opacity={0.7} />
+                        <text x={x(now)} y={H - 8} className="tl-axis" textAnchor="middle" fill="var(--text)">
+                            {tr('Now')}
+                        </text>
+                    </>
+                )}
+                {dense && <path d={area(pastSpans)} fill="var(--accent)" opacity={0.2} />}
+                {dense && <path d={area(aheadSpans)} fill="var(--accent)" opacity={0.1} />}
+                {aheadLine.length > 1 && (
+                    <path d={path(aheadLine)} fill="none" stroke="var(--accent)" strokeWidth={1.75} strokeDasharray="4 4" strokeLinecap="round" strokeLinejoin="round" opacity={0.7} />
+                )}
+                {pastLine.length > 1 && (
+                    <path d={path(pastLine)} fill="none" stroke="var(--accent)" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" className="chart-appear" />
+                )}
+                {now > from && now < to && pastLine.length > 0 && <circle cx={x(now)} cy={y(past[past.length - 1].v)} r={3.5} fill="var(--accent)" />}
+                {seen.map(l => (
+                    <rect key={`${l.t}:${l.v}`} x={-4} y={-4} width={8} height={8} transform={`translate(${x(l.t)} ${y(l.v)}) rotate(45)`} fill="var(--bg)" stroke="var(--accent)" strokeWidth={1.75} />
+                ))}
+                {hit && (
+                    <g>
+                        <line x1={hx} x2={hx} y1={TOP} y2={BASE} stroke="var(--text)" strokeWidth={1} opacity={0.5} />
+                        <circle cx={hx} cy={y(hit.v)} r={5} fill="var(--accent)" stroke="var(--bg)" strokeWidth={2} />
+                    </g>
+                )}
+            </svg>
+            {hit && (
+                <div className="chart-readout pointer-events-none absolute top-1" style={onRight ? { left: hx + 10 } : { right: W - hx + 10 }} aria-live="polite">
+                    <p className="font-medium tabular-nums text-[var(--text)]">{`${fmt(hit.v)} ${unit}`}</p>
+                    <p className="whitespace-nowrap text-[var(--text-muted)]">{`${dayOf(hit.t)}, ${clockOf(hit.t)}${hit.t > now ? `, ${tr('if the plan is kept')}` : ''}`}</p>
+                </div>
+            )}
+        </div>
+    );
+}
