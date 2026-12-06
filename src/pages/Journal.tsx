@@ -45,6 +45,7 @@ import { KeepNote } from '../components/KeepNote';
 import { LoadSwatch, SessionChart, SessionChartLarge, loadColor, loadName, whereEach, type ChartDose } from '../components/SessionChart';
 import { loadKindOf, loads, stacks } from '../lib/curve';
 import { ToleranceChart } from '../components/ToleranceChart';
+import { TolerancePanel } from '../components/TolerancePanel';
 import { SessionMark } from '../components/SessionMark';
 import { rowBleed } from '../components/SettingsListItem';
 import { ChevronDown, ChevronRight, Close, Heart, Plus, Trash } from '../components/icons';
@@ -512,7 +513,7 @@ export function Journal({
     index: IndexEntry[] | null;
     byId: Map<string, IndexEntry>;
     session?: string;
-    view?: 'stats' | 'weight' | 'hrt';
+    view?: 'stats' | 'tolerance' | 'weight' | 'hrt';
     substance?: string;
 }) {
     if (substance) return <SubstanceHistory id={substance} byId={byId} />;
@@ -520,15 +521,16 @@ export function Journal({
     return <JournalHome index={index} byId={byId} view={view} />;
 }
 
-const JOURNAL_TAB_ORDER = ['log', 'stats', 'weight', 'hrt'] as const;
+const JOURNAL_TAB_ORDER = ['log', 'stats', 'tolerance', 'weight', 'hrt'] as const;
 const JOURNAL_TABS = [
     { id: 'log', label: 'Log' },
     { id: 'stats', label: 'Stats' },
+    { id: 'tolerance', label: 'Tolerance' },
     { id: 'weight', label: 'Weight' },
     { id: 'hrt', label: 'HRT' },
 ] as const;
 
-function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: Map<string, IndexEntry>; view?: 'stats' | 'weight' | 'hrt' }) {
+function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: Map<string, IndexEntry>; view?: 'stats' | 'tolerance' | 'weight' | 'hrt' }) {
     const { data, add } = useJournal();
     const now = useNow();
     // Opened from a substance's Log: the way back to it.
@@ -673,6 +675,8 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
                         <WeightLog />
                     ) : view === 'stats' ? (
                         <Stats byId={byId} now={now} />
+                    ) : view === 'tolerance' ? (
+                        <TolerancePanel byId={byId} now={now} names={x => nameOf(x, data.ingestions, byId)} since={since} />
                     ) : count === 0 ? (
                         adding ? null : (
                             <div className="flex flex-col items-center text-center pt-6 pb-10">

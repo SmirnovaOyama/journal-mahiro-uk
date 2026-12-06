@@ -21,6 +21,8 @@ interface LevelRailProps {
     breakFrom?: number;
     /** The label drops into place, in steps, each time it changes (the dose ruler's level). */
     hop?: boolean;
+    /** Evenly spaced, from a domain that may start at zero (a percentage). */
+    linear?: boolean;
 }
 
 /* The broken stretch, tick by tick: how tall, how far off the baseline, how
@@ -64,7 +66,7 @@ const WAVE_MS = 7;
 // every time the Overview is come back to.
 let entrancePlayed = false;
 
-const LevelRail: React.FC<LevelRailProps> = ({ value, band, domain, label, tone = '', marks, zones, breakFrom, hop }) => {
+const LevelRail: React.FC<LevelRailProps> = ({ value, band, domain, label, tone = '', marks, zones, breakFrom, hop, linear }) => {
     // Still from the start where the entrance has been seen, and still once
     // it is over: a tick that then changes what it is (a shard that stops
     // twitching as the amount leaves the broken stretch) must not rise in
@@ -81,8 +83,8 @@ const LevelRail: React.FC<LevelRailProps> = ({ value, band, domain, label, tone 
     const count = width ? Math.min(96, Math.max(24, Math.round(width / TICK_PITCH))) : 48;
     const last = count - 1;
 
-    const [lo, hi] = [Math.log10(domain[0]), Math.log10(domain[1])];
-    const at = (v: number) => Math.min(1, Math.max(0, (Math.log10(Math.max(v, domain[0])) - lo) / (hi - lo)));
+    const [lo, hi] = linear ? domain : [Math.log10(domain[0]), Math.log10(domain[1])];
+    const at = (v: number) => Math.min(1, Math.max(0, ((linear ? v : Math.log10(Math.max(v, domain[0]))) - lo) / (hi - lo)));
     // Where the reading is, between ticks as much as on them: the marker and
     // its label glide with the value rather than hopping tick to tick.
     const pos = at(value) * last;

@@ -1,20 +1,35 @@
-import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { buildDays } from '../src/components/ToleranceChart';
-import { activeIngredientOf } from '../src/lib/traits';
+import assert from 'node:assert/strict';
+import { fade, levelAt, stepsOf, untilLevel, type Tol } from '../src/lib/tolerance';
 
-test('Monster, tea and coffee share caffeine’s tolerance row', () => {
-    for (const id of ['monster-energy', 'green-tea', 'black-tea', 'coffee', 'yerba-mate', 'caffeine']) assert.equal(activeIngredientOf(id), 'caffeine', id);
-    assert.equal(activeIngredientOf('mdma'), 'mdma');
-    assert.equal(activeIngredientOf('My own tea'), 'My own tea');
+const DAY = 86_400_000;
+// Caffeine's: full in four days of daily use, half after a week, gone after two.
+const caffeine: Tol = { build: 4, half: 7 * DAY, reset: 14 * DAY };
+const noon = (d: number) => new Date(2026, 0, 1 + d, 12).getTime();
+
+test('each day of use adds its share, up to full', () => {
+    const steps = stepsOf([0, 1, 2, 3, 4, 5].map(noon), caffeine);
+    assert.ok(steps[0].level === 0.25);
+    assert.ok(steps[1].level > 0.4 && steps[1].level < 0.5);
+    assert.equal(steps[5].level, 1);
 });
 
-test('Tolerance above half waits for the days of use the data gives', () => {
-    assert.equal(buildDays('Within 1 - 4 days of daily use'), 4);
-    assert.equal(buildDays('almost immediately after ingestion'), 0);
-    assert.equal(buildDays('within a couple of days of continuous use'), 2);
-    assert.equal(buildDays('within a week of continuous use'), 7);
-    assert.equal(buildDays('develops with prolonged and repeated use'), null);
-    assert.equal(buildDays('does not appear to occur'), null);
-    assert.equal(buildDays(undefined), 0);
+test('a second dose the same day adds nothing', () => {
+    const steps = stepsOf([noon(0), noon(0) + 3 * 3600_000], caffeine);
+    assert.equal(steps[1].level, 0.25);
+});
+
+test('from full it is half after the half time and gone after the reset', () => {
+    assert.equal(fade(1, 7 * DAY, caffeine), 0.5);
+    assert.equal(fade(1, 14 * DAY, caffeine), 0);
+    assert.equal(untilLevel(1, 0.5, caffeine), 7 * DAY);
+    assert.equal(untilLevel(0.25, 0, caffeine), 3.5 * DAY);
+});
+
+test('where it comes at once, one dose is full', () => {
+    const lsd: Tol = { build: 0, half: 3 * DAY, reset: 7 * DAY };
+    const steps = stepsOf([noon(0)], lsd);
+    assert.equal(steps[0].level, 1);
+    assert.equal(levelAt(steps, lsd, noon(0) - 1), 0);
+    assert.equal(levelAt(steps, lsd, noon(7)), 0);
 });

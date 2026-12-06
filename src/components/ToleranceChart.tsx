@@ -4,6 +4,7 @@ import { dateLocale, phraseList, tr } from '../lib/i18n';
 import { ChevronDown } from './icons';
 import { activeIngredientOf } from '../lib/traits';
 import { useScrub } from './scrub';
+import { stepsOf, untilLevel, type Step } from '../lib/tolerance';
 
 /* What tolerance the doses up to a session left, as PsychonautWiki Journal
    draws it under a session, in Oyama's hand: one row for each thing that
@@ -12,13 +13,9 @@ import { useScrub } from './scrub';
    others': a can of Monster and a cup of green tea are one row, caffeine,
    with where it came from beside the name.
 
-   From each dose the bar is lighter until tolerance is back to normal (the
-   data's "Baseline"). It is darker, tolerance above half, only once it has
-   had the time to build that the data gives ("Within 1 - 4 days of daily
-   use": four days in a row), and then until it is halved ("Half
-   tolerance"), taking the longer end of each range. Where tolerance comes
-   at once (a psychedelic), every dose is darker; where the data only says
-   "with prolonged use", it is never drawn darker, as no number says when.
+   The bars are the estimate's (lib/tolerance.ts): lighter from each dose
+   until what it left has faded to nothing, darker while the level is above
+   half, which for most things takes days of use in a row.
    Doses close together run into one bar. A dotted upright marks the session
    ("here"), and another today, when that's later and on the chart.
 
@@ -79,12 +76,6 @@ export function toleranceOf(d?: Detail): { half: number; reset: number; build: n
     return { half: half && half < reset ? half : reset / 2, reset, build };
 }
 
-/** The day a time falls on, counted from 1970 in the reader's own time. */
-const dayNo = (t: number) => {
-    const d = new Date(t);
-    return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY);
-};
-
 /** Spans that touch or overlap, as one. */
 function merge(spans: [number, number][]): [number, number][] {
     const out: [number, number][] = [];
@@ -94,6 +85,55 @@ function merge(spans: [number, number][]): [number, number][] {
         else out.push([a, b]);
     }
     return out;
+}
+
+export interface ToleranceRow {
+    /** The active ingredient. */
+    id: string;
+    /** What it came in, each once, the earliest first. */
+    sources: string[];
+    tol: NonNullable<ReturnType<typeof toleranceOf>>;
+    /** Each dose's time, oldest first, and the estimated level after each. */
+    times: number[];
+    steps: Step[];
+    /** Above half, and some tolerance left: spans of time. */
+    full: [number, number][];
+    half: [number, number][];
+    first: number;
+}
+
+/** Each active ingredient's tolerance from the doses up to `until`, and
+ *  those whose catalogue entry is loaded and says nothing about it. Things
+ *  with the same active ingredient share one. */
+export function toleranceRows(doses: ToleranceDose[], details: Record<string, Detail>, until: number): { rows: ToleranceRow[]; unknown: string[] } {
+    const byActive = new Map<string, ToleranceDose[]>();
+    for (const d of [...doses].sort((a, b) => a.time - b.time)) {
+        if (d.time > until) continue;
+        const k = activeIngredientOf(d.substance);
+        byActive.set(k, [...(byActive.get(k) ?? []), d]);
+    }
+    const rows: ToleranceRow[] = [];
+    const unknown: string[] = [];
+    for (const [id, own] of byActive) {
+        const sources = [...new Set(own.map(d => d.substance))];
+        const times = own.map(d => d.time);
+        // The ingredient's own entry, or else any of the things it came in:
+        // they carry the same numbers.
+        const tol = [id, ...sources].map(x => toleranceOf(details[x])).find(Boolean);
+        if (!tol) {
+            // Only a catalogue entry that's loaded and says nothing; one still
+            // loading, or one of the journal's own, is left out.
+            if (sources.some(x => details[x])) unknown.push(id);
+            continue;
+        }
+        // The estimate's (lib/tolerance.ts): above half, and any left at all.
+        const steps = stepsOf(times, tol);
+        const full = merge(steps.filter(x => x.level > 0.5).map(x => [x.t, x.t + untilLevel(x.level, 0.5, tol)]));
+        const half = merge(steps.map(x => [x.t, x.t + untilLevel(x.level, 0, tol)]));
+        rows.push({ id, sources, tol, times, steps, full, half, first: times[0] });
+    }
+    rows.sort((a, b) => a.first - b.first);
+    return { rows, unknown };
 }
 
 const dayText = (t: number) => new Date(t).toLocaleDateString(dateLocale(), { day: 'numeric', month: 'short' });
@@ -106,6 +146,7 @@ export function ToleranceChart({
     days,
     colors,
     names,
+    atNow,
 }: {
     /** Every dose in the journal up to the session (later ones are left out here). */
     doses: ToleranceDose[];
@@ -117,6 +158,8 @@ export function ToleranceChart({
     days: number;
     colors: (substance: string) => string;
     names: (substance: string) => string;
+    /** Drawn up to today rather than a session (the Tolerance tab). */
+    atNow?: boolean;
 }) {
     const box = useRef<HTMLDivElement>(null);
     const [W, setW] = useState(600);
@@ -138,41 +181,9 @@ export function ToleranceChart({
     const plotW = W - LEFT - RIGHT;
     const x = (t: number) => LEFT + ((Math.min(end, Math.max(start, t)) - start) / (end - start)) * plotW;
 
-    // Each active ingredient's spans, from the doses up to here, with what
-    // it came in (each source once, the earliest first).
-    const byActive = new Map<string, ToleranceDose[]>();
-    for (const d of [...doses].sort((a, b) => a.time - b.time)) {
-        if (d.time > here) continue;
-        const k = activeIngredientOf(d.substance);
-        byActive.set(k, [...(byActive.get(k) ?? []), d]);
-    }
-    const rows: { id: string; sources: string[]; color: string; full: [number, number][]; half: [number, number][]; first: number }[] = [];
-    const unknown: string[] = [];
-    for (const [id, own] of byActive) {
-        const sources = [...new Set(own.map(d => d.substance))];
-        const times = own.map(d => d.time);
-        // The ingredient's own entry, or else any of the things it came in:
-        // they carry the same numbers.
-        const tol = [id, ...sources].map(x => toleranceOf(details[x])).find(Boolean);
-        if (!tol) {
-            // Only a catalogue entry that's loaded and says nothing; one still
-            // loading, or one of the journal's own, is left out.
-            if (sources.some(x => details[x]) && times.some(t => t >= start)) unknown.push(id);
-            continue;
-        }
-        // Above half only once it has had its days in a row to build.
-        const days = new Set(times.map(dayNo));
-        const run = (t: number) => {
-            let n = 0;
-            for (let d = dayNo(t); days.has(d); d--) n++;
-            return n;
-        };
-        const full = tol.build === null ? [] : merge(times.filter(t => run(t) >= tol.build!).map(t => [t, t + tol.half]));
-        const half = merge(times.map(t => [t, t + tol.reset]));
-        if (!half.some(([, b]) => b > start)) continue;
-        rows.push({ id, sources, color: colors(sources.includes(id) ? id : sources[0]), full, half, first: times[0] });
-    }
-    rows.sort((a, b) => a.first - b.first);
+    const { rows: all, unknown: unknownIds } = toleranceRows(doses, details, here);
+    const rows = all.filter(r => r.half.some(([, b]) => b > start)).map(r => ({ ...r, color: colors(r.sources.includes(r.id) ? r.id : r.sources[0]) }));
+    const unknown = unknownIds.filter(id => doses.some(d => activeIngredientOf(d.substance) === id && d.time >= start && d.time <= here));
     // Where it came from, when that's more than its own name.
     const from = (r: (typeof rows)[number]) => (r.sources.length > 1 || r.sources[0] !== r.id ? phraseList(r.sources.map(names)) : null);
 
@@ -215,7 +226,7 @@ export function ToleranceChart({
         <div ref={box} className="-mx-4 md:-mx-6">
             {rows.length > 0 && (
                 <div className="relative cursor-crosshair" style={{ touchAction: 'pan-y' }} {...scrub.handlers}>
-                    <svg width={W} height={H} className="block tabular-nums select-none" role="img" aria-label={tr('Tolerance from the doses up to this session; press and slide along it to read any day')}>
+                    <svg width={W} height={H} className="block tabular-nums select-none" role="img" aria-label={atNow ? tr('Tolerance from your doses up to today; press and slide along it to read any day') : tr('Tolerance from the doses up to this session; press and slide along it to read any day')}>
                         {ticks.map(t => (
                             <line key={t} x1={x(t)} x2={x(t)} y1={TOP} y2={base} className="tl-grid" />
                         ))}
@@ -248,7 +259,7 @@ export function ToleranceChart({
                                 </g>
                             );
                         })}
-                        {cx === null && marker(here, tr('here'), close ? 'end' : undefined)}
+                        {cx === null && marker(here, atNow ? tr('now') : tr('here'), close ? 'end' : undefined)}
                         {cx === null && showNow && marker(now, tr('now'), close ? 'start' : undefined)}
                         {cx !== null && <line x1={cx} x2={cx} y1={TOP - 6} y2={base} stroke="var(--text)" strokeWidth={1} opacity={0.5} />}
                     </svg>
@@ -295,7 +306,7 @@ export function ToleranceChart({
                                     <svg width={28} height={18} className="shrink-0" aria-hidden="true">
                                         <line x1={14} x2={14} y1={1} y2={17} className="tl-now" />
                                     </svg>
-                                    <span>{tr('The dotted line marked “here” is this session. One marked “now” is today.')}</span>
+                                    <span>{atNow ? tr('The dotted line marked “now” is today.') : tr('The dotted line marked “here” is this session. One marked “now” is today.')}</span>
                                 </li>
                                 <li className="ps-10">{tr('A row is one active ingredient. Things that share it share the row.')}</li>
                                 <li className="ps-10">{tr('A press and a slide along the chart reads any one day.')}</li>

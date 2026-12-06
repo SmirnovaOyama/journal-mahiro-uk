@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { useScrub } from './scrub';
 import { dateLocale, tr } from '../lib/i18n';
 
@@ -26,6 +26,10 @@ export function HrtChart({
     now,
     from,
     to,
+    max,
+    aheadNote,
+    label,
+    zones,
 }: {
     past: LevelPoint[];
     ahead: LevelPoint[];
@@ -36,7 +40,18 @@ export function HrtChart({
     now: number;
     from: number;
     to: number;
+    /** The top of the scale, where it is fixed (a percentage). */
+    max?: number;
+    /** What a reading ahead of now is said to depend on, and the chart's name,
+     *  where they aren't the HRT plan's and level's. */
+    aheadNote?: string;
+    label?: string;
+    /** Stretches of the scale in colours of their own, each from a value up
+     *  to the next one's: the line takes the colour of the stretch it is in,
+     *  and each is tinted behind it in the band's place. */
+    zones?: { from: number; color: string }[];
 }) {
+    const gradId = useId();
     const box = useRef<HTMLDivElement>(null);
     const [W, setW] = useState(600);
     const scrub = useScrub();
@@ -57,7 +72,7 @@ export function HrtChart({
     const all = [...past, ...ahead];
     const seen = labs.filter(l => l.t >= from && l.t <= to);
     // The scale ends on a round number a little over the highest thing drawn.
-    const peak = Math.max(band.high * 1.1, ...all.map(p => p.v), ...seen.map(p => p.v));
+    const peak = max ?? Math.max(band.high * 1.1, ...all.map(p => p.v), ...seen.map(p => p.v));
     const step = [10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000].find(s => peak / s <= 4.5) ?? 5000;
     const top = Math.ceil(peak / step) * step;
     const grid = Array.from({ length: Math.round(top / step) + 1 }, (_, i) => i * step);
@@ -131,11 +146,32 @@ export function HrtChart({
     const hx = hit ? x(hit.t) : 0;
     const onRight = hx < W / 2;
     const fmt = (v: number) => v.toFixed(decimals);
+    const ink = zones ? `url(#${gradId})` : 'var(--accent)';
+    const inkAt = (v: number) => (zones ? ([...zones].reverse().find(z => v >= z.from) ?? zones[0]).color : 'var(--accent)');
 
     return (
         <div ref={box} className="relative -mx-4 md:-mx-6 cursor-crosshair" style={{ touchAction: 'pan-y' }} {...scrub.handlers}>
-            <svg width={W} height={H} className="block tabular-nums select-none" style={{ overflow: 'visible' }} role="img" aria-label={tr('Estimated level over time; press and slide along it to read it')}>
-                <rect x={LEFT} width={plotW} y={y(band.high)} height={Math.max(0, y(band.low) - y(band.high))} fill="var(--accent)" opacity={0.07} />
+            <svg width={W} height={H} className="block tabular-nums select-none" style={{ overflow: 'visible' }} role="img" aria-label={label ?? tr('Estimated level over time; press and slide along it to read it')}>
+                {zones ? (
+                    <>
+                        <defs>
+                            {/* Top of the scale down to zero, a hard edge at each stretch's start. */}
+                            <linearGradient id={gradId} gradientUnits="userSpaceOnUse" x1={0} x2={0} y1={y(top)} y2={y(0)}>
+                                {zones.flatMap((z, i) => {
+                                    const lo = 1 - z.from / top;
+                                    const hi = 1 - (zones[i + 1]?.from ?? top) / top;
+                                    return [<stop key={`${i}b`} offset={lo} stopColor={z.color} />, <stop key={`${i}a`} offset={hi} stopColor={z.color} />];
+                                }).reverse()}
+                            </linearGradient>
+                        </defs>
+                        {zones.map((z, i) => {
+                            const hi = zones[i + 1]?.from ?? top;
+                            return <rect key={z.from} x={LEFT} width={plotW} y={y(hi)} height={Math.max(0, y(z.from) - y(hi))} fill={z.color} opacity={0.08} />;
+                        })}
+                    </>
+                ) : (
+                    <rect x={LEFT} width={plotW} y={y(band.high)} height={Math.max(0, y(band.low) - y(band.high))} fill="var(--accent)" opacity={0.07} />
+                )}
                 {grid.map(g => (
                     <g key={g}>
                         <line x1={LEFT} x2={LEFT + plotW} y1={y(g)} y2={y(g)} className="tl-grid" opacity={g === 0 ? 1 : 0.55} />
@@ -157,29 +193,29 @@ export function HrtChart({
                         </text>
                     </>
                 )}
-                {dense && <path d={area(pastSpans)} fill="var(--accent)" opacity={0.2} />}
-                {dense && <path d={area(aheadSpans)} fill="var(--accent)" opacity={0.1} />}
+                {dense && <path d={area(pastSpans)} fill={ink} opacity={0.2} />}
+                {dense && <path d={area(aheadSpans)} fill={ink} opacity={0.1} />}
                 {aheadLine.length > 1 && (
-                    <path d={path(aheadLine)} fill="none" stroke="var(--accent)" strokeWidth={1.75} strokeDasharray="4 4" strokeLinecap="round" strokeLinejoin="round" opacity={0.7} />
+                    <path d={path(aheadLine)} fill="none" stroke={ink} strokeWidth={1.75} strokeDasharray="4 4" strokeLinecap="round" strokeLinejoin="round" opacity={0.7} />
                 )}
                 {pastLine.length > 1 && (
-                    <path d={path(pastLine)} fill="none" stroke="var(--accent)" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" className="chart-appear" />
+                    <path d={path(pastLine)} fill="none" stroke={ink} strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" className="chart-appear" />
                 )}
-                {now > from && now < to && pastLine.length > 0 && <circle cx={x(now)} cy={y(past[past.length - 1].v)} r={3.5} fill="var(--accent)" />}
+                {now > from && now < to && pastLine.length > 0 && <circle cx={x(now)} cy={y(past[past.length - 1].v)} r={3.5} fill={inkAt(past[past.length - 1].v)} />}
                 {seen.map(l => (
                     <rect key={`${l.t}:${l.v}`} x={-4} y={-4} width={8} height={8} transform={`translate(${x(l.t)} ${y(l.v)}) rotate(45)`} fill="var(--bg)" stroke="var(--accent)" strokeWidth={1.75} />
                 ))}
                 {hit && (
                     <g>
                         <line x1={hx} x2={hx} y1={TOP} y2={BASE} stroke="var(--text)" strokeWidth={1} opacity={0.5} />
-                        <circle cx={hx} cy={y(hit.v)} r={5} fill="var(--accent)" stroke="var(--bg)" strokeWidth={2} />
+                        <circle cx={hx} cy={y(hit.v)} r={5} fill={inkAt(hit.v)} stroke="var(--bg)" strokeWidth={2} />
                     </g>
                 )}
             </svg>
             {hit && (
                 <div className="chart-readout pointer-events-none absolute top-1" style={onRight ? { left: hx + 10 } : { right: W - hx + 10 }} aria-live="polite">
                     <p className="font-medium tabular-nums text-[var(--text)]">{`${fmt(hit.v)} ${unit}`}</p>
-                    <p className="whitespace-nowrap text-[var(--text-muted)]">{`${dayOf(hit.t)}, ${clockOf(hit.t)}${hit.t > now ? `, ${tr('if the plan is kept')}` : ''}`}</p>
+                    <p className="whitespace-nowrap text-[var(--text-muted)]">{`${dayOf(hit.t)}, ${clockOf(hit.t)}${hit.t > now ? `, ${aheadNote ?? tr('if the plan is kept')}` : ''}`}</p>
                 </div>
             )}
         </div>
