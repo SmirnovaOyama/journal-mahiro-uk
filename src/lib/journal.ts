@@ -74,6 +74,22 @@ export interface JournalData {
     /** HRT, as the HRT Tracker keeps it (lib/hrtData.ts). Its deleted
      *  records go in `gone` too. */
     hrt?: HrtData;
+    /** How it felt at a moment, written down then (Feeling). Deleted ones go in `gone`. */
+    feels?: Feeling[];
+}
+
+/** How it felt at one moment of a session: a mark on Shulgin's scale, a few
+ *  words, or both. It belongs to the session going on at its time (feelsOf),
+ *  and is drawn on that session's chart where it was felt. */
+export interface Feeling {
+    id: string;
+    /** When it was felt, ms since 1970. */
+    time: number;
+    /** On Shulgin's scale, as a session's rating is. */
+    rating?: string;
+    note?: string;
+    /** When it was written or last changed, ms; for merging copies. */
+    at?: number;
 }
 
 export const RATINGS = ['-', '±', '+', '++', '+++', '++++'] as const;
@@ -100,6 +116,9 @@ function empty(): JournalData {
     return { v: 1, ingestions: [], colors: {} };
 }
 
+// Declared before the journal is first read (below), which sorts with it.
+const byTime = <T extends { time: number; id: string }>(a: T, b: T) => a.time - b.time || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+
 /** An empty journal, with nothing deleted. */
 export const emptyJournal = (): JournalData => ({ v: 1, ingestions: [], colors: {}, meta: {}, gone: {} });
 
@@ -117,7 +136,13 @@ export function cleanJournal(raw: unknown): JournalData {
         meta: obj(d.meta) as Record<string, SessionMeta>,
         gone: obj(d.gone) as Record<string, number>,
         ...(cleanHrt(d.hrt) ? { hrt: cleanHrt(d.hrt) } : {}),
+        ...(Array.isArray(d.feels) && d.feels.some(validFeeling) ? { feels: d.feels.filter(validFeeling).sort(byTime) } : {}),
     };
+}
+
+function validFeeling(f: unknown): f is Feeling {
+    const x = f as Feeling;
+    return !!x && typeof x === 'object' && typeof x.id === 'string' && Number.isFinite(x.time) && (typeof x.rating === 'string' || typeof x.note === 'string');
 }
 
 function read(): JournalData {
@@ -233,13 +258,12 @@ export function useJournal() {
         for (const i of data.ingestions) gone[i.id] = t;
         const meta: Record<string, SessionMeta> = {};
         for (const k of Object.keys(data.meta ?? {})) meta[k] = { at: t };
+        for (const f of data.feels ?? []) gone[f.id] = t;
         commit({ ...empty(), weights: data.weights, hrt: data.hrt, meta, gone });
     }, []);
     const replace = useCallback((next: JournalData) => commit(next), []);
     return { data: snapshot, add, update, remove, removeSession, setColor, setMeta, clear, replace };
 }
-
-const byTime = <T extends { time: number; id: string }>(a: T, b: T) => a.time - b.time || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 
 /** Body weight: logged, changed and deleted like doses, in the same record,
  *  so it syncs, exports and imports with the rest of the journal. */
@@ -263,6 +287,31 @@ export function useWeights() {
         commit({ ...data, weights: [], gone });
     }, []);
     return { weights: snapshot.weights ?? [], add, update, remove, clear };
+}
+
+const NO_FEELS: Feeling[] = [];
+
+/** How it felt along the way: written, changed and deleted like doses, in
+ *  the same record, so it syncs, exports and imports with the journal. */
+export function useFeels() {
+    const snapshot = useSyncExternalStore(subscribe, () => data);
+    const add = useCallback((f: Omit<Feeling, 'id' | 'at'>) => {
+        const entry: Feeling = { ...f, id: newId(), at: Date.now() };
+        commit({ ...data, feels: [...(data.feels ?? []), entry].sort(byTime) });
+        return entry;
+    }, []);
+    const remove = useCallback((id: string) => {
+        commit({ ...data, feels: (data.feels ?? []).filter(x => x.id !== id), gone: { ...(data.gone ?? {}), [id]: Date.now() } });
+    }, []);
+    return { feels: snapshot.feels ?? NO_FEELS, add, remove };
+}
+
+/** The feelings that are a session's: from its first dose until the next
+ *  session begins. `sessions` newest first, as sessionsOf gives them. */
+export function feelsOf(s: Session, sessions: Session[], feels: Feeling[]): Feeling[] {
+    const k = sessions.findIndex(x => x.id === s.id);
+    const until = k > 0 ? sessions[k - 1].start : Infinity;
+    return feels.filter(f => f.time >= s.start && f.time < until);
 }
 
 const EMPTY_HRT = emptyHrt();
@@ -343,8 +392,16 @@ export function syncMerge(local: JournalData, remote: JournalData): JournalData 
         if (!r || (m.at ?? 0) > (r.at ?? 0)) meta[k] = m;
     }
 
+    const feelById = new Map<string, Feeling>();
+    for (const f of remote.feels ?? []) feelById.set(f.id, f);
+    for (const f of local.feels ?? []) {
+        const r = feelById.get(f.id);
+        if (!r || (f.at ?? 0) > (r.at ?? 0)) feelById.set(f.id, f);
+    }
+    const feels = [...feelById.values()].filter(f => !(f.id in gone)).sort(byTime);
+
     const hrt = mergeHrt(local.hrt, remote.hrt, gone);
-    let next: JournalData = { v: 1, ingestions, weights, colors: { ...remote.colors }, meta, gone, ...(hrt ? { hrt } : {}) };
+    let next: JournalData = { v: 1, ingestions, weights, colors: { ...remote.colors }, meta, gone, ...(hrt ? { hrt } : {}), ...(feels.length ? { feels } : {}) };
     const taken = new Set(Object.values(next.colors));
     for (const [sub, color] of Object.entries(local.colors)) {
         if (next.colors[sub]) continue;
@@ -394,12 +451,20 @@ export function withoutDoses(d: JournalData, ids: string[], t = Date.now()): Jou
     for (const id of drop) gone[id] = t;
     let meta = d.meta ?? {};
     const heads = new Map<string, Ingestion>();
-    for (const s of sessionsOf(d.ingestions)) {
+    const all = sessionsOf(d.ingestions);
+    let feels = d.feels;
+    for (const s of all) {
         const left = s.ingestions.filter(i => !drop.has(i.id));
         if (left.length === s.ingestions.length) continue;
         const said = meta[s.id];
         if (!left.length) {
             if (said) meta = { ...meta, [s.id]: { at: t } };
+            // What was felt along it goes with it.
+            const mine = new Set(feelsOf(s, all, feels ?? []).map(f => f.id));
+            if (mine.size) {
+                for (const id of mine) gone[id] = t;
+                feels = (feels ?? []).filter(f => !mine.has(f.id));
+            }
             continue;
         }
         const head = left[0];
@@ -408,7 +473,7 @@ export function withoutDoses(d: JournalData, ids: string[], t = Date.now()): Jou
         if (said) meta = { ...meta, [head.id]: { ...said, at: t }, [s.id]: { at: t } };
     }
     const ingestions = d.ingestions.filter(i => !drop.has(i.id)).map(i => heads.get(i.id) ?? i);
-    return { ...d, ingestions, meta, gone };
+    return { ...d, ingestions, meta, gone, ...(feels ? { feels } : {}) };
 }
 
 /** The doses of one substance, newest first. */
@@ -455,18 +520,42 @@ export function parseImport(text: string, resolve: (name: string) => { id: strin
         const ingestions = (r.ingestions as unknown[]).filter(valid);
         const weights = Array.isArray(r.weights) ? (r.weights as unknown[]).filter(validWeight) : [];
         const hrt = cleanHrt(r.hrt);
-        return { v: 1, ingestions, weights, colors: (r.colors as Record<string, string>) ?? {}, meta: (r.meta as Record<string, SessionMeta>) ?? {}, ...(hrt ? { hrt } : {}) };
+        const feels = Array.isArray(r.feels) ? (r.feels as unknown[]).filter(validFeeling) : [];
+        return {
+            v: 1,
+            ingestions,
+            weights,
+            colors: (r.colors as Record<string, string>) ?? {},
+            meta: (r.meta as Record<string, SessionMeta>) ?? {},
+            ...(hrt ? { hrt } : {}),
+            ...(feels.length ? { feels } : {}),
+        };
     }
     // PsychonautWiki Journal: experiences, each with its ingestions.
     if (Array.isArray(r.experiences)) {
         const ingestions: Ingestion[] = [];
         const meta: Record<string, SessionMeta> = {};
+        const feels: Feeling[] = [];
+        const when = (x: unknown) => (typeof x === 'number' ? x : Date.parse(String(x ?? '')));
         const SHULGIN: Record<string, string> = { MINUS: '-', PLUS_MINUS: '±', PLUS: '+', TWO_PLUS: '++', THREE_PLUS: '+++', FOUR_PLUS: '++++' };
         for (const e of r.experiences as Record<string, unknown>[]) {
             const title = typeof e.title === 'string' ? e.title : '';
             const text = typeof e.text === 'string' ? e.text : '';
             const ratings = Array.isArray(e.ratings) ? (e.ratings as Record<string, unknown>[]) : [];
-            const rating = ratings.length ? SHULGIN[String(ratings[ratings.length - 1].option ?? '')] : undefined;
+            // Its overall rating is the session's; without one, the last rating given along the way is.
+            const overall = ratings.find(x => !Number.isFinite(when(x.time))) ?? ratings[ratings.length - 1];
+            const rating = overall ? SHULGIN[String(overall.option ?? '')] : undefined;
+            // Each rating and note given at a time is a feeling at that time.
+            for (const x of ratings) {
+                const time = when(x.time);
+                const mark = SHULGIN[String(x.option ?? '')];
+                if (Number.isFinite(time) && mark) feels.push({ id: newId(), time, rating: mark });
+            }
+            for (const x of Array.isArray(e.timedNotes) ? (e.timedNotes as Record<string, unknown>[]) : []) {
+                const time = when(x.time);
+                const note = String(x.note ?? '').trim();
+                if (Number.isFinite(time) && note) feels.push({ id: newId(), time, note });
+            }
             const firstOfThis = ingestions.length;
             (Array.isArray(e.ingestions) ? (e.ingestions as Record<string, unknown>[]) : []).forEach(x => {
                 const named = String(x.substanceName ?? '').trim();
@@ -490,7 +579,7 @@ export function parseImport(text: string, resolve: (name: string) => { id: strin
             const mine = ingestions.slice(firstOfThis).sort((a, b) => a.time - b.time)[0];
             if (mine && (title || text || rating)) meta[mine.id] = { ...(title && { title }), ...(text && { note: text }), ...(rating && { rating }) };
         }
-        return { v: 1, ingestions, colors: {}, meta };
+        return { v: 1, ingestions, colors: {}, meta, ...(feels.length ? { feels: feels.sort(byTime) } : {}) };
     }
     return null;
 }
@@ -537,7 +626,21 @@ export function merge(into: JournalData, from: JournalData): { next: JournalData
     }
     weights.sort(byTime);
     const hrt = from.hrt ? mergeTrackerImport(into.hrt, from.hrt, into.gone ?? {}, newId, t).next : into.hrt;
-    return { next: { ...next, weights, meta: { ...meta, ...(into.meta ?? {}) }, ...(hrt ? { hrt } : {}) }, added, addedWeights };
+    // A feeling already here (same minute, same mark, same words) isn't added twice.
+    const fKey = (f: Feeling) => `${Math.round(f.time / 60000)}|${f.rating ?? ''}|${f.note ?? ''}`;
+    const fSeen = new Set((into.feels ?? []).map(fKey));
+    const fIds = new Set((into.feels ?? []).map(f => f.id));
+    const feels = [...(into.feels ?? [])];
+    for (const f of from.feels ?? []) {
+        const key = fKey(f);
+        if (fSeen.has(key)) continue;
+        fSeen.add(key);
+        const id = fIds.has(f.id) || into.gone?.[f.id] ? newId() : f.id;
+        fIds.add(id);
+        feels.push({ ...f, id, at: t });
+    }
+    feels.sort(byTime);
+    return { next: { ...next, weights, meta: { ...meta, ...(into.meta ?? {}) }, ...(hrt ? { hrt } : {}), ...(feels.length ? { feels } : {}) }, added, addedWeights };
 }
 
 /* ── logging from elsewhere ─────────────────────────────────────────── */
