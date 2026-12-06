@@ -131,8 +131,8 @@ export function TolerancePanel({
         ...(r.level > 0.5 ? [[tr('Down to half'), dayText(halfOn, now)] as [string, string]] : []),
         r.level > 0 ? [tr('Back to normal'), dayText(goneOn, now)] : [tr('Back to normal'), tr('since {0}', { 0: dayText(goneOn, now) })],
         [tr('Last taken'), tr('{0} ago', { 0: since(r.last, now) })],
-        [tr('Used in the last 30 days'), usedDays === 1 ? tr('1 day') : tr('{0} days', { 0: usedDays })],
-        ...(r.sources.length > 1 || r.sources[0] !== r.id ? [[tr('Taken as'), phraseList(r.sources.map(names))] as [string, string]] : []),
+        [tr('Last 30 days'), usedDays === 1 ? tr('1 day') : tr('{0} days', { 0: usedDays })],
+        ...(r.sources.length > 1 || r.sources[0] !== r.id ? [[tr('Source'), phraseList(r.sources.map(names))] as [string, string]] : []),
     ];
 
     return (
@@ -203,13 +203,13 @@ export function TolerancePanel({
             </section>
 
             <section className="mb-9">
-                <h2 className={`mb-4 text-base font-medium ${on}`}>{tr('Days used')}</h2>
+                <h2 className={`mb-4 text-base font-medium ${on}`}>{tr('Calendar')}</h2>
                 <UseCalendar times={r.times} now={now} />
             </section>
 
             {(buildText || halfText || resetText || cross.length > 0) && (
                 <section className="mb-4">
-                    <h2 className={`mb-1 text-base font-medium ${on}`}>{tr('From the data')}</h2>
+                    <h2 className={`mb-1 text-base font-medium ${on}`}>{tr('Reference')}</h2>
                     <dl>
                         {buildText && (
                             <div className="fact-row">
@@ -237,7 +237,7 @@ export function TolerancePanel({
                         )}
                     </dl>
                     {r.tol.build === null && (
-                        <p className={`mt-3 text-xs ${muted}`}>{tr('The data gives no number of days for building up, so the estimate takes {0} days in a row as full.', { 0: ASSUMED_BUILD })}</p>
+                        <p className={`mt-3 text-xs ${muted}`}>{tr('No build-up time in the data: {0} days assumed.', { 0: ASSUMED_BUILD })}</p>
                     )}
                 </section>
             )}
