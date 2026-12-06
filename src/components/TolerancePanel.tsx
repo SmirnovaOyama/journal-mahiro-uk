@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import type { IndexEntry } from '../lib/data';
 import { useJournal } from '../lib/journal';
 import { useDetails } from '../lib/useIndex';
@@ -7,6 +7,7 @@ import { ASSUMED_BUILD, dayNo, levelAt, runOf, seriesOf, untilLevel } from '../l
 import { toleranceRows } from './ToleranceChart';
 import { HrtChart } from './HrtChart';
 import LevelRail from './LevelRail';
+import { ChevronDown } from './icons';
 
 /* The journal's Tolerance tab: for one active ingredient at a time, how
    tolerant the doses so far are estimated to have left you (lib/tolerance.ts),
@@ -24,6 +25,16 @@ const RANGES = [
     { id: '90', label: '90 d' },
 ] as const;
 const WEEKS = 12;
+
+/* The scale's four quarters, in the dose ruler's colours: little, some,
+   above half, near full. The classes are written out for Tailwind to find. */
+const ZONES = [
+    { from: 0, color: 'var(--tier-light)', tone: 'text-[var(--tier-light)]' },
+    { from: 25, color: 'var(--tier-common)', tone: 'text-[var(--tier-common)]' },
+    { from: 50, color: 'var(--tier-strong)', tone: 'text-[var(--tier-strong)]' },
+    { from: 75, color: 'var(--tier-heavy)', tone: 'text-[var(--tier-heavy)]' },
+];
+const zoneOf = (pct: number) => [...ZONES].reverse().find(z => pct >= z.from) ?? ZONES[0];
 
 const dayText = (t: number, now: number) =>
     new Date(t).toLocaleDateString(dateLocale(), { day: 'numeric', month: 'short', ...(new Date(t).getFullYear() !== new Date(now).getFullYear() ? { year: 'numeric' } : {}) });
@@ -84,6 +95,8 @@ export function TolerancePanel({
     const { data } = useJournal();
     const [range, setRange] = useState<(typeof RANGES)[number]['id']>('30');
     const [picked, setPicked] = useState<string | null>(null);
+    const [what, setWhat] = useState(false);
+    const whatId = useId();
     // Far enough back for the slowest to have faded (2.5 months) before the
     // chart's first day.
     const doses = useMemo(() => data.ingestions.filter(i => i.time <= now && i.time >= now - 200 * DAY), [data.ingestions, now]);
@@ -145,7 +158,7 @@ export function TolerancePanel({
                             <button key={x.id} type="button" role="tab" aria-selected={sel} onClick={() => setPicked(x.id)} className="tap-target flex items-center gap-3 py-2 text-start">
                                 <span className={`w-20 shrink-0 truncate text-sm ${sel ? `font-medium ${on}` : muted}`}>{names(x.id)}</span>
                                 <span className="relative h-2.5 flex-1 overflow-hidden rounded-full bg-[var(--surface-muted)]">
-                                    <span className="absolute inset-y-0 start-0 rounded-full" style={{ width: `${Math.round(x.level * 100)}%`, background: sel ? 'var(--accent)' : 'var(--text-muted)', opacity: sel ? 1 : 0.45 }} />
+                                    <span className="absolute inset-y-0 start-0 rounded-full" style={{ width: `${Math.round(x.level * 100)}%`, background: zoneOf(x.level * 100).color, opacity: sel ? 1 : 0.5 }} />
                                 </span>
                                 <span className={`w-10 shrink-0 text-end text-sm tabular-nums ${sel ? on : muted}`}>{Math.round(x.level * 100)}%</span>
                             </button>
@@ -166,7 +179,27 @@ export function TolerancePanel({
                     )}
                 </div>
                 <div className="mt-7">
-                    <LevelRail key={r.id} linear value={pct} band={{ low: 50, high: 100 }} domain={[0, 100]} label={status} tone="text-[var(--accent-ink)]" />
+                    <LevelRail key={r.id} linear value={pct} band={{ low: 50, high: 100 }} domain={[0, 100]} label={status} tone={zoneOf(pct).tone} zones={ZONES} />
+                </div>
+                <button
+                    type="button"
+                    className={`mt-3 inline-flex h-8 items-center gap-1 -ms-2.5 px-2.5 text-xs font-medium rounded-full ${muted} hover:bg-[var(--surface-hover)]`}
+                    aria-expanded={what}
+                    aria-controls={whatId}
+                    onClick={() => setWhat(o => !o)}
+                >
+                    {tr('What tolerance means')}
+                    <ChevronDown size={14} className={`chev ${what ? 'rotate-180' : ''}`} />
+                </button>
+                <div className="disclosure" data-open={what} id={whatId} {...(what ? {} : { inert: '' })}>
+                    <div className="disclosure-inner">
+                        <ul className={`pt-1 pb-1 space-y-2 text-sm leading-relaxed ${on}`}>
+                            <li>{tr('Tolerance: after repeated use, the same dose does less.')}</li>
+                            <li>{tr('0% is none, 100% is full. The number is an estimate from the data, not a measurement.')}</li>
+                            <li>{tr('Taking more to make up for it is not safe: the strain on the body does not fade as the effect does.')}</li>
+                            <li>{tr('After a break tolerance drops, and the old dose can be too much.')}</li>
+                        </ul>
+                    </div>
                 </div>
             </section>
 
