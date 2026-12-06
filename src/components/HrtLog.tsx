@@ -58,7 +58,7 @@ const DAY = 24 * H;
 /** With no body weight in Settings, the Tracker's own starting weight. */
 const DEFAULT_KG = 70;
 
-const drugName = (e: Ester): string =>
+export const drugName = (e: Ester): string =>
     ({
         [Ester.E2]: tr('Estradiol'),
         [Ester.EB]: tr('Estradiol benzoate'),
@@ -79,7 +79,7 @@ const drugName = (e: Ester): string =>
         [Ester.TU]: tr('Testosterone undecanoate'),
     })[e] ?? String(e);
 
-const routeName = (r: Route): string =>
+export const routeName = (r: Route): string =>
     ({
         [Route.injection]: tr('Injection'),
         [Route.oral]: tr('Oral'),
@@ -105,8 +105,8 @@ const freqName = (key: string): string => {
 
 const trim = (n: number) => String(Number(n.toFixed(3)));
 const trim1 = (n: number) => String(Number(n.toFixed(1)));
-const unitName = (u: LabResult['unit']) => (u === 'pg/ml' ? 'pg/mL' : u === 'pmol/l' ? 'pmol/L' : u === 'ng/dl' ? 'ng/dL' : 'nmol/L');
-const amountOf = (d: Pick<DoseEvent, 'route' | 'doseMG' | 'extras'>) =>
+export const unitName = (u: LabResult['unit']) => (u === 'pg/ml' ? 'pg/mL' : u === 'pmol/l' ? 'pmol/L' : u === 'ng/dl' ? 'ng/dL' : 'nmol/L');
+export const amountOf = (d: Pick<DoseEvent, 'route' | 'doseMG' | 'extras'>) =>
     d.route === Route.patchApply ? `${trim(d.extras[ExtraKey.releaseRateUGPerDay] ?? 0)} µg/${tr('day')}` : `${trim(d.doseMG)} mg`;
 const dateOf = (t: number) => new Date(t).toLocaleDateString(dateLocale(), { day: 'numeric', month: 'short', year: 'numeric' });
 const clockOf = (t: number) => new Date(t).toLocaleTimeString(dateLocale(), { hour: '2-digit', minute: '2-digit', hour12: false });
@@ -520,10 +520,12 @@ function Row({ title, side, sub, icon, open, onToggle, children }: { title: stri
 }
 
 function AddButton({ open, onClick, children }: { open: boolean; onClick: () => void; children: string }) {
+    // The form it opens has its own Cancel, so while that is open this steps aside.
+    if (open) return null;
     return (
-        <button type="button" className="inline-flex h-8 items-center gap-1 px-2.5 -ms-2.5 text-sm font-medium rounded-full text-[var(--accent-ink)] hover:bg-[var(--accent-subtle)]" aria-expanded={open} onClick={onClick}>
-            {!open && <Plus size={16} />}
-            {open ? tr('Close') : children}
+        <button type="button" className="inline-flex h-8 items-center gap-1 px-2.5 -ms-2.5 text-sm font-medium rounded-full text-[var(--accent-ink)] hover:bg-[var(--accent-subtle)]" onClick={onClick}>
+            <Plus size={16} />
+            {children}
         </button>
     );
 }
@@ -759,7 +761,6 @@ export function HrtLog({ now, adding, setAdding }: { now: number; adding: boolea
             <div className="flex flex-col items-center text-center pt-6 pb-10">
                 <Doodle name="chart" size={4.5} />
                 <p className={`mt-4 text-sm font-medium ${on}`}>{tr('HRT is turned off')}</p>
-                <p className={`mt-1 text-sm ${muted} max-w-xs`}>{tr('Turn it on to log hormone therapy here and see the level your doses make. What you kept before is still here.')}</p>
                 <button type="button" className="btn-primary mt-5" onClick={() => setFeature('hrt', true)}>
                     {tr('Turn on HRT')}
                 </button>

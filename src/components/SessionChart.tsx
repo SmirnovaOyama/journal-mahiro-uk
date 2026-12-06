@@ -143,7 +143,15 @@ function justTaken(ds: ChartDose[], now: number) {
     return ds.reduce((t, d) => (d.time > t && d.time <= now + SOON ? d.time : t), now);
 }
 
-export function SessionChart({ doses, now, height = H0, corner }: { doses: ChartDose[]; now: number; height?: number; corner?: ReactNode }) {
+/** How it felt at a moment, to mark on the chart there (lib/journal.ts, Feeling). */
+export interface ChartMark {
+    id: string;
+    time: number;
+    rating?: string;
+    note?: string;
+}
+
+export function SessionChart({ doses, now, height = H0, corner, marks }: { doses: ChartDose[]; now: number; height?: number; corner?: ReactNode; marks?: ChartMark[] }) {
     const H = Math.max(120, Math.round(height));
     const BASE = H - 36;
     const [box, setBox] = useState<HTMLDivElement | null>(null);
@@ -202,6 +210,12 @@ export function SessionChart({ doses, now, height = H0, corner }: { doses: Chart
               }));
     const loadReading =
         T === null ? [] : together.map(l => ({ kind: l.kind, y: yOnPieces(pieces(l.ds), cx!) })).filter(r => r.y !== null);
+    // What was felt nearest the cursor, when one is within a finger's width of it.
+    const felt = (marks ?? []).filter(m => m.time >= start && m.time <= end);
+    const feltHere =
+        cx === null
+            ? null
+            : felt.reduce<ChartMark | null>((best, m) => (Math.abs(x(m.time) - cx) <= 14 && (!best || Math.abs(x(m.time) - cx) < Math.abs(x(best.time) - cx)) ? m : best), null);
     // The reading sits beside the cursor, on whichever side has more room.
     const onRight = cx !== null && cx < W / 2;
 
@@ -268,6 +282,17 @@ export function SessionChart({ doses, now, height = H0, corner }: { doses: Chart
                             style={{ animationDelay: `${order.get(d.id) ?? 0}ms` }}
                         />
                     ))}
+                    {/* How it felt, where it was felt: a fine upright with its mark on Shulgin's scale above. */}
+                    {felt.map(m => (
+                        <g key={m.id} className="chart-appear" style={{ animationDelay: `${landed}ms` }}>
+                            <line x1={x(m.time)} x2={x(m.time)} y1={TOP + 12} y2={BASE} stroke="var(--text-muted)" strokeWidth={1} strokeDasharray="1 3" opacity={0.7} />
+                            {m.rating && (!showNow || Math.abs(x(m.time) - x(now)) > 26 || cx !== null) && (
+                                <text x={x(m.time)} y={TOP + 8} textAnchor={x(m.time) < 14 ? 'start' : x(m.time) > LEFT + plotW - 14 ? 'end' : 'middle'} className="tl-axis">
+                                    {m.rating}
+                                </text>
+                            )}
+                        </g>
+                    ))}
                     {/* Kept on the page while reading a moment, only hidden, so
                         letting go doesn't play its entrance again. */}
                     {showNow && (
@@ -310,6 +335,12 @@ export function SessionChart({ doses, now, height = H0, corner }: { doses: Chart
                             {r.phase}
                         </p>
                     ))}
+                    {feltHere && (
+                        <p className="max-w-[14rem] text-[var(--text)]">
+                            {feltHere.rating && <span className="font-medium tabular-nums">{feltHere.rating} </span>}
+                            {feltHere.note}
+                        </p>
+                    )}
                     {loadReading.map(r => (
                         <p key={r.kind} className="flex items-center gap-1.5 whitespace-nowrap font-medium" style={{ color: loadColor(r.kind) }}>
                             <LoadSwatch kind={r.kind} />
@@ -334,7 +365,7 @@ export function SessionChart({ doses, now, height = H0, corner }: { doses: Chart
  *  screen: the session page puts it first. Over the screen it fills what
  *  room there is, upright or turned on its side, and closes from its own
  *  button, Escape, or leaving the browser's full screen. */
-export function SessionChartLarge({ doses, now, title, children }: { doses: ChartDose[]; now: number; title: string; children?: ReactNode }) {
+export function SessionChartLarge({ doses, now, title, children, marks }: { doses: ChartDose[]; now: number; title: string; children?: ReactNode; marks?: ChartMark[] }) {
     const [full, setFull] = useState(false);
     if (!doses.length) return null;
     return (
@@ -342,6 +373,7 @@ export function SessionChartLarge({ doses, now, title, children }: { doses: Char
             <SessionChart
                 doses={doses}
                 now={now}
+                marks={marks}
                 height={280}
                 corner={
                     <button
@@ -355,12 +387,12 @@ export function SessionChartLarge({ doses, now, title, children }: { doses: Char
                 }
             />
             {children}
-            {full && <ChartFullScreen doses={doses} now={now} title={title} onClose={() => setFull(false)} />}
+            {full && <ChartFullScreen doses={doses} now={now} title={title} marks={marks} onClose={() => setFull(false)} />}
         </div>
     );
 }
 
-function ChartFullScreen({ doses, now, title, onClose }: { doses: ChartDose[]; now: number; title: string; onClose: () => void }) {
+function ChartFullScreen({ doses, now, title, marks, onClose }: { doses: ChartDose[]; now: number; title: string; marks?: ChartMark[]; onClose: () => void }) {
     const [root, setRoot] = useState<HTMLDivElement | null>(null);
     const [area, setArea] = useState<HTMLDivElement | null>(null);
     const { height } = useElementSize(area);
@@ -406,7 +438,7 @@ function ChartFullScreen({ doses, now, title, onClose }: { doses: ChartDose[]; n
                 </button>
             </div>
             <div ref={setArea} className="min-h-0 flex-1 pt-4">
-                {height > 0 && <SessionChart doses={doses} now={now} height={height - 16} />}
+                {height > 0 && <SessionChart doses={doses} now={now} marks={marks} height={height - 16} />}
             </div>
         </div>,
         document.body,
