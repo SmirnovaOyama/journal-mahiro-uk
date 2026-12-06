@@ -7,7 +7,6 @@ import { ASSUMED_BUILD, dayNo, levelAt, runOf, seriesOf, untilLevel } from '../l
 import { toleranceRows } from './ToleranceChart';
 import { HrtChart } from './HrtChart';
 import LevelRail from './LevelRail';
-import Segmented from './Segmented';
 
 /* The journal's Tolerance tab: for one active ingredient at a time, how
    tolerant the doses so far are estimated to have left you (lib/tolerance.ts),
@@ -137,8 +136,22 @@ export function TolerancePanel({
 
     return (
         <div>
+            {/* Every ingredient's level side by side, and the way to choose one. */}
             {rows.length > 1 && (
-                <Segmented className="mb-7" aria-label={tr('Substance')} options={rows.map(x => ({ id: x.id, label: names(x.id) }))} value={r.id} onChange={setPicked} />
+                <div className="mb-8 flex flex-col" role="tablist" aria-label={tr('Substance')}>
+                    {rows.map(x => {
+                        const sel = x.id === r.id;
+                        return (
+                            <button key={x.id} type="button" role="tab" aria-selected={sel} onClick={() => setPicked(x.id)} className="tap-target flex items-center gap-3 py-2 text-start">
+                                <span className={`w-20 shrink-0 truncate text-sm ${sel ? `font-medium ${on}` : muted}`}>{names(x.id)}</span>
+                                <span className="relative h-2.5 flex-1 overflow-hidden rounded-full bg-[var(--surface-muted)]">
+                                    <span className="absolute inset-y-0 start-0 rounded-full" style={{ width: `${Math.round(x.level * 100)}%`, background: sel ? 'var(--accent)' : 'var(--text-muted)', opacity: sel ? 1 : 0.45 }} />
+                                </span>
+                                <span className={`w-10 shrink-0 text-end text-sm tabular-nums ${sel ? on : muted}`}>{Math.round(x.level * 100)}%</span>
+                            </button>
+                        );
+                    })}
+                </div>
             )}
 
             <section className="mb-8">
