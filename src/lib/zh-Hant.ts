@@ -1005,6 +1005,11 @@ const zh: Record<string, string> = {
     'Chemical structures': '化學結構',
     'Source code': '原始碼',
     // pages/Updates.tsx
+    'Settings, General lets you choose whether sessions are marked with solid dots or hollow rings.': '「設定」的「一般」裡可以選每一場前面的標記用實心圓點還是空心圓環。',
+    'Session marks': '場次標記',
+    'Solid dots': '實心圓點',
+    'Hollow rings': '空心圓環',
+    'Each session in your journal is marked with a solid dot in each substance’s colour instead of a ring. Four or more sit round in a little pinwheel, up to ten, so every colour shows.': '日誌裡每一場前面的標記從圓環換成了實心圓點，每種東西一個顏色；四個及以上圍成一圈小風車，最多十個，每個顏色露出的一樣多。',
     'Searching 酸奶葡萄 finds tianeptine.': '搜尋「酸奶葡萄」可以找到噻奈普汀。',
     'A faint pixel Christmas tree with presents under it stands behind the page, in the lower corner. It has its own switch in Settings, General.': '頁面後面最右下角多了一棵淡淡的像素聖誕樹，底下堆著禮物。「設定」的「一般」裡有它自己的開關。',
     'CAS {0}': 'CAS 號 {0}',
