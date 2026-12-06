@@ -181,7 +181,7 @@ const HrtCalibration: React.FC<CalibrationSettingsProps> = ({
                   ? [
                         {
                             label: t('cal.drift'),
-                            value: `${t(`cal.drift.${drift[0]}`)} · ${(drift[1] * 100).toFixed(0)}%`,
+                            value: `${t(`cal.drift.${drift[0]}`)}, ${(drift[1] * 100).toFixed(0)}%`,
                         },
                     ]
                   : []),

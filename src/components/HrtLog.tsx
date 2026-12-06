@@ -41,7 +41,7 @@ import { setFeature, useFeature } from '../lib/features';
 import { HrtChart, type LevelPoint } from './HrtChart';
 import LevelRail from './LevelRail';
 import Segmented from './Segmented';
-import { ChevronDown, ChevronRight, External, Plus, Trash } from './icons';
+import { ChevronDown, ChevronLeft, ChevronRight, External, Plus, Trash } from './icons';
 
 /* HRT inside the journal: what Oyama's HRT Tracker (hrt.mahiro.uk) does,
    on its own model (src/hrt, taken from the Tracker as it is). The level
@@ -592,6 +592,7 @@ export function HrtLog({ now, adding, setAdding }: { now: number; adding: boolea
     const [showAll, setShowAll] = useState(false);
     const [page, setPageRaw] = useState<'overview' | 'doses' | 'labs' | 'supplies' | 'model'>('overview');
     const [calOpen, setCalOpen] = useState(false);
+    const pageNames = { overview: tr('Overview'), doses: tr('Doses'), labs: ht('lab.title'), supplies: tr('Supplies'), model: tr('The model') };
     const setPage = (p: typeof page) => {
         setPageRaw(p);
         setCalOpen(false);
@@ -787,27 +788,15 @@ export function HrtLog({ now, adding, setAdding }: { now: number; adding: boolea
                 </div>
             ) : (
                 <>
-                    <nav aria-label={tr('HRT')} className="mb-7 -mx-3 flex justify-between overflow-x-auto scrollbar-hide">
-                        {(
-                            [
-                                ['overview', tr('Overview')],
-                                ['doses', tr('Dose log')],
-                                ['labs', tr('Labs')],
-                                ['supplies', tr('Stock')],
-                                ['model', tr('Model')],
-                            ] as const
-                        ).map(([id, name]) => (
-                            <button
-                                key={id}
-                                type="button"
-                                aria-current={page === id ? 'page' : undefined}
-                                onClick={() => setPage(id)}
-                                className={`h-8 shrink-0 whitespace-nowrap rounded-full px-3 text-sm ${page === id ? `bg-[var(--surface-muted)] font-medium ${on}` : muted}`}
-                            >
-                                {name}
+                    {page !== 'overview' && !calOpen && (
+                        <div className="mb-5">
+                            <button type="button" onClick={() => setPage('overview')} className="tap-target -ms-1 inline-flex items-center gap-0.5 text-sm font-medium text-[var(--accent-ink)]">
+                                <ChevronLeft size={16} />
+                                {tr('Overview')}
                             </button>
-                        ))}
-                    </nav>
+                            <h2 className={`mt-3 text-xl font-semibold tracking-tight ${on}`}>{pageNames[page]}</h2>
+                        </div>
+                    )}
                     {page === 'overview' && sim && (
                         <section className="mb-8">
                             <p className={`text-sm ${muted}`}>{masc ? tr('Estimated total testosterone') : tr('Estimated estradiol')}</p>
@@ -860,8 +849,8 @@ export function HrtLog({ now, adding, setAdding }: { now: number; adding: boolea
                                                 <button type="button" className="flex-1 min-w-0 text-start" aria-expanded={open} onClick={() => toggle(item.id)}>
                                                     <span className={`block text-sm font-medium ${on} break-words`}>{`${drugName(item.ester)} ${amountOf(item)}`}</span>
                                                     <span className={`mt-0.5 block text-xs ${muted}`}>
-                                                        {`${routeName(item.route)} · ${freqName(frequencyKey(item))}`}
-                                                        <span className={st.kind === 'due' ? 'text-[var(--accent-ink)]' : ''}>{` · ${line}`}</span>
+                                                        {`${routeName(item.route)}, ${freqName(frequencyKey(item))}`}
+                                                        <span className={st.kind === 'due' ? 'text-[var(--accent-ink)]' : ''}>{`, ${line}`}</span>
                                                     </span>
                                                 </button>
                                                 <button
@@ -934,7 +923,7 @@ export function HrtLog({ now, adding, setAdding }: { now: number; adding: boolea
                     {page === 'overview' && sim && (
                         <section className="mb-9 border-t-(length:--hairline) border-[var(--border)] pt-6">
                             <div className="flex items-center justify-between gap-3">
-                                <h2 className={`text-base font-medium ${on}`}>{tr('Level over time')}</h2>
+                                <h2 className={`text-base font-medium ${on}`}>{tr('Level over time (predicted)')}</h2>
                                 <Pills label={tr('How far back')} options={RANGES} value={range} onChange={setRange} />
                             </div>
                             <div className={`mt-3 flex items-center justify-between text-xs ${muted}`}>
@@ -958,6 +947,31 @@ export function HrtLog({ now, adding, setAdding }: { now: number; adding: boolea
                         </section>
                     )}
 
+                    {page === 'overview' && (
+                        <section className="mb-8 border-t-(length:--hairline) border-[var(--border)]">
+                            {(
+                                [
+                                    ['doses', doses.length ? String(doses.length) : ''],
+                                    ['labs', labs.length ? String(labs.length) : ''],
+                                    ['supplies', supplies.length ? String(supplies.length) : ''],
+                                    ['model', masc ? tr('Testosterone') : tr('Estradiol')],
+                                ] as const
+                            ).map(([id, value]) => (
+                                <button
+                                    key={id}
+                                    type="button"
+                                    onClick={() => setPage(id)}
+                                    className="w-full flex items-center justify-between gap-3 py-4 text-start hover:bg-[var(--surface-hover)] border-b-(length:--hairline) border-[var(--border)]"
+                                >
+                                    <span className={`text-sm ${on}`}>{pageNames[id]}</span>
+                                    <span className="flex items-center gap-2">
+                                        <span className={`text-sm tabular-nums ${muted}`}>{value}</span>
+                                        <ChevronRight size={16} className={`${muted} shrink-0`} />
+                                    </span>
+                                </button>
+                            ))}
+                        </section>
+                    )}
                     {page === 'labs' && calOpen && (
                         <section className="mb-8">
                             <HrtCalibration
@@ -1106,14 +1120,14 @@ export function HrtLog({ now, adding, setAdding }: { now: number; adding: boolea
                                     return (
                                         <Row
                                             key={s.id}
-                                            title={`${drugName(s.ester)} · ${routeName(s.route)}`}
+                                            title={`${drugName(s.ester)}, ${routeName(s.route)}`}
                                             side={tr('{0} left', { 0: left })}
                                             sub={
                                                 days === null
                                                     ? undefined
                                                     : days < 1
                                                       ? tr('Runs out today')
-                                                      : tr('Until {0} · {1} days', { 0: dateOf(st.runOutH! * H), 1: Math.floor(days) })
+                                                      : tr('Until {0}, {1} days', { 0: dateOf(st.runOutH! * H), 1: Math.floor(days) })
                                             }
                                             open={openRow === s.id}
                                             onToggle={() => toggle(s.id)}
@@ -1172,7 +1186,7 @@ export function HrtLog({ now, adding, setAdding }: { now: number; adding: boolea
                                                 icon={routeDoodle(d.route)}
                                                 sub={[routeName(d.route), d.route === Route.sublingual ? tierName(d.extras[ExtraKey.sublingualTier] ?? 2) : '', d.route === Route.gel ? siteName(d.extras[ExtraKey.gelSite] ?? 0) : '']
                                                     .filter(Boolean)
-                                                    .join(' · ')}
+                                                    .join(', ')}
                                                 open={openRow === d.id}
                                                 onToggle={() => toggle(d.id)}
                                             >
