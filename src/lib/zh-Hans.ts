@@ -2351,7 +2351,7 @@ const zh: Record<string, string> = {
     'Wrong password.': '密码不对。',
     'Open': '打开',
     'This file is locked with a password. Import it under Journal, HRT, where the password can be entered.': '这个文件有密码保护。请到“日志”的 HRT 导入，那里可以输入密码。',
-    'Along the way': '途中的感受',
+    'Along the way': '感受记录',
     'How it felt': '补记一条感受',
     'A few words': '写一句话',
     'When': '时间',
