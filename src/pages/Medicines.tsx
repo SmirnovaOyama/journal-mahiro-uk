@@ -51,7 +51,7 @@ export function MedicinesPage() {
     const [q, setQ] = useState('');
     const [active, setActive] = useState(0);
     useEffect(() => {
-        document.title = tr('Medicines I take every day');
+        document.title = tr('Daily medicines');
     }, []);
 
     const meds = useMemo(() => medicinesOf(person), [person]);
@@ -66,7 +66,7 @@ export function MedicinesPage() {
 
     return (
         <div className="relative md:pb-32">
-            <PageHeader backTo title={tr('Medicines I take every day')} />
+            <PageHeader backTo title={tr('Daily medicines')} />
             <div className={`${PAGE_COLUMN} mt-3 pb-10`}>
                 <p className={`text-sm ${muted} mb-4`}>
                     {tr('This is for what you take every day, such as an antidepressant, lithium or a hormone. The mix checker, substance pages and the dose form treat it as already taken.')}

@@ -29,7 +29,7 @@ export function Absorption({ rows, roa, onPick }: { rows: DoseRow[]; roa: string
     return (
         <section className="mt-7" aria-labelledby="absorption-title">
             <h3 id="absorption-title" className="group-heading mb-2">
-                {tr('How much is absorbed')}
+                {tr('Absorption')}
             </h3>
             <p className="text-sm leading-relaxed">
                 {cur?.absorbed ? (

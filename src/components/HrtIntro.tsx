@@ -104,8 +104,8 @@ export function HrtIntro({
                 <div className="grid h-44 place-items-center rounded-[1.75rem] bg-[var(--surface-muted)] px-6">
                     <CurveStage />
                 </div>
-                <h1 className="mt-8 font-display text-[2rem] font-semibold leading-[1.1] tracking-[-0.03em]">{tr('Which hormone do you take?')}</h1>
-                <div role="radiogroup" aria-label={tr('Which hormone do you take?')} className="mt-4 divide-y-(length:--hairline) divide-[var(--border)] border-y-(length:--hairline) border-[var(--border)]">
+                <h1 className="mt-8 font-display text-[2rem] font-semibold leading-[1.1] tracking-[-0.03em]">{tr('Hormone')}</h1>
+                <div role="radiogroup" aria-label={tr('Hormone')} className="mt-4 divide-y-(length:--hairline) divide-[var(--border)] border-y-(length:--hairline) border-[var(--border)]">
                     {row('transfem', tr('Estradiol'), tr('Feminizing'))}
                     {row('transmasc', tr('Testosterone'), tr('Masculinizing'))}
                 </div>
@@ -113,7 +113,7 @@ export function HrtIntro({
             </div>
             <div className="mx-auto w-full max-w-lg shrink-0 px-6 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))]">
                 <button type="button" onClick={onPlan} className="btn-primary w-full">
-                    {tr('Write down your plan')}
+                    {tr('Add plan')}
                 </button>
                 <button type="button" className="link-button mt-4 w-full text-center text-sm" onClick={onImport}>
                     {tr('Import from Oyama’s HRT Tracker')}

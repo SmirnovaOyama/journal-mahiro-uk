@@ -40,18 +40,18 @@ const DEFAULT_OFF: ReadonlySet<Feature> = new Set(['together', 'hrt']);
 /** Every feature, grouped as Settings lists them, with what its switch says. */
 export const FEATURES: { group: string; items: { id: Feature; label: string; says: string }[] }[] = [
     {
-        group: 'In the dose form',
+        group: 'Dose form',
         items: [
             { id: 'lastTime', label: 'Notes from last time', says: 'Before you log a substance again, your notes from the last time are shown.' },
             { id: 'limits', label: 'Limits', says: 'A maximum per session and a minimum gap between sessions, set for each substance. The dose form warns you when a dose would go over.' },
-            { id: 'medicines', label: 'Medicines I take every day', says: 'They’re treated as already taken in the mix checker, on substance pages and in the dose form.' },
+            { id: 'medicines', label: 'Daily medicines', says: 'They’re treated as already taken in the mix checker, on substance pages and in the dose form.' },
             { id: 'lingering', label: 'Drugs still active', says: 'A dose from a few days ago is still checked against new doses while it’s in your body.' },
             { id: 'products', label: 'Products with several ingredients', says: 'A product’s ingredients are entered once from the box. After that, logging how many you took counts each ingredient.' },
             { id: 'paracetamol', label: 'Paracetamol’s total', says: 'Paracetamol is added up over 24 hours, with a warning past 4 g.' },
         ],
     },
     {
-        group: 'In the journal',
+        group: 'Journal',
         items: [
             { id: 'now', label: 'The Now screen', says: 'Shows the current session on one screen, in large type.' },
             { id: 'patterns', label: 'Days in a row', says: 'Drugs that shouldn’t be stopped suddenly get a note after seven days in a row.' },
@@ -66,22 +66,22 @@ export const FEATURES: { group: string; items: { id: Feature; label: string; say
                 label: 'HRT',
                 says: 'A tab in the journal for hormone therapy, feminizing or masculinizing: log doses, see the estimated hormone level over time, follow a plan, add blood tests and keep count of supplies. From Oyama’s HRT Tracker.',
             },
-            { id: 'watch', label: 'Someone to watch over a session', says: 'Share a session with someone through a link, with check-ins. Turning this off stops sharing; links others send you still open.' },
+            { id: 'watch', label: 'Session watch', says: 'Share a session with someone through a link, with check-ins. Turning this off stops sharing; links others send you still open.' },
         ],
     },
     {
-        group: 'On the emergency page',
+        group: 'Emergency page',
         items: [
-            { id: 'crewCard', label: 'What was taken', says: 'Shows paramedics your doses from the last 24 hours, your daily medicines and your body weight.' },
+            { id: 'crewCard', label: 'Doses taken', says: 'Shows paramedics your doses from the last 24 hours, your daily medicines and your body weight.' },
             { id: 'emergencyTools', label: 'The beat, reading aloud and position', says: 'A beat for chest compressions, steps read aloud, and your location.' },
         ],
     },
     {
-        group: 'On a substance’s page',
+        group: 'Substance page',
         items: [
             {
                 id: 'volumetric',
-                label: 'Measuring in a liquid',
+                label: 'Volumetric dosing',
                 says: 'When a dose is too small to weigh, the substance page works out the liquid’s strength and how much liquid each dose is.',
             },
             { id: 'report', label: 'Reporting a mistake', says: 'Each page has a link at the bottom to report a mistake on GitHub.' },

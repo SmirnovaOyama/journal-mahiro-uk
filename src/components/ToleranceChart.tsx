@@ -260,7 +260,7 @@ export function ToleranceChart({
                                     <span className="font-medium" style={{ color: r.color }}>
                                         {names(r.id)}
                                     </span>
-                                    {within(r.full, T) ? tr('tolerance above half') : within(r.half, T) ? tr('some tolerance left') : tr('back to normal')}
+                                    {within(r.full, T) ? tr('over half') : within(r.half, T) ? tr('partial') : tr('back to normal')}
                                 </p>
                             ))}
                         </div>
@@ -276,7 +276,7 @@ export function ToleranceChart({
                         aria-controls={readId}
                         onClick={() => setReading(o => !o)}
                     >
-                        {tr('How to read this chart')}
+                        {tr('About this chart')}
                         <ChevronDown size={14} className={`chev ${reading ? 'rotate-180' : ''}`} />
                     </button>
                     <div className="disclosure" data-open={reading} id={readId} {...(reading ? {} : { inert: '' })}>

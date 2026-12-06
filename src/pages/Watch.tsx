@@ -62,7 +62,7 @@ export function Watch({ id, byId }: { id: string; byId: Map<string, IndexEntry> 
     const told = useRef(0);
 
     useEffect(() => {
-        document.title = tr('Watching over a session');
+        document.title = tr('Session watch');
         loadCombos()
             .then(setMatrix)
             .catch(() => {});
@@ -117,20 +117,20 @@ export function Watch({ id, byId }: { id: string; byId: Map<string, IndexEntry> 
         beep();
         if (alerts)
             try {
-                new Notification(tr('A check-in was missed'), { body: tr('Last checked in at {0}.', { 0: clock(night!.checked) }), tag: 'watch-missed' });
+                new Notification(tr('Missed check-in'), { body: tr('Last checked in at {0}.', { 0: clock(night!.checked) }), tag: 'watch-missed' });
             } catch {
                 /* the page itself still says so */
             }
     }, [missed, due, alerts, night]);
 
     const who = night?.name;
-    const title = who ? tr('Watching over {0}', { 0: who }) : tr('Watching over a session');
+    const title = who ? tr('Watching over {0}', { 0: who }) : tr('Session watch');
     const local = (substance: string, name: string) => (byId.get(substance) ? nameOf(byId.get(substance)!) : name);
 
     if (state === 'gone' || state === 'key' || (state !== 'ok' && !night))
         return (
             <div>
-                <PageHeader title={tr('Watching over a session')} />
+                <PageHeader title={tr('Session watch')} />
                 <div className={`${PAGE_COLUMN} mt-3 pb-12 text-base leading-7`}>
                     <p className="font-semibold text-[var(--text)]">
                         {state === 'gone'
@@ -191,7 +191,7 @@ export function Watch({ id, byId }: { id: string; byId: Map<string, IndexEntry> 
                         </Link>
                         {due != null && typeof Notification !== 'undefined' && !alerts && Notification.permission !== 'denied' && (
                             <button type="button" className="link-button text-sm" onClick={() => void Notification.requestPermission().then(p => setAlerts(p === 'granted'))}>
-                                {tr('Tell me when a check-in is missed')}
+                                {tr('Missed check-in alerts')}
                             </button>
                         )}
                     </p>
@@ -201,7 +201,7 @@ export function Watch({ id, byId }: { id: string; byId: Map<string, IndexEntry> 
                 {/* Where each dose is: what someone watching wants next. */}
                 {chart.length > 0 && (
                     <section className="mt-8">
-                        <h2 className="group-heading mb-2">{tr('Where it is now')}</h2>
+                        <h2 className="group-heading mb-2">{tr('Current phase')}</h2>
                         <SessionChart doses={chart} now={now} />
                         <div className="mt-2 space-y-1">
                             {whereEach(chart, now).map(({ d, end, over, phase }) => (
@@ -218,7 +218,7 @@ export function Watch({ id, byId }: { id: string; byId: Map<string, IndexEntry> 
                 )}
 
                 <section className="mt-8">
-                    <h2 className="group-heading mb-1">{tr('What was taken')}</h2>
+                    <h2 className="group-heading mb-1">{tr('Doses taken')}</h2>
                     {doses.length ? (
                         <ul className="settings-section">
                             {[...doses].reverse().map(i => (

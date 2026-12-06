@@ -475,7 +475,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                     <p className="text-sm text-[var(--text-muted)] mt-1">
                         {tr('It may be spelled differently here. ')}
                         <Link to={{ page: 'home' }} move="none">
-                            {tr('Search for it')}
+                            {tr('Search')}
                         </Link>
                     </p>
                 </div>
@@ -946,7 +946,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                         ) : evidence?.elapsed ? (
                             <ElapsedTimeline row={evidence.elapsed} />
                         ) : (
-                            <SectionTitle title={tr('How long')} />
+                            <SectionTitle title={tr('Duration')} />
                         )}
                         {time?.source && <Cite items={[{ name: time.source.name, url: time.source.url }]} />}
                         {evidence && <EvidenceNote passage={evidence.timing} />}
@@ -1007,7 +1007,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                     <div className="settings-section">
                         {(summary) && (
                             <Fold
-                                title={tr('What it is')}
+                                title={tr('Introduction')}
                                 icon="molecule"
                                 hint={(() => {
                                     const first = firstSentence(summary);
@@ -1026,7 +1026,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                             </Fold>
                         )}
                         {aiFact && (
-                            <Fold title={tr('Did you know')} icon="flask" hint={firstSentence(aiFact)}>
+                            <Fold title={tr('Trivia')} icon="flask" hint={firstSentence(aiFact)}>
                                 <p className="text-sm max-w-prose">{aiFact}</p>
                                 <AiNote fact />
                             </Fold>
@@ -1219,7 +1219,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                     )}
                                     {detail.tolerance?.crossTolerances?.map(c => (
                                         <div className="fact-row" key={c.group}>
-                                            <dt>{tr('Also lowers the effect of')}</dt>
+                                            <dt>{tr('Cross-tolerance')}</dt>
                                             <dd>{c.items.map(dataText).join(tr(', '))}</dd>
                                         </div>
                                     ))}
@@ -1229,7 +1229,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                         )}
                         {(detail.subjectiveEffects.length > 0 || detail.effectsEvidence) && (
                             <Fold
-                                title={tr('Effects people report')}
+                                title={tr('Subjective effects')}
                                 icon="person"
                                 hint={(() => {
                                     const shown = detail.subjectiveEffects.slice(0, 4).map(effectName).join(tr(', '));

@@ -123,10 +123,10 @@ export function CrewCard({ byId }: { byId?: Map<string, IndexEntry> }) {
         <section aria-labelledby="crew-card">
             <div className="flex items-center justify-between gap-3">
                 <h2 id="crew-card" className="text-lg font-semibold text-[var(--text)]">
-                    {tr('What was taken')}
+                    {tr('Doses taken')}
                 </h2>
                 <button type="button" className={toolButton} onClick={() => setLarge(true)}>
-                    {tr('Show it large')}
+                    {tr('Enlarge')}
                 </button>
             </div>
             <p className={`text-sm ${muted} mt-0.5 mb-2`}>{tr('Your journal from the last 24 hours on this device, to show paramedics or read out on the call.')}</p>
@@ -136,7 +136,7 @@ export function CrewCard({ byId }: { byId?: Map<string, IndexEntry> }) {
                     <div className="mx-auto w-full max-w-2xl px-6 pt-[calc(1.25rem+env(safe-area-inset-top,0px))] pb-12">
                         <div className="mb-4 flex items-center justify-between gap-3">
                             <h2 id="crew-card-large" className="text-2xl font-semibold">
-                                {tr('What was taken')}
+                                {tr('Doses taken')}
                             </h2>
                             <button type="button" className="btn-ghost !size-11 !p-0" aria-label={tr('Close')} onClick={() => setLarge(false)} autoFocus>
                                 <Close size={24} />
@@ -230,7 +230,7 @@ export function ReadAloud({ lines }: { lines: string[] }) {
     };
     return (
         <button type="button" className={`${toolButton} mt-2`} aria-pressed={on} onClick={on ? stop : start}>
-            {on ? tr('Stop reading') : tr('Read it aloud')}
+            {on ? tr('Stop reading') : tr('Read aloud')}
         </button>
     );
 }
@@ -259,7 +259,7 @@ export function Position() {
     return (
         <div className="mt-3">
             <button type="button" className={toolButton} onClick={ask} disabled={state === 'asking'}>
-                {state === 'asking' ? tr('Finding where you are…') : tr('Where am I?')}
+                {state === 'asking' ? tr('Finding where you are…') : tr('My location')}
             </button>
             {at && (
                 <p className="mt-2" role="status">

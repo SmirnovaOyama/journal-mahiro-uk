@@ -204,7 +204,7 @@ export function Emergency({ byId }: { byId?: Map<string, IndexEntry> }) {
                 <CrewCard byId={byId} />
 
                 <section>
-                    <h2 className={h2}>{tr('Until help comes')}</h2>
+                    <h2 className={h2}>{tr('First aid')}</h2>
                     <ul className={`${bullets} mt-2`}>
                         {untilHelp.map((line, k) => (
                             <li key={line}>
@@ -236,7 +236,7 @@ export function Emergency({ byId }: { byId?: Map<string, IndexEntry> }) {
                 </section>
 
                 <section>
-                    <h2 className={h2}>{tr('What not to do')}</h2>
+                    <h2 className={h2}>{tr('Don’ts')}</h2>
                     <ul className={`${bullets} mt-2`}>
                         <li>{tr('Don’t make them vomit.')}</li>
                         <li>{tr('Don’t give them coffee, or more alcohol.')}</li>
@@ -247,7 +247,7 @@ export function Emergency({ byId }: { byId?: Map<string, IndexEntry> }) {
                 </section>
 
                 <section className="space-y-6">
-                    <h2 className={h2}>{tr('By what was taken')}</h2>
+                    <h2 className={h2}>{tr('By substance')}</h2>
                     <Kind
                         title={tr('Opioids and other depressants')}
                         who={tr('Heroin, fentanyl, oxycodone, tramadol, and with them benzodiazepines, GHB, alcohol and pregabalin.')}
@@ -288,7 +288,7 @@ export function Emergency({ byId }: { byId?: Map<string, IndexEntry> }) {
                         ]}
                     />
                     <Kind
-                        title={tr('A frightening trip')}
+                        title={tr('Bad trip')}
                         who={tr('Psychedelics, cannabis, dissociatives: panic or hallucinations, with none of the signs at the top of this page.')}
                         lines={[
                             tr('Take them somewhere quiet and calm, away from bright lights and loud noise.'),
@@ -299,7 +299,7 @@ export function Emergency({ byId }: { byId?: Map<string, IndexEntry> }) {
                 </section>
 
                 <section>
-                    <h2 className={h2}>{tr('If someone may harm themselves')}</h2>
+                    <h2 className={h2}>{tr('Self-harm risk')}</h2>
                     <ul className={`${bullets} mt-2`}>
                         <li>{tr('If they have hurt themselves badly or taken an overdose, or are about to, call an ambulance now.')}</li>
                         <li>{tr('Ask them plainly whether they are thinking of suicide. Asking can protect them: it lets them say how they feel.')}</li>
@@ -309,14 +309,14 @@ export function Emergency({ byId }: { byId?: Map<string, IndexEntry> }) {
                         <li>{tr('Keep alcohol and other drugs away from them.')}</li>
                         <li>{tr('Don’t promise to keep it secret. Bring in someone they trust, or one of the lines below.')}</li>
                     </ul>
-                    <h3 className="group-heading mt-5 mb-1">{tr('People to talk to')}</h3>
+                    <h3 className="group-heading mt-5 mb-1">{tr('Support')}</h3>
                     <CareLines zh={isZh()} hant={currentLang() === 'zh-Hant'} />
                     <p className="mt-3">{tr('If the one in danger is you, these lines are for you too. You don’t need the right words to call.')}</p>
                 </section>
 
                 <section aria-labelledby="emergency-sources">
                     <h2 id="emergency-sources" className="group-heading">
-                        {tr('Where this comes from')}
+                        {tr('Sources')}
                     </h2>
                     <p className={`text-sm ${muted} mt-1`}>
                         {tr('This page summarises the sources below in plain language. It isn’t medical advice: always follow what the emergency operator tells you.')}

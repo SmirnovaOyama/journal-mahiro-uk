@@ -261,7 +261,7 @@ export function RecoveryKeyShow({ code, username, fresh, onDone }: { code: strin
     return (
         <div className="m-appear space-y-4">
             <div>
-                <h2 className={`text-base font-semibold ${on}`}>{fresh ? tr('Your new recovery key') : tr('Your recovery key')}</h2>
+                <h2 className={`text-base font-semibold ${on}`}>{fresh ? tr('New recovery key') : tr('Recovery key')}</h2>
                 <p className={`mt-1 text-sm leading-relaxed ${muted}`}>
                     {tr('If you forget your password, use this to set a new one. Keep it somewhere safe, not on this device. It’s only shown once.')}
                     {fresh && tr(' Your old one no longer works.')}
@@ -303,7 +303,7 @@ export function BackupCodesShow({ codes, username, onDone }: { codes: string[]; 
     return (
         <div className="m-appear space-y-4">
             <div>
-                <h2 className={`text-base font-semibold ${on}`}>{tr('Your backup codes')}</h2>
+                <h2 className={`text-base font-semibold ${on}`}>{tr('Backup codes')}</h2>
                 <p className={`mt-1 text-sm leading-relaxed ${muted}`}>
                     {tr('If you don’t have your phone, each of these can be used once instead of a code. Keep them somewhere safe. They’re only shown once.')}
                 </p>

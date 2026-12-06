@@ -73,9 +73,9 @@ function help(): string {
         b('Oyama Journal'),
         tr(SITE.tagline),
         '',
-        `/mix mdma tramadol — ${tr('What are the risks of taking these together?')}`,
+        `/mix mdma tramadol — ${tr('Interaction risks')}`,
         `/dose ketamine — ${tr('A common dose, and how long it lasts')}`,
-        `/emergency — ${tr('When to call, which number, and what to do until help arrives')}`,
+        `/emergency — ${tr('Emergency numbers and first aid')}`,
         '',
         tr('Information, not medical advice.'),
         SITE.origin,
@@ -91,7 +91,7 @@ function emergency(): string {
         `• ${tr('has blue or grey lips or fingertips')}`,
         `• ${tr('is having a seizure')}`,
         '',
-        link('/emergency', tr('What to do until help comes')),
+        link('/emergency', tr('First aid')),
     ].join('\n');
 }
 
@@ -112,7 +112,7 @@ function mixText(chosen: IndexEntry[], pairs: PairResult[]): string {
         if (pairs.length > 1) lines.push('', `${esc(nameOf(p.a))} + ${esc(nameOf(p.b))}: ${b(tr(VERDICT[p.verdict].label))}`);
         if (p.note && p.note.length < 400) lines.push(esc(p.note));
     }
-    lines.push('', link(`/mix/${chosen.map(e => encodeURIComponent(e.id)).join('+')}`, tr('Sources and more')), esc(tr('Information, not medical advice.')));
+    lines.push('', link(`/mix/${chosen.map(e => encodeURIComponent(e.id)).join('+')}`, tr('Details')), esc(tr('Information, not medical advice.')));
     return lines.join('\n');
 }
 

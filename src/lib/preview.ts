@@ -249,7 +249,7 @@ export function essayPreview(count?: number): Preview {
 export function structuresPreview(count?: number): Preview {
     return {
         ...sitePreview(count),
-        title: tr('How to read a structure'),
+        title: tr('Reading structures'),
         description: tr('Lines, corners, letters, rings and wedges: how to read the drawing of a molecule, from nothing.'),
     };
 }
