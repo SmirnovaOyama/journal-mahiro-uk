@@ -16,8 +16,10 @@ import {
     interpolateConcentration_T,
     isT_LabUnit,
     isUnmodelledDrug,
+    labDoseContext,
+    labInModelUnit,
+    rawModelAtLab,
     runSimulation,
-    type CalibrationMethod,
     type DoseEvent,
     type LabResult,
     type SimulationResult,
@@ -30,14 +32,16 @@ import { useWeight } from '../lib/store';
 import { toast } from '../lib/eggs';
 import { dateLocale, tr } from '../lib/i18n';
 import Choice from './Choice';
+import { ht } from '../hrt/text';
+import HrtCalibration from './HrtCalibration';
+import HrtCalibrationPlot from './HrtCalibrationPlot';
 import Doodle, { type DoodleName } from './Doodle';
 import { HrtIntro, hrtIntroSeen, markHrtIntroSeen } from './HrtIntro';
 import { setFeature, useFeature } from '../lib/features';
-import { Fold } from './Fold';
 import { HrtChart, type LevelPoint } from './HrtChart';
 import LevelRail from './LevelRail';
 import Segmented from './Segmented';
-import { ChevronDown, External, Plus, Trash } from './icons';
+import { ChevronDown, ChevronRight, External, Plus, Trash } from './icons';
 
 /* HRT inside the journal: what Oyama's HRT Tracker (hrt.mahiro.uk) does,
    on its own model (src/hrt, taken from the Tracker as it is). The level
@@ -100,6 +104,8 @@ const freqName = (key: string): string => {
 };
 
 const trim = (n: number) => String(Number(n.toFixed(3)));
+const trim1 = (n: number) => String(Number(n.toFixed(1)));
+const unitName = (u: LabResult['unit']) => (u === 'pg/ml' ? 'pg/mL' : u === 'pmol/l' ? 'pmol/L' : u === 'ng/dl' ? 'ng/dL' : 'nmol/L');
 const amountOf = (d: Pick<DoseEvent, 'route' | 'doseMG' | 'extras'>) =>
     d.route === Route.patchApply ? `${trim(d.extras[ExtraKey.releaseRateUGPerDay] ?? 0)} µg/${tr('day')}` : `${trim(d.doseMG)} mg`;
 const dateOf = (t: number) => new Date(t).toLocaleDateString(dateLocale(), { day: 'numeric', month: 'short', year: 'numeric' });
@@ -546,8 +552,6 @@ function sample(sim: SimulationResult | null, from: number, to: number, value: (
     return out;
 }
 
-const CAL_METHODS: CalibrationMethod[] = ['off', 'ou_kalman', 'ekf', 'mipd', 'bayes', 'mcmc'];
-const calName = (m: CalibrationMethod) => ({ off: tr('Off'), ou_kalman: 'OU-Kalman', ekf: 'EKF', mipd: 'Hybrid-MIPD', bayes: 'Full Bayes', mcmc: 'Personal PK (MCMC)' })[m];
 
 /** A few choices in one joined pill, as the Tracker's chart has its range. */
 function Pills<K extends string>({ options, value, onChange, label }: { options: readonly { id: K; label: string }[]; value: K; onChange: (k: K) => void; label: string }) {
@@ -586,6 +590,14 @@ export function HrtLog({ now, adding, setAdding }: { now: number; adding: boolea
     const [openRow, setOpenRow] = useState<string | null>(null);
     const [range, setRange] = useState<(typeof RANGES)[number]['id']>('7');
     const [showAll, setShowAll] = useState(false);
+    const [page, setPageRaw] = useState<'overview' | 'doses' | 'labs' | 'supplies' | 'model'>('overview');
+    const [calOpen, setCalOpen] = useState(false);
+    const setPage = (p: typeof page) => {
+        setPageRaw(p);
+        setCalOpen(false);
+        setForm(null);
+        setOpenRow(null);
+    };
     const [note, setNote] = useState('');
     const file = useRef<HTMLInputElement>(null);
     const toggle = (id: string) => setOpenRow(o => (o === id ? null : id));
@@ -668,7 +680,13 @@ export function HrtLog({ now, adding, setAdding }: { now: number; adding: boolea
         if (last && last.key === key) last.doses.push(d);
         else dayGroups.push({ key, label: at.toLocaleDateString(dateLocale(), { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }), doses: [d] });
     }
-    const labsNewest = [...labs].reverse();
+    const labsNewest = [...labs].sort((a, b) => b.timeH - a.timeH);
+    const calSummary =
+        settings.calibration === 'off'
+            ? ht('cal.off')
+            : !calibration.points.length
+              ? ht(`cal.${settings.calibration}`)
+              : [ht(`cal.${settings.calibration}`), `×${calibration.scale.toFixed(2)}`, calibration.fitErrPct !== null ? `±${calibration.fitErrPct.toFixed(0)}%` : null].filter(Boolean).join(', ');
     const empty = !doses.length && !plan.length && !labs.length && !supplies.length;
 
     const doImport = async (f: File) => {
@@ -757,9 +775,6 @@ export function HrtLog({ now, adding, setAdding }: { now: number; adding: boolea
                 <div className="flex flex-col items-center text-center pt-6 pb-10">
                     <Doodle name="chart" size={4.5} />
                     <p className={`mt-4 text-sm font-medium ${on}`}>{tr('No HRT logged yet')}</p>
-                    <p className={`mt-1 text-sm ${muted} max-w-xs`}>
-                        {tr('Log your HRT doses to see the hormone level they produce, as Oyama’s HRT Tracker estimates it. Add blood tests to fit the estimate to you. It’s saved with your journal.')}
-                    </p>
                     <div className="mt-5 flex flex-col items-center gap-3">
                         <button type="button" className="btn-primary" onClick={() => setForm('plan')}>
                             {tr('Write down your plan')}
@@ -772,7 +787,28 @@ export function HrtLog({ now, adding, setAdding }: { now: number; adding: boolea
                 </div>
             ) : (
                 <>
-                    {sim && (
+                    <nav aria-label={tr('HRT')} className="mb-7 -mx-3 flex justify-between overflow-x-auto scrollbar-hide">
+                        {(
+                            [
+                                ['overview', tr('Overview')],
+                                ['doses', tr('Dose log')],
+                                ['labs', tr('Labs')],
+                                ['supplies', tr('Stock')],
+                                ['model', tr('Model')],
+                            ] as const
+                        ).map(([id, name]) => (
+                            <button
+                                key={id}
+                                type="button"
+                                aria-current={page === id ? 'page' : undefined}
+                                onClick={() => setPage(id)}
+                                className={`h-8 shrink-0 whitespace-nowrap rounded-full px-3 text-sm ${page === id ? `bg-[var(--surface-muted)] font-medium ${on}` : muted}`}
+                            >
+                                {name}
+                            </button>
+                        ))}
+                    </nav>
+                    {page === 'overview' && sim && (
                         <section className="mb-8">
                             <p className={`text-sm ${muted}`}>{masc ? tr('Estimated total testosterone') : tr('Estimated estradiol')}</p>
                             <div className="mt-3 flex items-baseline gap-2">
@@ -802,7 +838,7 @@ export function HrtLog({ now, adding, setAdding }: { now: number; adding: boolea
                         </section>
                     )}
 
-                    {(plan.length > 0 || form === 'plan') && (
+                    {page === 'overview' && (plan.length > 0 || form === 'plan') && (
                         <section className="mb-8">
                             <h2 className="group-heading mb-1">{tr('Today')}</h2>
                             <div className="settings-section">
@@ -884,10 +920,9 @@ export function HrtLog({ now, adding, setAdding }: { now: number; adding: boolea
                             )}
                         </section>
                     )}
-                    {plan.length === 0 && form !== 'plan' && (
+                    {page === 'overview' && plan.length === 0 && form !== 'plan' && (
                         <section className="mb-8">
                             <h2 className="group-heading mb-1">{tr('Plan')}</h2>
-                            <p className={`text-sm ${muted}`}>{tr('Write down what you take and how often, and each day’s doses show here to log with one press.')}</p>
                             <div className="mt-2">
                                 <AddButton open={false} onClick={() => setForm('plan')}>
                                     {tr('Add to the plan')}
@@ -896,7 +931,7 @@ export function HrtLog({ now, adding, setAdding }: { now: number; adding: boolea
                         </section>
                     )}
 
-                    {sim && (
+                    {page === 'overview' && sim && (
                         <section className="mb-9 border-t-(length:--hairline) border-[var(--border)] pt-6">
                             <div className="flex items-center justify-between gap-3">
                                 <h2 className={`text-base font-medium ${on}`}>{tr('Level over time')}</h2>
@@ -920,72 +955,147 @@ export function HrtLog({ now, adding, setAdding }: { now: number; adding: boolea
                             <div className="mt-1">
                                 <HrtChart past={past} ahead={ahead} labs={labDots} band={band} unit={unit} decimals={masc ? 0 : 1} now={now} from={from} to={to} />
                             </div>
-                            <p className={`mt-2 text-xs leading-relaxed ${muted}`}>
-                                {calibration.method !== 'off' && calibration.n > 0 && !masc
-                                    ? calibration.n === 1
-                                        ? tr('An estimate from a model, fitted to 1 blood test. Not a measurement, and not medical advice.')
-                                        : tr('An estimate from a model, fitted to {0} blood tests. Not a measurement, and not medical advice.', { 0: calibration.n })
-                                    : tr('An estimate from a model, not a measurement, and not medical advice. Real levels can differ a lot; only a blood test tells.')}
-                            </p>
                         </section>
                     )}
 
-                    <section className="mb-8">
-                        <h2 className="group-heading mb-1">{tr('Blood tests')}</h2>
-                        {labsNewest.length > 0 && (
-                            <div className="settings-section">
-                                {labsNewest.map(l => {
-                                    const pt = calibration.points.find(p => p.id === l.id);
-                                    return (
-                                        <Row
-                                            key={l.id}
-                                            title={`${isT_LabUnit(l.unit) ? 'T' : 'E2'} ${trim(l.concValue)} ${l.unit === 'pg/ml' ? 'pg/mL' : l.unit === 'pmol/l' ? 'pmol/L' : l.unit === 'ng/dl' ? 'ng/dL' : 'nmol/L'}`}
-                                            side={`${dateOf(l.timeH * H)}, ${clockOf(l.timeH * H)}`}
-                                            sub={pt ? tr('The model alone said {0} pg/mL', { 0: pt.pred.toFixed(1) }) : undefined}
-                                            open={openRow === l.id}
-                                            onToggle={() => toggle(l.id)}
-                                        >
+                    {page === 'labs' && calOpen && (
+                        <section className="mb-8">
+                            <HrtCalibration
+                                method={settings.calibration}
+                                setMethod={m => setSettings({ calibration: m })}
+                                historyMode={settings.history}
+                                setHistoryMode={h => setSettings({ history: h })}
+                                calibration={calibration}
+                                onBack={() => setCalOpen(false)}
+                            />
+                        </section>
+                    )}
+                    {page === 'labs' && !calOpen && (
+                        <section className="mb-8">
+                            {/* The Tracker's Lab page: the calibration row, the results, then the plot. */}
+                            <button
+                                type="button"
+                                onClick={() => setCalOpen(true)}
+                                className="w-full flex items-center justify-between gap-3 pb-4 text-start hover:bg-[var(--surface-hover)] border-b-(length:--hairline) border-[var(--border)]"
+                            >
+                                <span className="min-w-0">
+                                    <span className={`block text-sm ${on}`}>{ht('cal.settings')}</span>
+                                    <span className={`mt-0.5 block text-xs tabular-nums ${muted}`}>{calSummary}</span>
+                                </span>
+                                <ChevronRight size={16} className={`${muted} shrink-0`} />
+                            </button>
+                            {labsNewest.length === 0 && form !== 'lab' ? (
+                                <div className="flex flex-col items-center py-16 text-center">
+                                    <Doodle name="vial" size={5} />
+                                    <p className={`mt-6 mb-1 text-sm font-semibold ${on}`}>{ht('lab.empty')}</p>
+                                    {!masc && <p className={`text-sm ${muted} max-w-xs text-balance`}>{ht('onboarding.how_calibrate_desc')}</p>}
+                                    <button type="button" onClick={() => setForm('lab')} className="btn-primary mt-6">
+                                        {ht('lab.add_title')}
+                                    </button>
+                                </div>
+                            ) : (
+                                <div>
+                                    {labsNewest.map(res => {
+                                        const d = res.timeH * H;
+                                        const isEditing = openRow === res.id;
+                                        const pt = calibration.points.find(x => x.id === res.id);
+                                        const isT = isT_LabUnit(res.unit);
+                                        const unused = !pt && !isT;
+                                        const tModel = isT ? rawModelAtLab(sim, res) : null;
+                                        const cmp = pt ? { pred: pt.pred, pct: Math.round((pt.ratio - 1) * 100) } : tModel != null ? { pred: tModel, pct: Math.round((labInModelUnit(res) / tModel - 1) * 100) } : null;
+                                        const pct = cmp?.pct ?? 0;
+                                        const timing = labDoseContext(res, doses);
+                                        const since = timing ? (timing.hoursBefore < 48 ? ht('lab.hours', { n: trim1(timing.hoursBefore) }) : ht('lab.days', { n: trim1(timing.hoursBefore / 24) })) : '';
+                                        return (
+                                            <div key={res.id} className="border-b-(length:--hairline) border-[var(--border)] last:border-b-0">
+                                                <button
+                                                    type="button"
+                                                    aria-expanded={isEditing}
+                                                    className={`w-[calc(100%+1rem)] py-3.5 flex items-start gap-3 text-start cursor-pointer -mx-2 px-2 rounded-md hover:bg-[var(--surface-hover)] ${isEditing ? 'bg-[var(--surface-hover)]' : ''}`}
+                                                    onClick={() => toggle(res.id)}
+                                                >
+                                                    <span className={`mt-[7px] w-1.5 h-1.5 rounded-full shrink-0 ${unused ? 'bg-[var(--border-strong)]' : 'bg-[var(--accent)]'}`} />
+                                                    <span className="flex-1 min-w-0">
+                                                        <span className="flex items-center justify-between mb-1">
+                                                            <span className="text-sm">
+                                                                <span className={`font-medium tabular-nums ${on}`}>
+                                                                    {trim(res.concValue)} {unitName(res.unit)}
+                                                                </span>
+                                                                <span className={muted}>
+                                                                    {', '}
+                                                                    {ht(isT ? 'label.t' : 'label.e2')}
+                                                                </span>
+                                                            </span>
+                                                            <span className={`text-xs tabular-nums ${muted} shrink-0`}>{clockOf(d)}</span>
+                                                        </span>
+                                                        <span className="flex items-center justify-between gap-2">
+                                                            <span className={`text-xs tabular-nums ${muted}`}>
+                                                                {dateOf(d)}
+                                                                {timing && `, ${ht('lab.after_dose', { when: since })}`}
+                                                            </span>
+                                                            {cmp && (
+                                                                <span className="flex items-center gap-1.5 text-xs tabular-nums shrink-0">
+                                                                    <span className={muted}>
+                                                                        {ht('cal.plot.before')} {Math.round(cmp.pred)}
+                                                                    </span>
+                                                                    <span className="px-1.5 py-0.5 rounded font-medium" style={{ color: 'var(--accent-ink)', background: 'var(--accent-subtle)' }}>
+                                                                        {pct === 0 ? '±0%' : ht(pct > 0 ? 'lab.ratio_above' : 'lab.ratio_below', { pct: Math.abs(pct) })}
+                                                                    </span>
+                                                                </span>
+                                                            )}
+                                                        </span>
+                                                        {unused && <span className={`block text-xs ${muted} mt-1`}>{ht('lab.not_used')}</span>}
+                                                    </span>
+                                                </button>
+                                                <div className="disclosure" data-open={isEditing} {...(isEditing ? {} : { inert: '' })}>
+                                                    <div className="disclosure-inner">
+                                                        {isEditing && (
+                                                            <div className="pb-4 pt-1">
+                                                                <LabForm
+                                                                    mode={mode}
+                                                                    editing={res}
+                                                                    onSave={x => {
+                                                                        save('labs', x);
+                                                                        setOpenRow(null);
+                                                                    }}
+                                                                    onCancel={() => setOpenRow(null)}
+                                                                    onDelete={() => {
+                                                                        remove('labs', res.id);
+                                                                        setOpenRow(null);
+                                                                    }}
+                                                                />
+                                                            </div>
+                                                        )}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        );
+                                    })}
+                                    <div className="py-2">
+                                        <AddButton open={form === 'lab'} onClick={() => setForm(f => (f === 'lab' ? null : 'lab'))}>
+                                            {ht('lab.add_title')}
+                                        </AddButton>
+                                    </div>
+                                    {form === 'lab' && (
+                                        <div className="pt-3 pb-2 m-appear">
                                             <LabForm
+                                                key={mode}
                                                 mode={mode}
-                                                editing={l}
-                                                onSave={x => {
-                                                    save('labs', x);
-                                                    setOpenRow(null);
+                                                onSave={l => {
+                                                    save('labs', l);
+                                                    setForm(null);
                                                 }}
-                                                onCancel={() => setOpenRow(null)}
-                                                onDelete={() => {
-                                                    remove('labs', l.id);
-                                                    setOpenRow(null);
-                                                }}
+                                                onCancel={() => setForm(null)}
                                             />
-                                        </Row>
-                                    );
-                                })}
-                            </div>
-                        )}
-                        {labsNewest.length === 0 && form !== 'lab' && <p className={`text-sm ${muted}`}>{tr('Add a result and it’s drawn on the curve, and the estimate is fitted to it.')}</p>}
-                        <div className="mt-2">
-                            <AddButton open={form === 'lab'} onClick={() => setForm(f => (f === 'lab' ? null : 'lab'))}>
-                                {tr('Add a blood test')}
-                            </AddButton>
-                        </div>
-                        {form === 'lab' && (
-                            <div className="pt-3 pb-2 m-appear">
-                                <LabForm
-                                    key={mode}
-                                    mode={mode}
-                                    onSave={l => {
-                                        save('labs', l);
-                                        setForm(null);
-                                    }}
-                                    onCancel={() => setForm(null)}
-                                />
-                            </div>
-                        )}
-                    </section>
+                                        </div>
+                                    )}
+                                </div>
+                            )}
+                            {calibration.points.length > 0 && <HrtCalibrationPlot calibration={calibration} t={ht} />}
+                        </section>
+                    )}
 
-                    <section className="mb-8">
-                        <h2 className="group-heading mb-1">{tr('Supplies')}</h2>
+                    <section className="mb-8" hidden={page !== 'supplies'}>
                         {supplies.length > 0 && (
                             <div className="settings-section">
                                 {supplies.map(s => {
@@ -1003,7 +1113,7 @@ export function HrtLog({ now, adding, setAdding }: { now: number; adding: boolea
                                                     ? undefined
                                                     : days < 1
                                                       ? tr('Runs out today')
-                                                      : tr('Lasts until {0}, about {1} days', { 0: dateOf(st.runOutH! * H), 1: Math.floor(days) })
+                                                      : tr('Until {0} · {1} days', { 0: dateOf(st.runOutH! * H), 1: Math.floor(days) })
                                             }
                                             open={openRow === s.id}
                                             onToggle={() => toggle(s.id)}
@@ -1026,7 +1136,6 @@ export function HrtLog({ now, adding, setAdding }: { now: number; adding: boolea
                                 })}
                             </div>
                         )}
-                        {supplies.length === 0 && form !== 'supply' && <p className={`text-sm ${muted}`}>{tr('Say how much of a medicine you have, and logged doses are taken off it.')}</p>}
                         <div className="mt-2">
                             <AddButton open={form === 'supply'} onClick={() => setForm(f => (f === 'supply' ? null : 'supply'))}>
                                 {tr('Add a medicine on hand')}
@@ -1047,7 +1156,8 @@ export function HrtLog({ now, adding, setAdding }: { now: number; adding: boolea
                         )}
                     </section>
 
-                    {doses.length > 0 && (
+                    {page === 'doses' && doses.length === 0 && <p className={`text-sm ${muted}`}>{tr('No doses yet')}</p>}
+                    {page === 'doses' && doses.length > 0 && (
                         <section className="mb-8">
                             <h2 className="group-heading mb-1">{doses.length === 1 ? tr('1 dose') : tr('{0} doses', { 0: doses.length })}</h2>
                             {dayGroups.map(g => (
@@ -1092,8 +1202,8 @@ export function HrtLog({ now, adding, setAdding }: { now: number; adding: boolea
                         </section>
                     )}
 
-                    <section className="mb-8">
-                        <Fold title={tr('The model')} hint={tr('Which hormone, and how the estimate is fitted to your blood tests')}>
+                    <section className="mb-8" hidden={page !== 'model'}>
+                        <>
                             <div className="flex flex-col gap-5 pb-4">
                                 <div>
                                     <span className={label}>{tr('Hormone')}</span>
@@ -1107,25 +1217,9 @@ export function HrtLog({ now, adding, setAdding }: { now: number; adding: boolea
                                         onChange={m => setSettings({ mode: m })}
                                     />
                                 </div>
-                                <div className="flex flex-col">
-                                    <span className={label}>{tr('Fit to blood tests with')}</span>
-                                    <Choice label={tr('Fit to blood tests with')} options={CAL_METHODS.map(m => ({ id: m, label: calName(m) }))} value={settings.calibration} onChange={m => setSettings({ calibration: m })} />
-                                </div>
-                                <div>
-                                    <span className={label}>{tr('A new test changes')}</span>
-                                    <Segmented
-                                        aria-label={tr('A new test changes')}
-                                        options={[
-                                            { id: 'retrospective', label: tr('The whole curve') },
-                                            { id: 'forward', label: tr('Only what comes after') },
-                                        ]}
-                                        value={settings.history}
-                                        onChange={h => setSettings({ history: h })}
-                                    />
-                                </div>
                                 <div>
                                     <label className={label} htmlFor="hrt-birth">
-                                        {tr('Year of birth (optional, ages the model’s clearance)')}
+                                        {tr('Year of birth')}
                                     </label>
                                     <input
                                         id="hrt-birth"
@@ -1139,18 +1233,13 @@ export function HrtLog({ now, adding, setAdding }: { now: number; adding: boolea
                                         }}
                                     />
                                 </div>
-                                <p className={`text-xs leading-relaxed ${muted}`}>
-                                    {body.kg == null
-                                        ? tr('The model uses your body weight from Settings; with none set it assumes {0} kg.', { 0: DEFAULT_KG })
-                                        : tr('The model uses your body weight from Settings.')}
-                                </p>
                                 <a href="https://hrt.mahiro.uk" target="_blank" rel="noreferrer" className="link-button inline-flex items-center gap-1 text-sm self-start">
                                     {tr('The same model as Oyama’s HRT Tracker')}
                                     <External size={14} />
                                 </a>
                                 {importRow}
                             </div>
-                        </Fold>
+                        </>
                     </section>
                 </>
             )}
