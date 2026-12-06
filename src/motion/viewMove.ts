@@ -13,11 +13,6 @@ type ViewTransitionDocument = Document & {
     startViewTransition?: (update: () => void | Promise<void>) => { finished: Promise<void> };
 };
 
-/** Whether the browser animates moves itself. Elsewhere the arriving page
- *  plays its half of the move on its own (.view-in-* in motion.css). */
-export const supportsViewTransitions =
-    typeof document !== 'undefined' && typeof (document as ViewTransitionDocument).startViewTransition === 'function';
-
 /**
  * Applies a change of view as a move. The page area is captured on its own
  * (`.main-view`), so the sidebar and the bottom bar stay out of it. With

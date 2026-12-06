@@ -307,14 +307,6 @@ path.ink-draw {
     transition: stroke-dashoffset var(--duration-base) var(--ease-standard) 60ms;
 }
 
-/* The Copy glyph that gives way to the tick above (CopyTick). */
-.copy-glyph {
-    transition: opacity 160ms linear;
-}
-.copy-glyph[data-hidden="true"] {
-    opacity: 0;
-}
-
 /* A label giving way to another in the same place (SwapLabel): "Copy as
    table" rolls up and out as "Copied" rolls up into its place, beside the
    tick being written, and back again when the moment passes. */
@@ -1412,7 +1404,6 @@ path.ink-draw {
     .tick-draw,
     .tick-draw path,
     .tick-draw[data-on="true"] path,
-    .copy-glyph,
     .swap-label > span,
     .swap-label-fit,
     .check-dot,

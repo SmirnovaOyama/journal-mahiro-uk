@@ -7,9 +7,6 @@ export { getDoseAdvisory, getHormoneLevelAdvisory } from './advisories';
 
 export { computeCalibration } from './calibration/index';
 
-export type { EKFState } from './calibration/legacy';
-export { ekfStep, mipdDoseAdjust } from './calibration/legacy';
-
 export type {
     CalibrationMethod,
     CalibrationHistoryMode,
@@ -55,17 +52,11 @@ export { getBioavailabilityMultiplier } from './dispatch';
 export type { AmenorrheaParams } from './features/amenorrhea';
 export { DEFAULT_AMENORRHEA_PARAMS, amenorrheaHazard } from './features/amenorrhea';
 
-export type { AssayPlatformParams } from './features/assay';
-export { DEFAULT_ASSAY_PLATFORM_PARAMS, assayPlatformSigma, assayPlatformNoise } from './features/assay';
-
 export type { BodyCompParams } from './features/bodyComp';
 export { DEFAULT_BODY_COMP_PARAMS, bodyCompStep, bodyCompCurve } from './features/bodyComp';
 
 export type { FiveARInhibition } from './features/fiveAlpha';
 export { DEFAULT_5AR, dhtFromTestosterone } from './features/fiveAlpha';
-
-export type { GnRHDepotParams } from './features/gnrh';
-export { DEFAULT_GNRH_DEPOT, gnrhSuppression } from './features/gnrh';
 
 export type { GonadectomyState } from './features/gonadectomy';
 export { endogenousBackground, hasUterus } from './features/gonadectomy';
