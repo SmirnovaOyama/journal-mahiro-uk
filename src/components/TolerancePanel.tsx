@@ -3,7 +3,7 @@ import type { IndexEntry } from '../lib/data';
 import { useJournal } from '../lib/journal';
 import { useDetails } from '../lib/useIndex';
 import { dataText, dateLocale, phraseList, tr } from '../lib/i18n';
-import { ASSUMED_BUILD, dayNo, levelAt, runOf, seriesOf, untilLevel } from '../lib/tolerance';
+import { ASSUMED_BUILD, dayNo, levelAt, runOf, seriesOf, untilLevel, type Step, type Tol } from '../lib/tolerance';
 import { toleranceRows } from './ToleranceChart';
 import { HrtChart } from './HrtChart';
 import LevelRail from './LevelRail';
@@ -25,6 +25,7 @@ const RANGES = [
     { id: '90', label: '90 d' },
 ] as const;
 const WEEKS = 12;
+const AHEAD = 2;
 
 /* The scale's four quarters, in the dose ruler's colours: little, some,
    above half, near full. The classes are written out for Tailwind to find. */
@@ -40,23 +41,23 @@ const dayText = (t: number, now: number) =>
     new Date(t).toLocaleDateString(dateLocale(), { day: 'numeric', month: 'short', ...(new Date(t).getFullYear() !== new Date(now).getFullYear() ? { year: 'numeric' } : {}) });
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-/** The days something was used, the last twelve weeks: a column a week,
- *  Monday at the top, today the last square. */
-function UseCalendar({ times, now }: { times: number[]; now: number }) {
-    const used = new Map<number, number>();
-    for (const t of times) used.set(dayNo(t), (used.get(dayNo(t)) ?? 0) + 1);
+/** The level day by day as a calendar: a column a week, Monday at the top,
+ *  ten weeks back and two ahead. Each day is a square in the colour of the
+ *  level it ended on, stronger the higher; a day it was used has a hole in
+ *  it; the days ahead, as they would be with nothing more taken, are small. */
+function LevelCalendar({ steps, tol, times, now }: { steps: Step[]; tol: Tol; times: number[]; now: number }) {
+    const used = new Set(times.map(dayNo));
     const today = dayNo(now);
-    // Monday of this week, then back.
     const weekday = (new Date(now).getDay() + 6) % 7;
-    const first = today - weekday - (WEEKS - 1) * 7;
+    const first = today - weekday - (WEEKS - 1 - AHEAD) * 7;
     const midnight = new Date(now);
     midnight.setHours(0, 0, 0, 0);
-    const dateOf = (d: number) => new Date(midnight.getTime() + (d - today) * DAY + DAY / 2);
+    const startOf = (d: number) => midnight.getTime() + (d - today) * DAY;
     return (
-        <div dir="ltr" className="grid gap-1" style={{ gridTemplateColumns: `repeat(${WEEKS}, minmax(0, 1fr))` }} role="img" aria-label={tr('The days it was used in the last twelve weeks')}>
+        <div dir="ltr" className="grid gap-1" style={{ gridTemplateColumns: `repeat(${WEEKS}, minmax(0, 1fr))` }} role="img" aria-label={tr('Estimated tolerance day by day, ten weeks back and two ahead')}>
             {Array.from({ length: WEEKS }, (_, w) => {
-                const monday = dateOf(first + w * 7);
-                const sunday = dateOf(first + w * 7 + 6);
+                const monday = new Date(startOf(first + w * 7) + DAY / 2);
+                const sunday = new Date(startOf(first + w * 7 + 6) + DAY / 2);
                 // The week a month begins in says so.
                 const month = w === 0 || sunday.getDate() <= 7 ? (sunday.getDate() <= 7 ? sunday : monday).toLocaleDateString(dateLocale(), { month: 'short' }) : '';
                 return (
@@ -64,18 +65,62 @@ function UseCalendar({ times, now }: { times: number[]; now: number }) {
                         <span className={`h-4 whitespace-nowrap text-xs leading-none ${muted}`}>{month}</span>
                         {Array.from({ length: 7 }, (_, i) => {
                             const d = first + w * 7 + i;
-                            const n = used.get(d) ?? 0;
+                            // Where the day ended, or stands now.
+                            const level = levelAt(steps, tol, d === today ? now : startOf(d + 1) - 1);
+                            const ahead = d > today;
                             return (
-                                <span
-                                    key={i}
-                                    className={`aspect-square rounded-[3px] ${d > today ? '' : n ? 'bg-[var(--accent)]' : 'bg-[var(--surface-muted)]'} ${d === today ? 'outline outline-1 outline-offset-1 outline-[var(--text-muted)]' : ''}`}
-                                    style={n ? { opacity: n > 1 ? 1 : 0.6 } : undefined}
-                                />
+                                <span key={i} className={`relative flex aspect-square items-center justify-center rounded-[3px] ${d === today ? 'outline outline-1 outline-offset-1 outline-[var(--text)]' : ''}`}>
+                                    <span
+                                        className={`rounded-[3px] ${ahead ? 'h-1/2 w-1/2' : 'h-full w-full'} ${level > 0 ? '' : 'bg-[var(--surface-muted)]'}`}
+                                        style={level > 0 ? { background: zoneOf(level * 100).color, opacity: 0.35 + 0.65 * level } : undefined}
+                                    />
+                                    {used.has(d) && <span className="absolute h-[22%] w-[22%] rounded-full bg-[var(--bg)]" />}
+                                </span>
                             );
                         })}
                     </div>
                 );
             })}
+        </div>
+    );
+}
+
+/** The way back to normal as a line of time from now: each stretch in the
+ *  colour of the level it passes through, the day it is down to half marked
+ *  on it and the day it is gone at its end. */
+function Recovery({ level, tol, from, now }: { level: number; tol: Tol; from: number; now: number }) {
+    const total = untilLevel(level, 0, tol);
+    const at = (target: number) => (untilLevel(level, target, tol) / total) * 100;
+    // Each zone the level is in or above, from where it is entered to where it is left.
+    const stops = ZONES.filter(z => level * 100 > z.from)
+        .reverse()
+        .flatMap((z, i, all) => {
+            const a = i === 0 ? 0 : at(all[i - 1].from / 100);
+            const b = at(z.from / 100);
+            return [`${z.color} ${a.toFixed(2)}%`, `${z.color} ${b.toFixed(2)}%`];
+        });
+    const half = level > 0.5 ? at(0.5) : null;
+    const daysTo = (target: number) => Math.max(1, Math.ceil((from + untilLevel(level, target, tol) - now) / DAY));
+    const inDays = (n: number) => (n === 1 ? tr('in 1 day') : tr('in {0} days', { 0: n }));
+    const mark = (pos: number, name: string, when: string, align: 'start' | 'mid' | 'end') => (
+        <span
+            className={`absolute top-0 flex flex-col whitespace-nowrap ${align === 'end' ? 'items-end' : align === 'mid' ? 'items-center' : 'items-start'}`}
+            style={align === 'end' ? { right: 0 } : { left: `${pos}%`, transform: align === 'mid' ? 'translateX(-50%)' : undefined }}
+        >
+            <span className={`text-sm tabular-nums ${on}`}>{when}</span>
+            <span className={`text-xs ${muted}`}>{name}</span>
+        </span>
+    );
+    return (
+        <div dir="ltr">
+            <div className="relative h-2.5">
+                <div className="absolute inset-0 rounded-full" style={{ background: `linear-gradient(to right, ${stops.join(', ')})` }} />
+                {half !== null && <span className="absolute -inset-y-1 w-0.5 -translate-x-1/2 rounded-full bg-[var(--bg)]" style={{ left: `${half}%` }} />}
+            </div>
+            <div className="relative mt-2.5 h-10">
+                {half !== null && half > 22 && half < 70 ? mark(half, tr('Down to half'), inDays(daysTo(0.5)), 'mid') : mark(0, half !== null ? tr('Down to half') : tr('Now'), half !== null ? inDays(daysTo(0.5)) : `${Math.round(level * 100)}%`, 'start')}
+                {mark(100, tr('Back to normal'), inDays(daysTo(0)), 'end')}
+            </div>
         </div>
     );
 }
@@ -119,7 +164,6 @@ export function TolerancePanel({
 
     const pct = Math.round(r.level * 100);
     const lastStep = r.steps[r.steps.length - 1];
-    const halfOn = lastStep.t + untilLevel(lastStep.level, 0.5, r.tol);
     const goneOn = lastStep.t + untilLevel(lastStep.level, 0, r.tol);
     // Days in a row up to today, or up to yesterday while today has none yet.
     const run = Math.max(runOf(r.times, now), runOf(r.times, now - DAY));
@@ -140,8 +184,7 @@ export function TolerancePanel({
     const cross = (t?.crossTolerances ?? []).flatMap(c => c.items);
 
     const facts: [string, string][] = [
-        ...(r.level > 0.5 ? [[tr('Down to half'), dayText(halfOn, now)] as [string, string]] : []),
-        r.level > 0 ? [tr('Back to normal'), dayText(goneOn, now)] : [tr('Back to normal'), tr('since {0}', { 0: dayText(goneOn, now) })],
+        ...(r.level > 0 ? [] : [[tr('Back to normal'), tr('since {0}', { 0: dayText(goneOn, now) })] as [string, string]]),
         [tr('Last taken'), tr('{0} ago', { 0: since(r.last, now) })],
         [tr('Last 30 days'), usedDays === 1 ? tr('1 day') : tr('{0} days', { 0: usedDays })],
         ...(r.sources.length > 1 || r.sources[0] !== r.id ? [[tr('Source'), phraseList(r.sources.map(names))] as [string, string]] : []),
@@ -234,11 +277,19 @@ export function TolerancePanel({
                         from={from}
                         to={to}
                         max={100}
+                        zones={ZONES}
                         aheadNote={tr('if nothing more is taken')}
                         label={tr('Estimated tolerance over time; press and slide along it to read it')}
                     />
                 </div>
             </section>
+
+            {r.level > 0 && (
+                <section className="mb-9">
+                    <h2 className={`mb-4 text-base font-medium ${on}`}>{tr('Recovery')}</h2>
+                    <Recovery level={r.level} tol={r.tol} from={now} now={now} />
+                </section>
+            )}
 
             <section className="mb-9 border-t-(length:--hairline) border-[var(--border)]">
                 {facts.map(([k, v]) => (
@@ -251,7 +302,7 @@ export function TolerancePanel({
 
             <section className="mb-9">
                 <h2 className={`mb-4 text-base font-medium ${on}`}>{tr('Calendar')}</h2>
-                <UseCalendar times={r.times} now={now} />
+                <LevelCalendar steps={r.steps} tol={r.tol} times={r.times} now={now} />
             </section>
 
             {(buildText || halfText || resetText || cross.length > 0) && (
