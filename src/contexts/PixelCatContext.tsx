@@ -55,20 +55,6 @@ const CAT_SCHEDULE: readonly (readonly [number, CatState])[] = [
     [21, 'asleep'],
 ];
 
-/**
- * The schedule as inclusive-start/exclusive-end windows, derived rather than
- * written out a second time — a hand-kept copy is how a viewer ends up labelling
- * a state with hours it no longer covers. The final window wraps past midnight,
- * so its `to` is the first entry's `from`.
- */
-export const CAT_STATE_WINDOWS: readonly { state: CatState; from: number; to: number }[] = CAT_SCHEDULE.map(
-    ([from, state], i) => ({
-        state,
-        from,
-        to: CAT_SCHEDULE[(i + 1) % CAT_SCHEDULE.length][0],
-    }),
-);
-
 export const catStateForHour = (hour: number): CatState => {
     // Before the first entry is still the previous day's last state.
     let state: CatState = CAT_SCHEDULE[CAT_SCHEDULE.length - 1][1];

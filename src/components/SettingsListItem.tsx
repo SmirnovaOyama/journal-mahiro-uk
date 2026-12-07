@@ -4,9 +4,6 @@ import { ChevronRight } from './icons';
 const muted = 'text-[var(--text-muted)]';
 const on = 'text-[var(--text)]';
 
-export const settingsMuted = muted;
-export const settingsOn = on;
-
 /**
  * Wraps a run of rows. Rows are divided by a hairline between each pair, never
  * above the first or below the last, so a section that ends on a conditional
@@ -25,10 +22,6 @@ export const rowBleed = 'row-bleed rounded-[var(--radius-md)] hover:bg-[var(--su
 
 // Any of the app's icons (components/icons), or a component that takes the same props.
 export type SettingsIcon = React.ComponentType<{ size?: number | string; className?: string }>;
-
-export function SettingsIconBox({ icon: Icon }: { icon: SettingsIcon }) {
-    return <Icon size={20} className={`${muted} shrink-0`} />;
-}
 
 interface SettingsListItemProps {
     /** A component to draw at 20px in the muted colour, or an element drawn as given. */
@@ -86,21 +79,3 @@ export const SettingsListItem: React.FC<SettingsListItemProps> = ({
         </Tag>
     );
 };
-
-export function maskIpAddress(ip: string | null | undefined): string {
-    if (!ip) return '—';
-    const trimmed = ip.trim();
-    if (!trimmed) return '—';
-
-    const v4 = trimmed.split('.');
-    if (v4.length === 4 && v4.every(p => /^\d{1,3}$/.test(p))) {
-        return `${v4[0]}.${v4[1]}.•••.•••`;
-    }
-
-    if (trimmed.includes(':')) {
-        const head = trimmed.split(':').filter(Boolean)[0] ?? '';
-        return head ? `${head}:••••:••••:••••` : '••••:••••:••••:••••';
-    }
-
-    return '•••.•••.•••.•••';
-}

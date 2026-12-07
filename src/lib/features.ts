@@ -127,8 +127,6 @@ const subscribe = (f: () => void) => {
 /** Whether a feature is on. For code outside a component. */
 export const featureOn = (f: Feature) => !isOff(off, f);
 
-/** How many features are off. */
-export const featuresOff = () => allFeatures().filter(f => isOff(off, f)).length;
 
 export function setFeature(f: Feature, on: boolean) {
     const next = { ...off };
