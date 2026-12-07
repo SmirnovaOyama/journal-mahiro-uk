@@ -639,7 +639,6 @@ export function IngestionForm({
                                     zones={rail.zones}
                                     domain={rail.domain}
                                     breakFrom={rail.breakFrom}
-                                    hop
                                     value={Math.min(Math.max(inRowUnit, rail.domain[0]), rail.domain[1])}
                                     band={row.segments.common ? { low: row.segments.common[0], high: row.segments.common[1] } : { low: inRowUnit, high: inRowUnit }}
                                     label={band ? tr(BAND_NAMES[band]) : undefined}

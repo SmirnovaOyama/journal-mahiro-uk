@@ -15,6 +15,10 @@ interface Day {
 
 const days = (): Day[] => [
     {
+        date: '2026-12-07',
+        lines: [tr('Nothing on the site floats up or down any more: notices, warnings, prompts and the intro’s words fade in where they stand, and the dose level’s name no longer drops into place.')],
+    },
+    {
         date: '2026-12-06',
         lines: [
             tr('Journal has a Tolerance tab: an estimate of how tolerant each thing you take has left you, as a percentage on a curve that runs ahead to show it fading, with the days it drops to half and is back to normal, and a calendar of the days you used it.'),
