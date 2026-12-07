@@ -86,7 +86,6 @@ function MarkRail({ value, onChange }: { value: string | undefined; onChange: (r
             onPointerCancel={() => (press.current = null)}
         >
             <LevelRail
-                hop
                 domain={[1, 10 ** LEVELS]}
                 value={at < 0 ? 1 : 10 ** (at + 0.5)}
                 band={at < 0 ? { low: 1, high: 1 } : { low: 10 ** at, high: 10 ** (at + 1) }}

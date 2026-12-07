@@ -1030,6 +1030,7 @@ const zh: Record<string, string> = {
     'Chemical structures': '化學結構',
     'Source code': '原始碼',
     // pages/Updates.tsx
+    'Nothing on the site floats up or down any more: notices, warnings, prompts and the intro’s words fade in where they stand, and the dose level’s name no longer drops into place.': '全站不再有上浮下浮的動效：提示、警告、彈出的表單和介紹頁的文字都在原地淡入，劑量等級的名字也不再往下落。',
     'Headings and labels across the site use plain terms: Duration, Onset, Recent, Popular, Daily medicines, First aid and the like.': '全站的標題和標籤改用簡潔的術語，例如持續時間、起效、最近瀏覽、熱門、每日用藥、急救指南。',
     'Settings, General lets you choose whether sessions are marked with solid dots or hollow rings.': '「設定」的「一般」裡可以選每一場前面的標記用實心圓點還是空心圓環。',
     'ISRIB is in the catalogue: what it does to the stress response, the animal studies behind it, and the amounts people report taking, which are nobody’s clinical dose.': '「目錄」新增 ISRIB：它對壓力反應做了什麼、背後的動物實驗，以及社群報告的用量，那些都不是任何人的臨床劑量。',

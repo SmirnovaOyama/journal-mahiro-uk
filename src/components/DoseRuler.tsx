@@ -289,7 +289,7 @@ export function DoseRuler({
           setFollow(false);
         }}
       >
-        <LevelRail value={value} band={common} domain={domain} label={bandLabel} tone={inReportedBand ? tone : muted} zones={reported ? undefined : zones} breakFrom={extreme ?? undefined} hop />
+        <LevelRail value={value} band={common} domain={domain} label={bandLabel} tone={inReportedBand ? tone : muted} zones={reported ? undefined : zones} breakFrom={extreme ?? undefined} />
         <input
           type="range"
           className="sr-only"

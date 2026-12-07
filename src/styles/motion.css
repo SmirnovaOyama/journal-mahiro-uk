@@ -43,15 +43,13 @@
 }
 
 /* Something that has just been put on the page in place (an inline prompt, a
-   notice): it settles down into its line from a few pixels above. */
+   notice): it fades in where it stands. Nothing floats up or down. */
 @keyframes appear {
     from {
         opacity: 0;
-        transform: translateY(-4px);
     }
     to {
         opacity: 1;
-        transform: none;
     }
 }
 
@@ -308,22 +306,14 @@ path.ink-draw {
 }
 
 /* A label giving way to another in the same place (SwapLabel): "Copy as
-   table" rolls up and out as "Copied" rolls up into its place, beside the
-   tick being written, and back again when the moment passes. */
+   table" fades out as "Copied" fades in where it stood, beside the tick being
+   written, and back again when the moment passes. */
 .swap-label > span {
-    transition:
-        opacity 160ms linear,
-        translate var(--duration-base) var(--ease-out);
+    transition: opacity 160ms linear;
 }
 .swap-label > span[data-shown="false"] {
     opacity: 0;
     pointer-events: none;
-}
-.swap-label > span[data-shown="false"][data-from="above"] {
-    translate: 0 -0.45em;
-}
-.swap-label > span[data-shown="false"][data-from="below"] {
-    translate: 0 0.45em;
 }
 /* SwapLabel fit (and AddCancelLabel): the cell is as wide as the label shown
    and slides to the next one's width, each label kept on one line. The one on
@@ -423,11 +413,9 @@ path.ink-draw {
 @keyframes advisory-unfold {
     from {
         opacity: 0;
-        transform: translateY(-4px);
     }
     to {
         opacity: 1;
-        transform: none;
     }
 }
 .advisory-unfold {
@@ -651,22 +639,6 @@ path.ink-draw {
     syntax: '<length-percentage>';
     inherits: false;
     initial-value: 0%;
-}
-/* The level's name over the ruler, when the amount crosses into another:
-   it drops into place in three steps. */
-@keyframes rail-hop {
-    from {
-        translate: 0 -3px;
-    }
-    to {
-        translate: none;
-    }
-}
-/* Over .rail-still, which stops the label's entrance, not this. */
-.rail-label.rail-flag.rail-hop,
-.rail-still .rail-label.rail-flag.rail-hop {
-    animation: rail-hop 180ms steps(3, end) both;
-    animation-delay: 0s !important;
 }
 .rail-shard {
     animation: fade-in 320ms var(--ease-standard) both;
