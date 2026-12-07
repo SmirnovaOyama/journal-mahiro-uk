@@ -14,6 +14,7 @@ import { ChevronRight, Close } from '../components/icons';
 import { Linked } from '../components/Linked';
 import { AiCite, Cite } from '../components/Cite';
 import WhyPair from '../components/WhyPair';
+import { EnzymePair } from '../components/Enzymes';
 import { MixBond, mixTone } from '../components/MixBond';
 import { mechanismFor } from '../lib/mechanisms';
 import { dataText, phraseList, tr } from '../lib/i18n';
@@ -374,6 +375,10 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
                                             const why = mechanismFor(p.a, p.b, p.verdict);
                                             return why ? <WhyPair why={why} open={pairs.length === 1} /> : null;
                                         })()}
+                                        {/* The metabolic-enzyme (CYP450) layer, below
+                                            the verdict: who slows or speeds the enzyme
+                                            that clears the other. */}
+                                        {!p.unchecked && <EnzymePair a={p.a} b={p.b} nameA={nameOf(p.a)} nameB={nameOf(p.b)} />}
                                         {p.without && (
                                             <p className="text-xs text-[var(--text-muted)] mt-1">
                                                 {p.unchecked
