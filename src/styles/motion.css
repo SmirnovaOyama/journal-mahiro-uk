@@ -622,10 +622,6 @@ path.ink-draw {
         height var(--duration-base) var(--ease-standard),
         background-color var(--duration-base) var(--ease-standard);
 }
-.tier-hatch {
-    background: repeating-linear-gradient(135deg, currentColor 0 1.5px, transparent 1.5px 3px);
-    box-shadow: inset 0 0 0 1px currentColor;
-}
 /* The wash comes on as pixels do: wiped out from the spine in whole steps,
    its leading edge notched two pixels deep, and wiped back the same way,
    quicker. Clipped by a polygon that ends past the row, so at rest it is
@@ -698,91 +694,6 @@ path.ink-draw {
     }
     79% {
         transform: none;
-    }
-}
-/* The dose ruler's number at Extreme (components/DoseRuler.tsx): set in
-   pixels (PixelNumber), three layers of the same squares, each showing
-   some of the digits' seven rows. The top three keep the text's ink, the
-   middle two take Strong's amber and the bottom two Extreme's crimson: the
-   colour rises into the number from below. At rest the rows are in line,
-   so the amount reads at a glance; in bursts they are jolted sideways by
-   whole squares (--px is one), each band its own way. */
-.num-broken {
-    --px: calc(0.8em / 7);
-    display: inline-flex;
-    line-height: 0;
-}
-.num-band {
-    display: flex;
-}
-.num-band svg {
-    display: block;
-}
-.num-band-top {
-    clip-path: inset(-20% -1em 57.14% -1em);
-}
-.num-band-mid {
-    clip-path: inset(42.86% -1em 28.57% -1em);
-    color: var(--tier-strong);
-}
-.num-band-low {
-    clip-path: inset(71.43% -1em -20% -1em);
-    color: var(--tier-extreme);
-}
-@keyframes num-twitch {
-    0%,
-    100% {
-        translate: 0 0;
-    }
-    4% {
-        translate: var(--px) 0;
-    }
-    8% {
-        translate: calc(var(--px) * -3) 0;
-    }
-    12% {
-        translate: calc(var(--px) * 2) 0;
-    }
-    16% {
-        translate: 0 0;
-    }
-    58% {
-        translate: calc(var(--px) * -1) 0;
-    }
-    62% {
-        translate: 0 0;
-    }
-}
-/* Crossing into Extreme: the number lands with one hard jolt. */
-@keyframes num-slam {
-    0% {
-        transform: translateX(calc(var(--px) * -3));
-    }
-    25% {
-        transform: translateX(calc(var(--px) * 2));
-    }
-    50% {
-        transform: translateX(calc(var(--px) * -1));
-    }
-    75% {
-        transform: translateX(var(--px));
-    }
-    100% {
-        transform: none;
-    }
-}
-@media (prefers-reduced-motion: no-preference) {
-    .num-broken {
-        animation: num-slam 320ms steps(1, end);
-    }
-    .num-band-mid {
-        animation: num-twitch 2400ms steps(1, end) infinite;
-    }
-    .num-band-low {
-        animation: num-twitch 2400ms steps(1, end) -120ms infinite reverse;
-    }
-    .num-band-top {
-        animation: num-twitch 2400ms steps(1, end) -1300ms infinite;
     }
 }
 @media (prefers-reduced-motion: no-preference) {
