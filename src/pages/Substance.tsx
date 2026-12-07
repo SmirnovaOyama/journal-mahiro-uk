@@ -41,6 +41,7 @@ import { useFeature } from '../lib/features';
 import { Link } from '../components/Link';
 import { Molecule, useStructure } from '../components/Molecule';
 import { MixGroups } from '../components/MixGroups';
+import { EnzymeFacts } from '../components/Enzymes';
 import { useHasShape } from '../components/StructureViewer';
 import { Formula } from '../components/Formula';
 import PageHeader, { PAGE_COLUMN, headerAction, headerActionAccent, headerActionSolid } from '../components/PageHeader';
@@ -999,6 +1000,9 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                             )}
                         </div>
                     )}
+                    {/* The metabolic-enzyme (CYP450) layer: which enzymes clear it,
+                        and which it slows or speeds for other drugs. */}
+                    <EnzymeFacts e={detail} />
                 </section>
                 )}
 

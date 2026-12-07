@@ -1030,6 +1030,7 @@ const zh: Record<string, string> = {
     'Chemical structures': '化學結構',
     'Source code': '原始碼',
     // pages/Updates.tsx
+    'A combination now shows when one medicine changes how fast the body clears another through a liver enzyme, so the other builds up or wears off sooner; each substance’s page lists the enzymes it uses and the ones it slows or speeds. From the FDA’s table.': '混用現在會說明一種藥會不會改變身體清除另一種的快慢（透過某個肝酶），讓另一種在體內累積或更早消退；每種物质的頁面也列出它走哪些酶、抑制或誘導哪些酶。資料來自 FDA 的表。',
     'Nothing on the site floats up or down any more: notices, warnings, prompts and the intro’s words fade in where they stand, and the dose level’s name no longer drops into place.': '全站不再有上浮下浮的動效：提示、警告、彈出的表單和介紹頁的文字都在原地淡入，劑量等級的名字也不再往下落。',
     'Headings and labels across the site use plain terms: Duration, Onset, Recent, Popular, Daily medicines, First aid and the like.': '全站的標題和標籤改用簡潔的術語，例如持續時間、起效、最近瀏覽、熱門、每日用藥、急救指南。',
     'Settings, General lets you choose whether sessions are marked with solid dots or hollow rings.': '「設定」的「一般」裡可以選每一場前面的標記用實心圓點還是空心圓環。',
@@ -2389,6 +2390,25 @@ const zh: Record<string, string> = {
     'Note it': '記下',
     'Summary': '摘要',
     'Copy the last {0} days': '複製最近 {0} 天',
+    // components/Enzymes.tsx, lib/enzymes.ts (metabolic-enzyme layer); components/TolerancePanel.tsx
+    'strongly': '強力',
+    'moderately': '中等程度',
+    'a little': '輕微',
+    'Metabolic enzymes': '代謝酶',
+    'Mainly cleared by': '主要代謝酶',
+    'Turned active by': '活化所需酶',
+    'Slows': '抑制',
+    'Speeds up': '誘導',
+    '{0} {1} slows CYP {2}, the enzyme that clears {3}, so {3} can build up and act more strongly or for longer than its dose would suggest.': '{0}會{1}抑制 CYP {2}，而 CYP {2} 正是清除{3}的酶，於是{3}會在體內累積，作用比這個劑量本該有的更強、更久。',
+    '{0} {1} speeds up CYP {2}, the enzyme that clears {3}, so {3} is broken down faster and may act more weakly or wear off sooner.': '{0}會{1}誘導 CYP {2}，也就是清除{3}的那個酶，於是{3}被分解得更快，作用可能更弱、消退得更早。',
+    '{0} {1} slows CYP {2}, which {3} needs to be turned into its active form, so {3} may work less well while the unchanged drug builds up.': '{0}會{1}抑制 CYP {2}，而{3}要靠這個酶才能轉成活性型式，於是{3}的效果可能變弱，同時沒被轉化的原藥會累積起來。',
+    '{0} {1} speeds up CYP {2}, which turns {3} into its active form, so more of the active form is made than usual.': '{0}會{1}誘導 CYP {2}，這個酶把{3}轉成活性型式，於是生成的活性成分比平時更多。',
+    'How far back': '回溯多久',
+    'Also lowers the effect of': '也會降低這些的效果',
+    'strong': '強',
+    'moderate': '中',
+    'weak': '弱',
+    ' ({0})': '（{0}）',
 };
 
 export default zh;

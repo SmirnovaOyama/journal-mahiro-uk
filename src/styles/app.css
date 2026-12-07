@@ -1692,6 +1692,41 @@ a.cite-pill > span:not(.cite-what):not(.cite-page) {
   margin-top: 2px;
 }
 
+/* The metabolic-enzyme (CYP450) layer (components/Enzymes.tsx): a quiet
+   block under a pair on the mix checker, and on a substance's own page. It
+   is neutral, not warning-coloured, because it often sits under a low-risk
+   verdict and is a footnote to the real answer. */
+.enz-note,
+.enz-facts {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.enz-label {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+}
+.enz-text {
+  margin: 0 0 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+.enz-fact {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 3px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.enz-fact-label {
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
 /* A mix verdict's colour, the dose levels' own set: one per verdict, so a
    substance's page and the mix checker speak in the same colours. */
 .mix-dangerous { --mx: var(--tier-extreme); }
