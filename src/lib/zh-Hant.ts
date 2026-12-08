@@ -1345,6 +1345,8 @@ const zh: Record<string, string> = {
     'Save|bookmark': '收藏',
     'Saved|bookmark': '已收藏',
     'Log|tab': '紀錄',
+    'Calendar|view': '日曆',
+    'List': '列表',
     'Over|range': '期間',
     'in all|range': '全部',
     '{sessions} {range}': '{range}的{sessions}',

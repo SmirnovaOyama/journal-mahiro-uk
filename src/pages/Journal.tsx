@@ -47,6 +47,8 @@ import { loadKindOf, loads, stacks } from '../lib/curve';
 import { ToleranceChart } from '../components/ToleranceChart';
 import { TolerancePanel } from '../components/TolerancePanel';
 import { SessionMark } from '../components/SessionMark';
+import { JournalCalendar } from '../components/JournalCalendar';
+import { setJournalLook, useJournalLook } from '../lib/journal-look';
 import { rowBleed } from '../components/SettingsListItem';
 import { ChevronDown, ChevronRight, Close, Heart, Plus, Trash } from '../components/icons';
 import { DangerAsk } from '../components/DangerAsk';
@@ -562,6 +564,23 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
     const live = latest && !sessionOver(latest, details, now) ? latest : null;
     const color = (s: string) => colorOf(data, s);
     const previous = sessions.filter(s => s !== live && (!onlyStarred || data.meta?.[s.id]?.favorite));
+    // The log as a list or as a calendar (lib/journal-look.ts), chosen at the
+    // end of its first heading. The calendar has the session still going on
+    // its day too. With no earlier session there is nothing to choose
+    // between: the log is as it was, and the device keeps its choice.
+    const look = useJournalLook();
+    const marked = useMemo(() => sessions.filter(s => !onlyStarred || data.meta?.[s.id]?.favorite), [sessions, onlyStarred, data.meta]);
+    const lookChoice = (
+        <Segmented
+            aria-label={tr('Show')}
+            options={[
+                { id: 'list', label: tr('List') },
+                { id: 'calendar', label: tr('Calendar', undefined, 'view') },
+            ]}
+            value={look}
+            onChange={setJournalLook}
+        />
+    );
     // Each year its own heading once the record runs past this one.
     const years = new Map<number, Session[]>();
     for (const s of previous) {
@@ -755,12 +774,24 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
                             <PatternNotes byId={byId} now={now} />
                             <KeepNote />
 
-                            {previous.length > 0 ? (
+                            {previous.length > 0 && look === 'calendar' ? (
+                                <JournalCalendar
+                                    sessions={marked}
+                                    now={now}
+                                    colors={s => substancesOf(s).map(color)}
+                                    names={s => andList(substancesOf(s).map(x => nameOf(x, s, byId)))}
+                                    row={s => <SessionRow s={s} data={data} byId={byId} />}
+                                    action={lookChoice}
+                                />
+                            ) : previous.length > 0 ? (
                                 [...years.entries()].map(([y, list], k) => (
                                     <section key={y} className="mb-8">
-                                        <h2 className="group-heading mb-1">
-                                            {k === 0 && (y === thisYear || years.size === 1) ? (live ? tr('Previous') : onlyStarred ? tr('Favourites') : tr('Sessions')) : String(y)}
-                                        </h2>
+                                        <div className={`flex items-center justify-between gap-3 ${k === 0 ? 'mb-3' : 'mb-1'}`}>
+                                            <h2 className="group-heading">
+                                                {k === 0 && (y === thisYear || years.size === 1) ? (live ? tr('Previous') : onlyStarred ? tr('Favourites') : tr('Sessions')) : String(y)}
+                                            </h2>
+                                            {k === 0 && lookChoice}
+                                        </div>
                                         <div className="settings-section">
                                             {list.map(s => (
                                                 <SessionRow key={s.id} s={s} data={data} byId={byId} />
