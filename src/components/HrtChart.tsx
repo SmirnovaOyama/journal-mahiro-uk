@@ -83,11 +83,15 @@ export function HrtChart({
             return;
         }
         const start = performance.now();
-        const ms = 420;
+        // A critically damped spring: off quickly, then settling slowly
+        // into place with no overshoot.
+        const w = 11;
         let raf = 0;
         const tick = (t: number) => {
-            const k = Math.min(1, (t - start) / ms);
-            const e = k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2;
+            const s = (t - start) / 1000;
+            const rest = (1 + w * s) * Math.exp(-w * s);
+            const k = rest < 0.002 ? 1 : 0;
+            const e = k ? 1 : 1 - rest;
             setView({ from: a.from + (from - a.from) * e, to: a.to + (to - a.to) * e });
             if (k < 1) raf = requestAnimationFrame(tick);
         };
