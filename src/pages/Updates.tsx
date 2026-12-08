@@ -16,7 +16,10 @@ interface Day {
 const days = (): Day[] => [
     {
         date: '2026-12-08',
-        lines: [tr('The tolerance curve can show 7 d as well as 30 d and 90 d, and switching between them slides the chart to the new range instead of redrawing it.')],
+        lines: [
+            tr('The tolerance curve can show 7 d as well as 30 d and 90 d, and switching between them slides the chart to the new range instead of redrawing it.'),
+            tr('The Christmas lights stay where they hang when you open a page or go back, instead of sliding along with the page.'),
+        ],
     },
     {
         date: '2026-12-07',

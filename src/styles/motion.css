@@ -1150,6 +1150,28 @@ path.ink-draw {
     inset-inline: 0;
     top: 0;
     pointer-events: none;
+    /* Captured on its own, like the bottom bar, so when a page slides in or
+       away the string stays hung where it is instead of riding along with
+       the page. Every title bar hangs it in the same place. */
+    view-transition-name: pixel-lights;
+}
+::view-transition-group(pixel-lights),
+::view-transition-old(pixel-lights),
+::view-transition-new(pixel-lights) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+/* Both pages hang the same string: show the one arriving, whole. */
+::view-transition-old(pixel-lights) {
+    opacity: 0;
+}
+/* Into or out of a page with no title bar: the string just goes or comes. */
+::view-transition-old(pixel-lights):only-child {
+    opacity: 1;
+    animation: fade-out var(--duration-base) var(--ease-standard) both;
+}
+::view-transition-new(pixel-lights):only-child {
+    animation: fade-in var(--duration-base) var(--ease-standard) both;
 }
 .pixel-glint-a {
     animation: pixel-glint 3.2s steps(1) infinite;
