@@ -17,6 +17,7 @@ const days = (): Day[] => [
     {
         date: '2026-12-07',
         lines: [
+            tr('Notices such as Copied are a plain box with a thin border, without the shadow or the coloured edge.'),
             tr('Nothing on the site floats up or down any more: notices, warnings, prompts and the intro’s words fade in where they stand, and the dose level’s name no longer drops into place.'),
             tr('A combination now shows when one medicine changes how fast the body clears another through a liver enzyme, so the other builds up or wears off sooner; each substance’s page lists the enzymes it uses and the ones it slows or speeds. From the FDA’s table.'),
         ],
