@@ -21,6 +21,7 @@ const DAY = 86_400_000;
 const muted = 'text-[var(--text-muted)]';
 const on = 'text-[var(--text)]';
 const RANGES = [
+    { id: '7', label: '7 d' },
     { id: '30', label: '30 d' },
     { id: '90', label: '90 d' },
 ] as const;

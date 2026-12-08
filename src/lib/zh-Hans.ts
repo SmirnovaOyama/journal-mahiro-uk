@@ -1035,7 +1035,7 @@ const zh: Record<string, string> = {
     // pages/Updates.tsx
     'A combination now shows when one medicine changes how fast the body clears another through a liver enzyme, so the other builds up or wears off sooner; each substance’s page lists the enzymes it uses and the ones it slows or speeds. From the FDA’s table.': '混用现在会说明一种药会不会改变身体清除另一种的快慢（通过某个肝酶），让另一种在体内累积或更早消退；每种物质的页面也列出它走哪些酶、抑制或诱导哪些酶。数据来自 FDA 的表。',
     'Switches, the reading box on charts, the dose dial, the colour dots in the structure legend and the intro’s icon lose their shadows too, and are flat.': '开关、图表上的读数框、剂量转盘、结构图例的色点和介绍页的图标也都去掉了阴影，改成平的。',
-    'Switching the tolerance curve between 30 d and 90 d slides the chart to the new range instead of redrawing it.': '耐受曲线在 30 d 和 90 d 之间切换时，图表平滑缩放到新的范围，不再重画。',
+    'The tolerance curve can show 7 d as well as 30 d and 90 d, and switching between them slides the chart to the new range instead of redrawing it.': '耐受曲线新增 7 d 范围，在 7 d、30 d 和 90 d 之间切换时，图表平滑缩放到新的范围，不再重画。',
     'Notices such as Copied are a plain box with a thin border, without the shadow or the coloured edge.': '“已复制”这类提示改成细边框的朴素方框，去掉阴影和彩色边。',
     'Nothing on the site floats up or down any more: notices, warnings, prompts and the intro’s words fade in where they stand, and the dose level’s name no longer drops into place.': '全站不再有上浮下浮的动效：提示、警告、弹出的表单和介绍页的文字都在原地淡入，剂量等级的名字也不再往下落。',
     'Headings and labels across the site use plain terms: Duration, Onset, Recent, Popular, Daily medicines, First aid and the like.': '全站的标题和标签改用简洁的术语，例如持续时间、起效、最近浏览、热门、每日用药、急救指南。',
