@@ -1032,6 +1032,7 @@ const zh: Record<string, string> = {
     // pages/Updates.tsx
     'A combination now shows when one medicine changes how fast the body clears another through a liver enzyme, so the other builds up or wears off sooner; each substance’s page lists the enzymes it uses and the ones it slows or speeds. From the FDA’s table.': '混用現在會說明一種藥會不會改變身體清除另一種的快慢（透過某個肝酶），讓另一種在體內累積或更早消退；每種物质的頁面也列出它走哪些酶、抑制或誘導哪些酶。資料來自 FDA 的表。',
     'Switches, the reading box on charts, the dose dial, the colour dots in the structure legend and the intro’s icon lose their shadows too, and are flat.': '開關、圖表上的讀數框、劑量轉盤、結構圖例的色點和介紹頁的圖示也都去掉了陰影，改成平的。',
+    'Switching the tolerance curve between 30 d and 90 d slides the chart to the new range instead of redrawing it.': '耐受曲線在 30 d 和 90 d 之間切換時，圖表平滑縮放到新的範圍，不再重畫。',
     'Notices such as Copied are a plain box with a thin border, without the shadow or the coloured edge.': '「已複製」這類提示改成細邊框的樸素方框，去掉陰影和彩色邊。',
     'Nothing on the site floats up or down any more: notices, warnings, prompts and the intro’s words fade in where they stand, and the dose level’s name no longer drops into place.': '全站不再有上浮下浮的動效：提示、警告、彈出的表單和介紹頁的文字都在原地淡入，劑量等級的名字也不再往下落。',
     'Headings and labels across the site use plain terms: Duration, Onset, Recent, Popular, Daily medicines, First aid and the like.': '全站的標題和標籤改用簡潔的術語，例如持續時間、起效、最近瀏覽、熱門、每日用藥、急救指南。',

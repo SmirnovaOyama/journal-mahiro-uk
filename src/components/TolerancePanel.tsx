@@ -170,8 +170,11 @@ export function TolerancePanel({
     const days = Number(range);
     const from = now - days * DAY;
     const to = now + Math.max(7, days / 3) * DAY;
-    const past = seriesOf(r.steps, r.tol, from, now);
-    const ahead = seriesOf(r.steps, r.tol, now, to, 60);
+    // Worked out over the longest range, so switching ranges only moves the
+    // chart's window over the same line.
+    const longest = Math.max(...RANGES.map(o => Number(o.id)));
+    const past = seriesOf(r.steps, r.tol, now - longest * DAY, now, 480);
+    const ahead = seriesOf(r.steps, r.tol, now, now + Math.max(7, longest / 3) * DAY, 180);
     const usedDays = new Set(r.times.filter(t => t >= now - 30 * DAY).map(dayNo)).size;
     const status = r.level > 0.5 ? tr('Above half') : r.level > 0 ? tr('Some left') : tr('Back to normal');
 
@@ -266,7 +269,8 @@ export function TolerancePanel({
                 </div>
                 <div className="mt-3">
                     <HrtChart
-                        key={`${r.id}:${range}`}
+                        key={r.id}
+                        glide
                         past={past}
                         ahead={ahead}
                         labs={[]}
