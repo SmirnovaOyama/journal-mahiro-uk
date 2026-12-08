@@ -15,6 +15,10 @@ interface Day {
 
 const days = (): Day[] => [
     {
+        date: '2026-12-08',
+        lines: [tr('The Christmas lights stay where they hang when you open a page or go back, instead of sliding along with the page.')],
+    },
+    {
         date: '2026-12-07',
         lines: [
             tr('Notices such as Copied are a plain box with a thin border, without the shadow or the coloured edge.'),
