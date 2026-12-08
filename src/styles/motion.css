@@ -1347,3 +1347,14 @@ path.ink-draw {
   transform: scale(1);
   transition-duration: 4s;
 }
+
+/* A date along a chart's bottom that comes into view as its window widens
+   (components/HrtChart.tsx) fades in where it stands. */
+.tl-tick {
+    animation: fade-in var(--duration-base) var(--ease-standard) both;
+}
+@media (prefers-reduced-motion: reduce) {
+    .tl-tick {
+        animation: none;
+    }
+}
