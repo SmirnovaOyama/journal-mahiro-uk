@@ -201,7 +201,6 @@
   fill: var(--bg);
   stroke: var(--text);
   stroke-width: 2;
-  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.18));
   transform-box: fill-box;
   transform-origin: center;
   transition: transform var(--duration-quick) var(--ease-out);
@@ -717,10 +716,7 @@ input[type='search']::-webkit-search-cancel-button {
   padding: 6px 10px;
   border-radius: 12px;
   border: var(--hairline) solid var(--border);
-  background: color-mix(in oklab, var(--bg) 88%, transparent);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 6px 20px -8px rgb(0 0 0 / 0.25);
+  background: var(--bg);
   font-size: 12px;
   line-height: 1.5;
 }
@@ -1191,10 +1187,7 @@ a.cite-pill > span:not(.cite-what):not(.cite-page) {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  box-shadow:
-    inset -1.5px -1.5px 2px rgba(0, 0, 0, 0.2),
-    inset 1px 1px 1.5px rgba(255, 255, 255, 0.5),
-    0 0 0 0.5px rgba(0, 0, 0, 0.12);
+  box-shadow: inset 0 0 0 var(--hairline) rgb(0 0 0 / 0.12);
 }
 .structure-hint {
   text-align: center;

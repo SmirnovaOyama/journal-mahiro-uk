@@ -117,7 +117,7 @@ function WelcomeStage() {
                     alt=""
                     width={124}
                     height={124}
-                    className="ob-pop size-[124px] rounded-[28px] shadow-[0_18px_40px_-12px_rgba(0,0,0,0.35)]"
+                    className="ob-pop size-[124px] rounded-[28px]"
                 />
             </div>
         </div>
