@@ -24,12 +24,13 @@ export function HrtChart({
     unit,
     decimals,
     now,
-    from,
-    to,
+    from: fromProp,
+    to: toProp,
     max,
     aheadNote,
     label,
     zones,
+    glide,
 }: {
     past: LevelPoint[];
     ahead: LevelPoint[];
@@ -50,6 +51,9 @@ export function HrtChart({
      *  to the next one's: the line takes the colour of the stretch it is in,
      *  and each is tinted behind it in the band's place. */
     zones?: { from: number; color: string }[];
+    /** Slide to a new from/to rather than jump there. The lines given must
+     *  already reach past both the old window and the new one. */
+    glide?: boolean;
 }) {
     const gradId = useId();
     const box = useRef<HTMLDivElement>(null);
@@ -63,13 +67,43 @@ export function HrtChart({
         return () => ro.disconnect();
     }, []);
 
+    // A new stretch of time (30 d to 90 d and back) is reached by sliding the
+    // window's ends there, so the curve already drawn squeezes or spreads
+    // into place instead of being drawn again. Lines outside it are clipped.
+    const [view, setView] = useState({ from: fromProp, to: toProp });
+    const shown = useRef(view);
+    shown.current = view;
+    useEffect(() => {
+        const a = shown.current;
+        const from = fromProp;
+        const to = toProp;
+        if (a.from === from && a.to === to) return;
+        if (!glide || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+            setView({ from, to });
+            return;
+        }
+        const start = performance.now();
+        const ms = 420;
+        let raf = 0;
+        const tick = (t: number) => {
+            const k = Math.min(1, (t - start) / ms);
+            const e = k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2;
+            setView({ from: a.from + (from - a.from) * e, to: a.to + (to - a.to) * e });
+            if (k < 1) raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+        return () => cancelAnimationFrame(raf);
+    }, [fromProp, toProp, glide]);
+    const { from, to } = view;
+    const clipId = useId();
+
     const H = 250;
     const LEFT = 40;
     const RIGHT = 20;
     const TOP = 14;
     const BASE = H - 26;
     const plotW = W - LEFT - RIGHT;
-    const all = [...past, ...ahead];
+    const all = [...past, ...ahead].filter(p => p.t >= from && p.t <= to);
     const seen = labs.filter(l => l.t >= from && l.t <= to);
     // The scale ends on a round number a little over the highest thing drawn.
     const peak = max ?? Math.max(band.high * 1.1, ...all.map(p => p.v), ...seen.map(p => p.v));
@@ -84,16 +118,22 @@ export function HrtChart({
     const DAY = 86400_000;
     const days = (to - from) / DAY;
     const every = [1, 2, 3, 5, 7, 10, 14, 21, 30, 60, 90].find(n => days / n <= Math.max(2, Math.floor(plotW / 60))) ?? 120;
-    const first = new Date(from);
-    first.setHours(24, 0, 0, 0);
+    // Counted out from the start of today both ways, so the dates stay put
+    // while the window's ends slide.
+    const first = new Date(now);
+    first.setHours(0, 0, 0, 0);
+    const back = Math.floor((first.getTime() - from) / (every * DAY));
     const ticks: number[] = [];
-    for (let t = first.getTime(); t < to; t += every * DAY) if (Math.abs(x(t) - x(now)) > 30 && x(t) > LEFT + 18 && x(t) < LEFT + plotW - 18) ticks.push(t);
+    for (let t = first.getTime() - back * every * DAY; t < to; t += every * DAY) if (Math.abs(x(t) - x(now)) > 30 && x(t) > LEFT + 18 && x(t) < LEFT + plotW - 18) ticks.push(t);
 
     // Doses taken every day swing up and down each day: over a long stretch
     // that is a scribble, so there each day is drawn as its span, trough to
     // peak, with a line through its average.
     let turns = 0;
-    for (let i = 2; i < all.length; i++) if ((all[i].v - all[i - 1].v) * (all[i - 1].v - all[i - 2].v) < 0) turns++;
+    const pastIn = past.filter(p => p.t >= from - DAY && p.t <= to);
+    const aheadIn = ahead.filter(p => p.t >= from && p.t <= to + DAY);
+    const both = [...pastIn, ...aheadIn];
+    for (let i = 2; i < both.length; i++) if ((both[i].v - both[i - 1].v) * (both[i - 1].v - both[i - 2].v) < 0) turns++;
     const dense = turns > 2 && plotW / (turns / 2) < 12;
     const spans = (pts: LevelPoint[]) => {
         const out: { t: number; lo: number; hi: number; mean: number }[] = [];
@@ -126,10 +166,10 @@ export function HrtChart({
                   .map(p => `L${x(p.t).toFixed(1)},${y(p.lo).toFixed(1)}`)
                   .join(' ')} Z`;
     const mean = (sp: ReturnType<typeof spans>) => sp.map(p => ({ t: p.t, v: p.mean }));
-    const pastSpans = dense ? spans(past) : [];
-    const aheadSpans = dense ? spans(ahead) : [];
-    const pastLine = dense ? mean(pastSpans) : past;
-    const aheadLine = dense ? mean(aheadSpans) : ahead;
+    const pastSpans = dense ? spans(pastIn) : [];
+    const aheadSpans = dense ? spans(aheadIn) : [];
+    const pastLine = dense ? mean(pastSpans) : pastIn;
+    const aheadLine = dense ? mean(aheadSpans) : aheadIn;
 
     const cx = scrub.x === null ? null : Math.min(LEFT + plotW, Math.max(LEFT, scrub.x));
     let hit: LevelPoint | null = null;
@@ -181,7 +221,7 @@ export function HrtChart({
                     </g>
                 ))}
                 {ticks.map(t => (
-                    <text key={t} x={x(t)} y={H - 8} className="tl-axis" textAnchor="middle">
+                    <text key={t} x={x(t)} y={H - 8} className="tl-axis tl-tick" textAnchor="middle">
                         {dayOf(t)}
                     </text>
                 ))}
@@ -193,6 +233,10 @@ export function HrtChart({
                         </text>
                     </>
                 )}
+                <clipPath id={clipId}>
+                    <rect x={LEFT} y={0} width={plotW} height={H} />
+                </clipPath>
+                <g clipPath={`url(#${clipId})`}>
                 {dense && <path d={area(pastSpans)} fill={ink} opacity={0.2} />}
                 {dense && <path d={area(aheadSpans)} fill={ink} opacity={0.1} />}
                 {aheadLine.length > 1 && (
@@ -201,6 +245,7 @@ export function HrtChart({
                 {pastLine.length > 1 && (
                     <path d={path(pastLine)} fill="none" stroke={ink} strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" className="chart-appear" />
                 )}
+                </g>
                 {now > from && now < to && pastLine.length > 0 && <circle cx={x(now)} cy={y(past[past.length - 1].v)} r={3.5} fill={inkAt(past[past.length - 1].v)} />}
                 {seen.map(l => (
                     <rect key={`${l.t}:${l.v}`} x={-4} y={-4} width={8} height={8} transform={`translate(${x(l.t)} ${y(l.v)}) rotate(45)`} fill="var(--bg)" stroke="var(--accent)" strokeWidth={1.75} />
