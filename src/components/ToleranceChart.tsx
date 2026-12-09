@@ -1,9 +1,10 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import type { Detail } from '../lib/data';
 import { dateLocale, phraseList, tr } from '../lib/i18n';
 import { ChevronDown } from './icons';
 import { activeIngredientOf } from '../lib/traits';
 import { useScrub } from './scrub';
+import { useSpring } from '../lib/spring';
 import { stepsOf, untilLevel, type Step } from '../lib/tolerance';
 
 /* What tolerance the doses up to a session left, as PsychonautWiki Journal
@@ -143,7 +144,7 @@ export function ToleranceChart({
     details,
     here,
     now,
-    days,
+    days: daysProp,
     colors,
     names,
     atNow,
@@ -175,14 +176,19 @@ export function ToleranceChart({
     }, []);
 
     // From the range back, to a little after the session: enough to see the
-    // tolerance it leaves wearing off.
+    // tolerance it leaves wearing off. Another range is reached on a spring,
+    // the bars stretching or squeezing into place.
+    const days = useSpring(daysProp);
     const start = here - days * DAY;
-    const end = here + Math.max(7, Math.round(days / 4)) * DAY;
+    const end = here + Math.max(7, days / 4) * DAY;
     const plotW = W - LEFT - RIGHT;
     const x = (t: number) => LEFT + ((Math.min(end, Math.max(start, t)) - start) / (end - start)) * plotW;
 
-    const { rows: all, unknown: unknownIds } = toleranceRows(doses, details, here);
-    const rows = all.filter(r => r.half.some(([, b]) => b > start)).map(r => ({ ...r, color: colors(r.sources.includes(r.id) ? r.id : r.sources[0]) }));
+    const { rows: all, unknown: unknownIds } = useMemo(() => toleranceRows(doses, details, here), [doses, details, here]);
+    // Rows of both the range shown and the one it is going to, so none drops
+    // out or in part way.
+    const reach = Math.min(start, here - daysProp * DAY);
+    const rows = all.filter(r => r.half.some(([, b]) => b > reach)).map(r => ({ ...r, color: colors(r.sources.includes(r.id) ? r.id : r.sources[0]) }));
     const unknown = unknownIds.filter(id => doses.some(d => activeIngredientOf(d.substance) === id && d.time >= start && d.time <= here));
     // Where it came from, when that's more than its own name.
     const from = (r: (typeof rows)[number]) => (r.sources.length > 1 || r.sources[0] !== r.id ? phraseList(r.sources.map(names)) : null);
@@ -192,7 +198,9 @@ export function ToleranceChart({
 
     // About one date per 56px: every day, two, a week, a fortnight.
     const room = Math.max(2, Math.floor(plotW / 56));
-    const every = [1, 2, 7, 14, 30].map(n => n * DAY).find(n => (end - start) / n <= room) ?? 30 * DAY;
+    // Spaced for the range it is going to, so the dates don't reshuffle while it moves.
+    const span = (daysProp + Math.max(7, daysProp / 4)) * DAY;
+    const every = [1, 2, 7, 14, 30].map(n => n * DAY).find(n => span / n <= room) ?? 30 * DAY;
     const ticks: number[] = [];
     const d0 = new Date(here);
     d0.setHours(0, 0, 0, 0);
@@ -233,7 +241,7 @@ export function ToleranceChart({
                         {ticks
                             .filter(t => x(t) > LEFT + 18 && x(t) < LEFT + plotW - 18)
                             .map(t => (
-                                <text key={t} x={x(t)} y={H - 8} className="tl-axis" textAnchor="middle">
+                                <text key={t} x={x(t)} y={H - 8} className="tl-axis tl-tick" textAnchor="middle">
                                     {dayText(t)}
                                 </text>
                             ))}

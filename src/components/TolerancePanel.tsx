@@ -8,6 +8,7 @@ import { toleranceRows } from './ToleranceChart';
 import { HrtChart } from './HrtChart';
 import LevelRail from './LevelRail';
 import { ChevronDown } from './icons';
+import { useSpring } from '../lib/spring';
 
 /* The journal's Tolerance tab: for one active ingredient at a time, how
    tolerant the doses so far are estimated to have left you (lib/tolerance.ts),
@@ -72,10 +73,10 @@ function LevelCalendar({ steps, tol, times, now }: { steps: Step[]; tol: Tol; ti
                             return (
                                 <span key={i} className={`relative flex aspect-square items-center justify-center rounded-[3px] ${d === today ? 'outline outline-1 outline-offset-1 outline-[var(--text)]' : ''}`}>
                                     <span
-                                        className={`rounded-[3px] ${ahead ? 'h-1/2 w-1/2' : 'h-full w-full'} ${level > 0 ? '' : 'bg-[var(--surface-muted)]'}`}
-                                        style={level > 0 ? { background: zoneOf(level * 100).color, opacity: 0.35 + 0.65 * level } : undefined}
+                                        className={`cal-cell rounded-[3px] ${ahead ? 'h-1/2 w-1/2' : 'h-full w-full'}`}
+                                        style={level > 0 ? { backgroundColor: zoneOf(level * 100).color, opacity: 0.35 + 0.65 * level } : { backgroundColor: 'var(--surface-muted)', opacity: 1 }}
                                     />
-                                    {used.has(d) && <span className="absolute h-[22%] w-[22%] rounded-full bg-[var(--bg)]" />}
+                                    <span className="cal-cell absolute h-[22%] w-[22%] rounded-full bg-[var(--bg)]" style={{ opacity: used.has(d) ? 1 : 0 }} />
                                 </span>
                             );
                         })}
@@ -150,11 +151,25 @@ export function TolerancePanel({
     const details = useDetails(ids);
 
     const { rows: all, unknown } = useMemo(() => toleranceRows(doses, details, now), [doses, details, now]);
-    const rows = all
-        .map(r => ({ ...r, level: levelAt(r.steps, r.tol, now), last: r.times[r.times.length - 1] }))
-        .filter(r => r.level > 0 || r.last >= now - 90 * DAY)
-        .sort((a, b) => b.level - a.level || b.last - a.last);
+    const rows = useMemo(
+        () =>
+            all
+                .map(r => ({ ...r, level: levelAt(r.steps, r.tol, now), last: r.times[r.times.length - 1] }))
+                .filter(r => r.level > 0 || r.last >= now - 90 * DAY)
+                .sort((a, b) => b.level - a.level || b.last - a.last),
+        [all, now],
+    );
     const r = rows.find(x => x.id === picked) ?? rows[0];
+    // Worked out over the longest range, so switching ranges only moves the
+    // chart's window over the same line, and switching substances bends one
+    // line into the other point for point.
+    const longest = Math.max(...RANGES.map(o => Number(o.id)));
+    const past = useMemo(() => (r ? seriesOf(r.steps, r.tol, now - longest * DAY, now, 480) : []), [r, now, longest]);
+    const ahead = useMemo(() => (r ? seriesOf(r.steps, r.tol, now, now + Math.max(7, longest / 3) * DAY, 180) : []), [r, now, longest]);
+    // Another substance picked: the number counts, the reading slides along
+    // the scale and the way back stretches or shrinks to it, all on the
+    // chart's spring.
+    const level = useSpring(r?.level ?? 0);
 
     if (!r)
         return (
@@ -163,7 +178,7 @@ export function TolerancePanel({
             </p>
         );
 
-    const pct = Math.round(r.level * 100);
+    const pct = Math.round(level * 100);
     const lastStep = r.steps[r.steps.length - 1];
     const goneOn = lastStep.t + untilLevel(lastStep.level, 0, r.tol);
     // Days in a row up to today, or up to yesterday while today has none yet.
@@ -171,13 +186,8 @@ export function TolerancePanel({
     const days = Number(range);
     const from = now - days * DAY;
     const to = now + Math.max(7, days / 3) * DAY;
-    // Worked out over the longest range, so switching ranges only moves the
-    // chart's window over the same line.
-    const longest = Math.max(...RANGES.map(o => Number(o.id)));
-    const past = seriesOf(r.steps, r.tol, now - longest * DAY, now, 480);
-    const ahead = seriesOf(r.steps, r.tol, now, now + Math.max(7, longest / 3) * DAY, 180);
     const usedDays = new Set(r.times.filter(t => t >= now - 30 * DAY).map(dayNo)).size;
-    const status = r.level > 0.5 ? tr('Above half') : r.level > 0 ? tr('Some left') : tr('Back to normal');
+    const status = level > 0.5 ? tr('Above half') : level >= 0.005 ? tr('Some left') : tr('Back to normal');
 
     const t = details[r.id]?.tolerance ?? r.sources.map(x => details[x]?.tolerance).find(Boolean);
     const stage = (label: string) => t?.milestones?.find(m => m.label === label)?.value;
@@ -203,11 +213,11 @@ export function TolerancePanel({
                         const sel = x.id === r.id;
                         return (
                             <button key={x.id} type="button" role="tab" aria-selected={sel} onClick={() => setPicked(x.id)} className="tap-target flex items-center gap-3 py-2 text-start">
-                                <span className={`w-20 shrink-0 truncate text-sm ${sel ? `font-medium ${on}` : muted}`}>{names(x.id)}</span>
+                                <span className={`w-20 shrink-0 truncate text-sm transition-colors duration-500 ${sel ? `font-medium ${on}` : muted}`}>{names(x.id)}</span>
                                 <span className="relative h-2.5 flex-1 overflow-hidden rounded-full bg-[var(--surface-muted)]">
-                                    <span className="absolute inset-y-0 start-0 rounded-full" style={{ width: `${Math.round(x.level * 100)}%`, background: zoneOf(x.level * 100).color, opacity: sel ? 1 : 0.5 }} />
+                                    <span className="absolute inset-y-0 start-0 rounded-full transition-opacity duration-500" style={{ width: `${Math.round(x.level * 100)}%`, background: zoneOf(x.level * 100).color, opacity: sel ? 1 : 0.5 }} />
                                 </span>
-                                <span className={`w-10 shrink-0 text-end text-sm tabular-nums ${sel ? on : muted}`}>{Math.round(x.level * 100)}%</span>
+                                <span className={`w-10 shrink-0 text-end text-sm tabular-nums transition-colors duration-500 ${sel ? on : muted}`}>{Math.round(x.level * 100)}%</span>
                             </button>
                         );
                     })}
@@ -226,7 +236,7 @@ export function TolerancePanel({
                     )}
                 </div>
                 <div className="mt-7">
-                    <LevelRail key={r.id} linear value={pct} band={{ low: 50, high: 100 }} domain={[0, 100]} label={status} tone={zoneOf(pct).tone} zones={ZONES} />
+                    <LevelRail linear value={level * 100} band={{ low: 50, high: 100 }} domain={[0, 100]} label={status} tone={zoneOf(pct).tone} zones={ZONES} />
                 </div>
                 <button
                     type="button"
@@ -270,8 +280,8 @@ export function TolerancePanel({
                 </div>
                 <div className="mt-3">
                     <HrtChart
-                        key={r.id}
                         glide
+                        morph
                         past={past}
                         ahead={ahead}
                         labs={[]}
@@ -292,7 +302,7 @@ export function TolerancePanel({
             {r.level > 0 && (
                 <section className="mb-9">
                     <h2 className={`mb-4 text-base font-medium ${on}`}>{tr('Recovery')}</h2>
-                    <Recovery level={r.level} tol={r.tol} from={now} now={now} />
+                    <Recovery level={Math.max(0.005, level)} tol={r.tol} from={now} now={now} />
                 </section>
             )}
 

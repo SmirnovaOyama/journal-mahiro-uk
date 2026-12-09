@@ -1358,3 +1358,42 @@ path.ink-draw {
         animation: none;
     }
 }
+
+/* The Tolerance tab's calendar: another substance picked, each day's square
+   turns to its new colour in place. */
+.cal-cell {
+    transition:
+        background-color 600ms var(--ease-standard),
+        opacity 600ms var(--ease-standard);
+}
+@media (prefers-reduced-motion: reduce) {
+    .cal-cell {
+        transition: none;
+    }
+}
+
+/* Column charts (StackedBars): another span reshapes the chart. Columns
+   ease to their new heights and shares, and narrow away or widen in, on
+   the charts' spring (lib/spring.ts: critically damped, w = 11), written
+   out as a linear() curve; a near ease-out where that isn't understood. */
+.bars-col,
+.bars-part,
+.bars-bar {
+    transition:
+        flex-grow 800ms cubic-bezier(0.25, 0.8, 0.25, 1),
+        height 800ms cubic-bezier(0.25, 0.8, 0.25, 1),
+        opacity 300ms ease-out,
+        transform 300ms ease-out;
+    transition:
+        flex-grow 800ms linear(0, 0.106 6%, 0.301 12%, 0.491 19%, 0.645 25%, 0.76 31%, 0.841 38%, 0.897 44%, 0.934 50%, 0.958 56%, 0.973 62%, 0.983 69%, 0.99 75%, 0.994 81%, 0.996 88%, 0.998 94%, 1),
+        height 800ms linear(0, 0.106 6%, 0.301 12%, 0.491 19%, 0.645 25%, 0.76 31%, 0.841 38%, 0.897 44%, 0.934 50%, 0.958 56%, 0.973 62%, 0.983 69%, 0.99 75%, 0.994 81%, 0.996 88%, 0.998 94%, 1),
+        opacity 300ms ease-out,
+        transform 300ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+    .bars-col,
+    .bars-part,
+    .bars-bar {
+        transition: none;
+    }
+}
