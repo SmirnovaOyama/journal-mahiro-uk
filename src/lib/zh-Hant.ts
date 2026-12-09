@@ -1053,6 +1053,7 @@ const zh: Record<string, string> = {
     'Words on buttons, tabs, menus and tappable rows can no longer be selected by accident, and a long press on them no longer brings up the copy menu. What there is to read can still be selected and copied.': '按鈕、分頁、選單和可點的列上的字不會再被誤選，長按它們也不會跳出複製選單；要讀的內容照樣能選取和複製。',
     'On Mix, the substances you add are drawn as their structures and joined by bonds in the colour of each pair’s risk, with every pair in a block of that colour underneath.': '混用頁裡，加進來的物質畫成結構式，兩兩之間用一根鍵連起來，鍵的顏色就是這一組的風險；下面每一組搭配各佔一塊同色的底。',
     'A substance’s Mixing section is a tidy grid of tiles, each with the other substance’s structure, grouped and coloured by risk in the same colours as the dose levels.': '物質頁的「混用」改成整齊的格子，每格是對方的結構式和名字，按風險分組上色，顏色和劑量分級用的是同一套。',
+    'The logo no longer blinks when you change the language.': '切換語言時，標誌不再閃一下。',
     'The Christmas lights stay where they hang when you open a page or go back, instead of sliding along with the page.': '打開頁面或返回時，聖誕彩燈留在原處掛著，不再跟著頁面一起滑動。',
     'Settings, General lets you choose each Christmas piece: which hat the cats wear (or none), the lights and the snow.': '「設定」的「一般」裡可以一樣一樣挑聖誕裝扮：貓貓戴哪頂帽子（或者不戴）、要不要彩燈、要不要小雪。',
     'The dose ruler has six levels, each with its own colour: Threshold, Light, Common, Strong, Heavy and a new Extreme, where effects may become impossible to control and can threaten life. Past Extreme the scale is drawn broken.': '劑量尺分成六級，各有自己的顏色：閾值、輕度、中度、強烈、重度，以及新增的超重度。到了超重度，可能出現難以控制的效應，甚至危及生命；刻度也會從這裡開始斷裂。',

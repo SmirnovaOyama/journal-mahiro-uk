@@ -15,6 +15,12 @@ interface Day {
 
 const days = (): Day[] => [
     {
+        date: '2026-12-09',
+        lines: [
+            tr('The logo no longer blinks when you change the language.'),
+        ],
+    },
+    {
         date: '2026-12-08',
         lines: [
             tr('The tolerance curve can show 7 d as well as 30 d and 90 d, and switching between them slides the chart to the new range instead of redrawing it.'),
