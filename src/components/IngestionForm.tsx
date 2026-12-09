@@ -6,6 +6,7 @@ import { RANK, VERDICT, checkPair, type PairResult } from '../lib/mix';
 import { courseFor, formatMinutes } from '../lib/time';
 import { useDetail } from '../lib/useIndex';
 import LevelRail from './LevelRail';
+import { cnHidesDose } from '../lib/cnControlled';
 import { formatWeight, useWeight } from '../lib/store';
 import { absorbedText } from './Absorption';
 import { useNavHeldAway } from './BottomNav';
@@ -609,7 +610,7 @@ export function IngestionForm({
                                 </button>
                             ))}
                         </div>
-                        {row?.segments && rail && inRowUnit != null && (
+                        {row?.segments && rail && inRowUnit != null && !cnHidesDose(entry?.id) && (
                             /* The rail takes the finger, as the dose ruler's does: a
                                press moves the amount there, a drag carries it, in
                                the unit its doses are given in. Sideways only, so

@@ -3,6 +3,7 @@ import './styles/app.css';
 import { lockState } from './lib/kv';
 import { askCode, lockWhenAway } from './lib/lockscreen';
 import { applyQuiet, readQuiet } from './lib/quiet';
+import { leaveOldHost } from './lib/oldHost';
 
 /* What runs first. With a lock on the journal (lib/kv.ts) nothing of the
    app is loaded until the code is typed: the app's own files read the
@@ -14,6 +15,8 @@ import { applyQuiet, readQuiet } from './lib/quiet';
 applyQuiet(readQuiet());
 
 void (async () => {
+    // od. and trip. are closing (lib/oldHost.ts).
+    if (leaveOldHost()) return;
     if (lockState() === 'locked') await askCode(document.getElementById('root')!);
     lockWhenAway();
     await import('./boot');

@@ -985,21 +985,29 @@ input[type='search']::-webkit-search-cancel-button {
   font-weight: 500;
   color: var(--text-muted);
   text-decoration: none;
-  overflow-wrap: anywhere;
+  flex-wrap: wrap;
+}
+/* A source's name with its page and arrow: never broken inside a word
+   (PubCh/em), and moved down whole when the line is full. */
+.cite-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
 }
 a.cite-pill {
   color: var(--text);
 }
 /* A source with a page is underlined as the link it is, the line faint
    until it's pointed at. */
-a.cite-pill > span:not(.cite-what):not(.cite-page) {
+a.cite-pill .cite-name > span:not(.cite-page) {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   text-decoration-color: color-mix(in oklch, currentColor 35%, transparent);
   transition: text-decoration-color var(--duration-quick) var(--ease-standard);
 }
-:where(:root:not([data-input='touch'])) a.cite-pill:hover > span {
+:where(:root:not([data-input='touch'])) a.cite-pill:hover .cite-name > span:not(.cite-page) {
   text-decoration-color: currentColor;
 }
 /* Sources side by side, set apart by a dot rather than a chip each. */
