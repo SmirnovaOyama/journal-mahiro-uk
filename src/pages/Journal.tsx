@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { useSpring } from '../lib/spring';
 import { sessionEnd, sessionOver } from '../lib/advice';
 import { loadCombos, loadDetail, type ComboMatrix, type Detail, type IndexEntry, convertAmount, doseText, fmtDose, unitText, nameOf as shownName } from '../lib/data';
@@ -48,6 +48,8 @@ import { loadKindOf, loads, stacks } from '../lib/curve';
 import { ToleranceChart } from '../components/ToleranceChart';
 import { TolerancePanel } from '../components/TolerancePanel';
 import { SessionMark } from '../components/SessionMark';
+import { JournalCalendar } from '../components/JournalCalendar';
+import { setJournalLook, useJournalLook } from '../lib/journal-look';
 import { rowBleed } from '../components/SettingsListItem';
 import { ChevronDown, ChevronRight, Close, Heart, Plus, Trash } from '../components/icons';
 import { DangerAsk } from '../components/DangerAsk';
@@ -563,6 +565,39 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
     const live = latest && !sessionOver(latest, details, now) ? latest : null;
     const color = (s: string) => colorOf(data, s);
     const previous = sessions.filter(s => s !== live && (!onlyStarred || data.meta?.[s.id]?.favorite));
+    // The log as a list or as a calendar (lib/journal-look.ts), chosen at the
+    // end of its first history or month heading. The calendar has the
+    // session still going on its day too. With no earlier session there is
+    // nothing to choose between: the log is as it was, and the device keeps
+    // its choice.
+    const look = useJournalLook();
+    const marked = useMemo(() => sessions.filter(s => !onlyStarred || data.meta?.[s.id]?.favorite), [sessions, onlyStarred, data.meta]);
+    // Choosing draws the choice again at the end of the other look's first
+    // history or month heading. If it had the focus (a key chose it), the
+    // focus moves to it there; a tap leaves the focus where it was, and a
+    // click's shows no ring.
+    const lookHadFocus = useRef(false);
+    useLayoutEffect(() => {
+        if (!lookHadFocus.current) return;
+        lookHadFocus.current = false;
+        document.querySelector<HTMLElement>('.journal-look [aria-selected="true"]')?.focus();
+    }, [look]);
+    const lookChoice = (
+        <Segmented
+            className="journal-look"
+            aria-label={tr('Show')}
+            options={[
+                { id: 'list', label: tr('List') },
+                { id: 'calendar', label: tr('Calendar', undefined, 'view') },
+            ]}
+            value={look}
+            onChange={next => {
+                if (next === look) return;
+                lookHadFocus.current = !!document.activeElement?.closest('.journal-look');
+                setJournalLook(next);
+            }}
+        />
+    );
     // Each year its own heading once the record runs past this one.
     const years = new Map<number, Session[]>();
     for (const s of previous) {
@@ -756,12 +791,25 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
                             <PatternNotes byId={byId} now={now} />
                             <KeepNote />
 
-                            {previous.length > 0 ? (
+                            {previous.length > 0 && look === 'calendar' ? (
+                                <JournalCalendar
+                                    sessions={marked}
+                                    now={now}
+                                    colors={s => substancesOf(s).map(color)}
+                                    names={s => andList(substancesOf(s).map(x => nameOf(x, s, byId)))}
+                                    row={s => <SessionRow s={s} data={data} byId={byId} />}
+                                    action={lookChoice}
+                                    onlyStarred={onlyStarred}
+                                />
+                            ) : previous.length > 0 ? (
                                 [...years.entries()].map(([y, list], k) => (
                                     <section key={y} className="mb-8">
-                                        <h2 className="group-heading mb-1">
-                                            {k === 0 && (y === thisYear || years.size === 1) ? (live ? tr('Previous') : onlyStarred ? tr('Favourites') : tr('Sessions')) : String(y)}
-                                        </h2>
+                                        <div className={`flex items-center justify-between gap-3 ${k === 0 ? 'mb-3' : 'mb-1'}`}>
+                                            <h2 className="group-heading">
+                                                {k === 0 && (y === thisYear || years.size === 1) ? (live ? tr('Previous') : onlyStarred ? tr('Favourites') : tr('Sessions')) : String(y)}
+                                            </h2>
+                                            {k === 0 && lookChoice}
+                                        </div>
                                         <div className="settings-section">
                                             {list.map(s => (
                                                 <SessionRow key={s.id} s={s} data={data} byId={byId} />
