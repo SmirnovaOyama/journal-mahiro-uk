@@ -612,37 +612,37 @@ const SCREENS: Screen[] = [
         : []),
     {
         kicker: 'Oyama Journal',
-        title: 'Know what you take.',
+        title: 'Know what you take',
         body: 'Look up over 3,000 substances, check combinations, and keep a journal. Free, and stored on your device.',
         stage: () => <WelcomeStage />,
     },
     {
         kicker: 'Look it up',
-        title: 'Doses and durations.',
+        title: 'Doses and durations',
         body: 'Doses for each route, from light to heavy, and when effects start, peak and end.',
         stage: active => <DoseStage active={active} />,
     },
     {
         kicker: 'Mix',
-        title: 'Check any combination.',
+        title: 'Check any combination',
         body: 'Check two or more substances together, including alcohol and medicines. The most serious risk is shown first.',
         stage: active => <MixStage active={active} />,
     },
     {
         kicker: 'Journal',
-        title: 'Keep a journal.',
+        title: 'Keep a journal',
         body: 'Log what you take. You’ll be warned before redosing or a risky mix, and you can see your stats.',
         stage: active => <JournalStage active={active} />,
     },
     {
         kicker: 'Yours',
-        title: 'Private by default.',
+        title: 'Private by default',
         body: <LastWords />,
         stage: () => <PrivateStage />,
     },
     {
         kicker: 'Before you start',
-        title: 'Please read this.',
+        title: 'Please read this',
         body: null, // the box to tick, drawn by Onboarding
         stage: () => <DisclaimerStage />,
     },
