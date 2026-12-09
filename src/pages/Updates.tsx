@@ -18,6 +18,7 @@ const days = (): Day[] => [
         date: '2026-12-09',
         lines: [
             tr('The logo no longer blinks when you change the language.'),
+            tr('The Weight tab draws a curve even from one weighing, up to today, with 30 d, 90 d, 1 y and All to choose from; switching eases the curve into the new range.'),
         ],
     },
     {

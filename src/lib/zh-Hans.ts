@@ -860,6 +860,7 @@ const zh: Record<string, string> = {
     'in all': '总计',
     '30 days': '30 天',
     '12 months': '12 个月',
+    'The Weight tab draws a curve even from one weighing, up to today, with 30 d, 90 d, 1 y and All to choose from; switching eases the curve into the new range.': '体重页即使只有一次记录也会画出曲线，一直延伸到今天，可选 30 d、90 d、1 y 和全部；切换范围时曲线会平滑过渡。',
     'All': '全部',
     'One bar per month. Tap a bar for details.': '每根长条是一个月，点一下看详情。',
     'Most used': '最常使用',
