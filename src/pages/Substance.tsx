@@ -800,11 +800,12 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                     {tr('These doses and timings come from FreeODwiki, a community wiki, and no other source here confirms them. Treat them as rough guides and start lower.')}
                                 </Advisory>
                             )}
-                            {detail.warnings?.map(w => (
+                            {detail.warnings?.map((w, i, all) => (
                                 <Advisory
                                     key={w.url + w.text.slice(0, 24)}
                                     meta={
-                                        <>
+                                        // A run of warnings from one source names it once, under the last.
+                                        !w.report && all[i + 1] && all[i + 1].source === w.source && all[i + 1].url === w.url ? undefined : <>
                                             <Cite className="!mt-0" items={[{ name: citeSentence(dataText(w.source)), url: w.url }]} />
                                             {w.report && (
                                                 <Link to={{ page: 'report', id: w.report }} className="advisory-report">
