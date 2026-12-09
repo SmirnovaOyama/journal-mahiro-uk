@@ -1179,6 +1179,21 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                 </dl>
                             </Fold>
                         )}
+                        {/* What a medicine's own label warns of, in full (gabapentin's, from its leaflet). */}
+                        {detail.labelWarnings?.length ? (
+                            <Fold title={tr('Label')} icon="leaflet" hint={firstSentence(dataText(detail.labelWarnings[0].text))}>
+                                <div className="advisories">
+                                    {detail.labelWarnings.map((w, i, all) => (
+                                        <Advisory
+                                            key={w.text.slice(0, 24)}
+                                            meta={i === all.length - 1 || all[i + 1].source !== w.source ? <Cite className="!mt-0" items={[{ name: citeSentence(dataText(w.source)), url: w.url || undefined }]} /> : undefined}
+                                        >
+                                            <Linked text={dataText(w.text)} />
+                                        </Advisory>
+                                    ))}
+                                </div>
+                            </Fold>
+                        ) : null}
                         {detail.availability && detail.availability.length > 0 && (
                             <Fold title={tr('Where it’s sold')} hint={detail.availability.map(a => dataText(a.where)).join(tr(', '))}>
                                 <div className="grid gap-5">
