@@ -1181,7 +1181,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                         )}
                         {/* What a medicine's own label warns of, in full (gabapentin's, from its leaflet). */}
                         {detail.labelWarnings?.length ? (
-                            <Fold title={tr('Label')} icon="notebook" hint={firstSentence(dataText(detail.labelWarnings[0].text))}>
+                            <Fold title={tr('Label')} icon="leaflet" hint={firstSentence(dataText(detail.labelWarnings[0].text))}>
                                 <div className="advisories">
                                     {detail.labelWarnings.map((w, i, all) => (
                                         <Advisory
