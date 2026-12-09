@@ -2433,6 +2433,7 @@ const zh: Record<string, string> = {
     'Asked in Chinese, the Telegram bot gives no dose for a controlled substance.': '用中文问 Telegram 机器人时，列管物质不回剂量。',
     'The intro’s last line in Chinese now says the site is for looking things up and keeping records, and that drug use is illegal in mainland China.': '引导页最后一句改为：本站只用于查询和记录，在中国大陆吸毒违法。',
     'od.mahiro.uk and trip.mahiro.uk are closing and lead to journal.mahiro.uk.': 'od.mahiro.uk 和 trip.mahiro.uk 停用，改为跳到 journal.mahiro.uk。',
+    'A source’s name, such as PubChem, is no longer split across two lines; it moves to the next line whole.': '来源名称（比如 PubChem）不会再被拆成两行，放不下时整个换到下一行。',
 };
 
 export default zh;

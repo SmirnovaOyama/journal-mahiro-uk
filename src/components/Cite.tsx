@@ -42,9 +42,12 @@ export function Cite({ items, label, className = '' }: { items: CiteItem[]; labe
                 const body = (
                     <>
                         {i.what && <span className="cite-what">{i.what}</span>}
-                        <span>{i.name}</span>
-                        {i.page && <span className="cite-page">{i.page}</span>}
-                        {i.url && <ArrowUpRight size={12} className="cite-arrow" />}
+                        {/* The name and its arrow are kept whole, on a line of their own if need be. */}
+                        <span className="cite-name">
+                            <span>{i.name}</span>
+                            {i.page && <span className="cite-page">{i.page}</span>}
+                            {i.url && <ArrowUpRight size={12} className="cite-arrow" />}
+                        </span>
                     </>
                 );
                 return i.url ? (

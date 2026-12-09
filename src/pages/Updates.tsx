@@ -22,6 +22,7 @@ const days = (): Day[] => [
             tr('Asked in Chinese, the Telegram bot gives no dose for a controlled substance.'),
             tr('The intro’s last line in Chinese now says the site is for looking things up and keeping records, and that drug use is illegal in mainland China.'),
             tr('od.mahiro.uk and trip.mahiro.uk are closing and lead to journal.mahiro.uk.'),
+            tr('A source’s name, such as PubChem, is no longer split across two lines; it moves to the next line whole.'),
         ],
     },
     {
