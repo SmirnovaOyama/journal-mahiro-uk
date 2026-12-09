@@ -581,8 +581,8 @@ function LastWords() {
             {/* In Chinese, what the site is for and the law, where the English
                 speaks to someone who will take something anyway. */}
             {isZh()
-                ? tr('This site is for looking things up and keeping records only, and it doesn’t encourage any non-medical use; in mainland China, taking drugs and misusing narcotic or psychotropic medicines is illegal')
-                : tr('This site is for information only and is not advice, so start low, test what you have, and don’t use alone')}
+                ? tr('Oyama Journal is for looking things up and keeping records only, and it doesn’t encourage any non-medical use; in mainland China, taking drugs and misusing narcotic or psychotropic medicines is illegal')
+                : tr('Oyama Journal is for information only and is not advice, so start low, test what you have, and don’t use alone')}
             <span className="mt-2 block text-[var(--danger)]">{tr('If someone is unresponsive or breathing slowly, call emergency services')}</span>
         </>
     );
@@ -604,8 +604,8 @@ const SCREENS: Screen[] = [
                   kicker: 'Install',
                   title: 'Add to Home Screen',
                   body: clearsUnvisited()
-                      ? 'Once it’s added, Safari won’t delete your journal'
-                      : null,
+                      ? 'Opened from the Home Screen, Oyama Journal fills the screen, and Safari won’t delete your journal'
+                      : 'Opened from the Home Screen, Oyama Journal fills the screen',
                   stage: (active: boolean) => <HomeScreenStage active={active} />,
               },
           ]
@@ -613,7 +613,7 @@ const SCREENS: Screen[] = [
     {
         kicker: 'Oyama Journal',
         title: 'Know what you take',
-        body: 'You can look up over 3,000 substances, check combinations and keep a journal, and it’s free and stays on your device',
+        body: 'With Oyama Journal you can look up over 3,000 substances, check combinations and keep a journal, and it’s free and stays on your device',
         stage: () => <WelcomeStage />,
     },
     {
@@ -631,7 +631,7 @@ const SCREENS: Screen[] = [
     {
         kicker: 'Journal',
         title: 'Keep a journal',
-        body: 'You can log what you take, the site warns you before a redose or a risky mix, and you can see your stats',
+        body: 'You can log what you take, Oyama Journal warns you before a redose or a risky mix, and you can see your stats',
         stage: active => <JournalStage active={active} />,
     },
     {
