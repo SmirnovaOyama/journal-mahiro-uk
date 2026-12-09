@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Doodle, { NAV_DOODLES } from './Doodle';
+import KeptImage from './KeptImage';
 import { currentInputMode } from '../utils/inputMode';
 
 interface NavItem {
@@ -65,9 +66,9 @@ const Sidebar: React.FC<SidebarProps> = ({ navItems, currentView, onViewChange }
                             }}
                             className="tap-target shrink-0 cursor-default rounded-[0.5625rem]"
                         >
-                            <img
+                            <KeptImage
+                                id="sidebar-logo"
                                 src="/pwa-192x192.png"
-                                alt=""
                                 width={36}
                                 height={36}
                                 className="block size-9 max-w-none rounded-[0.5625rem]"
