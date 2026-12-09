@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useSpring } from '../lib/spring';
 import { sessionEnd, sessionOver } from '../lib/advice';
 import { loadCombos, loadDetail, type ComboMatrix, type Detail, type IndexEntry, convertAmount, doseText, fmtDose, unitText, nameOf as shownName } from '../lib/data';
 import { wordingOf } from '../lib/wording';
@@ -1270,6 +1271,8 @@ function Stats({ byId, now }: { byId: Map<string, IndexEntry>; now: number }) {
     const buckets = useMemo(() => bucketsOf(sessions, range, now, color, order), [sessions, range, now, order.join('|'), data.colors]); // eslint-disable-line react-hooks/exhaustive-deps
     const top = rows.slice(0, 5);
     const most = top[0];
+    // Another span: the count runs to its new number.
+    const shownCount = Math.round(useSpring(sessions.length));
 
     return (
         <div>
@@ -1288,7 +1291,7 @@ function Stats({ byId, now }: { byId: Map<string, IndexEntry>; now: number }) {
             <section className="mb-9">
                 <h2 className="group-heading mb-1">{tr('Sessions')}</h2>
                 <p className="flex items-baseline gap-2">
-                    <span className="font-display font-light text-[2.5rem] leading-none tracking-[-0.03em] tabular-nums text-[var(--text)]">{sessions.length}</span>
+                    <span className="font-display font-light text-[2.5rem] leading-none tracking-[-0.03em] tabular-nums text-[var(--text)]">{shownCount}</span>
                     <span className={`text-sm ${muted}`}>{tr('{sessions} {range}', { sessions: sessions.length === 1 ? tr('session') : tr('sessions'), range: tr(RANGE_WORDS[range], undefined, 'range') })}</span>
                 </p>
                 <div className="mt-4">

@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { tr } from '../lib/i18n';
 
 /* The journal's column chart, also the admin page's: one column a day,
@@ -35,6 +35,31 @@ export function StackedBars({
     empty?: string;
 }) {
     const [sel, setSel] = useState<number | null>(null);
+    // Columns are matched from the right, the latest with the latest, so a
+    // new span (30 days to 12 months) reshapes the chart rather than redraws
+    // it: each column eases to its new height, the parts in it to their new
+    // shares, and columns no longer there narrow away as new ones widen in.
+    const [cols, setCols] = useState(() => buckets.map((b, k) => ({ id: buckets.length - 1 - k, b, grow: 1 })));
+    useEffect(() => {
+        const ids = new Set(buckets.map((_, k) => buckets.length - 1 - k));
+        setCols(old => {
+            const had = new Set(old.map(c => c.id));
+            const leaving = old.filter(c => !ids.has(c.id)).map(c => ({ ...c, grow: 0 }));
+            const kept = buckets.map((b, k) => ({ id: buckets.length - 1 - k, b, grow: had.has(buckets.length - 1 - k) ? 1 : 0 }));
+            // The oldest are on the left: leaving ones are older than any kept.
+            return [...leaving.sort((a, b) => b.id - a.id), ...kept];
+        });
+        // Next frame, the new ones open; once the ease is over, the gone ones go.
+        let raf = requestAnimationFrame(() => {
+            raf = requestAnimationFrame(() => setCols(c => c.map(x => (ids.has(x.id) ? { ...x, grow: 1 } : x))));
+        });
+        const t = window.setTimeout(() => setCols(c => c.filter(x => ids.has(x.id))), 800);
+        return () => {
+            cancelAnimationFrame(raf);
+            window.clearTimeout(t);
+        };
+    }, [buckets]);
+    const lead = cols.length - buckets.length; // leaving columns, before the live ones
     const pressing = useRef(false);
     const max = Math.max(1, ...buckets.map(b => b.total));
     const every = buckets.length > 16 ? Math.ceil(buckets.length / 8) : 1;
@@ -74,7 +99,7 @@ export function StackedBars({
                 aria-valuemax={buckets.length - 1}
                 aria-valuenow={sel ?? undefined}
                 aria-valuetext={b ? `${b.span}, ${count(b.total)}` : undefined}
-                className="flex items-end gap-[3px] h-28 cursor-pointer rounded-[4px] outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-ink)]"
+                className="flex items-end -mx-[1.5px] h-28 cursor-pointer rounded-[4px] outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-ink)]"
                 style={{ touchAction: 'pan-y' }}
                 onPointerDown={e => {
                     pressing.current = true;
@@ -99,32 +124,41 @@ export function StackedBars({
                 }}
                 onBlur={() => setSel(null)}
             >
-                {buckets.map((bk, k) => (
-                    <div
-                        key={k}
-                        className="flex-1 min-w-0 flex flex-col-reverse gap-px overflow-hidden rounded-[3px] transition-[opacity,transform] duration-300 ease-out"
-                        style={{
-                            height: bk.total ? `${Math.max(4, (bk.total / max) * 100)}%` : '2px',
-                            background: bk.total ? undefined : 'var(--chart-grid)',
-                            opacity: sel === null || sel === k ? 1 : 0.32,
-                            transform: sel === k ? 'scaleX(1.12)' : undefined,
-                        }}
-                    >
-                        {bk.parts.map(p => (
-                            <div key={p.key} style={{ flex: `${p.value} 1 0%`, background: p.color }} />
-                        ))}
-                    </div>
-                ))}
+                {cols.map(({ id, b: bk, grow }, n) => {
+                    const k = n - lead;
+                    return (
+                        <div key={id} className="bars-col flex h-full min-w-0 items-end justify-center" style={{ flexGrow: grow, flexShrink: 1, flexBasis: '0%' }}>
+                            <div
+                                className="bars-bar flex flex-col-reverse gap-px overflow-hidden rounded-[3px]"
+                                style={{
+                                    width: 'max(0px, calc(100% - 3px))',
+                                    height: bk.total ? `${Math.max(4, (bk.total / max) * 100)}%` : '2px',
+                                    background: bk.total ? undefined : 'var(--chart-grid)',
+                                    opacity: sel === null || sel === k ? 1 : 0.32,
+                                    transform: sel === k ? 'scaleX(1.12)' : undefined,
+                                }}
+                            >
+                                {bk.parts.map(p => (
+                                    <div key={p.key} className="bars-part" style={{ flexGrow: p.value, flexShrink: 1, flexBasis: '0%', background: p.color }} />
+                                ))}
+                            </div>
+                        </div>
+                    );
+                })}
             </div>
-            <div className="flex gap-[3px] mt-1.5" aria-hidden="true">
-                {buckets.map((bk, k) => (
-                    <span
-                        key={k}
-                        className={`flex-1 min-w-0 text-center text-[10px] leading-none tabular-nums overflow-visible whitespace-nowrap ${sel === k ? 'text-[var(--text)] font-semibold' : 'text-[var(--chart-axis)]'}`}
-                    >
-                        {k % every === 0 || sel === k ? bk.label : ''}
-                    </span>
-                ))}
+            <div className="flex -mx-[1.5px] mt-1.5" aria-hidden="true">
+                {cols.map(({ id, b: bk, grow }, n) => {
+                    const k = n - lead;
+                    return (
+                        <span
+                            key={id}
+                            className={`bars-col min-w-0 text-center text-[10px] leading-none tabular-nums overflow-visible whitespace-nowrap ${sel === k ? 'text-[var(--text)] font-semibold' : 'text-[var(--chart-axis)]'}`}
+                            style={{ flexGrow: grow, flexShrink: 1, flexBasis: '0%' }}
+                        >
+                            {k >= 0 && (k % every === 0 || sel === k) ? bk.label : ''}
+                        </span>
+                    );
+                })}
             </div>
         </div>
     );
