@@ -601,11 +601,11 @@ const SCREENS: Screen[] = [
     ...(!isInstalled() && hasHomeScreen()
         ? [
               {
-                  kicker: 'Home Screen',
-                  title: 'Add to Home Screen.',
+                  kicker: 'Install',
+                  title: 'Add to Home Screen',
                   body: clearsUnvisited()
-                      ? 'It opens full screen, like an app, and Safari won’t delete your journal after 7 days away.'
-                      : 'It opens full screen, like an app.',
+                      ? 'Opens full screen, and Safari won’t clear your journal'
+                      : 'Opens full screen',
                   stage: (active: boolean) => <HomeScreenStage active={active} />,
               },
           ]
