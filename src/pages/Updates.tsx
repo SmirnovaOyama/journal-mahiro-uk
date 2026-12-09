@@ -15,6 +15,13 @@ interface Day {
 
 const days = (): Day[] => [
     {
+        date: '2026-12-09',
+        lines: [
+            tr('Picking another substance on the Tolerance tab eases everything to it: the number counts, the marker slides along the scale, the curve bends into the new one and the calendar changes colour in place.'),
+            tr('A session’s tolerance bars and the HRT level chart now ease to a new range too, instead of jumping.'),
+        ],
+    },
+    {
         date: '2026-12-08',
         lines: [
             tr('The tolerance curve can show 7 d as well as 30 d and 90 d, and switching between them slides the chart to the new range instead of redrawing it.'),

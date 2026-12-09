@@ -803,11 +803,12 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
     const felt = useSessionFeels(s, sessions);
     const details = useDetails(s ? s.ingestions : [], byId);
     // Every dose that may still leave tolerance at the session: up to its
-    // end, from far enough back for the longest reset (2.5 months) to reach it.
+    // end, from far enough back for the longest reset (2.5 months) to reach
+    // the longest range, so switching ranges only stretches the same bars.
     const [tolDays, setTolDays] = useState<'30' | '90'>('30');
     const before = useMemo(
-        () => (s ? data.ingestions.filter(i => i.time <= s.end && i.time >= s.end - (Number(tolDays) + 80) * 86_400_000) : []),
-        [data.ingestions, s?.end, tolDays], // eslint-disable-line react-hooks/exhaustive-deps
+        () => (s ? data.ingestions.filter(i => i.time <= s.end && i.time >= s.end - (90 + 80) * 86_400_000) : []),
+        [data.ingestions, s?.end], // eslint-disable-line react-hooks/exhaustive-deps
     );
     const tolDetails = useDetails(before, byId);
     const [matrix, setMatrix] = useState<ComboMatrix>();

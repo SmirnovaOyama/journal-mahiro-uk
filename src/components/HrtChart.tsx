@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { useScrub } from './scrub';
+import { reducedMotion, springTo, useSpring } from '../lib/spring';
 import { dateLocale, tr } from '../lib/i18n';
 
 /* The hormone level over time, as the HRT Tracker draws it: the estimate as
@@ -13,12 +14,30 @@ export interface LevelPoint {
     v: number;
 }
 
+/** A line's value at any time, straight between its points and level
+ *  beyond its ends. */
+function valueAt(pts: LevelPoint[], t: number): number {
+    if (!pts.length) return 0;
+    if (t <= pts[0].t) return pts[0].v;
+    let lo = 0;
+    let hi = pts.length - 1;
+    if (t >= pts[hi].t) return pts[hi].v;
+    while (hi - lo > 1) {
+        const mid = (lo + hi) >> 1;
+        if (pts[mid].t <= t) lo = mid;
+        else hi = mid;
+    }
+    const a = pts[lo];
+    const b = pts[hi];
+    return b.t === a.t ? b.v : a.v + ((b.v - a.v) * (t - a.t)) / (b.t - a.t);
+}
+
 const dayOf = (t: number) => new Date(t).toLocaleDateString(dateLocale(), { day: 'numeric', month: 'short' });
 const clockOf = (t: number) => new Date(t).toLocaleTimeString(dateLocale(), { hour: '2-digit', minute: '2-digit', hour12: false });
 
 export function HrtChart({
-    past,
-    ahead,
+    past: pastProp,
+    ahead: aheadProp,
     labs,
     band,
     unit,
@@ -31,6 +50,7 @@ export function HrtChart({
     label,
     zones,
     glide,
+    morph,
 }: {
     past: LevelPoint[];
     ahead: LevelPoint[];
@@ -54,6 +74,10 @@ export function HrtChart({
     /** Slide to a new from/to rather than jump there. The lines given must
      *  already reach past both the old window and the new one. */
     glide?: boolean;
+    /** Bend the lines drawn into new ones given over the same days, point
+     *  for point, rather than redraw them. Give each line a stable identity
+     *  while it doesn't change. */
+    morph?: boolean;
 }) {
     const gradId = useId();
     const box = useRef<HTMLDivElement>(null);
@@ -78,28 +102,43 @@ export function HrtChart({
         const from = fromProp;
         const to = toProp;
         if (a.from === from && a.to === to) return;
-        if (!glide || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+        if (!glide || reducedMotion()) {
             setView({ from, to });
             return;
         }
-        const start = performance.now();
         // A critically damped spring: off quickly, then settling slowly
         // into place with no overshoot.
-        const w = 11;
-        let raf = 0;
-        const tick = (t: number) => {
-            const s = (t - start) / 1000;
-            const rest = (1 + w * s) * Math.exp(-w * s);
-            const k = rest < 0.002 ? 1 : 0;
-            const e = k ? 1 : 1 - rest;
-            setView({ from: a.from + (from - a.from) * e, to: a.to + (to - a.to) * e });
-            if (k < 1) raf = requestAnimationFrame(tick);
-        };
-        raf = requestAnimationFrame(tick);
-        return () => cancelAnimationFrame(raf);
+        return springTo(e => setView({ from: a.from + (from - a.from) * e, to: a.to + (to - a.to) * e }));
     }, [fromProp, toProp, glide]);
     const { from, to } = view;
     const clipId = useId();
+
+    // New lines over the same days (another substance's) are reached by
+    // bending the old ones into them, each point moving up or down to its
+    // new value on the same spring, rather than drawn again.
+    const [lines, setLines] = useState({ past: pastProp, ahead: aheadProp });
+    const drawn = useRef(lines);
+    drawn.current = lines;
+    useEffect(() => {
+        const a = drawn.current;
+        if (a.past === pastProp && a.ahead === aheadProp) return;
+        if (!morph || reducedMotion() || !a.past.length || !pastProp.length) {
+            setLines({ past: pastProp, ahead: aheadProp });
+            return;
+        }
+        // Each line is straight between its points, so on every point of
+        // either the two can be blended exactly.
+        const mix = (p: LevelPoint[], q: LevelPoint[]) => {
+            const ts = [...new Set([...p.map(o => o.t), ...q.map(o => o.t)])].sort((m, n) => m - n);
+            const pv = ts.map(t => valueAt(p, t));
+            const qv = ts.map(t => valueAt(q, t));
+            return (e: number) => ts.map((t, i) => ({ t, v: pv[i] + (qv[i] - pv[i]) * e }));
+        };
+        const past = mix(a.past, pastProp);
+        const ahead = mix(a.ahead, aheadProp);
+        return springTo(e => setLines(e === 1 ? { past: pastProp, ahead: aheadProp } : { past: past(e), ahead: ahead(e) }));
+    }, [pastProp, aheadProp, morph]);
+    const { past, ahead } = morph ? lines : { past: pastProp, ahead: aheadProp };
 
     const H = 250;
     const LEFT = 40;
@@ -109,11 +148,21 @@ export function HrtChart({
     const plotW = W - LEFT - RIGHT;
     const all = [...past, ...ahead].filter(p => p.t >= from && p.t <= to);
     const seen = labs.filter(l => l.t >= from && l.t <= to);
-    // The scale ends on a round number a little over the highest thing drawn.
-    const peak = max ?? Math.max(band.high * 1.1, ...all.map(p => p.v), ...seen.map(p => p.v));
+    // The scale ends on a round number a little over the highest thing drawn
+    // in the window it is going to, and springs there with the window.
+    const goal = (a: number, b: number) => {
+        let hi = band.high * 1.1;
+        for (const p of past) if (p.t >= a && p.t <= b && p.v > hi) hi = p.v;
+        for (const p of ahead) if (p.t >= a && p.t <= b && p.v > hi) hi = p.v;
+        for (const p of labs) if (p.t >= a && p.t <= b && p.v > hi) hi = p.v;
+        return hi;
+    };
+    const peak = max ?? goal(fromProp, toProp);
     const step = [10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000].find(s => peak / s <= 4.5) ?? 5000;
-    const top = Math.ceil(peak / step) * step;
-    const grid = Array.from({ length: Math.round(top / step) + 1 }, (_, i) => i * step);
+    const topGoal = Math.ceil(peak / step) * step;
+    const topSpring = useSpring(topGoal);
+    const top = glide ? topSpring : topGoal;
+    const grid = Array.from({ length: Math.round(topGoal / step) + 1 }, (_, i) => i * step);
     const x = (t: number) => LEFT + ((t - from) / Math.max(1, to - from)) * plotW;
     const y = (v: number) => BASE - (Math.min(v, top) / top) * (BASE - TOP);
     const path = (pts: LevelPoint[]) => pts.map((p, i) => `${i ? 'L' : 'M'}${x(p.t).toFixed(1)},${y(p.v).toFixed(1)}`).join(' ');
@@ -216,8 +265,8 @@ export function HrtChart({
                 ) : (
                     <rect x={LEFT} width={plotW} y={y(band.high)} height={Math.max(0, y(band.low) - y(band.high))} fill="var(--accent)" opacity={0.07} />
                 )}
-                {grid.map(g => (
-                    <g key={g}>
+                {grid.filter(g => g <= top * 1.001).map(g => (
+                    <g key={g} className="tl-tick">
                         <line x1={LEFT} x2={LEFT + plotW} y1={y(g)} y2={y(g)} className="tl-grid" opacity={g === 0 ? 1 : 0.55} />
                         <text x={LEFT - 8} y={y(g) + 4} className="tl-axis" textAnchor="end">
                             {g}

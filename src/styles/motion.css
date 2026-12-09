@@ -1358,3 +1358,16 @@ path.ink-draw {
         animation: none;
     }
 }
+
+/* The Tolerance tab's calendar: another substance picked, each day's square
+   turns to its new colour in place. */
+.cal-cell {
+    transition:
+        background-color 600ms var(--ease-standard),
+        opacity 600ms var(--ease-standard);
+}
+@media (prefers-reduced-motion: reduce) {
+    .cal-cell {
+        transition: none;
+    }
+}

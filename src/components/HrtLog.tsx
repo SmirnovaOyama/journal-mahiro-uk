@@ -544,7 +544,8 @@ function sample(sim: SimulationResult | null, from: number, to: number, value: (
     const a = Math.max(from, sim.timeH[0] * H);
     const b = Math.min(to, sim.timeH[sim.timeH.length - 1] * H);
     if (b <= a) return [];
-    const n = Math.min(6000, Math.max(240, Math.round((b - a) / (H / 2))));
+    // Every half hour, or every hour over a year.
+    const n = Math.min(9000, Math.max(240, Math.round((b - a) / (H / 2))));
     const out: LevelPoint[] = [];
     for (let i = 0; i <= n; i++) {
         const t = a + ((b - a) * i) / n;
@@ -659,8 +660,12 @@ export function HrtLog({ now, adding, setAdding }: { now: number; adding: boolea
 
     const from = now - Number(range) * DAY;
     const to = now + (aheadSim ? RANGES.find(r => r.id === range)!.ahead * DAY : DAY);
-    const past = useMemo(() => sample(sim, from, now, level(sim)), [sim, from, now, factor, masc]); // eslint-disable-line react-hooks/exhaustive-deps
-    const ahead = useMemo(() => sample(aheadSim, now, to, level(aheadSim)), [aheadSim, now, to, factor, masc]); // eslint-disable-line react-hooks/exhaustive-deps
+    // Worked out over the longest range, so switching ranges only slides the
+    // chart's window over the same line.
+    const pastFrom = now - Math.max(...RANGES.map(r => Number(r.id))) * DAY;
+    const aheadTo = now + Math.max(...RANGES.map(r => r.ahead)) * DAY;
+    const past = useMemo(() => sample(sim, pastFrom, now, level(sim)), [sim, pastFrom, now, factor, masc]); // eslint-disable-line react-hooks/exhaustive-deps
+    const ahead = useMemo(() => sample(aheadSim, now, aheadTo, level(aheadSim)), [aheadSim, now, aheadTo, factor, masc]); // eslint-disable-line react-hooks/exhaustive-deps
     const labDots = labs.filter(l => isT_LabUnit(l.unit) === masc).map(l => ({ t: l.timeH * H, v: masc ? convertToNgDl(l.concValue, l.unit) : convertToPgMl(l.concValue, l.unit) }));
 
     const advisory = useMemo(() => getDoseAdvisory(doses, hourH), [doses, hourH]);
@@ -958,7 +963,7 @@ export function HrtLog({ now, adding, setAdding }: { now: number; adding: boolea
                                 <Pills label={tr('Range')} options={RANGES} value={range} onChange={setRange} />
                             </div>
                             <div className="mt-3">
-                                <HrtChart past={past} ahead={ahead} labs={labDots} band={band} unit={unit} decimals={masc ? 0 : 1} now={now} from={from} to={to} />
+                                <HrtChart glide past={past} ahead={ahead} labs={labDots} band={band} unit={unit} decimals={masc ? 0 : 1} now={now} from={from} to={to} />
                             </div>
                         </section>
                     )}
