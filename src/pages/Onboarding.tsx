@@ -5,7 +5,8 @@ import { Molecule } from '../components/Molecule';
 import { Odometer } from '../components/Odometer';
 import { SessionChart, type ChartDose } from '../components/SessionChart';
 import { SessionMark } from '../components/SessionMark';
-import { Check, ChevronLeft, Clover, Heart } from '../components/icons';
+import { AddSquare, Check, ChevronLeft, Clover, Heart, MoreV, ShareUp } from '../components/icons';
+import { clearsUnvisited, hasHomeScreen, installOffer, isInstalled, onTouch } from '../lib/installed';
 import { PALETTE } from '../lib/journal';
 import { VERDICT, type Verdict } from '../lib/mix';
 import type { Course } from '../lib/time';
@@ -473,6 +474,54 @@ function LanguageStage() {
     );
 }
 
+/** Adding the site to the Home Screen, the two taps it takes in the
+ *  browser's own menu drawn as two of our rows, each lit in turn, then the
+ *  icon it leaves. Where the browser offers its own sheet (Android), a
+ *  button opens it. */
+function HomeScreenStage({ active }: { active: boolean }) {
+    const k = useCycle(3, 1600, active, still() ? 1 : 0);
+    const offer = useSyncExternalStore(installOffer.subscribe, installOffer.get);
+    const ios = onTouch();
+    const rows: [ReactNode, string][] = [
+        [ios ? <ShareUp size={20} /> : <MoreV size={20} />, ios ? 'Share' : 'Menu'],
+        [<AddSquare size={20} />, 'Add to Home Screen'],
+    ];
+    return (
+        <div className="flex w-full max-w-[18rem] flex-col items-center">
+            <ul className="flex w-full flex-col gap-2">
+                {rows.map(([icon, label], i) => {
+                    const on = k === i;
+                    return (
+                        <li
+                            key={label}
+                            className={`flex items-center gap-3 rounded-2xl border px-4 py-3 text-[0.9375rem] transition-colors duration-300 ${
+                                on
+                                    ? 'border-[var(--accent)] bg-[var(--accent-subtle)] text-[var(--accent-ink)]'
+                                    : 'border-[var(--border)] bg-[var(--bg)] text-[var(--text)]'
+                            }`}
+                        >
+                            {icon}
+                            {tr(label)}
+                        </li>
+                    );
+                })}
+            </ul>
+            <div
+                className="mt-5 flex flex-col items-center gap-1.5 transition-opacity duration-300"
+                style={{ opacity: k === 2 ? 1 : 0.35 }}
+            >
+                <img src="/logo.png" alt="" width={52} height={52} className="size-[52px] rounded-[12px]" />
+                <span className="text-xs text-[var(--text)]">{'Oyama Journal'}</span>
+            </div>
+            {offer && (
+                <button type="button" onClick={() => void installOffer.show()} className="btn-secondary mt-4">
+                    {tr('Add to Home Screen')}
+                </button>
+            )}
+        </div>
+    );
+}
+
 /** What the reader agrees to before the site opens. The same ground as
  *  Settings › Disclaimer, said shortly. */
 const DISCLAIMER_POINTS = [
@@ -547,6 +596,20 @@ const SCREENS: Screen[] = [
         stage: () => <LanguageStage />,
         bare: true,
     },
+    // Right after the language, on a phone or tablet not already opened
+    // from its Home Screen.
+    ...(!isInstalled() && hasHomeScreen()
+        ? [
+              {
+                  kicker: 'Home Screen',
+                  title: 'Add to Home Screen.',
+                  body: clearsUnvisited()
+                      ? 'It opens full screen, like an app, and Safari won’t delete your journal after 7 days away.'
+                      : 'It opens full screen, like an app.',
+                  stage: (active: boolean) => <HomeScreenStage active={active} />,
+              },
+          ]
+        : []),
     {
         kicker: 'Oyama Journal',
         title: 'Know what you take.',

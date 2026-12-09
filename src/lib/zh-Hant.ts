@@ -932,6 +932,11 @@ const zh: Record<string, string> = {
     'Log what you take. You’ll be warned before redosing or a risky mix, and you can see your stats.': '記錄您用了什麼。追加或危險混用前會提醒您，還能查看統計。',
     'Yours': '屬於您',
     'Private by default.': '預設就是私密的。',
+    'Home Screen': '主畫面',
+    'Add to Home Screen.': '加入主畫面。',
+    'It opens full screen, like an app, and Safari won’t delete your journal after 7 days away.': '像 App 一樣全螢幕開啟，7 天沒來也不會被 Safari 刪掉日誌。',
+    'It opens full screen, like an app.': '像 App 一樣全螢幕開啟。',
+    'Menu': '選單',
     'For information only, not advice. Start low, test what you have, and don’t use alone. ': '僅供參考，不是建議。從低劑量開始、檢驗手上的東西、不要獨自使用。',
     'If someone is unresponsive or breathing slowly, call emergency services.': '如果有人沒有反應或呼吸緩慢，請撥打急救電話。',
     'Introduction': '簡介',
@@ -2431,6 +2436,7 @@ const zh: Record<string, string> = {
     'The intro’s last line in Chinese now says the site is for looking things up and keeping records, and that drug use is illegal in mainland China.': '引導頁最後一句改為：本站只用於查詢和記錄，在中國大陸吸毒違法。',
     'od.mahiro.uk and trip.mahiro.uk are closing and lead to journal.mahiro.uk.': 'od.mahiro.uk 和 trip.mahiro.uk 停用，改為跳到 journal.mahiro.uk。',
     'A source’s name, such as PubChem, is no longer split across two lines; it moves to the next line whole.': '來源名稱（比如 PubChem）不會再被拆成兩行，放不下時整個換到下一行。',
+    'On a phone, the intro now suggests adding the site to the Home Screen, right after the language.': '在手機上，導覽選完語言後就會建議把本站加入主畫面。',
 };
 
 export default zh;
