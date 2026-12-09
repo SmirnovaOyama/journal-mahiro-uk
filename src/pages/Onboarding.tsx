@@ -604,8 +604,8 @@ const SCREENS: Screen[] = [
                   kicker: 'Install',
                   title: 'Add to Home Screen',
                   body: clearsUnvisited()
-                      ? 'Opened from the Home Screen, the site fills the screen and Safari won’t delete your journal'
-                      : 'Opened from the Home Screen, the site fills the screen',
+                      ? 'Once it’s added, Safari won’t delete your journal'
+                      : null,
                   stage: (active: boolean) => <HomeScreenStage active={active} />,
               },
           ]
