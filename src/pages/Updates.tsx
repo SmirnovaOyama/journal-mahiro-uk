@@ -17,6 +17,7 @@ const days = (): Day[] => [
     {
         date: '2026-12-09',
         lines: [
+            tr('Gabapentin’s page has warnings from its label: what opioids and antacids do with it, driving, stopping, the kidneys, overdose, allergic reactions, mood and blood sugar.'),
             tr('Picking another substance on the Tolerance tab eases everything to it: the number counts, the marker slides along the scale, the curve bends into the new one and the calendar changes colour in place.'),
             tr('A session’s tolerance bars and the HRT level chart now ease to a new range too, instead of jumping.'),
             tr('On Stats, switching between 30 days, 12 months and All reshapes the chart instead of redrawing it: the count runs to its new number and the columns ease to their new heights, narrowing away or widening in.'),
