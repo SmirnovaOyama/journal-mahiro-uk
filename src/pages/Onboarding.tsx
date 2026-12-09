@@ -13,6 +13,7 @@ import type { DosageForm } from '../components/doodles';
 import { tr } from '../lib/i18n';
 import { LANG_NAMES, useLang } from '../lib/lang';
 import type { Lang } from '../lib/i18n';
+import KeptImage from '../components/KeptImage';
 
 /* The intro: a short story told with the app itself. Each screen is a
    stage (a live piece of the site: the dose rail rolling through its bands,
@@ -639,7 +640,7 @@ export function Onboarding() {
             className="fixed inset-0 z-50 flex h-[100dvh] w-full select-none flex-col bg-[var(--bg)] font-sans text-[var(--text)]"
         >
             <div className="mx-auto flex w-full max-w-lg shrink-0 items-center gap-2.5 px-6 pt-[calc(0.875rem+env(safe-area-inset-top,0px))]">
-                <img src="/logo.png" alt="" width={30} height={30} className="size-[30px] rounded-[8px]" />
+                <KeptImage id="onboarding-logo" src="/logo.png" width={30} height={30} className="size-[30px] rounded-[8px]" />
                 <span className="font-display text-[1.25rem] leading-none tracking-[-0.015em]">
                     <span className="font-normal text-[var(--text)]">{'Oyama'}</span>{' '}
                     <span className="font-light text-[var(--text-muted)]">{'Journal'}</span>
