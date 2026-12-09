@@ -20,6 +20,7 @@ import { describe, nameOf, resolveName, search, type ComboMatrix, type Detail, t
 import { phraseList, roaName, spanText, tr, type Lang } from '../src/lib/i18n';
 import { RANK, VERDICT, checkPair, type PairResult } from '../src/lib/mix';
 import { SITE } from '../src/lib/preview';
+import { cnHidesDose } from '../src/lib/cnControlled';
 
 export interface TelegramEnv {
     /** What Telegram sends with every update, so no one else can ask as it. */
@@ -97,10 +98,12 @@ function emergency(): string {
 
 function substanceText(e: IndexEntry): string {
     const lines = [b(nameOf(e)), esc(e.says ?? describe(e))];
-    if (e.primaryBand) lines.push(esc(tr('A common dose: {0}–{1} {2}, {3}', { 0: e.primaryBand.low, 1: e.primaryBand.high, 2: e.primaryBand.unit, 3: roaName(e.primaryBand.roa).toLowerCase() })));
+    // No dose for one controlled in mainland China, asked in Chinese.
+    const hide = cnHidesDose(e.id);
+    if (e.primaryBand && !hide) lines.push(esc(tr('A common dose: {0}–{1} {2}, {3}', { 0: e.primaryBand.low, 1: e.primaryBand.high, 2: e.primaryBand.unit, 3: roaName(e.primaryBand.roa).toLowerCase() })));
     else if (e.src === 'wd') lines.push(esc(tr('No doses are given for it here.')));
     if (e.primaryDuration?.total) lines.push(esc(tr('Lasts {0} in all', { 0: spanText(e.primaryDuration.total) })));
-    lines.push(link(`/s/${encodeURIComponent(e.id)}`, tr('Doses by route, timing, and what not to mix it with')));
+    lines.push(link(`/s/${encodeURIComponent(e.id)}`, hide ? tr('Timing, and what not to mix it with') : tr('Doses by route, timing, and what not to mix it with')));
     return lines.join('\n');
 }
 

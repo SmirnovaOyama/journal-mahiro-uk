@@ -8,8 +8,18 @@ English). No account needed: what you do on it stays on
 your device, and once opened it works without a connection. An account is optional, and keeps your journal the same on every
 device you sign in on, encrypted on each before it's sent.
 
-The same site answers on journal.mahiro.uk, n55.mahiro.uk, od.mahiro.uk and
-trip.mahiro.uk.
+The same site answers on journal.mahiro.uk and n55.mahiro.uk. od.mahiro.uk and
+trip.mahiro.uk are closing: a visitor with nothing kept there is sent on to
+journal.mahiro.uk, and one with a journal there is told to export it and
+import it at the new address (`src/lib/oldHost.ts`).
+
+**Substances controlled in mainland China.** Their pages say so, in every
+language. In Chinese they show no doses: no dose ruler, no usual dose in
+lists, no measuring in a liquid, no dose link, no street names under the
+name, and the Telegram bot gives none. The list is the 2025 medicinal and
+non-medicinal catalogues and what has been added since, matched by CAS
+number (`scripts/data/cn-controlled.json`, `scripts/cn-controlled.mjs`,
+which writes `src/lib/cnControlled.ts`).
 
 ## What it does
 

@@ -2423,6 +2423,16 @@ const zh: Record<string, string> = {
     'moderate': '中',
     'weak': '弱',
     ' ({0})': '（{0}）',
+    'Controlled in mainland China': '中国大陆列管',
+    'Doses aren’t shown for a controlled substance.': '列管物质不显示剂量。',
+    'Timing, and what not to mix it with': '作用时间，以及不能和什么混用',
+    'For looking things up and keeping records only. It doesn’t encourage any non-medical use. In mainland China, taking drugs and misusing narcotic or psychotropic medicines is illegal. ': '只用于查询和记录，不鼓励任何非医疗用途的使用。在中国大陆，吸毒和滥用麻醉药品、精神药品都是违法的。',
+    'This address is closing. Export your journal in Settings, then import it at ': '这个地址即将停用。请在设置里导出日志，再导入到 ',
+    'The page of a substance controlled in mainland China says so under its CAS number.': '中国大陆列管的物质，页面上 CAS 号下面会标出来。',
+    'In Chinese, a controlled substance shows no doses: no dose ruler, no usual dose in lists, no measuring in a liquid, no dose link and no street names.': '中文界面下，列管物质不显示剂量：没有剂量尺、列表里没有常用量、没有液体定量、没有剂量链接，也不显示俗名。',
+    'Asked in Chinese, the Telegram bot gives no dose for a controlled substance.': '用中文问 Telegram 机器人时，列管物质不回剂量。',
+    'The intro’s last line in Chinese now says the site is for looking things up and keeping records, and that drug use is illegal in mainland China.': '引导页最后一句改为：本站只用于查询和记录，在中国大陆吸毒违法。',
+    'od.mahiro.uk and trip.mahiro.uk are closing and lead to journal.mahiro.uk.': 'od.mahiro.uk 和 trip.mahiro.uk 停用，改为跳到 journal.mahiro.uk。',
 };
 
 export default zh;

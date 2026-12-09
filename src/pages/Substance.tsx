@@ -30,6 +30,7 @@ import { DoseRuler } from '../components/DoseRuler';
 import { Absorption } from '../components/Absorption';
 import { Volumetric } from '../components/Volumetric';
 import { tooSmallToWeigh } from '../lib/volumetric';
+import { cnControlled, cnHidesDose } from '../lib/cnControlled';
 import { hrtLine, isHrt, sparkleFrom, toast } from '../lib/eggs';
 import { SongCard } from '../components/SongCard';
 import { Route } from '../components/Doodle';
@@ -501,13 +502,17 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
     // A dose of this, taken this way, is too small for a milligram scale.
     const tooSmall = !tablets && tooSmallToWeigh(dose);
     const isSaved = saved.ids.includes(detail.id);
+    // Controlled in mainland China: in Chinese, no doses, no measuring in a
+    // liquid, and no street names (lib/cnControlled.ts).
+    const cnHidden = cnHidesDose(detail.id);
     const aliases = aliasList(detail)
         .filter(a => a && squash(a) !== squash(detail.name));
     // Under its Chinese name, the other Chinese names come first among the
     // others, then the name the sources use, then the names they list. Each
     // is in the writing being read.
     const hans = currentLang() === 'zh-Hans';
-    if (isZh() && (hans ? detail.zhHans ?? detail.zh : detail.zh)) {
+    if (cnHidden) aliases.splice(0, aliases.length, ...(squash(nameOf(detail)) !== squash(detail.name) ? [detail.name] : []));
+    else if (isZh() && (hans ? detail.zhHans ?? detail.zh : detail.zh)) {
         const other = (hans ? detail.zhHansOther ?? detail.zhOther : detail.zhOther) ?? '';
         aliases.unshift(...other.split(',').map(a => a.trim()).filter(Boolean), detail.name);
     }
@@ -722,6 +727,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                     </button>
                                 </p>
                             )}
+                            {cnControlled(detail.id) && <p className="text-xs text-[var(--text)] mt-0.5">{tr('Controlled in mainland China')}</p>}
                             {detail.parts && detail.parts.length > 0 && <Parts parts={detail.parts} basis={detail.partsBasis} />}
                             {!detail.formula && !detail.parts && ai?.contains && ai.contains.length > 0 && (
                                 <p className="text-sm text-[var(--text)] mt-1">
@@ -839,7 +845,14 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                         </p>
                     )}
 
-                    {!reference && !detail.learn && (
+                    {!reference && !detail.learn && cnHidden && (
+                        <div className="mt-6">
+                            <p className="text-sm">{tr('Doses aren’t shown for a controlled substance.')}</p>
+                            <div className="mt-3">{mixLink}</div>
+                        </div>
+                    )}
+
+                    {!reference && !detail.learn && !cnHidden && (
                     <>
                     {/* The routes sit beside the heading while they fit, and take a
                         line of their own under it when there are too many. */}

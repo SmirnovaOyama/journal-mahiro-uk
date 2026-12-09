@@ -15,6 +15,16 @@ interface Day {
 
 const days = (): Day[] => [
     {
+        date: '2026-12-10',
+        lines: [
+            tr('The page of a substance controlled in mainland China says so under its CAS number.'),
+            tr('In Chinese, a controlled substance shows no doses: no dose ruler, no usual dose in lists, no measuring in a liquid, no dose link and no street names.'),
+            tr('Asked in Chinese, the Telegram bot gives no dose for a controlled substance.'),
+            tr('The intro’s last line in Chinese now says the site is for looking things up and keeping records, and that drug use is illegal in mainland China.'),
+            tr('od.mahiro.uk and trip.mahiro.uk are closing and lead to journal.mahiro.uk.'),
+        ],
+    },
+    {
         date: '2026-12-09',
         lines: [
             tr('Gabapentin’s page has warnings from its label: what opioids and antacids do with it, driving, stopping, the kidneys, overdose, allergic reactions, mood and blood sugar.'),

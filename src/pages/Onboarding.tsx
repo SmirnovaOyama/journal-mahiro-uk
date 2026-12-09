@@ -10,7 +10,7 @@ import { PALETTE } from '../lib/journal';
 import { VERDICT, type Verdict } from '../lib/mix';
 import type { Course } from '../lib/time';
 import type { DosageForm } from '../components/doodles';
-import { tr } from '../lib/i18n';
+import { isZh, tr } from '../lib/i18n';
 import { LANG_NAMES, useLang } from '../lib/lang';
 import type { Lang } from '../lib/i18n';
 import KeptImage from '../components/KeptImage';
@@ -529,7 +529,11 @@ interface Screen {
 function LastWords() {
     return (
         <>
-            {tr('For information only, not advice. Start low, test what you have, and don’t use alone. ')}
+            {/* In Chinese, what the site is for and the law, where the English
+                speaks to someone who will take something anyway. */}
+            {isZh()
+                ? tr('For looking things up and keeping records only. It doesn’t encourage any non-medical use. In mainland China, taking drugs and misusing narcotic or psychotropic medicines is illegal. ')
+                : tr('For information only, not advice. Start low, test what you have, and don’t use alone. ')}
             <span className="text-[var(--danger)]">{tr('If someone is unresponsive or breathing slowly, call emergency services.')}</span>
         </>
     );

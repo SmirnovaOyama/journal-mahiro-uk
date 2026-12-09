@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import type { IndexEntry } from '../lib/data';
+import { cnHidesDose } from '../lib/cnControlled';
 import { tr } from '../lib/i18n';
 import { logFrom, type Ingestion } from '../lib/journal';
 import { href, type Route } from '../lib/routes';
@@ -26,7 +27,8 @@ export function DoseLink({ i }: { i: Ingestion }) {
     const [copied, setCopied] = useState(false);
     const wanted = useFeature('doseLink');
     const link = `${window.location.origin}${href(doseRoute(i))}`;
-    if (!wanted) return null;
+    // Not for one controlled in mainland China, read in Chinese.
+    if (!wanted || cnHidesDose(i.substance)) return null;
     return (
         <div className="mt-4">
             <button type="button" className={`link-button text-sm !text-[var(--text-muted)]`} aria-expanded={open} onClick={() => setOpen(o => !o)}>
