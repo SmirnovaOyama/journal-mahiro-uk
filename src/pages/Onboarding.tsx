@@ -488,33 +488,33 @@ function HomeScreenStage({ active }: { active: boolean }) {
     ];
     return (
         <div className="flex w-full max-w-[18rem] flex-col items-center">
-            <ul className="flex w-full flex-col gap-2">
+            {/* The browser's menu as one grouped list, the way the sheet
+                shows it, the row to tap lit in turn. */}
+            <ul className="w-full overflow-hidden rounded-[1.25rem] border border-[var(--border)] bg-[var(--bg)]">
                 {rows.map(([icon, label], i) => {
                     const on = k === i;
                     return (
                         <li
                             key={label}
-                            className={`flex items-center gap-3 rounded-2xl border px-4 py-3 text-[0.9375rem] transition-colors duration-300 ${
-                                on
-                                    ? 'border-[var(--accent)] bg-[var(--accent-subtle)] text-[var(--accent-ink)]'
-                                    : 'border-[var(--border)] bg-[var(--bg)] text-[var(--text)]'
-                            }`}
+                            className={`flex items-center gap-3 px-4 py-3.5 text-[0.9375rem] transition-colors duration-300 ${
+                                i > 0 ? 'border-t border-[var(--border)]' : ''
+                            } ${on ? 'bg-[var(--accent-subtle)] text-[var(--accent-ink)]' : 'text-[var(--text)]'}`}
                         >
-                            {icon}
-                            {tr(label)}
+                            <span className="grid size-6 shrink-0 place-items-center">{icon}</span>
+                            <span className="min-w-0 flex-1 truncate">{tr(label)}</span>
                         </li>
                     );
                 })}
             </ul>
             <div
-                className="mt-5 flex flex-col items-center gap-1.5 transition-opacity duration-300"
-                style={{ opacity: k === 2 ? 1 : 0.35 }}
+                className="mt-6 flex flex-col items-center gap-2 transition-opacity duration-300"
+                style={{ opacity: k === 2 ? 1 : 0.3 }}
             >
-                <img src="/logo.png" alt="" width={52} height={52} className="size-[52px] rounded-[12px]" />
-                <span className="text-xs text-[var(--text)]">{'Oyama Journal'}</span>
+                <img src="/logo.png" alt="" width={56} height={56} className="size-14 rounded-[14px]" />
+                <span className="text-[0.6875rem] leading-none text-[var(--text)]">{'Oyama Journal'}</span>
             </div>
             {offer && (
-                <button type="button" onClick={() => void installOffer.show()} className="btn-secondary mt-4">
+                <button type="button" onClick={() => void installOffer.show()} className="btn-secondary mt-5 w-full">
                     {tr('Add to Home Screen')}
                 </button>
             )}
@@ -525,11 +525,11 @@ function HomeScreenStage({ active }: { active: boolean }) {
 /** What the reader agrees to before the site opens. The same ground as
  *  Settings › Disclaimer, said shortly. */
 const DISCLAIMER_POINTS = [
-    'This site is harm-reduction and educational information only. It is not medical advice and not legal advice.',
-    'Nothing here encourages, promotes or helps anyone to get or use an illegal drug, and it is not a reason to take anything.',
-    'Many of these substances are controlled by law, including in mainland China, Hong Kong and Taiwan. You are responsible for following the law where you are.',
-    'Doses, durations and mix warnings come from public sources such as TripSit and PsychonautWiki, and some are AI’s estimates. Any of them can be wrong.',
-    'Your journal is your own record. It stays on this device unless you turn on encrypted sync, and what you log is your own responsibility.',
+    'This site is harm-reduction and educational information only, not medical advice and not legal advice',
+    'Nothing here encourages, promotes or helps anyone to get or use an illegal drug, and it is not a reason to take anything',
+    'Many of these substances are controlled by law, including in mainland China, Hong Kong and Taiwan, and you are responsible for following the law where you are',
+    'Doses, durations and mix warnings come from public sources such as TripSit and PsychonautWiki, some are AI’s estimates, and any of them can be wrong',
+    'Your journal is your own record: it stays on this device unless you turn on encrypted sync, and what you log is your own responsibility',
 ];
 
 function DisclaimerStage() {
@@ -557,7 +557,7 @@ function Agree({ agreed, onChange }: { agreed: boolean; onChange: (v: boolean) =
                 onChange={e => onChange(e.target.checked)}
                 className="mt-0.5 size-5 shrink-0 accent-[var(--accent)]"
             />
-            <span>{tr('I have read and understood this, and I will follow the law where I am.')}</span>
+            <span>{tr('I have read and understood this, and I will follow the law where I am')}</span>
         </label>
     );
 }
@@ -581,9 +581,9 @@ function LastWords() {
             {/* In Chinese, what the site is for and the law, where the English
                 speaks to someone who will take something anyway. */}
             {isZh()
-                ? tr('For looking things up and keeping records only. It doesn’t encourage any non-medical use. In mainland China, taking drugs and misusing narcotic or psychotropic medicines is illegal. ')
-                : tr('For information only, not advice. Start low, test what you have, and don’t use alone. ')}
-            <span className="text-[var(--danger)]">{tr('If someone is unresponsive or breathing slowly, call emergency services.')}</span>
+                ? tr('For looking things up and keeping records only, and it doesn’t encourage any non-medical use; in mainland China, taking drugs and misusing narcotic or psychotropic medicines is illegal')
+                : tr('For information only, not advice: start low, test what you have, and don’t use alone')}
+            <span className="mt-2 block text-[var(--danger)]">{tr('If someone is unresponsive or breathing slowly, call emergency services')}</span>
         </>
     );
 }
@@ -613,25 +613,25 @@ const SCREENS: Screen[] = [
     {
         kicker: 'Oyama Journal',
         title: 'Know what you take',
-        body: 'Look up over 3,000 substances, check combinations, and keep a journal. Free, and stored on your device.',
+        body: 'Look up over 3,000 substances, check combinations and keep a journal, free and stored on your device',
         stage: () => <WelcomeStage />,
     },
     {
         kicker: 'Look it up',
         title: 'Doses and durations',
-        body: 'Doses for each route, from light to heavy, and when effects start, peak and end.',
+        body: 'Doses for each route, from light to heavy, and when effects start, peak and end',
         stage: active => <DoseStage active={active} />,
     },
     {
         kicker: 'Mix',
         title: 'Check any combination',
-        body: 'Check two or more substances together, including alcohol and medicines. The most serious risk is shown first.',
+        body: 'Check two or more substances together, alcohol and medicines included, with the most serious risk first',
         stage: active => <MixStage active={active} />,
     },
     {
         kicker: 'Journal',
         title: 'Keep a journal',
-        body: 'Log what you take. You’ll be warned before redosing or a risky mix, and you can see your stats.',
+        body: 'Log what you take, get a warning before a redose or a risky mix, and see your stats',
         stage: active => <JournalStage active={active} />,
     },
     {
