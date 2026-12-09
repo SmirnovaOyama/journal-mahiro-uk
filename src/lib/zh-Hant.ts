@@ -1235,6 +1235,7 @@ const zh: Record<string, string> = {
     '5-MeO-xxT': '5-MeO-xxT 類',
     'DOx': 'DOx 類',
     'NBOMes': 'NBOMe 類',
+    'Label': '說明書',
     'Mixing': '混用',
     'No combinations are documented. That doesn’t mean any are safe.': '沒有任何組合的資料。這不代表任何組合是安全的。',
     'More about {0}': '更多關於 {0}',

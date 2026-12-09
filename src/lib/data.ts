@@ -270,6 +270,8 @@ export interface Detail {
   advisorySource?: string;
   /** Warnings added by hand from a case report, each with where it comes from. */
   warnings?: { text: string; source: string; url: string; report?: string }[];
+  /** A medicine label's warnings, in full, in their own section near the end of the page. */
+  labelWarnings?: { text: string; source: string; url?: string }[];
   /** How it's sold in a place, added by hand from that place's own rule. */
   availability?: { where: string; rule: string; source: string; url: string }[];
   doseBasis?: string;

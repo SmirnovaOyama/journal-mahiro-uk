@@ -800,12 +800,11 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                     {tr('These doses and timings come from FreeODwiki, a community wiki, and no other source here confirms them. Treat them as rough guides and start lower.')}
                                 </Advisory>
                             )}
-                            {detail.warnings?.map((w, i, all) => (
+                            {detail.warnings?.map(w => (
                                 <Advisory
                                     key={w.url + w.text.slice(0, 24)}
                                     meta={
-                                        // A run of warnings from one source names it once, under the last.
-                                        !w.report && all[i + 1] && all[i + 1].source === w.source && all[i + 1].url === w.url ? undefined : <>
+                                        <>
                                             <Cite className="!mt-0" items={[{ name: citeSentence(dataText(w.source)), url: w.url }]} />
                                             {w.report && (
                                                 <Link to={{ page: 'report', id: w.report }} className="advisory-report">
@@ -1310,6 +1309,24 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                         )}
                     </div>
                 </section>
+
+                {/* What a medicine's own label warns of, in full, below the rest
+                    (gabapentin's, from its leaflet). */}
+                {detail.labelWarnings?.length ? (
+                    <section>
+                        <SectionTitle title={tr('Label')} />
+                        <div className="advisories mt-3">
+                            {detail.labelWarnings.map((w, i, all) => (
+                                <Advisory
+                                    key={w.text.slice(0, 24)}
+                                    meta={i === all.length - 1 || all[i + 1].source !== w.source ? <Cite className="!mt-0" items={[{ name: citeSentence(dataText(w.source)), url: w.url || undefined }]} /> : undefined}
+                                >
+                                    <Linked text={dataText(w.text)} />
+                                </Advisory>
+                            ))}
+                        </div>
+                    </section>
+                ) : null}
 
                 {/* 3,000 pages put together by scripts: some of it will be
                     wrong, and the reader who notices is the one who can say. */}

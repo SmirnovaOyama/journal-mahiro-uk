@@ -1979,7 +1979,7 @@ async function main() {
 
   // Gabapentin's warnings from its Chinese label (scripts/lib/gabapentin-label.mjs).
   const gabapentin = mergedMap.get('gabapentin');
-  if (gabapentin) gabapentin.warnings = [...(gabapentin.warnings ?? []), ...GABAPENTIN_LABEL_WARNINGS];
+  if (gabapentin) gabapentin.labelWarnings = GABAPENTIN_LABEL_WARNINGS;
 
   // 4. And the hand-written ones that fit no group (water, oxygen, air,
   // metformin), glucose, sugar and starch (scripts/lib/sugars.mjs), the vitamins
