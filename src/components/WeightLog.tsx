@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { reducedMotion, springTo, useSpring } from '../lib/spring';
 import { useWeights, type WeightEntry } from '../lib/journal';
 import { KG_PER_LB, WEIGHT_KG_MAX, WEIGHT_KG_MIN, setWeightUnit, useWeight } from '../lib/store';
 import Doodle from './Doodle';
@@ -139,11 +140,70 @@ function WeightForm({
     );
 }
 
-/* Every weighing on one line, oldest on the left, read by sliding along it. */
+const DAY = 86400_000;
+const RANGES = [
+    { id: '30', label: '30 d', days: 30 },
+    { id: '90', label: '90 d', days: 90 },
+    { id: '365', label: '1 y', days: 365 },
+    { id: 'all', label: 'All', days: 0 },
+] as const;
+type RangeId = (typeof RANGES)[number]['id'];
+
+/* A smooth line through the points that never swings above or below them
+   (monotone cubic, Fritsch–Carlson), so a weight that only went down is
+   never drawn as having gone up in between. */
+function smoothPath(pts: { x: number; y: number }[]): string {
+    const n = pts.length;
+    if (n === 0) return '';
+    if (n === 1) return `M${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)}`;
+    const dx: number[] = [];
+    const m: number[] = [];
+    for (let i = 0; i < n - 1; i++) {
+        dx[i] = Math.max(1e-6, pts[i + 1].x - pts[i].x);
+        m[i] = (pts[i + 1].y - pts[i].y) / dx[i];
+    }
+    const t: number[] = [m[0]];
+    for (let i = 1; i < n - 1; i++) t[i] = m[i - 1] * m[i] <= 0 ? 0 : (3 * (dx[i - 1] + dx[i])) / ((2 * dx[i] + dx[i - 1]) / m[i - 1] + (dx[i] + 2 * dx[i - 1]) / m[i]);
+    t[n - 1] = m[n - 2];
+    let d = `M${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)}`;
+    for (let i = 0; i < n - 1; i++) {
+        const h = dx[i] / 3;
+        d += ` C${(pts[i].x + h).toFixed(1)},${(pts[i].y + t[i] * h).toFixed(1)} ${(pts[i + 1].x - h).toFixed(1)},${(pts[i + 1].y - t[i + 1] * h).toFixed(1)} ${pts[i + 1].x.toFixed(1)},${pts[i + 1].y.toFixed(1)}`;
+    }
+    return d;
+}
+
+function niceStep(raw: number) {
+    const p = Math.pow(10, Math.floor(Math.log10(raw)));
+    const f = raw / p;
+    return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p;
+}
+
+type Domain = { t0: number; lo: number; hi: number };
+
+/* The chart's window, carried to each new one on a spring rather than
+   jumped to, so switching range or unit slides and rescales the line. */
+function useDomainSpring(target: Domain): Domain {
+    const [shown, setShown] = useState(target);
+    const at = useRef(shown);
+    at.current = shown;
+    useEffect(() => {
+        const a = at.current;
+        if (a.t0 === target.t0 && a.lo === target.lo && a.hi === target.hi) return;
+        if (reducedMotion()) return setShown(target);
+        return springTo(e => setShown({ t0: a.t0 + (target.t0 - a.t0) * e, lo: a.lo + (target.lo - a.lo) * e, hi: a.hi + (target.hi - a.hi) * e }), 9);
+    }, [target.t0, target.lo, target.hi]);
+    return shown;
+}
+
+/* Every weighing on a smooth line up to today, read by sliding along it. */
 function WeightChart({ weights, unit }: { weights: WeightEntry[]; unit: WeightUnit }) {
     const box = useRef<HTMLDivElement>(null);
+    const clipId = useId();
     const [W, setW] = useState(600);
+    const [range, setRange] = useState<RangeId>('90');
     const scrub = useScrub();
+    const now = useMemo(() => Date.now(), []);
     useEffect(() => {
         const el = box.current;
         if (!el) return;
@@ -151,78 +211,133 @@ function WeightChart({ weights, unit }: { weights: WeightEntry[]; unit: WeightUn
         ro.observe(el);
         return () => ro.disconnect();
     }, []);
-    if (weights.length < 2) return null;
 
-    const H = 168;
+    const H = 188;
     const LEFT = 40;
     const RIGHT = 20;
     const TOP = 14;
     const BASE = H - 26;
     const plotW = W - LEFT - RIGHT;
+    const t1 = Math.max(now, weights.length ? weights[weights.length - 1].time : now);
     const vals = weights.map(w => toUnit(w.kg, unit));
-    let lo = Math.min(...vals);
-    let hi = Math.max(...vals);
-    // At least a couple of units tall, so a flat run doesn't look like a cliff.
-    const pad = Math.max((hi - lo) * 0.15, 1);
-    lo -= pad;
-    hi += pad;
-    const t0 = weights[0].time;
-    const t1 = weights[weights.length - 1].time;
-    const span = Math.max(1, t1 - t0);
-    const x = (t: number) => LEFT + ((t - t0) / span) * plotW;
-    const y = (v: number) => BASE - ((v - lo) / (hi - lo)) * (BASE - TOP);
-    const d = weights.map((w, i) => `${i ? 'L' : 'M'}${x(w.time).toFixed(1)},${y(vals[i]).toFixed(1)}`).join(' ');
-    const grid = [lo + pad, (lo + hi) / 2, hi - pad];
 
+    // Where the window should be: its start, and a value range wide enough for
+    // the weighings in it (or the last one before it, when none fall inside).
+    const target = useMemo<Domain>(() => {
+        const days = RANGES.find(r => r.id === range)!.days;
+        const first = weights.length ? weights[0].time : t1 - 30 * DAY;
+        const t0 = days ? t1 - days * DAY : Math.min(first - Math.max((t1 - first) * 0.05, DAY), t1 - 7 * DAY);
+        let inView = vals.filter((_, i) => weights[i].time >= t0);
+        if (!inView.length) {
+            const before = weights.filter(w => w.time < t0).length;
+            inView = before ? [vals[before - 1]] : [];
+        }
+        if (!inView.length) return { t0, lo: 0, hi: 1 };
+        const min = Math.min(...inView);
+        const max = Math.max(...inView);
+        // At least a few units tall, so a flat run doesn't look like a cliff.
+        const pad = Math.max((max - min) * 0.2, unit === 'lb' ? 3 : 1.5);
+        return { t0, lo: Math.floor(min - pad), hi: Math.ceil(max + pad) };
+    }, [range, weights, unit, t1]);
+    const dom = useDomainSpring(target);
+
+    // The line draws on from the left once, easing to a stop.
+    const [reveal, setReveal] = useState(() => (reducedMotion() ? 1 : 0));
+    useEffect(() => (reducedMotion() ? undefined : springTo(setReveal, 7)), []);
+
+    if (weights.length < 1) return null;
+
+    const x = (t: number) => LEFT + ((t - dom.t0) / (t1 - dom.t0)) * plotW;
+    const y = (v: number) => BASE - ((v - dom.lo) / (dom.hi - dom.lo)) * (BASE - TOP);
+    const pts = weights.map((w, i) => ({ x: x(w.time), y: y(vals[i]) }));
+    const line = smoothPath(pts);
+    const last = pts[pts.length - 1];
+    const area = pts.length > 1 ? `${line} L${last.x.toFixed(1)},${BASE} L${pts[0].x.toFixed(1)},${BASE} Z` : '';
+
+    const step = niceStep((target.hi - target.lo) / 5);
+    const grid: number[] = [];
+    for (let g = Math.ceil(target.lo / step) * step; g <= target.hi; g += step) grid.push(Math.round(g * 100) / 100);
+
+    const visible = weights.map((_, i) => i).filter(i => weights[i].time >= target.t0);
     const cx = scrub.x === null ? null : Math.min(LEFT + plotW, Math.max(LEFT, scrub.x));
     let near = -1;
     if (cx !== null) {
         let best = Infinity;
-        weights.forEach((w, i) => {
-            const dist = Math.abs(x(w.time) - cx);
+        for (const i of visible) {
+            const dist = Math.abs(pts[i].x - cx);
             if (dist < best) {
                 best = dist;
                 near = i;
             }
-        });
+        }
     }
     const hit = near >= 0 ? weights[near] : null;
-    const hx = hit ? x(hit.time) : 0;
+    const hx = hit ? pts[near].x : 0;
     const onRight = hx < W / 2;
+    const hidden = (t: number) => t < dom.t0;
 
     return (
-        <div ref={box} className="relative -mx-4 md:-mx-6 cursor-crosshair" style={{ touchAction: 'pan-y' }} {...scrub.handlers}>
-            <svg width={W} height={H} className="block tabular-nums select-none" role="img" aria-label={tr('Body weight over time; press and slide along it to read each weighing')}>
-                {grid.map(g => (
-                    <g key={g}>
-                        <line x1={LEFT} x2={LEFT + plotW} y1={y(g)} y2={y(g)} className="tl-grid" />
-                        <text x={LEFT - 6} y={y(g) + 4} className="tl-axis" textAnchor="end">
-                            {Math.round(g)}
-                        </text>
-                    </g>
+        <div>
+            <div role="group" aria-label={tr('How far back')} className="mb-2 flex justify-end gap-0.5">
+                {RANGES.map(o => (
+                    <button
+                        key={o.id}
+                        type="button"
+                        aria-pressed={o.id === range}
+                        onClick={() => setRange(o.id)}
+                        className={`h-7 rounded-full px-3 text-xs font-medium tabular-nums transition-colors ${o.id === range ? 'bg-[var(--surface-muted)] text-[var(--text)]' : muted}`}
+                    >
+                        {o.id === 'all' ? tr('All') : o.label}
+                    </button>
                 ))}
-                <text x={LEFT} y={H - 8} className="tl-axis" textAnchor="start">
-                    {dateOf(t0)}
-                </text>
-                <text x={LEFT + plotW} y={H - 8} className="tl-axis" textAnchor="end">
-                    {dateOf(t1)}
-                </text>
-                <path d={d} fill="none" stroke="var(--accent)" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="chart-appear" />
-                {weights.length <= 60 &&
-                    weights.map((w, i) => <circle key={w.id} cx={x(w.time)} cy={y(vals[i])} r={3} fill="var(--bg)" stroke="var(--accent)" strokeWidth={2} />)}
-                {hit && (
-                    <g>
-                        <line x1={hx} x2={hx} y1={TOP} y2={BASE} stroke="var(--text)" strokeWidth={1} opacity={0.5} />
-                        <circle cx={hx} cy={y(vals[near])} r={5} fill="var(--accent)" stroke="var(--bg)" strokeWidth={2} />
+            </div>
+            <div ref={box} className="relative -mx-4 md:-mx-6 cursor-crosshair" style={{ touchAction: 'pan-y' }} {...scrub.handlers}>
+                <svg width={W} height={H} className="block tabular-nums select-none" role="img" aria-label={tr('Body weight over time; press and slide along it to read each weighing')}>
+                    <defs>
+                        <clipPath id={clipId}>
+                            <rect x={LEFT} y={0} width={(plotW + 6) * reveal} height={H} />
+                        </clipPath>
+                    </defs>
+                    {grid.map(g => (
+                        <g key={g} className="chart-appear">
+                            <line x1={LEFT} x2={LEFT + plotW} y1={y(g)} y2={y(g)} className="tl-grid" />
+                            <text x={LEFT - 6} y={y(g) + 4} className="tl-axis" textAnchor="end">
+                                {g}
+                            </text>
+                        </g>
+                    ))}
+                    <text x={LEFT} y={H - 8} className="tl-axis" textAnchor="start">
+                        {dateOf(target.t0)}
+                    </text>
+                    <text x={LEFT + plotW} y={H - 8} className="tl-axis" textAnchor="end">
+                        {dateOf(t1)}
+                    </text>
+                    <g clipPath={`url(#${clipId})`}>
+                        {area && <path d={area} fill="var(--accent)" opacity={0.08} />}
+                        {line && <path d={line} fill="none" stroke="var(--accent)" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />}
+                        {/* The last weighing held flat to today, dashed: not weighed since. */}
+                        {x(t1) - last.x > 4 && (
+                            <line x1={last.x} x2={x(t1)} y1={last.y} y2={last.y} stroke="var(--accent)" strokeWidth={1.5} strokeDasharray="2 4" strokeLinecap="round" opacity={0.6} />
+                        )}
+                        {visible.length <= 60 &&
+                            weights.map((w, i) =>
+                                hidden(w.time) ? null : <circle key={w.id} cx={pts[i].x} cy={pts[i].y} r={3} fill="var(--bg)" stroke="var(--accent)" strokeWidth={2} />,
+                            )}
                     </g>
+                    {hit && (
+                        <g>
+                            <line x1={hx} x2={hx} y1={TOP} y2={BASE} stroke="var(--text)" strokeWidth={1} opacity={0.5} />
+                            <circle cx={hx} cy={pts[near].y} r={5} fill="var(--accent)" stroke="var(--bg)" strokeWidth={2} />
+                        </g>
+                    )}
+                </svg>
+                {hit && (
+                    <div className="chart-readout pointer-events-none absolute top-1" style={onRight ? { left: hx + 10 } : { right: W - hx + 10 }} aria-live="polite">
+                        <p className="font-medium tabular-nums text-[var(--text)]">{`${fmt(hit.kg, unit)} ${unit}`}</p>
+                        <p className="whitespace-nowrap text-[var(--text-muted)]">{`${dateOf(hit.time)}, ${clockOf(hit.time)}`}</p>
+                    </div>
                 )}
-            </svg>
-            {hit && (
-                <div className="chart-readout pointer-events-none absolute top-1" style={onRight ? { left: hx + 10 } : { right: W - hx + 10 }} aria-live="polite">
-                    <p className="font-medium tabular-nums text-[var(--text)]">{`${fmt(hit.kg, unit)} ${unit}`}</p>
-                    <p className="whitespace-nowrap text-[var(--text-muted)]">{`${dateOf(hit.time)}, ${clockOf(hit.time)}`}</p>
-                </div>
-            )}
+            </div>
         </div>
     );
 }
@@ -283,6 +398,8 @@ export function WeightLog() {
     const month = latest ? weights.filter(w => w.time <= latest.time - 30 * 86400_000).pop() : undefined;
     const change = latest && month ? toUnit(latest.kg, unit) - toUnit(month.kg, unit) : null;
     const newestFirst = [...weights].reverse();
+    // The big number counts to the other unit instead of jumping there.
+    const heroShown = useSpring(latest ? Math.round(toUnit(latest.kg, unit) * 10) / 10 : 0);
 
     return (
         <div>
@@ -341,7 +458,7 @@ export function WeightLog() {
                 <>
                     <section className="mb-8">
                         <div className="flex items-baseline gap-3">
-                            <span className={`text-3xl font-semibold tabular-nums ${on}`}>{fmt(latest.kg, unit)}</span>
+                            <span className={`text-3xl font-semibold tabular-nums ${on}`}>{heroShown.toFixed(1)}</span>
                             <span className={`text-sm ${muted}`}>{unit}</span>
                             {change !== null && (
                                 <span className={`ms-auto text-sm tabular-nums ${muted}`}>
