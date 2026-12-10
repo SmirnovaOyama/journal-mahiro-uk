@@ -484,7 +484,7 @@ function HomeScreenStage({ active }: { active: boolean }) {
     const ios = onTouch();
     const rows: [ReactNode, string][] = [
         [ios ? <ShareUp size={20} /> : <MoreV size={20} />, ios ? 'Share' : 'Menu'],
-        [<AddSquare size={20} />, 'Add to Home Screen'],
+        [<AddSquare size={20} />, ios ? 'Add to Home Screen' : 'Install app'],
     ];
     return (
         <div className="flex w-full max-w-[18rem] flex-col items-center">
@@ -605,7 +605,7 @@ const SCREENS: Screen[] = [
                   title: 'Add to Home Screen',
                   body: clearsUnvisited()
                       ? 'Opened from the Home Screen, Oyama Journal fills the screen, and Safari won’t delete your journal'
-                      : 'Opened from the Home Screen, Oyama Journal fills the screen',
+                      : 'Opened from the Home Screen, Oyama Journal fills the screen, and the browser won’t delete your journal to free up space',
                   stage: (active: boolean) => <HomeScreenStage active={active} />,
               },
           ]

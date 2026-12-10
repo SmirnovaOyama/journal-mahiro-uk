@@ -936,7 +936,8 @@ const zh: Record<string, string> = {
     'Private by default': '預設就是私密的',
     'Install': '安裝',
     'Opened from the Home Screen, Oyama Journal fills the screen, and Safari won’t delete your journal': '從主畫面開啟 Oyama Journal 時，它會全螢幕顯示，Safari 也不會自動刪除您的日誌',
-    'Opened from the Home Screen, Oyama Journal fills the screen': '從主畫面開啟 Oyama Journal 時，它會全螢幕顯示',
+    'Opened from the Home Screen, Oyama Journal fills the screen, and the browser won’t delete your journal to free up space': '從主畫面開啟 Oyama Journal 時，它會全螢幕顯示，瀏覽器清理空間時也不會刪掉您的日誌',
+    'Install app': '安裝應用程式',
     'Menu': '選單',
     'Oyama Journal is for information only and is not advice, so start low, test what you have, and don’t use alone': 'Oyama Journal 僅供參考，不是建議，所以請從低劑量開始、檢驗手上的東西、不要獨自使用',
 
