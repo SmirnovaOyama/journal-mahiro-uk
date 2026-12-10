@@ -25,6 +25,7 @@ const days = (): Day[] => [
             tr('A source’s name, such as PubChem, is no longer split across two lines; it moves to the next line whole.'),
             tr('On a phone, the intro now suggests adding the site to the Home Screen, right after the language.'),
             tr('Opened from the Home Screen on an iPad, the app no longer slips down and leaves an empty band at the top.'),
+            tr('Pulling the page down at the top no longer drags it away from the sidebar; it stays put.'),
         ],
     },
     {
