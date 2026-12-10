@@ -867,6 +867,8 @@ const zh: Record<string, string> = {
     '{0}: {1} sessions': '{0}：{1} 个场次',
     'Substances': '物质',
     '{0}, last {1}': '{0}，上次 {1}',
+    'Last {0}': '上次 {0}',
+    'On Overview, each substance is one row: its sessions over the same months or days as the chart, how many, and its tolerance now. Pressing a column of the chart makes the count and every row read that month or day.': '在概览里，每种物质占一行：与图表同样按月或按天排列的场次、场次数和当前耐受性。按住图表的一列，场次数和每一行都会显示那个月或那天的数字。',
     'Nothing logged in this period.': '这段期间没有记录。',
     '1 dose': '1 次用药',
     '{0} doses': '{0} 次用药',

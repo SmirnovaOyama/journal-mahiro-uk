@@ -17,6 +17,7 @@ const days = (): Day[] => [
     {
         date: '2026-12-10',
         lines: [
+            tr('On Overview, each substance is one row: its sessions over the same months or days as the chart, how many, and its tolerance now. Pressing a column of the chart makes the count and every row read that month or day.'),
             tr('Safer use is a new page, under Help in Search and in Settings: research first, testing with reagents and strips, dosage, a nasal spray calculator, routes, an allergy test, set and setting, not using alone, and aftercare.'),
             tr('A dose can be logged as taken over a while, such as a drink sipped over two hours; its curve runs on until after the last of it.'),
             tr('A swallowed dose can say how full your stomach was, and its curve starts later on a full one.'),
