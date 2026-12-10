@@ -19,7 +19,7 @@ export function addressLang(value: string | null | undefined): { lang: 'en' | 'z
 }
 
 /** The journal's tabs past its first, Overview, which is /journal itself. */
-export type JournalView = 'log' | 'stats' | 'tolerance' | 'weight' | 'hrt';
+export type JournalView = 'log' | 'tolerance' | 'weight' | 'hrt';
 
 export type Route =
     | { page: 'home' }
@@ -128,7 +128,8 @@ export function parse(path: string): Route {
     }
     if (parts[0] === 'journal') {
         if (parts[1] === 'log') return { page: 'journal', view: 'log' };
-        if (parts[1] === 'stats') return { page: 'journal', view: 'stats' };
+        // Stats became part of Overview; old links land there.
+        if (parts[1] === 'stats') return { page: 'journal' };
         if (parts[1] === 'tolerance') return { page: 'journal', view: 'tolerance' };
         if (parts[1] === 'weight') return { page: 'journal', view: 'weight' };
         if (parts[1] === 'hrt') return { page: 'journal', view: 'hrt' };

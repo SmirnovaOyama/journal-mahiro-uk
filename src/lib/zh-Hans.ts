@@ -1363,7 +1363,7 @@ const zh: Record<string, string> = {
     'Save|bookmark': '收藏',
     'Saved|bookmark': '已收藏',
     'Log|tab': '记录',
-    'The journal opens on Overview: what’s going on now with its curve, the last 30 days, tolerance up to today, what you took and when last, the latest sessions, and HRT and weight. The list of sessions is under Log.': '日志现在先打开概览：进行中的场次和它的曲线、近 30 天、到今天的耐受性、用过的物质和上次时间、最近的场次，以及 HRT 和体重。场次列表移到了“记录”。',
+    'The journal opens on Overview: the session going on with its curve, HRT and weight, tolerance up to today, and what was Stats. Each thing is now in one place: Stats is part of Overview, and Log is the list of sessions.': '日志现在先打开概览：进行中的场次和它的曲线、HRT 和体重、到今天的耐受性，以及原来的统计。每样东西只在一个地方：统计并进了概览，“记录”只放场次列表。',
     'Overview|tab': '概览',
     'This month': '本月',
     'Last session': '上次场次',

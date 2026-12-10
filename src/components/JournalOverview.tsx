@@ -1,28 +1,23 @@
 import { useMemo, type ReactNode } from 'react';
-import { fmtDose, unitText, type IndexEntry } from '../lib/data';
-import { colorOf, useHrt, useJournal, useWeights, type Session } from '../lib/journal';
+import type { IndexEntry } from '../lib/data';
+import { colorOf, useHrt, useJournal, useWeights } from '../lib/journal';
 import { useDetails } from '../lib/useIndex';
 import { useFeature } from '../lib/features';
 import { useWeight } from '../lib/store';
 import { dateLocale, tr } from '../lib/i18n';
-import { useSpring } from '../lib/spring';
 import type { Route } from '../lib/routes';
 import { planStatus } from '../hrt/plan';
 import { Link } from './Link';
 import { rowBleed } from './SettingsListItem';
-import { SessionChart, type ChartDose } from './SessionChart';
-import { StackedBars, type Bucket } from './StackedBars';
 import { ToleranceChart } from './ToleranceChart';
 import { amountOf as hrtAmount, drugName } from './HrtLog';
 import { ChevronRight } from './icons';
 
 /* The journal's first tab, after PsychonautWiki Journal's: the session
-   going on and its curve; the last 30 days as one column a day; tolerance
-   from every dose up to today, one row a substance; what was taken in
-   those 30 days and when last; the latest sessions; and HRT and weight as
-   one row each. Built of the site's own parts (group headings, divided
-   rows, the Stats columns, the session tolerance chart), so it reads as
-   the tabs it leads to. Each section's heading opens the tab it sums up. */
+   going on (only here, not under Log), the numbers that were the Stats tab,
+   tolerance from every dose up to today with one row a substance, and HRT
+   and weight as one row each. Each thing is in one place only: the session
+   list is Log's, a substance's detail the Tolerance tab's. */
 
 const DAY = 86_400_000;
 const muted = 'text-[var(--text-muted)]';
@@ -64,29 +59,17 @@ function Row({ to, title, sub, value }: { to: Route; title: ReactNode; sub?: Rea
 export function JournalOverview({
     byId,
     now,
-    sessions,
-    live,
-    liveRow,
-    liveDoses,
-    recent,
-    buckets,
+    current,
+    stats,
     names,
-    ago,
 }: {
     byId: Map<string, IndexEntry>;
     now: number;
-    /** Newest first. */
-    sessions: Session[];
-    live: Session | null;
-    /** The live session's row, as the Log tab draws it. */
-    liveRow: ReactNode;
-    liveDoses: ChartDose[];
-    /** The latest past sessions' rows, as the Log tab draws them. */
-    recent: ReactNode;
-    buckets: Bucket[];
+    /** The session going on, with its curve and what goes with it. */
+    current: ReactNode;
+    /** Sessions over a span, the most used and each substance. */
+    stats: ReactNode;
     names: (substance: string) => string;
-    /** "3 days ago". */
-    ago: (t: number, now: number) => string;
 }) {
     const { data } = useJournal();
     const hrtOn = useFeature('hrt');
@@ -94,27 +77,6 @@ export function JournalOverview({
     const { weights } = useWeights();
     const { unit } = useWeight();
     const color = (x: string) => colorOf(data, x);
-
-    // The last 30 days: how many sessions, and each substance in them.
-    const from = now - 30 * DAY;
-    const month = sessions.filter(s => s.start >= from && s.start <= now);
-    const count = Math.round(useSpring(month.length));
-    const rows = useMemo(() => {
-        const m = new Map<string, { n: number; sum: number; unit: string; mixed: boolean; last: number }>();
-        for (const i of data.ingestions) {
-            if (i.time < from || i.time > now) continue;
-            const r = m.get(i.substance) ?? { n: 0, sum: 0, unit: '', mixed: false, last: 0 };
-            r.n++;
-            if (i.dose != null) {
-                if (r.sum && r.unit !== i.unit) r.mixed = true;
-                r.sum += i.dose;
-                r.unit = i.unit;
-            }
-            r.last = Math.max(r.last, i.time);
-            m.set(i.substance, r);
-        }
-        return [...m.entries()].sort((a, b) => b[1].last - a[1].last);
-    }, [data.ingestions, from, now]);
 
     // Tolerance: every dose far enough back for the slowest to have faded.
     const doses = useMemo(() => data.ingestions.filter(i => i.time <= now && i.time >= now - (30 + 80) * DAY), [data.ingestions, now]);
@@ -133,60 +95,10 @@ export function JournalOverview({
 
     return (
         <div>
-            {live && (
-                <section className="mb-9">
-                    <Heading label={tr('Current')} />
-                    <div className="settings-section">{liveRow}</div>
-                    <div className="mt-3">
-                        <SessionChart doses={liveDoses} now={now} />
-                    </div>
-                </section>
-            )}
-
-            <section className="mb-9">
-                <Heading label={tr('Last 30 days')} to={{ page: 'journal', view: 'stats' }} />
-                <p className="flex items-baseline gap-2">
-                    <span className="font-display font-light text-[2.5rem] leading-none tracking-[-0.03em] tabular-nums text-[var(--text)]">{count}</span>
-                    <span className={`text-sm ${muted}`}>{month.length === 1 ? tr('session') : tr('sessions')}</span>
-                </p>
-                <div className="mt-4">
-                    <StackedBars buckets={buckets} names={names} idle={'\u00a0'} />
-                </div>
-            </section>
-
-            {ids.length > 0 && (
-                <section className="mb-9">
-                    <Heading label={tr('Tolerance')} to={{ page: 'journal', view: 'tolerance' }} />
-                    <div className="mt-2">
-                        <ToleranceChart doses={doses} details={details} here={now} now={now} days={30} colors={color} names={names} atNow />
-                    </div>
-                </section>
-            )}
-
-            {rows.length > 0 && (
-                <section className="mb-9">
-                    <Heading label={tr('Substances')} to={{ page: 'journal', view: 'stats' }} />
-                    <div className="settings-section">
-                        {rows.slice(0, 5).map(([k, r]) => (
-                            <Row
-                                key={k}
-                                to={{ page: 'journal', substance: k }}
-                                title={names(k)}
-                                sub={tr('{0}, last {1}', { 0: r.n === 1 ? tr('1 dose') : tr('{0} doses', { 0: r.n }), 1: ago(r.last, now) })}
-                                value={r.sum && !r.mixed ? `${fmtDose(r.sum)} ${unitText(r.unit)}` : undefined}
-                            />
-                        ))}
-                    </div>
-                </section>
-            )}
-
-            <section className="mb-9">
-                <Heading label={tr('Sessions')} to={{ page: 'journal', view: 'log' }} />
-                <div className="settings-section">{recent}</div>
-            </section>
+            {current}
 
             {((hrtOn && next) || latest) && (
-                <section>
+                <section className="mb-9">
                     <div className="settings-section">
                         {hrtOn && next && (
                             <Row
@@ -200,6 +112,17 @@ export function JournalOverview({
                     </div>
                 </section>
             )}
+
+            {ids.length > 0 && (
+                <section className="mb-9">
+                    <Heading label={tr('Tolerance')} to={{ page: 'journal', view: 'tolerance' }} />
+                    <div className="mt-2">
+                        <ToleranceChart doses={doses} details={details} here={now} now={now} days={30} colors={color} names={names} atNow />
+                    </div>
+                </section>
+            )}
+
+            {stats}
         </div>
     );
 }

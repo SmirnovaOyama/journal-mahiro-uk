@@ -524,11 +524,10 @@ export function Journal({
     return <JournalHome index={index} byId={byId} view={view} />;
 }
 
-const JOURNAL_TAB_ORDER = ['overview', 'log', 'stats', 'tolerance', 'weight', 'hrt'] as const;
+const JOURNAL_TAB_ORDER = ['overview', 'log', 'tolerance', 'weight', 'hrt'] as const;
 const JOURNAL_TABS = [
     { id: 'overview', label: 'Overview' },
     { id: 'log', label: 'Log' },
-    { id: 'stats', label: 'Stats' },
     { id: 'tolerance', label: 'Tolerance' },
     { id: 'weight', label: 'Weight' },
     { id: 'hrt', label: 'HRT' },
@@ -565,7 +564,7 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
     const details = useDetails(latest ? latest.ingestions : [], byId);
     const live = latest && !sessionOver(latest, details, now) ? latest : null;
     const color = (s: string) => colorOf(data, s);
-    const previous = sessions.filter(s => s !== live && (!onlyStarred || data.meta?.[s.id]?.favorite));
+    const previous = sessions.filter(s => (!onlyStarred || data.meta?.[s.id]?.favorite));
     // Each year its own heading once the record runs past this one.
     const years = new Map<number, Session[]>();
     for (const s of previous) {
@@ -576,6 +575,62 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
     const thisYear = new Date().getFullYear();
 
     const count = sessions.length;
+    // The session going on: its curve, what mixes badly and the ways to
+    // more, at the top of Overview.
+    const liveSection = live && (
+        <section className="mb-9">
+            <h2 className="group-heading mb-1">{tr('Current')}</h2>
+            <div className="settings-section">
+                <SessionRow s={live} data={data} byId={byId} now={now} />
+            </div>
+            <div className="mt-3">
+                <SessionChart doses={chartDoses(live, details, color)} now={now} />
+                <ChartCaption doses={chartDoses(live, details, color)} now={now} />
+                <AlcoholLine s={live} now={now} />
+                <ParacetamolLine doses={live.ingestions} now={now} />
+            </div>
+            <div className="mt-3">
+                <Interactions pairs={pairsOf(live, byId, details, matrix).filter(p => RANK[p.verdict] >= RANK.Caution)} />
+            </div>
+            {/* Thinking of adding something: check it against what's already in. */}
+            <Link
+                to={{ page: 'mix', ids: substancesOf(live).filter(x => byId.has(x)) }}
+                className={`${headerActionAccent} tap-target -ms-2.5 !h-auto min-h-8 py-1 mt-2 no-underline`}
+            >
+                {tr('See the risks of mixing with {0}', { 0: andList(substancesOf(live).map(x => nameOf(x, live, byId))) })}
+                <ChevronRight size={15} />
+            </Link>
+            {/* The same night on one calm screen, large, for the hours it lasts. */}
+            {nowOn && (
+                <p className="mt-1">
+                    <Link to={{ page: 'now' }} className={`${headerActionAccent} tap-target -ms-2.5 !h-auto min-h-8 py-1 no-underline`}>
+                        {tr('Show this session full screen, for others to see or to do more')}
+                        <ChevronRight size={15} />
+                    </Link>
+                </p>
+            )}
+            {/* Sharing this session with someone trusted: its own page, where the
+                link, the check-ins and stopping all are (ShareNight). */}
+            {shareOn && (
+                <p className="mt-1">
+                    <Link
+                        to={{ page: 'journal', session: live.id }}
+                        className={`${headerActionAccent} tap-target -ms-2.5 !h-auto min-h-8 py-1 no-underline`}
+                        onClick={() => {
+                            openAtShare = true;
+                        }}
+                    >
+                        {shared ? tr('Shared until {0}: sharing options', { 0: clock(shared.expires) }) : tr('Share this session with someone you trust')}
+                        <ChevronRight size={15} />
+                    </Link>
+                </p>
+            )}
+            {/* And if it goes wrong tonight, the way there is one tap from here. */}
+            <p className="footnote">
+                <Link to={{ page: 'emergency' }}>{tr('If something goes wrong: what to do until help arrives')}</Link>
+            </p>
+        </section>
+    );
     const tab = view ?? 'overview';
     const anim = useSwitchAnimation(tab, JOURNAL_TAB_ORDER);
     return (
@@ -677,27 +732,15 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
                         <HrtLog now={now} adding={hrtAdding} setAdding={setHrtAdding} />
                     ) : view === 'weight' ? (
                         <WeightLog />
-                    ) : view === 'stats' ? (
-                        <Stats byId={byId} now={now} />
                     ) : view === 'tolerance' ? (
                         <TolerancePanel byId={byId} now={now} names={x => nameOf(x, data.ingestions, byId)} since={since} />
                     ) : !view && count > 0 ? (
                         <JournalOverview
                             byId={byId}
                             now={now}
-                            sessions={sessions}
-                            live={live}
-                            liveRow={live && <SessionRow s={live} data={data} byId={byId} now={now} />}
-                            liveDoses={live ? chartDoses(live, details, color) : []}
-                            recent={sessions
-                                .filter(s => s !== live)
-                                .slice(0, 3)
-                                .map(s => (
-                                    <SessionRow key={s.id} s={s} data={data} byId={byId} />
-                                ))}
-                            buckets={bucketsOf(sessions, '30', now, color, [...new Set(sessions.flatMap(substancesOf))])}
+                            current={liveSection}
+                            stats={<Stats byId={byId} now={now} />}
                             names={x => nameOf(x, data.ingestions, byId)}
-                            ago={ago}
                         />
                     ) : count === 0 ? (
                         adding ? null : (
@@ -718,60 +761,6 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
                         )
                     ) : (
                         <>
-                            {live && (
-                                <section className="mb-9">
-                                    <h2 className="group-heading mb-1">{tr('Current')}</h2>
-                                    <div className="settings-section">
-                                        <SessionRow s={live} data={data} byId={byId} now={now} />
-                                    </div>
-                                    <div className="mt-3">
-                                        <SessionChart doses={chartDoses(live, details, color)} now={now} />
-                                        <ChartCaption doses={chartDoses(live, details, color)} now={now} />
-                                        <AlcoholLine s={live} now={now} />
-                                        <ParacetamolLine doses={live.ingestions} now={now} />
-                                    </div>
-                                    <div className="mt-3">
-                                        <Interactions pairs={pairsOf(live, byId, details, matrix).filter(p => RANK[p.verdict] >= RANK.Caution)} />
-                                    </div>
-                                    {/* Thinking of adding something: check it against what's already in. */}
-                                    <Link
-                                        to={{ page: 'mix', ids: substancesOf(live).filter(x => byId.has(x)) }}
-                                        className={`${headerActionAccent} tap-target -ms-2.5 !h-auto min-h-8 py-1 mt-2 no-underline`}
-                                    >
-                                        {tr('See the risks of mixing with {0}', { 0: andList(substancesOf(live).map(x => nameOf(x, live, byId))) })}
-                                        <ChevronRight size={15} />
-                                    </Link>
-                                    {/* The same night on one calm screen, large, for the hours it lasts. */}
-                                    {nowOn && (
-                                        <p className="mt-1">
-                                            <Link to={{ page: 'now' }} className={`${headerActionAccent} tap-target -ms-2.5 !h-auto min-h-8 py-1 no-underline`}>
-                                                {tr('Show this session full screen, for others to see or to do more')}
-                                                <ChevronRight size={15} />
-                                            </Link>
-                                        </p>
-                                    )}
-                                    {/* Sharing this session with someone trusted: its own page, where the
-                                        link, the check-ins and stopping all are (ShareNight). */}
-                                    {shareOn && (
-                                        <p className="mt-1">
-                                            <Link
-                                                to={{ page: 'journal', session: live.id }}
-                                                className={`${headerActionAccent} tap-target -ms-2.5 !h-auto min-h-8 py-1 no-underline`}
-                                                onClick={() => {
-                                                    openAtShare = true;
-                                                }}
-                                            >
-                                                {shared ? tr('Shared until {0}: sharing options', { 0: clock(shared.expires) }) : tr('Share this session with someone you trust')}
-                                                <ChevronRight size={15} />
-                                            </Link>
-                                        </p>
-                                    )}
-                                    {/* And if it goes wrong tonight, the way there is one tap from here. */}
-                                    <p className="footnote">
-                                        <Link to={{ page: 'emergency' }}>{tr('If something goes wrong: what to do until help arrives')}</Link>
-                                    </p>
-                                </section>
-                            )}
 
                             {/* Below the session going on, which comes first. */}
                             <PatternNotes byId={byId} now={now} />
@@ -781,7 +770,7 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
                                 [...years.entries()].map(([y, list], k) => (
                                     <section key={y} className="mb-8">
                                         <h2 className="group-heading mb-1">
-                                            {k === 0 && (y === thisYear || years.size === 1) ? (live ? tr('Previous') : onlyStarred ? tr('Favourites') : tr('Sessions')) : String(y)}
+                                            {k === 0 && (y === thisYear || years.size === 1) ? (onlyStarred ? tr('Favourites') : tr('Sessions')) : String(y)}
                                         </h2>
                                         <div className="settings-section">
                                             {list.map(s => (
