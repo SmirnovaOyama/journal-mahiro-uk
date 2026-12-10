@@ -2444,6 +2444,7 @@ const zh: Record<string, string> = {
     'od.mahiro.uk and trip.mahiro.uk are closing and lead to journal.mahiro.uk.': 'od.mahiro.uk 和 trip.mahiro.uk 停用，改为跳到 journal.mahiro.uk。',
     'A source’s name, such as PubChem, is no longer split across two lines; it moves to the next line whole.': '来源名称（比如 PubChem）不会再被拆成两行，放不下时整个换到下一行。',
     'On a phone, the intro now suggests adding the site to the Home Screen, right after the language.': '在手机上，引导页选完语言后就会建议把本站添加到主屏幕。',
+    'Opened from the Home Screen on an iPad, the app no longer slips down and leaves an empty band at the top.': '从主屏幕打开时，iPad 上的应用不会再往下滑，顶部也不会再留出一大块空白',
 };
 
 export default zh;
