@@ -630,8 +630,8 @@ export function IngestionForm({
                         {/* Swallowed: how full the stomach was, which holds back when it starts. */}
                         {swallowed && (
                             <div className="mt-3">
-                                <span className={label}>{tr('Stomach')}</span>
-                                <div className="flex flex-wrap gap-2" role="group" aria-label={tr('Stomach')}>
+                                <span className={label}>{tr('Stomach fullness')}</span>
+                                <div className="flex flex-wrap gap-2" role="group" aria-label={tr('Stomach fullness')}>
                                     {STOMACHS.map(f => (
                                         <button
                                             type="button"
@@ -717,8 +717,8 @@ export function IngestionForm({
                         )}
                         {before.length > 0 && (
                             <div className="mt-3">
-                                <span className={label}>{tr('Taken before')}</span>
-                                <div className="flex flex-wrap gap-2" role="group" aria-label={tr('Taken before')}>
+                                <span className={label}>{tr('Previous doses')}</span>
+                                <div className="flex flex-wrap gap-2" role="group" aria-label={tr('Previous doses')}>
                                     {before.map(b => {
                                         const on = typed === b.dose && unit === b.unit && (purity ?? undefined) === b.purity;
                                         return (
@@ -835,11 +835,11 @@ export function IngestionForm({
                         {/* Taken over a while (a drink sipped, a joint passed
                             round): until when, and the curve is spread out to it. */}
                         <label className="mt-4 flex items-center justify-between gap-3 text-sm text-[var(--text)]">
-                            <span>{tr('Taken over a while')}</span>
+                            <span>{tr('Taken over a period')}</span>
                             <Switch
                                 checked={end != null}
                                 onChange={on => setEnd(on ? Math.min(time + 3600_000, Math.max(Date.now(), time + 15 * 60_000)) : undefined)}
-                                label={tr('Taken over a while')}
+                                label={tr('Taken over a period')}
                             />
                         </label>
                         {end != null && (

@@ -149,7 +149,7 @@ export function SessionMap({ sessions, data }: { sessions: Session[]; data: Jour
     if (!pinned.length)
         return (
             <section className="mb-8" ref={box}>
-                <p className={`text-sm ${muted}`}>{tr('No session is pinned to a place yet. On a session’s page, Pin here keeps where you are.')}</p>
+                <p className={`text-sm ${muted}`}>{tr('No session is pinned to a place yet. On a session’s page, Pin location records where you are.')}</p>
             </section>
         );
     const tiles: { x: number; y: number; src: string; key: string }[] = [];

@@ -53,7 +53,7 @@ export function PlaceField({
                     onChange={e => onChange({ place: e.target.value })}
                 />
                 {pinned ? (
-                    <button type="button" className={`${headerAction} -me-2.5 tabular-nums`} onClick={() => onChange({ lat: undefined, lon: undefined })} aria-label={tr('Forget where it was')}>
+                    <button type="button" className={`${headerAction} -me-2.5 tabular-nums`} onClick={() => onChange({ lat: undefined, lon: undefined })} aria-label={tr('Clear location')}>
                         <Pin size={16} />
                         {tr('Pinned')}
                         <Close size={14} />
@@ -61,7 +61,7 @@ export function PlaceField({
                 ) : (
                     <button type="button" className={`${headerAction} -me-2.5`} onClick={ask} disabled={asking}>
                         {asking ? <WaitMark /> : <Pin size={16} />}
-                        {tr('Pin here')}
+                        {tr('Pin location')}
                     </button>
                 )}
             </div>

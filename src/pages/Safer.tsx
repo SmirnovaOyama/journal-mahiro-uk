@@ -39,7 +39,7 @@ interface Topic {
 function topics(): Record<SaferTopic, Topic> {
     return {
         research: {
-            title: tr('Look it up first'),
+            title: tr('Research first'),
             hint: tr('Doses, timing and what it doesn’t mix with'),
             lines: [
                 tr('Before the first time, read its page: its doses, how long it lasts and what it doesn’t mix with'),
@@ -126,7 +126,7 @@ function topics(): Record<SaferTopic, Topic> {
             sources: [WIKI('Set_and_setting'), PW('Set_and_setting')],
         },
         others: {
-            title: tr('Not alone'),
+            title: tr('Not using alone'),
             hint: tr('Someone sober nearby who knows what you took'),
             lines: [
                 tr('Don’t use alone: have someone sober nearby who knows what you took and how much'),
@@ -141,7 +141,7 @@ function topics(): Record<SaferTopic, Topic> {
             sources: [PW('Responsible_drug_use')],
         },
         after: {
-            title: tr('Afterwards'),
+            title: tr('Aftercare'),
             hint: tr('Rest, write it down, and leave time between'),
             lines: [
                 tr('Rest, eat and drink water in the days after; a low mood after stimulants or MDMA is common, and it passes'),
@@ -237,12 +237,12 @@ export function SprayCalculator() {
         <section className="mt-8">
             <h2 className="group-heading mb-3">{tr('Calculator')}</h2>
             <div className="flex flex-col gap-3">
-                <Field id="spray-n" label={tr('Sprays counted')} unit="" value={sprays} onChange={setSprays} />
-                <Field id="spray-ml" label={tr('Liquid they made')} unit="mL" value={caught} onChange={setCaught} />
+                <Field id="spray-n" label={tr('Number of sprays')} unit="" value={sprays} onChange={setSprays} />
+                <Field id="spray-ml" label={tr('Volume collected')} unit="mL" value={caught} onChange={setCaught} />
                 {perSpray != null && <p className={`text-xs tabular-nums ${muted}`}>{tr('One spray is {0} mL.', { 0: round(perSpray) })}</p>}
-                <Field id="spray-mg" label={tr('Dissolved')} unit="mg" value={amount} onChange={setAmount} />
-                <Field id="spray-v" label={tr('In liquid')} unit="mL" value={liquid} onChange={setLiquid} />
-                <Field id="spray-want" label={tr('Dose you want')} unit="mg" value={want} onChange={setWant} />
+                <Field id="spray-mg" label={tr('Amount dissolved')} unit="mg" value={amount} onChange={setAmount} />
+                <Field id="spray-v" label={tr('Solvent volume')} unit="mL" value={liquid} onChange={setLiquid} />
+                <Field id="spray-want" label={tr('Target dose')} unit="mg" value={want} onChange={setWant} />
             </div>
             <div className="mt-4 flex flex-col gap-1.5 text-sm tabular-nums text-[var(--text)]" role="status">
                 {each != null && <p>{tr('Each spray has {0} mg.', { 0: round(each) })}</p>}
