@@ -31,6 +31,8 @@ export type Route =
     | { page: 'browse' }
     | { page: 'saved' }
     | { page: 'emergency' }
+    /** Using more safely: testing, doses, routes, not alone; `topic` one of SAFER_TOPICS. */
+    | { page: 'safer'; topic?: SaferTopic }
     /** How to read the drawings of molecules, from nothing. */
     | { page: 'structures' }
     /** The session going on, on one calm screen. */
@@ -43,6 +45,10 @@ export type Route =
     | { page: 'log'; id?: string; dose?: number; unit?: string; route?: string }
     | { page: 'journal'; session?: string; view?: JournalView; substance?: string }
     | { page: 'settings'; sub?: SettingsSub };
+
+/** The Safer use page's topics, each at /safer/<topic>. */
+export const SAFER_TOPICS = ['research', 'testing', 'dosage', 'spray', 'routes', 'allergy', 'setting', 'others', 'after'] as const;
+export type SaferTopic = (typeof SAFER_TOPICS)[number];
 
 /** Settings' own pages: its three groups, the pages a row opens, and the
  *  account's. */
@@ -111,6 +117,10 @@ export function parse(path: string): Route {
     if (parts[0] === 'browse') return { page: 'browse' };
     if (parts[0] === 'saved') return { page: 'saved' };
     if (parts[0] === 'emergency') return { page: 'emergency' };
+    if (parts[0] === 'safer') {
+        const topic = SAFER_TOPICS.find(t => t === parts[1]);
+        return topic ? { page: 'safer', topic } : { page: 'safer' };
+    }
     if (parts[0] === 'structures') return { page: 'structures' };
     if (parts[0] === 'now') return { page: 'now' };
     if (parts[0] === 'watch' && parts[1]) return { page: 'watch', id: parts[1] };
@@ -165,6 +175,8 @@ export function href(r: Route): string {
                     : '/journal';
         case 'watch':
             return `/watch/${encodeURIComponent(r.id)}`;
+        case 'safer':
+            return r.topic ? `/safer/${r.topic}` : '/safer';
         case 'log': {
             if (!r.id) return '/log';
             const amount = r.dose != null ? `/${encodeURIComponent(`${r.dose}${r.unit ?? ''}`)}` : '';

@@ -74,6 +74,7 @@ export const CloudOff = glyph('cloud-off', 'CloudOff');
 export const Users = glyph('users', 'Users');
 export const Calendar = glyph('calendar', 'Calendar');
 export const Clock = glyph('clock', 'Clock');
+export const Pin = glyph('pin', 'Pin');
 
 // Calibration methods
 export const Gauge = glyph('gauge', 'Gauge');

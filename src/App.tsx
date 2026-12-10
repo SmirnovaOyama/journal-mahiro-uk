@@ -9,6 +9,7 @@ import BottomNav from './components/BottomNav';
 import Doodle, { NAV_DOODLES } from './components/Doodle';
 import { Browse } from './pages/Browse';
 import { Emergency } from './pages/Emergency';
+import { Safer } from './pages/Safer';
 import { Home } from './pages/Home';
 import { Journal } from './pages/Journal';
 import { Kind } from './pages/Kind';
@@ -97,6 +98,8 @@ function AppContent() {
               ? `k:${route.category}`
               : route.page === 'settings'
                 ? `settings:${route.sub ?? ''}`
+                : route.page === 'safer'
+                  ? `safer:${route.topic ?? ''}`
                 : route.page === 'journal'
                   ? `journal:${route.session ?? route.substance ?? ''}`
                   : route.page;
@@ -164,6 +167,8 @@ function AppContent() {
                             <Substance id={route.id} index={index} byId={byId} />
                         ) : route.page === 'report' ? (
                             <Report id={route.id} />
+                        ) : route.page === 'safer' ? (
+                            <Safer topic={route.topic} />
                         ) : route.page === 'structures' ? (
                             <StructuresGuide />
                         ) : route.page === 'mix' ? (

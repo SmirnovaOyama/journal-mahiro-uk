@@ -1,5 +1,5 @@
 import { convertAmount, type Detail, type IndexEntry } from './data';
-import { courseFor } from './time';
+import { courseForDose } from './time';
 import { SESSION_GAP, sessionsOf, type Ingestion, type JournalData, type Session } from './journal';
 
 /* What the journal says back, worked out from what's in it. Nothing here
@@ -242,7 +242,7 @@ export function sessionEnd(s: Session, details: Record<string, Detail>) {
             const d = details[i.substance];
             // By its own route, or the longest any route lasts: never another
             // route's shorter timing.
-            const c = courseFor(d?.durationRows, i.route);
+            const c = courseForDose(d?.durationRows, i);
             // A level worked out from the half-life can run for days (lithium's
             // 24 h): it doesn't hold a session open past 12 hours, or a
             // medicine taken daily would make one session of every day.

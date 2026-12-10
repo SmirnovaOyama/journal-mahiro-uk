@@ -31,6 +31,14 @@ export interface Ingestion {
     /** When it was taken, ms since 1970. */
     time: number;
     note?: string;
+    /** Taken over a while, not at once (a drink sipped over two hours): when
+     *  the last of it was, ms. Its curve is drawn spread out over that time. */
+    end?: number;
+    /** Swallowed on how full a stomach: food delays when it starts (STOMACH in lib/time.ts). */
+    stomach?: Stomach;
+    /** How pure it was, in percent, where that was known or tested: `dose`
+     *  is then the pure amount, and what was weighed is dose ÷ purity. */
+    purity?: number;
     /** Starts a session of its own, though the last one ended less than
      *  SESSION_GAP before it: asked when it's logged after that one is over. */
     fresh?: boolean;
@@ -45,6 +53,11 @@ export interface SessionMeta {
     favorite?: boolean;
     /** On Shulgin's scale: '-', '±', '+', '++', '+++', '++++'. */
     rating?: string;
+    /** Where it was, as written. */
+    place?: string;
+    /** Where it was on a map, when the device was asked. */
+    lat?: number;
+    lon?: number;
     /** When it last changed, ms. Kept when everything else is cleared, so
      *  the clearing reaches the other devices too. */
     at?: number;
@@ -76,7 +89,19 @@ export interface JournalData {
     hrt?: HrtData;
     /** How it felt at a moment, written down then (Feeling). Deleted ones go in `gone`. */
     feels?: Feeling[];
+    /** Doses logged for someone else in a session (a friend's), kept apart
+     *  from the journal's own: never counted in tolerance, stats or the
+     *  warnings, only shown on the session they were taken in. Deleted ones
+     *  go in `gone`. */
+    others?: OtherDose[];
 }
+
+/** How full the stomach was when it was swallowed. */
+export type Stomach = 'empty' | 'quarter' | 'half' | 'full' | 'very';
+export const STOMACHS: Stomach[] = ['empty', 'quarter', 'half', 'full', 'very'];
+
+/** A dose someone else took: `who` is their name as written. */
+export type OtherDose = Ingestion & { who: string };
 
 /** How it felt at one moment of a session: a mark on Shulgin's scale, a few
  *  words, or both. It belongs to the session going on at its time (feelsOf),
@@ -137,6 +162,7 @@ export function cleanJournal(raw: unknown): JournalData {
         gone: obj(d.gone) as Record<string, number>,
         ...(cleanHrt(d.hrt) ? { hrt: cleanHrt(d.hrt) } : {}),
         ...(Array.isArray(d.feels) && d.feels.some(validFeeling) ? { feels: d.feels.filter(validFeeling).sort(byTime) } : {}),
+        ...(Array.isArray(d.others) && d.others.some(validOther) ? { others: d.others.filter(validOther).sort(byTime) } : {}),
     };
 }
 
@@ -152,6 +178,10 @@ function read(): JournalData {
     } catch {
         return empty();
     }
+}
+
+function validOther(o: unknown): o is OtherDose {
+    return valid(o) && typeof (o as OtherDose).who === 'string' && !!(o as OtherDose).who.trim();
 }
 
 function validWeight(w: unknown): w is WeightEntry {
@@ -259,6 +289,7 @@ export function useJournal() {
         const meta: Record<string, SessionMeta> = {};
         for (const k of Object.keys(data.meta ?? {})) meta[k] = { at: t };
         for (const f of data.feels ?? []) gone[f.id] = t;
+        for (const o of data.others ?? []) gone[o.id] = t;
         commit({ ...empty(), weights: data.weights, hrt: data.hrt, meta, gone });
     }, []);
     const replace = useCallback((next: JournalData) => commit(next), []);
@@ -312,6 +343,39 @@ export function feelsOf(s: Session, sessions: Session[], feels: Feeling[]): Feel
     const k = sessions.findIndex(x => x.id === s.id);
     const until = k > 0 ? sessions[k - 1].start : Infinity;
     return feels.filter(f => f.time >= s.start && f.time < until);
+}
+
+const NO_OTHERS: OtherDose[] = [];
+
+/** Doses logged for other people: added, changed and deleted like the
+ *  journal's own, in the same record, so they sync, export and import. */
+export function useOthers() {
+    const snapshot = useSyncExternalStore(subscribe, () => data);
+    const save = useCallback((o: Omit<OtherDose, 'id'> & { id?: string }) => {
+        const entry: OtherDose = { ...o, id: o.id ?? newId(), at: Date.now() };
+        const rest = (data.others ?? []).filter(x => x.id !== entry.id);
+        commit({ ...data, others: [...rest, entry].sort(byTime), colors: withColor(data, entry.substance) });
+        return entry;
+    }, []);
+    const remove = useCallback((id: string) => {
+        commit({ ...data, others: (data.others ?? []).filter(x => x.id !== id), gone: { ...(data.gone ?? {}), [id]: Date.now() } });
+    }, []);
+    return { others: snapshot.others ?? NO_OTHERS, save, remove };
+}
+
+/** Other people's doses taken during a session: from an hour before its
+ *  first dose (they may have started first) until the next session begins. */
+export function othersOf(s: Session, sessions: Session[], others: OtherDose[]): OtherDose[] {
+    const k = sessions.findIndex(x => x.id === s.id);
+    const until = k > 0 ? sessions[k - 1].start - 3600_000 : Infinity;
+    return others.filter(o => o.time >= s.start - 3600_000 && o.time < until);
+}
+
+/** The names doses were logged for before, most used first. */
+export function namesOf(others: OtherDose[]): string[] {
+    const n = new Map<string, number>();
+    for (const o of others) n.set(o.who, (n.get(o.who) ?? 0) + 1);
+    return [...n.entries()].sort((a, b) => b[1] - a[1]).map(([w]) => w);
 }
 
 const EMPTY_HRT = emptyHrt();
@@ -400,8 +464,26 @@ export function syncMerge(local: JournalData, remote: JournalData): JournalData 
     }
     const feels = [...feelById.values()].filter(f => !(f.id in gone)).sort(byTime);
 
+    const otherById = new Map<string, OtherDose>();
+    for (const o of remote.others ?? []) otherById.set(o.id, o);
+    for (const o of local.others ?? []) {
+        const r = otherById.get(o.id);
+        if (!r || (o.at ?? 0) > (r.at ?? 0)) otherById.set(o.id, o);
+    }
+    const others = [...otherById.values()].filter(o => !(o.id in gone)).sort(byTime);
+
     const hrt = mergeHrt(local.hrt, remote.hrt, gone);
-    let next: JournalData = { v: 1, ingestions, weights, colors: { ...remote.colors }, meta, gone, ...(hrt ? { hrt } : {}), ...(feels.length ? { feels } : {}) };
+    let next: JournalData = {
+        v: 1,
+        ingestions,
+        weights,
+        colors: { ...remote.colors },
+        meta,
+        gone,
+        ...(hrt ? { hrt } : {}),
+        ...(feels.length ? { feels } : {}),
+        ...(others.length ? { others } : {}),
+    };
     const taken = new Set(Object.values(next.colors));
     for (const [sub, color] of Object.entries(local.colors)) {
         if (next.colors[sub]) continue;
@@ -413,7 +495,7 @@ export function syncMerge(local: JournalData, remote: JournalData): JournalData 
             taken.add(next.colors[sub]);
         }
     }
-    for (const i of ingestions) if (!next.colors[i.substance]) next = { ...next, colors: withColor(next, i.substance) };
+    for (const i of [...ingestions, ...others]) if (!next.colors[i.substance]) next = { ...next, colors: withColor(next, i.substance) };
     return next;
 }
 
@@ -453,6 +535,7 @@ export function withoutDoses(d: JournalData, ids: string[], t = Date.now()): Jou
     const heads = new Map<string, Ingestion>();
     const all = sessionsOf(d.ingestions);
     let feels = d.feels;
+    let others = d.others;
     for (const s of all) {
         const left = s.ingestions.filter(i => !drop.has(i.id));
         if (left.length === s.ingestions.length) continue;
@@ -465,6 +548,12 @@ export function withoutDoses(d: JournalData, ids: string[], t = Date.now()): Jou
                 for (const id of mine) gone[id] = t;
                 feels = (feels ?? []).filter(f => !mine.has(f.id));
             }
+            // So do the doses logged for others in it.
+            const theirs = new Set(othersOf(s, all, others ?? []).map(o => o.id));
+            if (theirs.size) {
+                for (const id of theirs) gone[id] = t;
+                others = (others ?? []).filter(o => !theirs.has(o.id));
+            }
             continue;
         }
         const head = left[0];
@@ -473,7 +562,7 @@ export function withoutDoses(d: JournalData, ids: string[], t = Date.now()): Jou
         if (said) meta = { ...meta, [head.id]: { ...said, at: t }, [s.id]: { at: t } };
     }
     const ingestions = d.ingestions.filter(i => !drop.has(i.id)).map(i => heads.get(i.id) ?? i);
-    return { ...d, ingestions, meta, gone, ...(feels ? { feels } : {}) };
+    return { ...d, ingestions, meta, gone, ...(feels ? { feels } : {}), ...(others ? { others } : {}) };
 }
 
 /** The doses of one substance, newest first. */
@@ -521,6 +610,7 @@ export function parseImport(text: string, resolve: (name: string) => { id: strin
         const weights = Array.isArray(r.weights) ? (r.weights as unknown[]).filter(validWeight) : [];
         const hrt = cleanHrt(r.hrt);
         const feels = Array.isArray(r.feels) ? (r.feels as unknown[]).filter(validFeeling) : [];
+        const others = Array.isArray(r.others) ? (r.others as unknown[]).filter(validOther) : [];
         return {
             v: 1,
             ingestions,
@@ -529,15 +619,29 @@ export function parseImport(text: string, resolve: (name: string) => { id: strin
             meta: (r.meta as Record<string, SessionMeta>) ?? {},
             ...(hrt ? { hrt } : {}),
             ...(feels.length ? { feels } : {}),
+            ...(others.length ? { others } : {}),
         };
     }
     // PsychonautWiki Journal: experiences, each with its ingestions.
     if (Array.isArray(r.experiences)) {
         const ingestions: Ingestion[] = [];
+        const others: OtherDose[] = [];
         const meta: Record<string, SessionMeta> = {};
         const feels: Feeling[] = [];
         const when = (x: unknown) => (typeof x === 'number' ? x : Date.parse(String(x ?? '')));
         const SHULGIN: Record<string, string> = { MINUS: '-', PLUS_MINUS: '±', PLUS: '+', TWO_PLUS: '++', THREE_PLUS: '+++', FOUR_PLUS: '++++' };
+        const FULL: Record<string, Stomach> = { EMPTY: 'empty', QUARTERFULL: 'quarter', HALFFULL: 'half', FULL: 'full', VERYFULL: 'very' };
+        // Its own units ("1 capsule = 40 mg"): a dose in them is counted out into the amount.
+        const units = new Map<number, { name: string; dose: number | null; unit: string; estimate: boolean }>();
+        for (const u of Array.isArray(r.customUnits) ? (r.customUnits as Record<string, unknown>[]) : []) {
+            if (typeof u.id !== 'number') continue;
+            units.set(u.id, {
+                name: String(u.name ?? u.unit ?? ''),
+                dose: typeof u.dose === 'number' && Number.isFinite(u.dose) ? u.dose : null,
+                unit: String(u.originalUnit ?? 'mg'),
+                estimate: !!u.isEstimate,
+            });
+        }
         for (const e of r.experiences as Record<string, unknown>[]) {
             const title = typeof e.title === 'string' ? e.title : '';
             const text = typeof e.text === 'string' ? e.text : '';
@@ -545,6 +649,11 @@ export function parseImport(text: string, resolve: (name: string) => { id: strin
             // Its overall rating is the session's; without one, the last rating given along the way is.
             const overall = ratings.find(x => !Number.isFinite(when(x.time))) ?? ratings[ratings.length - 1];
             const rating = overall ? SHULGIN[String(overall.option ?? '')] : undefined;
+            const loc = e.location && typeof e.location === 'object' ? (e.location as Record<string, unknown>) : null;
+            const place = loc && typeof loc.name === 'string' ? loc.name.trim() : '';
+            const lat = loc && typeof loc.latitude === 'number' && Number.isFinite(loc.latitude) ? loc.latitude : undefined;
+            const lon = loc && typeof loc.longitude === 'number' && Number.isFinite(loc.longitude) ? loc.longitude : undefined;
+            const favorite = e.isFavorite === true;
             // Each rating and note given at a time is a feeling at that time.
             for (const x of ratings) {
                 const time = when(x.time);
@@ -559,27 +668,62 @@ export function parseImport(text: string, resolve: (name: string) => { id: strin
             const firstOfThis = ingestions.length;
             (Array.isArray(e.ingestions) ? (e.ingestions as Record<string, unknown>[]) : []).forEach(x => {
                 const named = String(x.substanceName ?? '').trim();
-                const time = typeof x.time === 'number' ? x.time : Date.parse(String(x.time ?? ''));
+                const time = when(x.time);
                 if (!named || !Number.isFinite(time)) return;
                 const hit = resolve(named);
-                const notes = String(x.notes ?? '').trim();
-                ingestions.push({
+                let note = String(x.notes ?? '').trim();
+                let dose = typeof x.dose === 'number' && Number.isFinite(x.dose) ? x.dose : null;
+                let unit = String(x.units ?? 'mg');
+                let estimate = !!x.isDoseAnEstimate;
+                const u = typeof x.customUnitId === 'number' ? units.get(x.customUnitId) : undefined;
+                if (u) {
+                    // 2 capsules of 40 mg: 80 mg, with the count kept in the note.
+                    const count = dose;
+                    dose = count != null && u.dose != null ? count * u.dose : null;
+                    unit = u.unit;
+                    estimate = estimate || u.estimate;
+                    const said = count != null ? `${count} × ${u.name}` : u.name;
+                    note = note ? `${said}. ${note}` : said;
+                }
+                const end = when(x.endTime);
+                const stomach = FULL[String(x.stomachFullness ?? '').toUpperCase()];
+                const dose1: Ingestion = {
                     id: newId(),
                     substance: hit?.id ?? named,
                     name: hit?.name ?? named,
                     route: ROUTE_NAMES[String(x.administrationRoute ?? '').toUpperCase()] ?? 'Oral',
-                    dose: typeof x.dose === 'number' && Number.isFinite(x.dose) ? x.dose : null,
-                    unit: String(x.units ?? 'mg'),
-                    estimate: !!x.isDoseAnEstimate,
+                    dose,
+                    unit,
+                    estimate,
                     time,
-                    ...(notes ? { note: notes } : {}),
-                });
+                    ...(Number.isFinite(end) && end > time ? { end } : {}),
+                    ...(stomach ? { stomach } : {}),
+                    ...(note ? { note } : {}),
+                };
+                const who = String(x.consumerName ?? '').trim();
+                if (who) others.push({ ...dose1, who });
+                else ingestions.push(dose1);
             });
             // The experience's own words go on the session its first dose opens.
             const mine = ingestions.slice(firstOfThis).sort((a, b) => a.time - b.time)[0];
-            if (mine && (title || text || rating)) meta[mine.id] = { ...(title && { title }), ...(text && { note: text }), ...(rating && { rating }) };
+            if (mine && (title || text || rating || place || favorite || lat != null))
+                meta[mine.id] = {
+                    ...(title && { title }),
+                    ...(text && { note: text }),
+                    ...(rating && { rating }),
+                    ...(place && { place }),
+                    ...(lat != null && lon != null && { lat, lon }),
+                    ...(favorite && { favorite }),
+                };
         }
-        return { v: 1, ingestions, colors: {}, meta, ...(feels.length ? { feels: feels.sort(byTime) } : {}) };
+        return {
+            v: 1,
+            ingestions,
+            colors: {},
+            meta,
+            ...(feels.length ? { feels: feels.sort(byTime) } : {}),
+            ...(others.length ? { others: others.sort(byTime) } : {}),
+        };
     }
     return null;
 }
@@ -640,7 +784,33 @@ export function merge(into: JournalData, from: JournalData): { next: JournalData
         feels.push({ ...f, id, at: t });
     }
     feels.sort(byTime);
-    return { next: { ...next, weights, meta: { ...meta, ...(into.meta ?? {}) }, ...(hrt ? { hrt } : {}), ...(feels.length ? { feels } : {}) }, added, addedWeights };
+    // Theirs likewise: same person, substance, minute and amount is the same dose.
+    const oKey = (o: OtherDose) => `${o.who}|${o.substance}|${Math.round(o.time / 60000)}|${o.dose}`;
+    const oSeen = new Set((into.others ?? []).map(oKey));
+    const oIds = new Set((into.others ?? []).map(o => o.id));
+    const others = [...(into.others ?? [])];
+    for (const o of from.others ?? []) {
+        const key = oKey(o);
+        if (oSeen.has(key)) continue;
+        oSeen.add(key);
+        const id = oIds.has(o.id) || into.gone?.[o.id] ? newId() : o.id;
+        oIds.add(id);
+        others.push({ ...o, id, at: t });
+        next = { ...next, colors: withColor(next, o.substance) };
+    }
+    others.sort(byTime);
+    return {
+        next: {
+            ...next,
+            weights,
+            meta: { ...meta, ...(into.meta ?? {}) },
+            ...(hrt ? { hrt } : {}),
+            ...(feels.length ? { feels } : {}),
+            ...(others.length ? { others } : {}),
+        },
+        added,
+        addedWeights,
+    };
 }
 
 /* ── logging from elsewhere ─────────────────────────────────────────── */

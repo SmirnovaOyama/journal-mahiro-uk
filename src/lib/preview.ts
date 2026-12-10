@@ -255,8 +255,14 @@ export function structuresPreview(count?: number): Preview {
     };
 }
 
-export function pagePreview(page: 'browse' | 'saved' | 'settings' | 'journal' | 'emergency', count?: number): Preview {
+export function pagePreview(page: 'browse' | 'saved' | 'settings' | 'journal' | 'emergency' | 'safer', count?: number): Preview {
     const base = sitePreview(count);
+    if (page === 'safer')
+        return {
+            ...base,
+            title: tr('Safer use'),
+            description: tr('Testing, doses, routes, and not using alone.'),
+        };
     if (page === 'browse')
         return {
             ...base,

@@ -180,6 +180,9 @@ async function pageFor(env: Env, url: URL, lang: Lang): Promise<Page> {
         case 'structures':
             speakFor(lang);
             return { ...structuresPreview(index.length || undefined), path: '/structures', found: true };
+        case 'safer':
+            speakFor(lang);
+            return { ...pagePreview('safer', index.length || undefined), path: route.topic ? `/safer/${route.topic}` : '/safer', found: true };
         case 'browse':
         case 'saved':
         case 'emergency':

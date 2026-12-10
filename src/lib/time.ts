@@ -235,3 +235,34 @@ export function courseFor(rows: DurationRow[] | undefined, route: string): { cou
   if (!all.length) return null;
   return { course: all.reduce((a, b) => (b.over > a.over ? b : a)), exact: false };
 }
+
+/** How much later a swallowed dose starts on a stomach this full, in
+ *  minutes: food holds it back in the stomach before it reaches the gut,
+ *  where most of it is absorbed. The hours PsychonautWiki Journal uses
+ *  (0, 0.75, 1.5, 3, 4), a rule of thumb, not a measurement. */
+export const STOMACH_DELAY: Record<string, number> = { empty: 0, quarter: 45, half: 90, full: 180, very: 240 };
+
+const SWALLOWED = /^oral$/i;
+
+/** A dose's own course, from its substance's: later on a full stomach, and,
+ *  for one taken over a while (`end`), still coming up until the last of
+ *  it, so its peak runs on until about a peak's rise after the end. */
+export function doseCourse(course: Course, d: { route: string; time: number; end?: number; stomach?: string }): Course {
+  const delay = SWALLOWED.test(d.route) && d.stomach ? (STOMACH_DELAY[d.stomach] ?? 0) : 0;
+  const spread = d.end && d.end > d.time ? Math.min((d.end - d.time) / 60_000, 24 * 60) : 0;
+  if (!delay && !spread) return course;
+  return {
+    ...course,
+    firstEffects: course.firstEffects + delay,
+    peakStart: course.peakStart + delay + spread,
+    peakEnd: course.peakEnd + delay + spread,
+    over: course.over + delay + spread,
+    afterEnd: course.afterEnd != null ? course.afterEnd + delay + spread : null,
+  };
+}
+
+/** courseFor, for one logged dose: its route's course, made its own by doseCourse. */
+export function courseForDose(rows: DurationRow[] | undefined, d: { route: string; time: number; end?: number; stomach?: string }): { course: Course; exact: boolean } | null {
+  const c = courseFor(rows, d.route);
+  return c ? { ...c, course: doseCourse(c.course, d) } : null;
+}

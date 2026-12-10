@@ -9,9 +9,12 @@ import {
     colorOf,
     historyOf,
     peekPrefill,
+    othersOf,
     sessionsOf,
+    useOthers,
     useJournal,
     type Ingestion,
+    type OtherDose,
     type JournalData,
     type Prefill,
     type Session,
@@ -22,7 +25,7 @@ import WhyPair from '../components/WhyPair';
 import { go, useOpenedFromLink } from '../lib/router';
 import { useAccount } from '../lib/account';
 import { isHrt, sparkleFrom, toast } from '../lib/eggs';
-import { courseFor, formatMinutes } from '../lib/time';
+import { courseForDose, formatMinutes } from '../lib/time';
 import Doodle from '../components/Doodle';
 import { WeightLog } from '../components/WeightLog';
 import { HrtLog } from '../components/HrtLog';
@@ -50,6 +53,8 @@ import { loadKindOf, loads, stacks } from '../lib/curve';
 import { ToleranceChart } from '../components/ToleranceChart';
 import { TolerancePanel } from '../components/TolerancePanel';
 import { SessionMark } from '../components/SessionMark';
+import { PlaceField } from '../components/PlaceField';
+import { SessionCalendar, SessionMap } from '../components/SessionViews';
 import { rowBleed } from '../components/SettingsListItem';
 import { ChevronDown, ChevronRight, Close, Heart, Plus, Trash } from '../components/icons';
 import { DangerAsk } from '../components/DangerAsk';
@@ -147,12 +152,32 @@ const dark = () => typeof document !== 'undefined' && document.documentElement.c
 /** Timed only by its half-life: its times are the level's, estimated. */
 const halfLifeOnly = (d?: Detail) => !!d?.durationRows.length && d.durationRows.every(r => r.halfLife);
 
+/** Saves a dose from the form: the journal's own, or, with a name
+ *  (`who`), one logged for someone else. A dose that changes hands moves
+ *  from the one list to the other. `was`: the dose being edited. */
+export function useSaveDose() {
+    const { add, update, remove } = useJournal();
+    const others = useOthers();
+    return (next: Omit<Ingestion, 'id'> & { id?: string; who?: string }, was?: Ingestion & { who?: string }) => {
+        const { who, ...dose } = next;
+        const name = who?.trim();
+        if (name) {
+            if (was && !was.who) remove(was.id);
+            others.save({ ...dose, who: name, id: was && !was.who ? undefined : dose.id });
+        } else if (was?.who) {
+            others.remove(was.id);
+            add({ ...dose, id: undefined });
+        } else if (was) update({ ...dose, id: was.id } as Ingestion);
+        else add(dose);
+    };
+}
+
 export function chartDoses(s: Session, details: Record<string, Detail>, colors: (id: string) => string): ChartDose[] {
     return s.ingestions.map(i => {
         const d = details[i.substance];
         // Its own route's, or the longest any route lasts (a General row, or
         // the infobox's Oral row for a dose logged another way).
-        const course = courseFor(d?.durationRows, i.route)?.course ?? null;
+        const course = courseForDose(d?.durationRows, i)?.course ?? null;
         const row = d?.doseRows.find(r => r.roa === i.route);
         const common = row?.segments?.common;
         // In the row's own unit: 0.1 mg of LSD is 100 µg against its µg doses.
@@ -204,7 +229,9 @@ function DoseRow({
     /** Where this substance is now, in a session still going. */
     status?: { phase: string; end: number; over: boolean };
 }) {
-    const { update, remove } = useJournal();
+    const { remove } = useJournal();
+    const saveDose = useSaveDose();
+    const { remove: removeOther } = useOthers();
     const entry = byId.get(i.substance);
     return (
         <div>
@@ -229,7 +256,7 @@ function DoseRow({
                     )}
                     {!inProduct && (
                         <span className={`mt-1 flex flex-wrap items-baseline gap-x-2.5 text-xs tabular-nums ${muted}`}>
-                            <span>{clock(i.time)}</span>
+                            <span>{i.end ? `${clock(i.time)}–${clock(i.end)}` : clock(i.time)}</span>
                             <span>{roaName(i.route)}</span>
                             {i.note && <span className="truncate max-w-[14rem]">{i.note}</span>}
                         </span>
@@ -247,12 +274,13 @@ function DoseRow({
                                 byId={byId}
                                 editing={i}
                                 onSave={next => {
-                                    update({ ...i, ...next, id: i.id });
+                                    saveDose({ ...i, ...next, id: i.id }, i);
                                     onToggle();
                                 }}
                                 onCancel={onToggle}
                                 onDelete={() => {
-                                    remove(i.id);
+                                    if ('who' in i && i.who) removeOther(i.id);
+                                    else remove(i.id);
                                     onToggle();
                                 }}
                             />
@@ -535,6 +563,7 @@ const JOURNAL_TABS = [
 
 function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: Map<string, IndexEntry>; view?: JournalView }) {
     const { data, add } = useJournal();
+    const saveDose = useSaveDose();
     const now = useNow();
     // Opened from a substance's Log: the way back to it.
     const fromLink = useOpenedFromLink();
@@ -564,6 +593,7 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
     const details = useDetails(latest ? latest.ingestions : [], byId);
     const live = latest && !sessionOver(latest, details, now) ? latest : null;
     const color = (s: string) => colorOf(data, s);
+    const [logLook, setLogLook] = useState<'list' | 'calendar' | 'map'>('list');
     const previous = sessions.filter(s => (!onlyStarred || data.meta?.[s.id]?.favorite));
     // Each year its own heading once the record runs past this one.
     const years = new Map<number, Session[]>();
@@ -711,7 +741,7 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
                                     initial={prefill ?? undefined}
                                     onProduct={id => setProduct(id ?? true)}
                                     onSave={i => {
-                                        add(i);
+                                        saveDose(i);
                                         if (isHrt(i.substance)) {
                                             sparkleFrom(document.activeElement);
                                             toast(tr('Dose logged.'));
@@ -761,12 +791,29 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
                         )
                     ) : (
                         <>
+                            {/* The sessions as a list, on a calendar, or on a map. */}
+                            <div className="mb-5">
+                                <Segmented
+                                    aria-label={tr('Show sessions as')}
+                                    options={[
+                                        { id: 'list', label: tr('List') },
+                                        { id: 'calendar', label: tr('Calendar', undefined, 'sessions') },
+                                        { id: 'map', label: tr('Map') },
+                                    ]}
+                                    value={logLook}
+                                    onChange={setLogLook}
+                                />
+                            </div>
 
                             {/* Below the session going on, which comes first. */}
                             <PatternNotes byId={byId} now={now} />
                             <KeepNote />
 
-                            {previous.length > 0 ? (
+                            {logLook === 'calendar' ? (
+                                <SessionCalendar sessions={previous} data={data} />
+                            ) : logLook === 'map' ? (
+                                <SessionMap sessions={previous} data={data} />
+                            ) : previous.length > 0 ? (
                                 [...years.entries()].map(([y, list], k) => (
                                     <section key={y} className="mb-8">
                                         <h2 className="group-heading mb-1">
@@ -798,6 +845,8 @@ let openAtShare = false;
 
 function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | null; byId: Map<string, IndexEntry> }) {
     const { data, add, setMeta } = useJournal();
+    const saveDose = useSaveDose();
+    const { others: allOthers } = useOthers();
     const now = useNow();
     const sessions = useMemo(() => sessionsOf(data.ingestions), [data.ingestions]);
     // Its doses as last seen: when the dose its address names is deleted, the
@@ -812,6 +861,12 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
     }, [s, id]);
     const meta = (s && data.meta?.[s.id]) || {};
     const felt = useSessionFeels(s, sessions);
+    // Doses logged for the people who were there, by name.
+    const theirs = useMemo(() => {
+        const by = new Map<string, OtherDose[]>();
+        for (const o of s ? othersOf(s, sessions, allOthers) : []) by.set(o.who, [...(by.get(o.who) ?? []), o]);
+        return [...by.entries()];
+    }, [s, sessions, allOthers]);
     const details = useDetails(s ? s.ingestions : [], byId);
     // Every dose that may still leave tolerance at the session: up to its
     // end, from far enough back for the longest reset (2.5 months) to reach
@@ -1013,7 +1068,7 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
                                     joinByDefault
                                     onProduct={id => setProduct(id ?? true)}
                                     onSave={i => {
-                                        add(i);
+                                        saveDose(i);
                                         if (isHrt(i.substance)) {
                                             sparkleFrom(document.activeElement);
                                             toast(tr('Dose logged.'));
@@ -1035,6 +1090,12 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
                     aria-label={tr('Session name')}
                     value={meta.title ?? ''}
                     onChange={e => setMeta(s.id, { title: e.target.value })}
+                />
+                <PlaceField
+                    place={meta.place}
+                    lat={meta.lat}
+                    lon={meta.lon}
+                    onChange={p => setMeta(s.id, p)}
                 />
 
                 {/* The night itself first: drawn large, and over the whole screen on a tap. */}
@@ -1059,6 +1120,14 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
                         statuses={live ? new Map(whereEach(chartDoses(s, details, color), now).map(w => [w.d.group ?? w.d.id, w])) : undefined}
                     />
                 </section>
+
+                {/* Friends' doses, logged with the dose form's Taken by: each under their name. */}
+                {theirs.map(([who, ds]) => (
+                    <section key={who} className="mt-8">
+                        <h2 className="group-heading mb-1">{who}</h2>
+                        <DoseList doses={ds} index={index} byId={byId} openRow={openRow} setOpenRow={setOpenRow} color={color} />
+                    </section>
+                ))}
 
                 <section className="mt-8">
                     <div className="flex items-center justify-between gap-3 mb-3">

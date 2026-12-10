@@ -23,7 +23,7 @@ import {
 import { historyOf, logFrom, useJournal } from '../lib/journal';
 import { RANK, mixRows, type MixRow, type Verdict } from '../lib/mix';
 import { pushRecent, useSaved, formatWeight, useWeight } from '../lib/store';
-import { courseFor, formatMinutes } from '../lib/time';
+import { courseForDose, formatMinutes } from '../lib/time';
 import { useDetail } from '../lib/useIndex';
 import { DOSE_BANDS, reportedRuler } from '../lib/reportedDose';
 import { DoseRuler } from '../components/DoseRuler';
@@ -572,7 +572,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
     // What the journal says: the last time it was logged, and whether that's still working.
     const last = historyOf(journal.data.ingestions, detail.id)[0];
     // By the route it was taken; if that isn't documented, the longest any route lasts.
-    const lastC = last ? courseFor(detail.durationRows, last.route) : null;
+    const lastC = last ? courseForDose(detail.durationRows, last) : null;
     const lastCourse = lastC?.course ?? null;
     const sinceLast = last ? Math.max(1, Math.round((Date.now() - last.time) / 60000)) : 0;
     const stillOn = !!(last && lastCourse && sinceLast < lastCourse.over && last.time <= Date.now());
