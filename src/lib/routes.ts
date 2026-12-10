@@ -18,6 +18,9 @@ export function addressLang(value: string | null | undefined): { lang: 'en' | 'z
     return null;
 }
 
+/** The journal's tabs past its first, Overview, which is /journal itself. */
+export type JournalView = 'log' | 'stats' | 'tolerance' | 'weight' | 'hrt';
+
 export type Route =
     | { page: 'home' }
     /** `structure`: its structure on a page of its own, /s/lsd/structure. */
@@ -38,7 +41,7 @@ export type Route =
     /** The dose form, filled in from the address: /log/caffeine/100mg/oral.
      *  Nothing is logged until Log it is pressed. */
     | { page: 'log'; id?: string; dose?: number; unit?: string; route?: string }
-    | { page: 'journal'; session?: string; view?: 'stats' | 'tolerance' | 'weight' | 'hrt'; substance?: string }
+    | { page: 'journal'; session?: string; view?: JournalView; substance?: string }
     | { page: 'settings'; sub?: SettingsSub };
 
 /** Settings' own pages: its three groups, the pages a row opens, and the
@@ -124,6 +127,7 @@ export function parse(path: string): Route {
         };
     }
     if (parts[0] === 'journal') {
+        if (parts[1] === 'log') return { page: 'journal', view: 'log' };
         if (parts[1] === 'stats') return { page: 'journal', view: 'stats' };
         if (parts[1] === 'tolerance') return { page: 'journal', view: 'tolerance' };
         if (parts[1] === 'weight') return { page: 'journal', view: 'weight' };

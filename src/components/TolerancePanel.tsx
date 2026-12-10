@@ -31,13 +31,13 @@ const AHEAD = 2;
 
 /* The scale's four quarters, in the dose ruler's colours: little, some,
    above half, near full. The classes are written out for Tailwind to find. */
-const ZONES = [
+export const ZONES = [
     { from: 0, color: 'var(--tier-light)', tone: 'text-[var(--tier-light)]' },
     { from: 25, color: 'var(--tier-common)', tone: 'text-[var(--tier-common)]' },
     { from: 50, color: 'var(--tier-strong)', tone: 'text-[var(--tier-strong)]' },
     { from: 75, color: 'var(--tier-heavy)', tone: 'text-[var(--tier-heavy)]' },
 ];
-const zoneOf = (pct: number) => [...ZONES].reverse().find(z => pct >= z.from) ?? ZONES[0];
+export const zoneOf = (pct: number) => [...ZONES].reverse().find(z => pct >= z.from) ?? ZONES[0];
 
 const dayText = (t: number, now: number) =>
     new Date(t).toLocaleDateString(dateLocale(), { day: 'numeric', month: 'short', ...(new Date(t).getFullYear() !== new Date(now).getFullYear() ? { year: 'numeric' } : {}) });

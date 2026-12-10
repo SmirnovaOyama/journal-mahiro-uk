@@ -32,6 +32,8 @@ import { IngestionForm } from '../components/IngestionForm';
 import { DoseLink } from '../components/DoseLink';
 import { useFeature } from '../lib/features';
 import { useShare } from '../lib/watch';
+import type { JournalView } from '../lib/routes';
+import { JournalOverview } from '../components/JournalOverview';
 import { ShareNight } from '../components/ShareNight';
 import { ProductForm } from '../components/ProductForm';
 import { LimitEditor, ParacetamolLine, PatternNotes } from '../components/JournalNotes';
@@ -514,7 +516,7 @@ export function Journal({
     index: IndexEntry[] | null;
     byId: Map<string, IndexEntry>;
     session?: string;
-    view?: 'stats' | 'tolerance' | 'weight' | 'hrt';
+    view?: JournalView;
     substance?: string;
 }) {
     if (substance) return <SubstanceHistory id={substance} byId={byId} />;
@@ -522,8 +524,9 @@ export function Journal({
     return <JournalHome index={index} byId={byId} view={view} />;
 }
 
-const JOURNAL_TAB_ORDER = ['log', 'stats', 'tolerance', 'weight', 'hrt'] as const;
+const JOURNAL_TAB_ORDER = ['overview', 'log', 'stats', 'tolerance', 'weight', 'hrt'] as const;
 const JOURNAL_TABS = [
+    { id: 'overview', label: 'Overview' },
     { id: 'log', label: 'Log' },
     { id: 'stats', label: 'Stats' },
     { id: 'tolerance', label: 'Tolerance' },
@@ -531,7 +534,7 @@ const JOURNAL_TABS = [
     { id: 'hrt', label: 'HRT' },
 ] as const;
 
-function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: Map<string, IndexEntry>; view?: 'stats' | 'tolerance' | 'weight' | 'hrt' }) {
+function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: Map<string, IndexEntry>; view?: JournalView }) {
     const { data, add } = useJournal();
     const now = useNow();
     // Opened from a substance's Log: the way back to it.
@@ -573,7 +576,7 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
     const thisYear = new Date().getFullYear();
 
     const count = sessions.length;
-    const tab = view ?? 'log';
+    const tab = view ?? 'overview';
     const anim = useSwitchAnimation(tab, JOURNAL_TAB_ORDER);
     return (
         <div className="md:pb-32">
@@ -583,7 +586,7 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
                 subtitle={count ? (count === 1 ? tr('1 session') : tr('{0} sessions', { 0: count })) : account ? tr('Synced with your account') : tr('Only on this device')}
                 actions={
                     <>
-                        {count > 0 && !view && (
+                        {count > 0 && view === 'log' && (
                             <button
                                 type="button"
                                 className={`${onlyStarred ? headerActionAccent : headerAction} tap-target`}
@@ -622,9 +625,9 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
                     like Settings': a strip across the column, straight under
                     the title, that the form opening below never moves. */}
                 <Tabs
-                    tabs={JOURNAL_TABS.filter(x => x.id !== 'hrt' || hrtOn || view === 'hrt').map(x => ({ ...x, label: tr(x.label, undefined, x.id === 'log' ? 'tab' : undefined) }))}
+                    tabs={JOURNAL_TABS.filter(x => x.id !== 'hrt' || hrtOn || view === 'hrt').map(x => ({ ...x, label: tr(x.label, undefined, x.id === 'log' || x.id === 'overview' ? 'tab' : undefined) }))}
                     value={tab}
-                    onChange={v => go(v === 'log' ? { page: 'journal' } : { page: 'journal', view: v }, { replace: true })}
+                    onChange={v => go(v === 'overview' ? { page: 'journal' } : { page: 'journal', view: v }, { replace: true })}
                     className="mb-6"
                 />
                 <div className="disclosure disclosure-bleed" data-open={adding} {...(adding ? {} : { inert: '' })}>
@@ -678,6 +681,17 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
                         <Stats byId={byId} now={now} />
                     ) : view === 'tolerance' ? (
                         <TolerancePanel byId={byId} now={now} names={x => nameOf(x, data.ingestions, byId)} since={since} />
+                    ) : !view && count > 0 ? (
+                        <JournalOverview
+                            byId={byId}
+                            now={now}
+                            sessions={sessions}
+                            live={live}
+                            liveDoses={live ? chartDoses(live, details, color) : []}
+                            buckets={bucketsOf(sessions, '30', now, color, [...new Set(sessions.flatMap(substancesOf))])}
+                            names={x => nameOf(x, data.ingestions, byId)}
+                            since={since}
+                        />
                     ) : count === 0 ? (
                         adding ? null : (
                             <div className="flex flex-col items-center text-center pt-6 pb-10">
