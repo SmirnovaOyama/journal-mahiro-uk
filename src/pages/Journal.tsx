@@ -687,10 +687,17 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
                             now={now}
                             sessions={sessions}
                             live={live}
+                            liveRow={live && <SessionRow s={live} data={data} byId={byId} now={now} />}
                             liveDoses={live ? chartDoses(live, details, color) : []}
+                            recent={sessions
+                                .filter(s => s !== live)
+                                .slice(0, 3)
+                                .map(s => (
+                                    <SessionRow key={s.id} s={s} data={data} byId={byId} />
+                                ))}
                             buckets={bucketsOf(sessions, '30', now, color, [...new Set(sessions.flatMap(substancesOf))])}
                             names={x => nameOf(x, data.ingestions, byId)}
-                            since={since}
+                            ago={ago}
                         />
                     ) : count === 0 ? (
                         adding ? null : (
