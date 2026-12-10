@@ -34,7 +34,6 @@ import { SummaryCopy } from '../components/SummaryCopy';
 import { IngestionForm } from '../components/IngestionForm';
 import { DoseLink } from '../components/DoseLink';
 import { useFeature } from '../lib/features';
-import { useShare } from '../lib/watch';
 import type { JournalView } from '../lib/routes';
 import { JournalOverview } from '../components/JournalOverview';
 import { ShareNight } from '../components/ShareNight';
@@ -580,11 +579,8 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
     // place: true, or the id of the one to open on (a liquid the form offered).
     const [product, setProduct] = useState<boolean | string>(false);
     const [onlyStarred, setOnlyStarred] = useState(false);
-    const nowOn = useFeature('now');
     const hrtOn = useFeature('hrt');
     const [hrtAdding, setHrtAdding] = useState(false);
-    const shareOn = useFeature('watch');
-    const shared = useShare();
     const [matrix, setMatrix] = useState<ComboMatrix>();
     useEffect(() => {
         document.title = tr('Journal');
@@ -610,8 +606,9 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
     const thisYear = new Date().getFullYear();
 
     const count = sessions.length;
-    // The session going on: its curve, what mixes badly and the ways to
-    // more, at the top of Overview.
+    // The session going on, at the top of Overview: its curve, where each
+    // thing is, and what mixes badly in one line. The rest is on its page.
+    const risky = live ? pairsOf(live, byId, details, matrix).filter(p => RANK[p.verdict] >= RANK.Caution) : [];
     const liveSection = live && (
         <section className="mb-9">
             <h2 className="group-heading mb-1">{tr('Current')}</h2>
@@ -624,46 +621,16 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
                 <AlcoholLine s={live} now={now} />
                 <ParacetamolLine doses={live.ingestions} now={now} />
             </div>
-            <div className="mt-3">
-                <Interactions pairs={pairsOf(live, byId, details, matrix).filter(p => RANK[p.verdict] >= RANK.Caution)} />
-            </div>
-            {/* Thinking of adding something: check it against what's already in. */}
-            <Link
-                to={{ page: 'mix', ids: substancesOf(live).filter(x => byId.has(x)) }}
-                className={`${headerActionAccent} tap-target -ms-2.5 !h-auto min-h-8 py-1 mt-2 no-underline`}
-            >
-                {tr('See the risks of mixing with {0}', { 0: andList(substancesOf(live).map(x => nameOf(x, live, byId))) })}
-                <ChevronRight size={15} />
-            </Link>
-            {/* The same night on one calm screen, large, for the hours it lasts. */}
-            {nowOn && (
-                <p className="mt-1">
-                    <Link to={{ page: 'now' }} className={`${headerActionAccent} tap-target -ms-2.5 !h-auto min-h-8 py-1 no-underline`}>
-                        {tr('Show this session full screen, for others to see or to do more')}
-                        <ChevronRight size={15} />
-                    </Link>
-                </p>
+            {/* What doesn't mix, as one line: the reasons are on the session's page. */}
+            {risky.length > 0 && (
+                <Link to={{ page: 'journal', session: live.id }} className={`w-full min-h-12 flex items-center gap-3 py-2.5 text-start no-underline ${rowBleed}`}>
+                    <span className={`flex-1 min-w-0 truncate text-sm ${on}`}>
+                        {risky.length === 1 ? `${shownName(risky[0].a)} + ${shownName(risky[0].b)}` : tr('{0} combinations', { 0: risky.length })}
+                    </span>
+                    <span className={`text-sm font-semibold shrink-0 ${TONE_TEXT[VERDICT[risky[0].verdict].tone]}`}>{tr(VERDICT[risky[0].verdict].label)}</span>
+                    <ChevronRight size={16} className={`${muted} shrink-0 opacity-70`} />
+                </Link>
             )}
-            {/* Sharing this session with someone trusted: its own page, where the
-                link, the check-ins and stopping all are (ShareNight). */}
-            {shareOn && (
-                <p className="mt-1">
-                    <Link
-                        to={{ page: 'journal', session: live.id }}
-                        className={`${headerActionAccent} tap-target -ms-2.5 !h-auto min-h-8 py-1 no-underline`}
-                        onClick={() => {
-                            openAtShare = true;
-                        }}
-                    >
-                        {shared ? tr('Shared until {0}: sharing options', { 0: clock(shared.expires) }) : tr('Share this session with someone you trust')}
-                        <ChevronRight size={15} />
-                    </Link>
-                </p>
-            )}
-            {/* And if it goes wrong tonight, the way there is one tap from here. */}
-            <p className="footnote">
-                <Link to={{ page: 'emergency' }}>{tr('If something goes wrong: what to do until help arrives')}</Link>
-            </p>
         </section>
     );
     const tab = view ?? 'overview';
@@ -838,13 +805,10 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
 
 /* ── one session ────────────────────────────────────────────────────── */
 
-/** Set by the journal's "share this session": the session's page opens
- *  scrolled to its sharing. */
-let openAtShare = false;
-
 function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | null; byId: Map<string, IndexEntry> }) {
     const { data, add, setMeta } = useJournal();
     const saveDose = useSaveDose();
+    const nowOn = useFeature('now');
     const { others: allOthers } = useOthers();
     const now = useNow();
     const sessions = useMemo(() => sessionsOf(data.ingestions), [data.ingestions]);
@@ -882,13 +846,6 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
     const [product, setProduct] = useState<boolean | string>(false);
     const [openRow, setOpenRow] = useState<string | null>(null);
     const picturesOn = usePictures();
-    const shareBox = useRef<HTMLDivElement>(null);
-    useEffect(() => {
-        if (!openAtShare) return;
-        openAtShare = false;
-        const t = window.setTimeout(() => shareBox.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 350);
-        return () => window.clearTimeout(t);
-    }, []);
     const pictureStyle = usePictureStyle();
     const pictureLook = usePictureLook();
     useEffect(() => {
@@ -1205,8 +1162,31 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
                 {/* The session going on, shared with someone trusted: start, send
                     the link again, how often to check in, or stop. */}
                 {live && (
-                    <div ref={shareBox} className="scroll-mt-24">
-                        <ShareNight byId={byId} />
+                    <ShareNight byId={byId} />
+                )}
+
+                {/* While it is going on: check something more against what's in,
+                    the same session on one large screen, and the way to help. */}
+                {live && (
+                    <div className="mt-6">
+                        <Link
+                            to={{ page: 'mix', ids: [...totals.keys()].filter(x => byId.has(x)) }}
+                            className={`${headerActionAccent} tap-target -ms-2.5 !h-auto min-h-8 py-1 no-underline`}
+                        >
+                            {tr('See the risks of mixing with {0}', { 0: andList([...totals.values()].map(t => t.name)) })}
+                            <ChevronRight size={15} />
+                        </Link>
+                        {nowOn && (
+                            <p className="mt-1">
+                                <Link to={{ page: 'now' }} className={`${headerActionAccent} tap-target -ms-2.5 !h-auto min-h-8 py-1 no-underline`}>
+                                    {tr('Show this session full screen, for others to see or to do more')}
+                                    <ChevronRight size={15} />
+                                </Link>
+                            </p>
+                        )}
+                        <p className="footnote">
+                            <Link to={{ page: 'emergency' }}>{tr('If something goes wrong: what to do until help arrives')}</Link>
+                        </p>
                     </div>
                 )}
 
