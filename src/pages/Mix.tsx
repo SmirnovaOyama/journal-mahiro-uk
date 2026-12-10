@@ -19,7 +19,7 @@ import { MixBond, mixTone } from '../components/MixBond';
 import { mechanismFor } from '../lib/mechanisms';
 import { dataText, phraseList, tr } from '../lib/i18n';
 import { sessionsOf, useJournal } from '../lib/journal';
-import { courseFor } from '../lib/time';
+import { courseForDose } from '../lib/time';
 import { medicinesOf, usePerson } from '../lib/person';
 import { useFeature } from '../lib/features';
 
@@ -41,7 +41,7 @@ function useStillActive(byId: Map<string, IndexEntry>, details: Record<string, D
     const ids = new Set<string>();
     for (const i of latest?.ingestions ?? []) {
         if (!byId.has(i.substance)) continue;
-        const c = courseFor(details[i.substance]?.durationRows, i.route);
+        const c = courseForDose(details[i.substance]?.durationRows, i);
         if (now < i.time + (c ? c.course.over : 360) * 60_000) ids.add(i.substance);
     }
     return { ids: [...ids], candidates: [...new Set((latest?.ingestions ?? []).map(i => i.substance).filter(x => byId.has(x)))] };

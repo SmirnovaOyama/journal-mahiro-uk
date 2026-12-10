@@ -513,6 +513,7 @@ export function Settings({ sub }: { sub?: SettingsSub }) {
                     <LinkRow label="GitHub" value={tr('Source code')} href={REPO} />
                     <NavRow label={tr('Credits')} onClick={() => open('credits')} />
                     <NavRow label={tr('Update log')} value={latestUpdate()} onClick={() => open('updates')} />
+                    <NavRow label={tr('Safer use')} onClick={() => go({ page: 'safer' })} />
                     <NavRow label={tr('In an emergency')} onClick={() => go({ page: 'emergency' })} />
                     <NavRow label={tr('Disclaimer')} onClick={() => open('disclaimer')} />
                     <NavRow label={tr('Show the intro again')} onClick={showOnboardingAgain} />

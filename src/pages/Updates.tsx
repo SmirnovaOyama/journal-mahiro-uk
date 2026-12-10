@@ -17,6 +17,14 @@ const days = (): Day[] => [
     {
         date: '2026-12-10',
         lines: [
+            tr('Safer use is a new page, under Help in Search and in Settings: research first, testing with reagents and strips, dosage, a nasal spray calculator, routes, an allergy test, set and setting, not using alone, and aftercare.'),
+            tr('A dose can be logged as taken over a while, such as a drink sipped over two hours; its curve runs on until after the last of it.'),
+            tr('A swallowed dose can say how full your stomach was, and its curve starts later on a full one.'),
+            tr('Once the substance and route are picked, the dose form lists the amounts you took before; one tap fills one in.'),
+            tr('A dose can have a purity: the form logs the pure part of what was weighed.'),
+            tr('Doses can be logged for someone else in the session; they\'re listed under that person’s name and never count towards your own tolerance, stats or warnings.'),
+            tr('A session can have a place, and Pin location records where you are; Log shows sessions as a list, on a calendar, or on a map.'),
+            tr('Importing a PsychonautWiki Journal file now brings its end times, stomachs, places, favourites, custom units and other people’s doses too.'),
             tr('The page of a substance controlled in mainland China says so under its CAS number.'),
             tr('In Chinese, a controlled substance shows no doses: no dose ruler, no usual dose in lists, no measuring in a liquid, no dose link and no street names.'),
             tr('Asked in Chinese, the Telegram bot gives no dose for a controlled substance.'),

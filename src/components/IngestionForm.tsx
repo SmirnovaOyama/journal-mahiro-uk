@@ -1,9 +1,9 @@
 import { TIER_TONE, extremeFrom, railOf } from '../lib/doseBands';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { loadCombos, loadDetail, search, type ComboMatrix, type Detail, type DoseRow, type IndexEntry, convertAmount, doseText as amountText, fmtAmount, fmtDose, isPerKg, nameOf, unitText } from '../lib/data';
-import { SESSION_GAP, sessionsOf, useJournal, type Ingestion, type Prefill } from '../lib/journal';
+import { SESSION_GAP, STOMACHS, namesOf, sessionsOf, useJournal, type Ingestion, type Prefill, type Stomach } from '../lib/journal';
 import { RANK, VERDICT, checkPair, type PairResult } from '../lib/mix';
-import { courseFor, formatMinutes } from '../lib/time';
+import { STOMACH_DELAY, courseForDose, formatMinutes } from '../lib/time';
 import { useDetail } from '../lib/useIndex';
 import LevelRail from './LevelRail';
 import { cnHidesDose } from '../lib/cnControlled';
@@ -71,6 +71,8 @@ function whenText(t: number) {
     return `${new Date(t).toLocaleDateString(dateLocale(), { month: 'short', day: 'numeric' })} ${hm}`;
 }
 
+const STOMACH_NAMES: Record<Stomach, string> = { empty: 'Empty', quarter: 'A little food', half: 'Half full', full: 'Full', very: 'Very full' };
+
 type Band = 'below' | 'threshold' | 'light' | 'common' | 'strong' | 'heavy' | 'extreme';
 const BAND_NAMES: Record<Band, string> = {
     below: 'Below threshold',
@@ -114,8 +116,9 @@ export function IngestionForm({
     index: IndexEntry[] | null;
     byId: Map<string, IndexEntry>;
     initial?: Prefill;
-    editing?: Ingestion;
-    onSave: (i: Omit<Ingestion, 'id'> & { id?: string }) => void;
+    editing?: Ingestion & { who?: string };
+    /** `who`: logged for someone else, by that name (lib/journal.ts, OtherDose). */
+    onSave: (i: Omit<Ingestion, 'id'> & { id?: string; who?: string }) => void;
     onCancel: () => void;
     onDelete?: () => void;
     /** Opens the form for a product with several ingredients instead, or
@@ -139,11 +142,23 @@ export function IngestionForm({
     const [custom, setCustom] = useState<string>(editing && !byId.get(editing.substance) ? editing.name : !editing && !initial?.id && initial?.name ? initial.name : '');
     const [q, setQ] = useState('');
     const [route, setRoute] = useState<string>(start?.route ?? '');
-    const [doseText, setDoseText] = useState(start?.dose != null ? String(start.dose) : '');
+    // What was weighed: with a purity, the dose kept is the pure part of it.
+    const [purityText, setPurityText] = useState(editing?.purity != null ? String(editing.purity) : '');
+    const [doseText, setDoseText] = useState(
+        start?.dose != null ? String(editing?.purity ? parseFloat(((start.dose * 100) / editing.purity).toPrecision(6)) : start.dose) : '',
+    );
     const [unit, setUnit] = useState(start?.unit ?? '');
     const [estimate, setEstimate] = useState(editing?.estimate ?? false);
     const [time, setTime] = useState(start?.time ?? Date.now());
     const [note, setNote] = useState(editing?.note ?? '');
+    const [stomach, setStomach] = useState<Stomach | undefined>(editing?.stomach);
+    // Taken over a while: when the last of it was.
+    const [end, setEnd] = useState<number | undefined>(editing?.end);
+    // Logged for someone else: their name. Empty is the journal's own.
+    const [who, setWho] = useState(editing?.who ?? '');
+    const [naming, setNaming] = useState(false);
+    // A friend's dose: none of the journal's warnings, which are about you, apply.
+    const forOther = naming || !!who.trim();
     const searchRef = useRef<HTMLInputElement>(null);
 
     const entry = substance ? byId.get(substance) : undefined;
@@ -177,8 +192,12 @@ export function IngestionForm({
         if (!unit && !row && detail && route) setUnit('mg');
     }, [row, unit, detail, route]);
 
-    const dose = doseText.trim() === '' ? null : Number(doseText.replace(',', '.'));
-    const doseOk = dose === null || (Number.isFinite(dose) && dose >= 0);
+    const typed = doseText.trim() === '' ? null : Number(doseText.replace(',', '.'));
+    const purity = purityText.trim() === '' ? null : Number(purityText.replace(',', '.').replace('%', ''));
+    const purityOk = purity === null || (Number.isFinite(purity) && purity > 0 && purity <= 100);
+    const doseOk = (typed === null || (Number.isFinite(typed) && typed >= 0)) && purityOk;
+    /** The pure amount: what was weighed, times its purity. */
+    const dose = typed != null && purity != null && purityOk ? parseFloat(((typed * purity) / 100).toPrecision(6)) : typed;
     // In the route's own unit: 0.1 mg is 100 µg, and with a body weight, an
     // amount is so much a kilogram (a dose given per kilogram).
     const weight = useWeight();
@@ -200,7 +219,9 @@ export function IngestionForm({
         const raw = 10 ** (llo + p * (lhi - llo));
         const v = Math.min(rail.hi, Math.max(rail.lo, Math.round(raw / rail.step) * rail.step));
         const decimals = rail.step >= 1 ? 0 : rail.step >= 0.1 ? 1 : 2;
-        setDoseText(String(parseFloat(v.toFixed(decimals))));
+        // The rail is the pure amount; the box, what's weighed.
+        const pure = parseFloat(v.toFixed(decimals));
+        setDoseText(String(purity && purityOk ? parseFloat(((pure * 100) / purity).toPrecision(4)) : pure));
         if (unit !== row.unit) setUnit(row.unit);
     };
 
@@ -312,7 +333,7 @@ export function IngestionForm({
             const ago = Math.max(1, Math.round((time - same.time) / 60000));
             // By the route it was taken; if that isn't documented, the longest
             // any route lasts, and the warning says so.
-            const c = courseFor(detail?.durationRows, same.route);
+            const c = courseForDose(detail?.durationRows, same);
             const still = c && ago < c.course.over;
             const amount = same.dose != null ? ` (${amountText(same)})` : '';
             out.push({
@@ -401,7 +422,26 @@ export function IngestionForm({
         }
         return out;
     }, [data.ingestions, byId]);
-    const canSave = !!name && doseOk && Number.isFinite(time);
+    // The amounts this was taken at before, this way, newest first: one tap fills one in.
+    const before = useMemo(() => {
+        if (!key || !route) return [];
+        const seen = new Set<string>();
+        const out: { dose: number; unit: string; purity?: number }[] = [];
+        for (const i of [...data.ingestions].sort((a, b) => b.time - a.time)) {
+            if (i.substance !== key || i.route !== route || i.dose == null || i.id === editing?.id) continue;
+            const weighed = i.purity ? parseFloat(((i.dose * 100) / i.purity).toPrecision(6)) : i.dose;
+            const k = `${weighed}|${i.unit}|${i.purity ?? ''}`;
+            if (seen.has(k)) continue;
+            seen.add(k);
+            out.push({ dose: weighed, unit: i.unit, ...(i.purity ? { purity: i.purity } : {}) });
+            if (out.length >= 5) break;
+        }
+        return out;
+    }, [key, route, data.ingestions, editing?.id]);
+    const names = useMemo(() => namesOf(data.others ?? []), [data.others]);
+    const swallowed = /^oral$/i.test(route);
+    const endOk = end == null || end > time;
+    const canSave = !!name && doseOk && Number.isFinite(time) && endOk;
 
     const save = () => {
         if (!canSave) return;
@@ -419,6 +459,10 @@ export function IngestionForm({
             // lays the edit over the old dose, which would keep both.
             note: note.trim() || undefined,
             fresh: (joins ? fresh : editing?.fresh) ? true : undefined,
+            end: end != null && end > time ? end : undefined,
+            stomach: swallowed ? stomach : undefined,
+            purity: purity != null && purityOk && purity < 100 && dose != null ? purity : undefined,
+            who: who.trim() || undefined,
         });
     };
 
@@ -583,6 +627,30 @@ export function IngestionForm({
                                 <WaitMark className="text-[var(--text-muted)]" />
                             )}
                         </div>
+                        {/* Swallowed: how full the stomach was, which holds back when it starts. */}
+                        {swallowed && (
+                            <div className="mt-3">
+                                <span className={label}>{tr('Stomach fullness')}</span>
+                                <div className="flex flex-wrap gap-2" role="group" aria-label={tr('Stomach fullness')}>
+                                    {STOMACHS.map(f => (
+                                        <button
+                                            type="button"
+                                            key={f}
+                                            className={chip(stomach === f)}
+                                            aria-pressed={stomach === f}
+                                            onClick={() => setStomach(stomach === f ? undefined : f)}
+                                        >
+                                            {tr(STOMACH_NAMES[f])}
+                                        </button>
+                                    ))}
+                                </div>
+                                {stomach && STOMACH_DELAY[stomach] > 0 && (
+                                    <p className="mt-1.5 text-xs text-[var(--text-muted)]">
+                                        {tr('It starts about {0} later than on an empty stomach, so wait longer before you think it isn’t working.', { 0: formatMinutes(STOMACH_DELAY[stomach]) })}
+                                    </p>
+                                )}
+                            </div>
+                        )}
                     </div>
 
                     {/* How much */}
@@ -647,6 +715,32 @@ export function IngestionForm({
                                 />
                             </div>
                         )}
+                        {before.length > 0 && (
+                            <div className="mt-3">
+                                <span className={label}>{tr('Previous doses')}</span>
+                                <div className="flex flex-wrap gap-2" role="group" aria-label={tr('Previous doses')}>
+                                    {before.map(b => {
+                                        const on = typed === b.dose && unit === b.unit && (purity ?? undefined) === b.purity;
+                                        return (
+                                            <button
+                                                type="button"
+                                                key={`${b.dose}|${b.unit}|${b.purity ?? ''}`}
+                                                className={`${chip(on)} tabular-nums`}
+                                                aria-pressed={on}
+                                                onClick={() => {
+                                                    setDoseText(String(b.dose));
+                                                    setUnit(b.unit);
+                                                    setPurityText(b.purity ? String(b.purity) : '');
+                                                }}
+                                            >
+                                                {fmtAmount(b.dose)} {tr(b.unit, undefined, 'unit')}
+                                                {b.purity ? ` ${b.purity}%` : ''}
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                        )}
                         {perKgLine && <p className="mt-2 text-xs tabular-nums text-[var(--text-muted)]">{perKgLine}</p>}
                         {row && isPerKg(row.unit) && !weight.kg && (
                             <p className="mt-2 text-xs text-[var(--text-muted)]">{tr('Doses for this are per kilogram. With your body weight set in Settings, you can see how this amount compares.')}</p>
@@ -670,6 +764,27 @@ export function IngestionForm({
                             <span>{tr('Estimate')}</span>
                             <Switch checked={estimate} onChange={setEstimate} label={tr('The amount is a guess')} />
                         </label>
+                        <label className="mt-3 flex items-center justify-between gap-3 text-sm text-[var(--text)]" htmlFor="dose-purity">
+                            <span>{tr('Purity')}</span>
+                            <span className="flex items-center gap-1.5">
+                                <input
+                                    id="dose-purity"
+                                    className={`input-base w-20 text-end tabular-nums ${purityText ? 'is-inked' : ''}`}
+                                    inputMode="decimal"
+                                    autoComplete="off"
+                                    placeholder="100"
+                                    value={purityText}
+                                    onChange={e => setPurityText(e.target.value)}
+                                    aria-invalid={!purityOk}
+                                />
+                                <span className="text-[var(--text-muted)]">%</span>
+                            </span>
+                        </label>
+                        {purity != null && purityOk && purity < 100 && typed != null && dose != null && (
+                            <p className="mt-1.5 text-xs tabular-nums text-[var(--text-muted)]">
+                                {tr('{0} {1} of it is the substance itself, and that is what’s logged.', { 0: fmtAmount(dose), 1: tr(unit || row?.unit || 'mg', undefined, 'unit') })}
+                            </p>
+                        )}
                     </div>
 
                     {/* When: as a substance's page asks it, a line that says
@@ -699,7 +814,7 @@ export function IngestionForm({
                                         onChange={m => setTime(atMinute(m))}
                                         onNow={() => setTime(Date.now())}
                                         isNow={Math.abs(Date.now() - time) < 60_000}
-                                        course={courseFor(detail?.durationRows, route)?.course ?? null}
+                                        course={courseForDose(detail?.durationRows, { route, time, end, stomach })?.course ?? null}
                                     />
                                     <label className="mt-3 flex items-center justify-between gap-3 text-xs text-[var(--text-muted)]">
                                         <span>{tr('Another day')}</span>
@@ -717,9 +832,44 @@ export function IngestionForm({
                                 </div>
                             </div>
                         </div>
+                        {/* Taken over a while (a drink sipped, a joint passed
+                            round): until when, and the curve is spread out to it. */}
+                        <label className="mt-4 flex items-center justify-between gap-3 text-sm text-[var(--text)]">
+                            <span>{tr('Taken over a period')}</span>
+                            <Switch
+                                checked={end != null}
+                                onChange={on => setEnd(on ? Math.min(time + 3600_000, Math.max(Date.now(), time + 15 * 60_000)) : undefined)}
+                                label={tr('Taken over a period')}
+                            />
+                        </label>
+                        {end != null && (
+                            <div className="mt-2.5">
+                                <div className="flex flex-wrap gap-2" role="group" aria-label={tr('For how long')}>
+                                    {[15, 30, 60, 120, 180].map(m => (
+                                        <button type="button" key={m} className={`${chip(end === time + m * 60_000)} tabular-nums`} aria-pressed={end === time + m * 60_000} onClick={() => setEnd(time + m * 60_000)}>
+                                            {formatMinutes(m)}
+                                        </button>
+                                    ))}
+                                </div>
+                                <label className="mt-3 flex items-center justify-between gap-3 text-xs text-[var(--text-muted)]">
+                                    <span>{tr('Until')}</span>
+                                    <input
+                                        type="datetime-local"
+                                        className="input-base w-auto text-sm tabular-nums is-inked"
+                                        value={toLocalInput(end)}
+                                        aria-invalid={!endOk}
+                                        onChange={e => {
+                                            const t = new Date(e.target.value).getTime();
+                                            if (Number.isFinite(t)) setEnd(t);
+                                        }}
+                                    />
+                                </label>
+                                {!endOk && <p className="mt-1.5 text-xs text-[var(--danger)]">{tr('The end has to be after it was started.')}</p>}
+                            </div>
+                        )}
                         {/* Whether it starts a new session hangs on when it was
                             taken, so it's asked here, under the time. */}
-                        {joins && (
+                        {joins && !forOther && (
                             <div className="mt-4">
                                 <label className="flex items-center justify-between gap-3 text-sm text-[var(--text)]">
                                     <span>{tr('Start a new session')}</span>
@@ -752,7 +902,38 @@ export function IngestionForm({
                         />
                     </div>
 
-                    {key && !editing && feat.on('limits') && !limit?.max && !limit?.gap && (
+                    {/* Whose dose: the journal's own, or a friend's in the
+                        same session, kept apart from the journal's own. */}
+                    <div>
+                        <span className={label}>{tr('Taken by')}</span>
+                        <div className="flex flex-wrap gap-2" role="group" aria-label={tr('Taken by')}>
+                            <button type="button" className={chip(!who.trim() && !naming)} aria-pressed={!who.trim() && !naming} onClick={() => (setWho(''), setNaming(false))}>
+                                {tr('Me')}
+                            </button>
+                            {[...new Set([...names, ...(who.trim() && !naming ? [who.trim()] : [])])].map(n => (
+                                <button type="button" key={n} className={chip(who.trim() === n && !naming)} aria-pressed={who.trim() === n && !naming} onClick={() => (setWho(n), setNaming(false))}>
+                                    {n}
+                                </button>
+                            ))}
+                            <button type="button" className={chip(naming)} aria-pressed={naming} onClick={() => (setNaming(true), setWho(''))}>
+                                {tr('Someone else')}
+                            </button>
+                        </div>
+                        {naming && (
+                            <input
+                                className={`input-base mt-2.5 w-full ${who ? 'is-inked' : ''}`}
+                                autoFocus
+                                autoComplete="off"
+                                placeholder={tr('Their name')}
+                                aria-label={tr('Their name')}
+                                value={who}
+                                onChange={e => setWho(e.target.value)}
+                            />
+                        )}
+                        {forOther && <p className="mt-1.5 text-xs text-[var(--text-muted)]">{tr('Kept with the session, apart from your own doses: it doesn’t count towards your tolerance, stats or warnings.')}</p>}
+                    </div>
+
+                    {key && !editing && !forOther && feat.on('limits') && !limit?.max && !limit?.gap && (
                         <p className="-mt-2 text-xs text-[var(--text-muted)]">
                             <Link to={{ page: 'journal', substance: key }} className="underline underline-offset-[3px]">
                                 {tr('Set a limit for {0}', { 0: shown })}
@@ -760,7 +941,7 @@ export function IngestionForm({
                         </p>
                     )}
 
-                    {warnings.length > 0 && (
+                    {!forOther && warnings.length > 0 && (
                         <div className="flex flex-col gap-2" role="status">
                             {warnings.map(w => (
                                 <p
