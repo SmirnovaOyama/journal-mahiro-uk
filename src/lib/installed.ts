@@ -36,3 +36,38 @@ export function askToKeep() {
     if (!isInstalled()) return;
     navigator.storage?.persist?.().catch(() => {});
 }
+
+/** A phone or tablet, the devices with a Home Screen to add the site to. */
+export const hasHomeScreen = () => onTouch() || /Android/.test(navigator.userAgent);
+
+/* Chrome and others on Android offer to install the site themselves, once,
+   early in the page's life. Kept here, so the intro can show their own
+   Add to Home Screen sheet from a button. */
+type InstallPrompt = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
+let installPrompt: InstallPrompt | null = null;
+const promptSubs = new Set<() => void>();
+if (typeof window !== 'undefined') {
+    window.addEventListener('beforeinstallprompt', e => {
+        e.preventDefault();
+        installPrompt = e as InstallPrompt;
+        promptSubs.forEach(f => f());
+    });
+    window.addEventListener('appinstalled', () => {
+        installPrompt = null;
+        promptSubs.forEach(f => f());
+    });
+}
+export const installOffer = {
+    get: () => installPrompt,
+    subscribe(f: () => void) {
+        promptSubs.add(f);
+        return () => void promptSubs.delete(f);
+    },
+    async show() {
+        const p = installPrompt;
+        if (!p) return;
+        installPrompt = null;
+        promptSubs.forEach(f => f());
+        await p.prompt().catch(() => {});
+    },
+};

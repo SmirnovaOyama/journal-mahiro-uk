@@ -47,6 +47,9 @@ export const Lollipop = glyph('lollipop', 'Lollipop');
 export const Select = glyph('select', 'Select');
 export const Merge = glyph('merge', 'Merge');
 export const ImagePlus = glyph('image-plus', 'ImagePlus');
+export const ShareUp = glyph('share-up', 'ShareUp');
+export const AddSquare = glyph('add-square', 'AddSquare');
+export const MoreV = glyph('more-v', 'MoreV');
 
 // State
 export const Alert = glyph('alert', 'Alert');
