@@ -511,19 +511,23 @@ button.chip-static:hover {
   display: inline-flex;
   align-items: baseline;
 }
-/* One place: a window one digit wide (1ch: every figure is that wide, set
-   tabular) and one line tall onto its reel, fading at top and bottom like a
-   drum seen through a slot. Odometer.tsx opens and folds a leading place by
-   its width, frame by frame, in step with the roll. */
+/* One place: a window onto its reel, one digit wide (1ch: every figure is
+   that wide, set tabular) and one line tall where it sits in the text, but
+   reaching past that on every side (negative margins take the extra back)
+   and fading out in an ellipse. A digit at rest sits well inside the clear
+   middle; one rolling past, blurred, thins away into a soft round edge
+   rather than a box. The pads match PAD_X and PAD_Y in Odometer.tsx, which
+   opens and folds a leading place by its width, frame by frame. */
 .odo-slot {
   position: relative;
   display: inline-block;
-  width: 1ch;
-  height: 1em;
-  line-height: 1;
+  width: calc(1ch + 0.44em);
+  height: 1.84em;
+  margin: -0.42em -0.22em;
+  line-height: 1.84em;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: radial-gradient(50% 50% at 50% 50%, #000 62%, rgb(0 0 0 / 0.55) 80%, transparent 100%);
+  mask-image: radial-gradient(50% 50% at 50% 50%, #000 62%, rgb(0 0 0 / 0.55) 80%, transparent 100%);
 }
 .odo-reel {
   display: flex;
@@ -532,9 +536,29 @@ button.chip-static:hover {
 }
 .odo-digit {
   display: block;
-  height: 1em;
-  line-height: 1;
+  height: 1.84em;
+  line-height: 1.84em;
   text-align: center;
+}
+/* RollText: a line that rolls like the odometer's digits. The window
+   reaches 0.6em past the line top and bottom (taken back by margins) and
+   fades there, so a line rolling out thins away instead of being cut. The
+   outgoing line sits in the same grid cell as the new one. */
+.roll {
+  display: inline-flex;
+}
+.roll-window {
+  display: inline-grid;
+  margin: -0.6em 0;
+  padding: 0.6em 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, #000 0.6em, #000 calc(100% - 0.6em), transparent);
+  mask-image: linear-gradient(transparent, #000 0.6em, #000 calc(100% - 0.6em), transparent);
+}
+.roll-line {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+  will-change: transform;
 }
 .odo-point {
   width: 0.28em;

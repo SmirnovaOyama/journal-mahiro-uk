@@ -2452,6 +2452,7 @@ const zh: Record<string, string> = {
     'A source’s name, such as PubChem, is no longer split across two lines; it moves to the next line whole.': '来源名称（比如 PubChem）不会再被拆成两行，放不下时整个换到下一行。',
     'On a phone, the intro now suggests adding the site to the Home Screen, right after the language.': '在手机上，引导页选完语言后就会建议把本站添加到主屏幕。',
     'Opened from the Home Screen on an iPad, the app no longer slips down and leaves an empty band at the top.': '从主屏幕打开时，iPad 上的应用不会再往下滑，顶部也不会再留出一大块空白',
+    'Overview opens on the last 30 days. Its numbers and dates roll up or down to the new value, with a small bounce, when you switch the range or press a column.': '概览默认显示过去 30 天，切换范围或按下某一列时，数字和日期会上下滚动到新的值，最后轻轻弹一下',
     'Pulling the page down at the top no longer drags it away from the sidebar; it stays put.': '在页面顶部往下拉时，页面不会再被拖离侧边栏，会稳稳停在原处',
 
     // PsychonautWiki Journal’s other features: the dose form, places, calendar and map, Safer use
