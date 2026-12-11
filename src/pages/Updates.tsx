@@ -16,7 +16,7 @@ interface Day {
 const days = (): Day[] => [
     {
         date: '2026-12-11',
-        lines: [tr('Overview opens on the last 30 days. Its numbers and dates roll up or down to the new value, with a small bounce, when you switch the range or press a column.')],
+        lines: [tr('Overview opens on the last 30 days. Its numbers and dates, and the weight on Weight, roll up or down to the new value with a small bounce, and a unit after a number slides over as the number gets longer or shorter.')],
     },
     {
         date: '2026-12-10',

@@ -9,6 +9,8 @@ import { Link } from './Link';
 import { rowBleed } from './SettingsListItem';
 import { amountOf as hrtAmount, drugName } from './HrtLog';
 import { ChevronRight } from './icons';
+import { Odometer } from './Odometer';
+import { RollText } from './RollText';
 
 /* The journal's first tab, after PsychonautWiki Journal's: the session
    going on (only here, not under Log), HRT and weight as one row each, then
@@ -76,10 +78,19 @@ export function JournalOverview({
                                 to={{ page: 'journal', view: 'hrt' }}
                                 title={tr('HRT')}
                                 sub={`${drugName(next.item.ester)} ${hrtAmount(next.item)}`}
-                                value={next.st.kind === 'due' ? tr('Due today') : next.st.kind === 'rest' ? dayText(next.st.nextH * 3_600_000) : tr('Done for today')}
+                                value={<RollText dir={1} text={next.st.kind === 'due' ? tr('Due today') : next.st.kind === 'rest' ? dayText(next.st.nextH * 3_600_000) : tr('Done for today')} />}
                             />
                         )}
-                        {latest && <Row to={{ page: 'journal', view: 'weight' }} title={tr('Weight')} sub={dayText(latest.time)} value={`${shown(latest.kg)} ${unit}`} />}
+                        {latest && (
+                            <Row
+                                to={{ page: 'journal', view: 'weight' }} title={tr('Weight')} sub={dayText(latest.time)} value={
+                                    <span className="inline-flex items-baseline gap-[0.25em]">
+                                        <Odometer value={Number(shown(latest.kg))} decimals={1} places={shown(latest.kg).length - 1} bounce />
+                                        <RollText dir={unit === 'lb' ? 1 : -1} text={unit} />
+                                    </span>
+                                }
+                            />
+                        )}
                     </div>
                 </section>
             )}

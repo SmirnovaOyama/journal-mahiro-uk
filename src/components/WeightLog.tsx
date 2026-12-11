@@ -1,5 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { reducedMotion, springTo, useSpring } from '../lib/spring';
+import { reducedMotion, springTo } from '../lib/spring';
+import { Odometer } from './Odometer';
+import { RollText } from './RollText';
 import { useWeights, type WeightEntry } from '../lib/journal';
 import { KG_PER_LB, WEIGHT_KG_MAX, WEIGHT_KG_MIN, setWeightUnit, useWeight } from '../lib/store';
 import Doodle from './Doodle';
@@ -398,8 +400,10 @@ export function WeightLog() {
     const month = latest ? weights.filter(w => w.time <= latest.time - 30 * 86400_000).pop() : undefined;
     const change = latest && month ? toUnit(latest.kg, unit) - toUnit(month.kg, unit) : null;
     const newestFirst = [...weights].reverse();
-    // The big number counts to the other unit instead of jumping there.
-    const heroShown = useSpring(latest ? Math.round(toUnit(latest.kg, unit) * 10) / 10 : 0);
+    // The big number rolls to the other unit instead of jumping there, and
+    // the unit after it slides over as the number gains or loses a place.
+    const hero = latest ? Math.round(toUnit(latest.kg, unit) * 10) / 10 : 0;
+    const unitDir: 1 | -1 = unit === 'lb' ? 1 : -1;
 
     return (
         <div>
@@ -458,12 +462,16 @@ export function WeightLog() {
                 <>
                     <section className="mb-8">
                         <div className="flex items-baseline gap-3">
-                            <span className={`text-3xl font-semibold tabular-nums ${on}`}>{heroShown.toFixed(1)}</span>
-                            <span className={`text-sm ${muted}`}>{unit}</span>
+                            <span className={`text-3xl font-semibold tabular-nums ${on}`}>
+                                <Odometer value={hero} decimals={1} places={hero.toFixed(1).length - 1} bounce />
+                            </span>
+                            <RollText dir={unitDir} className={`text-sm ${muted}`} text={unit} />
                             {change !== null && (
-                                <span className={`ms-auto text-sm tabular-nums ${muted}`}>
-                                    {tr('{0}{1} {2} in 30 days', { 0: change > 0 ? '+' : change < 0 ? '−' : '±', 1: Math.abs(Math.round(change * 10) / 10).toFixed(1), 2: unit })}
-                                </span>
+                                <RollText
+                                    dir={unitDir}
+                                    className={`ms-auto text-sm tabular-nums ${muted}`}
+                                    text={tr('{0}{1} {2} in 30 days', { 0: change > 0 ? '+' : change < 0 ? '−' : '±', 1: Math.abs(Math.round(change * 10) / 10).toFixed(1), 2: unit })}
+                                />
                             )}
                         </div>
                         <p className={`text-xs ${muted} mt-0.5`}>{tr('Last weighed {0}', { 0: dateOf(latest.time) })}</p>

@@ -39,6 +39,11 @@ export function RollText({ text, dir, className }: { text: string; dir: 1 | -1; 
         const step = 1 + 2 * PAD_Y; // em between the two lines
         const em = parseFloat(getComputedStyle(wrap.current).fontSize) || 14;
         const d = roll.dir;
+        // The window goes from the old line's width to the new one's on the
+        // same easing, so whatever follows the text (a unit, a value) slides
+        // over rather than jumping.
+        const w0 = b.current.getBoundingClientRect().width;
+        const w1 = a.current.getBoundingClientRect().width;
         const start = performance.now();
         cancelAnimationFrame(raf.current);
         const frame = (now: number) => {
@@ -46,6 +51,7 @@ export function RollText({ text, dir, className }: { text: string; dir: 1 | -1; 
             const t = Math.min(1, Math.max(0, (now - start) / MS));
             // The new line comes up from below on the way up, down from above on the way down.
             const y = (1 - easeOut(t) - BOUNCE * bump(t)) * step * d;
+            wrap.current.style.width = t >= 1 ? '' : `${(w0 + (w1 - w0) * easeOut(t)).toFixed(2)}px`;
             a.current.style.transform = `translate3d(0, ${y.toFixed(4)}em, 0)`;
             b.current.style.transform = `translate3d(0, ${(y - step * d).toFixed(4)}em, 0)`;
             const perFrame = (Math.abs(easeOutRate(t) + BOUNCE * bumpRate(t)) / MS) * step * em * 16.7;
