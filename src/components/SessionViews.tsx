@@ -1,3 +1,4 @@
+import { Roll } from './RollText';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { colorOf, type JournalData, type Session } from '../lib/journal';
 import { dateLocale, isZh, tr } from '../lib/i18n';
@@ -48,7 +49,7 @@ export function SessionCalendar({ sessions, data }: { sessions: Session[]; data:
             <div className="mb-3 flex items-center justify-between gap-3">
                 <h2 className="group-heading">{first.toLocaleDateString(dateLocale(), { year: 'numeric', month: 'long' })}</h2>
                 <div className="flex items-center gap-1">
-                    <span className={`me-1 text-xs tabular-nums ${muted}`}>{inMonth === 1 ? tr('1 session') : tr('{0} sessions', { 0: inMonth })}</span>
+                    <Roll className={`me-1 text-xs tabular-nums ${muted}`} text={inMonth === 1 ? tr('1 session') : tr('{0} sessions', { 0: inMonth })} />
                     <button type="button" className={headerAction} aria-label={tr('Previous month')} onClick={() => step(-1)}>
                         <ChevronLeft size={16} />
                     </button>

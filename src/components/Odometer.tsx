@@ -70,6 +70,8 @@ export function Odometer({
     rollMs,
     gentle = false,
     bounce = false,
+    fixed = false,
+    dir,
     className,
 }: {
     value: number;
@@ -85,6 +87,11 @@ export function Odometer({
     gentle?: boolean;
     /** Overshoot the new digit a little and settle back on it. */
     bounce?: boolean;
+    /** Keep every one of `places` open, leading zeros shown (minutes, decimals). */
+    fixed?: boolean;
+    /** Roll every reel this way, whatever this number did (one part of a
+     *  longer value, such as the minutes of a time). */
+    dir?: 1 | -1;
     className?: string;
 }) {
     const ms = rollMs ?? (bounce ? BOUNCE_MS : ROLL_MS);
@@ -103,7 +110,7 @@ export function Odometer({
 
     // Place k counts from the right: 0 is the last digit shown.
     const digit = (k: number, n: number) => Math.floor(n / 10 ** k) % 10;
-    const open = (k: number, n: number) => (k <= decimals || Math.floor(n / 10 ** k) > 0 ? 1 : 0);
+    const open = (k: number, n: number) => (fixed && k < places) || k <= decimals || Math.floor(n / 10 ** k) > 0 ? 1 : 0;
 
     const paint = (k: number, speed: number) => {
         const r = reels.current[k];
@@ -161,7 +168,7 @@ export function Odometer({
 
     /** Every reel from where it is now to the new number, together. */
     const roll = (from: number, to: number) => {
-        const up = to > from;
+        const up = dir ? dir > 0 : to > from;
         reels.current.forEach((r, k) => {
             const d = digit(k, to);
             const pos = r.pos;

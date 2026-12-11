@@ -1,3 +1,4 @@
+import { Roll } from '../components/RollText';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from '../components/Link';
 import PageHeader, { PAGE_COLUMN } from '../components/PageHeader';
@@ -232,7 +233,7 @@ export function Watch({ id, byId }: { id: string; byId: Map<string, IndexEntry> 
                                             {doseText(i)}, {roaName(i.route)}
                                         </span>
                                     </span>
-                                    <span className={`shrink-0 whitespace-nowrap text-sm tabular-nums ${muted}`}>{when(i.time, now)}</span>
+                                    <Roll className={`shrink-0 whitespace-nowrap text-sm tabular-nums ${muted}`} text={when(i.time, now)} />
                                 </li>
                             ))}
                         </ul>

@@ -8,6 +8,8 @@ import { toleranceRows } from './ToleranceChart';
 import { HrtChart } from './HrtChart';
 import LevelRail from './LevelRail';
 import { ChevronDown } from './icons';
+import { Odometer } from './Odometer';
+import { Roll, RollText } from './RollText';
 import { useSpring } from '../lib/spring';
 
 /* The journal's Tolerance tab: for one active ingredient at a time, how
@@ -109,8 +111,8 @@ function Recovery({ level, tol, from, now }: { level: number; tol: Tol; from: nu
             className={`absolute top-0 flex flex-col whitespace-nowrap ${align === 'end' ? 'items-end' : align === 'mid' ? 'items-center' : 'items-start'}`}
             style={align === 'end' ? { right: 0 } : { left: `${pos}%`, transform: align === 'mid' ? 'translateX(-50%)' : undefined }}
         >
-            <span className={`text-sm tabular-nums ${on}`}>{when}</span>
-            <span className={`text-xs ${muted}`}>{name}</span>
+            <Roll className={`text-sm tabular-nums ${on}`} text={when} />
+            <RollText className={`text-xs ${muted}`} text={name} />
         </span>
     );
     return (
@@ -217,7 +219,8 @@ export function TolerancePanel({
                                 <span className="relative h-2.5 flex-1 overflow-hidden rounded-full bg-[var(--surface-muted)]">
                                     <span className="absolute inset-y-0 start-0 rounded-full transition-opacity duration-500" style={{ width: `${Math.round(x.level * 100)}%`, background: zoneOf(x.level * 100).color, opacity: sel ? 1 : 0.5 }} />
                                 </span>
-                                <span className={`w-10 shrink-0 text-end text-sm tabular-nums transition-colors duration-500 ${sel ? on : muted}`}>{Math.round(x.level * 100)}%</span>
+                                <span className={`w-10 shrink-0 text-end text-sm tabular-nums transition-colors duration-500 ${sel ? on : muted}`}><Roll text={`${Math.round(x.level * 100)}%`} />
+                                </span>
                             </button>
                         );
                     })}
@@ -227,11 +230,13 @@ export function TolerancePanel({
             <section className="mb-8">
                 <p className={`text-sm ${muted}`}>{tr('Estimated tolerance')}</p>
                 <div className="mt-3 flex items-baseline gap-2">
-                    <span className={`text-[44px] leading-none font-light tracking-tight tabular-nums ${on}`}>{pct}</span>
+                    <span className={`text-[44px] leading-none font-light tracking-tight tabular-nums ${on}`}>
+                        <Odometer value={Math.round(r.level * 100)} decimals={0} places={String(Math.round(r.level * 100)).length} bounce />
+                    </span>
                     <span className={`text-sm ${muted}`}>%</span>
                     {run > 0 && (
                         <span className={`ms-auto whitespace-nowrap text-sm tabular-nums ${muted}`}>
-                            {tr('Streak')} <span className={on}>{run === 1 ? tr('1 day') : tr('{0} days', { 0: run })}</span>
+                            {tr('Streak')} <Roll className={on} text={run === 1 ? tr('1 day') : tr('{0} days', { 0: run })} />
                         </span>
                     )}
                 </div>
@@ -310,7 +315,7 @@ export function TolerancePanel({
                 {facts.map(([k, v]) => (
                     <div key={k} className="flex items-center justify-between gap-4 border-b-(length:--hairline) border-[var(--border)] py-4">
                         <span className={`text-sm ${on}`}>{k}</span>
-                        <span className={`text-end text-sm tabular-nums ${muted}`}>{v}</span>
+                        <Roll className={`text-end text-sm tabular-nums ${muted}`} text={v} />
                     </div>
                 ))}
             </section>

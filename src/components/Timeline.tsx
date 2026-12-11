@@ -1,3 +1,4 @@
+import { Roll, RollText } from './RollText';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { DurationRow } from '../lib/data';
 import {
@@ -272,13 +273,19 @@ function Curve({
                     style={{ top: place.top, ...(place.right ? { left: cx! + 10 } : { right: W - cx! + 10 }) }}
                     aria-live="polite"
                 >
-                    <p className="font-medium text-[var(--text)]">{phaseOf(course, m, wording)}</p>
+                    <p className="font-medium text-[var(--text)]">
+                        <RollText text={phaseOf(course, m, wording)} />
+                    </p>
                     <p className="tabular-nums text-[var(--text-muted)] whitespace-nowrap">
-                        {relative
-                            ? when
-                            : wording === 'absorb'
-                              ? tr('{0}, {1} after drinking', { 0: when, 1: formatMinutes(Math.max(1, m)) })
-                              : tr('{0}, {1} after', { 0: when, 1: formatMinutes(Math.max(1, m)) })}
+                        <Roll
+                            text={
+                                relative
+                                    ? when
+                                    : wording === 'absorb'
+                                      ? tr('{0}, {1} after drinking', { 0: when, 1: formatMinutes(Math.max(1, m)) })
+                                      : tr('{0}, {1} after', { 0: when, 1: formatMinutes(Math.max(1, m)) })
+                            }
+                        />
                     </p>
                 </div>
             )}
@@ -405,7 +412,7 @@ export function Timeline({ row, wording = 'feel' }: { row: DurationRow; wording?
                         onClick={() => setDialOpen(o => !o)}
                     >
                         <Clock size={16} />
-                        {absorb ? tr('Drunk at {0}', { 0: toClock(start) }) : tr('Taken at {0}', { 0: toClock(start) })}
+                        <Roll text={absorb ? tr('Drunk at {0}', { 0: toClock(start) }) : tr('Taken at {0}', { 0: toClock(start) })} />
                         <ChevronDown size={15} className={`chev ${dialOpen ? 'rotate-180' : ''}`} />
                     </button>
                 )}
@@ -463,7 +470,7 @@ export function Timeline({ row, wording = 'feel' }: { row: DurationRow; wording?
                     <div className="fact-row">
                         <span>{absorb ? tr('Starts to be absorbed') : sugar ? tr('Blood sugar starts to rise') : level ? tr('Starts acting') : tr('Onset')}</span>
                         <span className="tabular">
-                            {tr('around {0}', { 0: at(start, course.firstEffects) })}
+                            <Roll text={tr('around {0}', { 0: at(start, course.firstEffects) })} />
                             {s.onset && (
                                 <span className="fact-sub">{tr('after {0}', { 0: span(s.onset) })}</span>
                             )}
@@ -472,14 +479,14 @@ export function Timeline({ row, wording = 'feel' }: { row: DurationRow; wording?
                     <div className="fact-row">
                         <span>{absorb ? tr('Absorbed most') : sugar ? tr('Blood sugar highest') : level ? tr('Highest level') : tr('Strongest')}</span>
                         <span className="tabular">
-                            {tr('{0} to {1}', { 0: at(start, course.peakStart), 1: at(start, course.peakEnd) })}
+                            <Roll text={tr('{0} to {1}', { 0: at(start, course.peakStart), 1: at(start, course.peakEnd) })} />
                             {s.peak && <span className="fact-sub">{tr('for {0}', { 0: span(s.peak) })}</span>}
                         </span>
                     </div>
                     <div className="fact-row">
                         <span>{absorb ? tr('Mostly passed by') : sugar ? tr('Mostly back down by') : level ? tr('Mostly worn off by') : tr('Mostly over by')}</span>
                         <span className="tabular">
-                            {at(start, course.over)}
+                            <Roll text={at(start, course.over)} />
                             {total && <span className="fact-sub">{tr('{0} in all', { 0: span(total) })}</span>}
                         </span>
                     </div>
@@ -487,7 +494,7 @@ export function Timeline({ row, wording = 'feel' }: { row: DurationRow; wording?
                         <div className="fact-row">
                             <span>{tr('After-effects can last until')}</span>
                             <span className="tabular">
-                                {at(start, course.afterEnd)}
+                                <Roll text={at(start, course.afterEnd)} />
                                 <span className="fact-sub">
                                     {tr('{0} more', { 0: span(s.afterEffects) })}
                                 </span>

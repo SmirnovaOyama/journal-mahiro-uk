@@ -1,3 +1,4 @@
+import { Roll } from '../components/RollText';
 import { mergeTrackerImport, parseTrackerFile, unpackTrackerFile } from '../lib/hrtData';
 import { setFeature } from '../lib/features';
 import React, { useEffect, useState } from 'react';
@@ -115,7 +116,7 @@ const ClearRow: React.FC<{ label: string; ask: string; count: number; countText:
                 className={`${rowBase} ${count ? rowBleed : 'row-bleed opacity-45 cursor-not-allowed'}`}
             >
                 <span className={`text-sm ${count ? 'text-[var(--danger)]' : rowLabel}`}>{label}</span>
-                {count > 0 && <span className={`${rowValue} tabular-nums`}>{countText}</span>}
+                {count > 0 && <Roll className={`${rowValue} tabular-nums`} text={countText} />}
             </button>
             {asking && count > 0 && (
                 <DangerAsk
@@ -420,7 +421,7 @@ export function Settings({ sub }: { sub?: SettingsSub }) {
                 <div className={section}>
                     <button onClick={doExport} disabled={!anything} className={`${rowBase} ${anything ? rowBleed : 'row-bleed opacity-45 cursor-not-allowed'}`}>
                         <span className={rowLabel}>{tr('Export the journal')}</span>
-                        {anything > 0 && <span className={`${rowValue} tabular-nums`}>{exportText}</span>}
+                        {anything > 0 && <Roll className={`${rowValue} tabular-nums`} text={exportText} />}
                     </button>
                     <label className={`${rowBase} ${rowBleed} cursor-pointer`}>
                         <span>

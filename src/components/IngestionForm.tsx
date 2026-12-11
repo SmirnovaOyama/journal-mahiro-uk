@@ -1,3 +1,4 @@
+import { Roll } from './RollText';
 import { TIER_TONE, extremeFrom, railOf } from '../lib/doseBands';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { loadCombos, loadDetail, search, type ComboMatrix, type Detail, type DoseRow, type IndexEntry, convertAmount, doseText as amountText, fmtAmount, fmtDose, isPerKg, nameOf, unitText } from '../lib/data';
@@ -741,13 +742,17 @@ export function IngestionForm({
                                 </div>
                             </div>
                         )}
-                        {perKgLine && <p className="mt-2 text-xs tabular-nums text-[var(--text-muted)]">{perKgLine}</p>}
+                        {perKgLine && (
+                            <p className="mt-2 text-xs tabular-nums text-[var(--text-muted)]">
+                                <Roll text={perKgLine} />
+                            </p>
+                        )}
                         {row && isPerKg(row.unit) && !weight.kg && (
                             <p className="mt-2 text-xs text-[var(--text-muted)]">{tr('Doses for this are per kilogram. With your body weight set in Settings, you can see how this amount compares.')}</p>
                         )}
                         {paracetamol && paracetamol.mg > 0 && paracetamol.mg <= PARACETAMOL_DAY_MG && (
                             <p className="mt-2 text-xs tabular-nums text-[var(--text-muted)]">
-                                {tr('With this dose: {0} of paracetamol in 24 hours. The adult limit is 4 g.', { 0: gramsText(paracetamol.mg) })}
+                                <Roll text={tr('With this dose: {0} of paracetamol in 24 hours. The adult limit is 4 g.', { 0: gramsText(paracetamol.mg) })} />
                             </p>
                         )}
                         {row?.absorbed && (
@@ -782,7 +787,7 @@ export function IngestionForm({
                         </label>
                         {purity != null && purityOk && purity < 100 && typed != null && dose != null && (
                             <p className="mt-1.5 text-xs tabular-nums text-[var(--text-muted)]">
-                                {tr('{0} {1} of it is the substance itself, and that is what’s logged.', { 0: fmtAmount(dose), 1: tr(unit || row?.unit || 'mg', undefined, 'unit') })}
+                                <Roll text={tr('{0} {1} of it is the substance itself, and that is what’s logged.', { 0: fmtAmount(dose), 1: tr(unit || row?.unit || 'mg', undefined, 'unit') })} />
                             </p>
                         )}
                     </div>
@@ -802,7 +807,7 @@ export function IngestionForm({
                                 onClick={() => setDialOpen(o => !o)}
                             >
                                 <Clock size={16} />
-                                {whenText(time)}
+                                <Roll text={whenText(time)} />
                                 <ChevronDown size={15} className={`chev ${dialOpen ? 'rotate-180' : ''}`} />
                             </button>
                         </div>

@@ -117,7 +117,7 @@ export function Lollipop() {
                 role="status"
                 aria-label={tr('{0} lollipops', { 0: shown })}
             >
-                <Odometer value={shown} decimals={0} places={String(shown).length} />
+                <Odometer value={shown} decimals={0} places={String(shown).length} bounce />
             </span>
         </div>
     );

@@ -1,3 +1,4 @@
+import { Roll } from './RollText';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { tr } from '../lib/i18n';
 
@@ -78,7 +79,8 @@ export function StackedBars({
             {!onRead && <div className="mb-2 min-h-[2.75rem] text-xs" aria-live="polite">
                 {b ? (
                     <>
-                        <p className="font-medium text-[var(--text)]">{`${b.span}: ${count(b.total)}`}</p>
+                        <p className="font-medium text-[var(--text)]"><Roll text={`${b.span}: ${count(b.total)}`} />
+                        </p>
                         <p className="mt-0.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[var(--text-muted)]">
                             {b.counts.length
                                 ? b.counts.map(c => (

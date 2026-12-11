@@ -1,3 +1,4 @@
+import { Roll } from './RollText';
 import type React from 'react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { DoseRow } from '../lib/data';
@@ -153,9 +154,8 @@ export function DoseRuler({
   }, [row, reported, wording]);
 
   const [value, setValue] = useState(model.initial);
-  // While a finger drags along the rail the number is simply the value, every
-  // frame; a press, a band picked or an arrow key rolls it (Odometer).
-  const [follow, setFollow] = useState(false);
+  // Every change rolls the number (Odometer), a drag included: the reels
+  // chase the finger and settle with a bounce where it stops.
   const press = useRef<number | null>(null);
   // Another route is another ladder: move to its common dose, and let the
   // reels and the tick travel there rather than jump.
@@ -245,13 +245,15 @@ export function DoseRuler({
             </span>
           ) : (
             <span className={`transition-colors ${band === 'extreme' ? EXTREME_INK : on}`}>
-              <Odometer value={value} decimals={model.decimals} places={model.places} instant={follow} />
+              <Odometer value={value} decimals={model.decimals} places={model.places} bounce />
             </span>
           )}
           <span className={`text-sm font-normal tracking-normal ${muted}`}>{row.unit}</span>
           <span className="sr-only">{bandLabel}</span>
         </span>
-        {aside && <span className={`text-xs tabular-nums ${muted}`}>{aside(value)}</span>}
+        {aside &&
+          ((a) =>
+            typeof a === 'string' ? <Roll className={`text-xs tabular-nums ${muted}`} text={a} /> : <span className={`text-xs tabular-nums ${muted}`}>{a}</span>)(aside(value))}
       </div>
 
       {/* The rail itself takes the finger, anywhere along it: a press moves
@@ -272,21 +274,17 @@ export function DoseRuler({
             /* a pointer the browser has already let go of */
           }
           press.current = e.pointerId;
-          setFollow(false);
           setValue(valueAtX(e.currentTarget, e.clientX));
         }}
         onPointerMove={(e) => {
           if (press.current !== e.pointerId) return;
-          setFollow(true);
           setValue(valueAtX(e.currentTarget, e.clientX));
         }}
         onPointerUp={() => {
           press.current = null;
-          setFollow(false);
         }}
         onPointerCancel={() => {
           press.current = null;
-          setFollow(false);
         }}
       >
         <LevelRail value={value} band={common} domain={domain} label={bandLabel} tone={inReportedBand ? tone : muted} zones={reported ? undefined : zones} breakFrom={extreme ?? undefined} />
