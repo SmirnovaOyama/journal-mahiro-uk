@@ -549,6 +549,7 @@ button.chip-static:hover {
 }
 .roll-window {
   display: inline-grid;
+  box-sizing: content-box;
   margin: -0.6em 0;
   padding: 0.6em 0;
   overflow: hidden;
@@ -557,6 +558,7 @@ button.chip-static:hover {
 }
 .roll-line {
   grid-area: 1 / 1;
+  justify-self: start;
   white-space: nowrap;
   will-change: transform;
 }
