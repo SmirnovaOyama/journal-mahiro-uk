@@ -15,6 +15,10 @@ interface Day {
 
 const days = (): Day[] => [
     {
+        date: '2026-12-11',
+        lines: [tr('Overview opens on the last 30 days. Its numbers and dates roll up or down to the new value, with a small bounce, when you switch the range or press a column.')],
+    },
+    {
         date: '2026-12-10',
         lines: [
             tr('On Overview, the session going on is now its curve, where each substance is, and what does not mix in one line. The mixing reasons, the full screen view, sharing and the emergency page are on the session’s own page.'),

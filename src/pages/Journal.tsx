@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { useSpring } from '../lib/spring';
 import { sessionEnd, sessionOver } from '../lib/advice';
 import { loadCombos, loadDetail, type ComboMatrix, type Detail, type IndexEntry, convertAmount, doseText, fmtDose, unitText, nameOf as shownName } from '../lib/data';
 import { wordingOf } from '../lib/wording';
@@ -44,6 +43,8 @@ import PageHeader, { PAGE_COLUMN, headerAction, headerActionAccent } from '../co
 import Segmented from '../components/Segmented';
 import Tabs, { useSwitchAnimation } from '../components/Tabs';
 import { StackedBars, type Bucket } from '../components/StackedBars';
+import { Odometer } from '../components/Odometer';
+import { RollText } from '../components/RollText';
 import { AlcoholLine } from '../components/AlcoholLine';
 import { ShowMore } from '../components/ShowMore';
 import { KeepNote } from '../components/KeepNote';
@@ -1295,7 +1296,7 @@ const RANGE_WORDS = { '30': 'in the last 30 days', '365': 'in the last 12 months
 
 function Stats({ byId, now }: { byId: Map<string, IndexEntry>; now: number }) {
     const { data } = useJournal();
-    const [range, setRange] = useState<'30' | '365' | 'all'>('365');
+    const [range, setRange] = useState<'30' | '365' | 'all'>('30');
     const days = RANGE_DAYS[range];
     const from = days ? now - days * 86_400_000 : 0;
     const sessions = useMemo(() => sessionsOf(data.ingestions).filter(s => s.start >= from && s.start <= now + 86_400_000), [data.ingestions, from, now]);
@@ -1332,7 +1333,15 @@ function Stats({ byId, now }: { byId: Map<string, IndexEntry>; now: number }) {
     const b = read === null ? null : buckets[read];
     const countIn = (k: string, bk: Bucket) => bk.counts.find(c => c.key === k)?.n ?? 0;
     const peak = Math.max(1, ...buckets.flatMap(bk => bk.counts.map(c => c.n)));
-    const shownCount = Math.round(useSpring(b ? b.total : sessions.length));
+    const count = b ? b.total : sessions.length;
+    // Which way the numbers roll: up when the count goes up; for the same
+    // count, up when the column read is later (the whole span reads as last).
+    const lastRead = useRef<{ count: number; at: number }>({ count, at: Infinity });
+    const at = read ?? Infinity;
+    const dir: 1 | -1 = count !== lastRead.current.count ? (count > lastRead.current.count ? 1 : -1) : at >= lastRead.current.at ? 1 : -1;
+    useEffect(() => {
+        lastRead.current = { count, at };
+    });
 
     // Tolerance now, from every dose far enough back for the slowest to have faded.
     const tolDoses = useMemo(() => data.ingestions.filter(i => i.time <= now && i.time >= now - 110 * 86_400_000), [data.ingestions, now]);
@@ -1369,10 +1378,14 @@ function Stats({ byId, now }: { byId: Map<string, IndexEntry>; now: number }) {
             <section className="mb-9">
                 <h2 className="group-heading mb-1">{tr('Sessions')}</h2>
                 <p className="flex items-baseline gap-2" aria-live="polite">
-                    <span className="font-display font-light text-[2.5rem] leading-none tracking-[-0.03em] tabular-nums text-[var(--text)]">{shownCount}</span>
-                    <span className={`text-sm ${b ? on : muted}`}>
-                        {b ? b.span : tr('{sessions} {range}', { sessions: sessions.length === 1 ? tr('session') : tr('sessions'), range: tr(RANGE_WORDS[range], undefined, 'range') })}
+                    <span className="font-display font-light text-[2.5rem] leading-none tracking-[-0.03em] tabular-nums text-[var(--text)]">
+                        <Odometer value={count} decimals={0} places={String(count).length} bounce />
                     </span>
+                    <RollText
+                        dir={dir}
+                        className={`text-sm transition-colors duration-300 ${b ? on : muted}`}
+                        text={b ? b.span : tr('{sessions} {range}', { sessions: sessions.length === 1 ? tr('session') : tr('sessions'), range: tr(RANGE_WORDS[range], undefined, 'range') })}
+                    />
                 </p>
                 <div className="mt-5">
                     <StackedBars buckets={buckets} names={k => rows.find(([x]) => x === k)?.[1].name ?? k} onRead={setRead} />
@@ -1415,9 +1428,17 @@ function Stats({ byId, now }: { byId: Map<string, IndexEntry>; now: number }) {
                                             );
                                         })}
                                     </span>
-                                    <span className={`w-14 shrink-0 text-end text-sm tabular-nums ${n ? on : muted}`}>{n}</span>
+                                    <span className={`w-14 shrink-0 text-end text-sm tabular-nums transition-colors duration-300 ${n ? on : muted}`}>
+                                        <Odometer value={n} decimals={0} places={String(n).length} bounce />
+                                    </span>
                                     {anyTol && (
-                                        <span className={`w-16 shrink-0 text-end text-sm tabular-nums ${pct ? zoneOf(pct).tone : muted}`}>{pct === null ? '' : `${pct}%`}</span>
+                                        <span className={`w-16 shrink-0 text-end text-sm tabular-nums ${pct ? zoneOf(pct).tone : muted}`}>
+                                            {pct === null ? '' : (
+                                                <>
+                                                    <Odometer value={pct} decimals={0} places={String(pct).length} bounce />%
+                                                </>
+                                            )}
+                                        </span>
                                     )}
                                 </Link>
                             );
