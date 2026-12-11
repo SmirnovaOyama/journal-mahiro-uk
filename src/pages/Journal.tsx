@@ -1,3 +1,4 @@
+import { Roll } from '../components/RollText';
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { sessionEnd, sessionOver } from '../lib/advice';
 import { loadCombos, loadDetail, type ComboMatrix, type Detail, type IndexEntry, convertAmount, doseText, fmtDose, unitText, nameOf as shownName } from '../lib/data';
@@ -256,7 +257,7 @@ function DoseRow({
                             className={`mt-1 inline-block rounded-full px-2 py-px text-xs tabular-nums ${status.over ? muted : on}`}
                             style={{ background: status.over ? 'var(--surface-muted)' : `color-mix(in oklch, ${color} 16%, transparent)` }}
                         >
-                            {status.over ? tr('over') : tr('{0}, until about {1}', { 0: status.phase, 1: clock(status.end) })}
+                            <Roll text={status.over ? tr('over') : tr('{0}, until about {1}', { 0: status.phase, 1: clock(status.end) })} />
                         </span>
                     )}
                     {!inProduct && (
@@ -1515,7 +1516,9 @@ function SubstanceHistory({ id, byId }: { id: string; byId: Map<string, IndexEnt
                                 [sameUnit && amounts.length ? `${fmtDose(total / amounts.length)} ${sameUnit}` : String(doses.length), sameUnit && amounts.length ? tr('on average') : tr('doses')],
                             ].map(([v, l]) => (
                                 <div key={l}>
-                                    <div className="font-display font-light text-[1.5rem] leading-tight tracking-[-0.02em] tabular-nums text-[var(--text)]">{v}</div>
+                                    <div className="font-display font-light text-[1.5rem] leading-tight tracking-[-0.02em] tabular-nums text-[var(--text)]">
+                                        <Roll text={v} />
+                                    </div>
                                     <div className={`mt-0.5 text-xs ${muted}`}>{l}</div>
                                 </div>
                             ))}

@@ -1,3 +1,4 @@
+import { Roll } from '../components/RollText';
 import { useEffect, useState, type ReactNode } from 'react';
 import PageHeader, { PAGE_COLUMN } from '../components/PageHeader';
 import { rowBleed, settingsSection } from '../components/SettingsListItem';
@@ -239,16 +240,24 @@ export function SprayCalculator() {
             <div className="flex flex-col gap-3">
                 <Field id="spray-n" label={tr('Number of sprays')} unit="" value={sprays} onChange={setSprays} />
                 <Field id="spray-ml" label={tr('Volume collected')} unit="mL" value={caught} onChange={setCaught} />
-                {perSpray != null && <p className={`text-xs tabular-nums ${muted}`}>{tr('One spray is {0} mL.', { 0: round(perSpray) })}</p>}
+                {perSpray != null && <p className={`text-xs tabular-nums ${muted}`}>
+                        <Roll text={tr('One spray is {0} mL.', { 0: round(perSpray) })} />
+                    </p>}
                 <Field id="spray-mg" label={tr('Amount dissolved')} unit="mg" value={amount} onChange={setAmount} />
                 <Field id="spray-v" label={tr('Solvent volume')} unit="mL" value={liquid} onChange={setLiquid} />
                 <Field id="spray-want" label={tr('Target dose')} unit="mg" value={want} onChange={setWant} />
             </div>
             <div className="mt-4 flex flex-col gap-1.5 text-sm tabular-nums text-[var(--text)]" role="status">
-                {each != null && <p>{tr('Each spray has {0} mg.', { 0: round(each) })}</p>}
-                {each != null && target != null && <p>{tr('{0} mg is {1} sprays.', { 0: round(target), 1: round(target / each) })}</p>}
+                {each != null && <p>
+                        <Roll text={tr('Each spray has {0} mg.', { 0: round(each) })} />
+                    </p>}
+                {each != null && target != null && <p>
+                        <Roll text={tr('{0} mg is {1} sprays.', { 0: round(target), 1: round(target / each) })} />
+                    </p>}
                 {perSpray != null && target != null && num(liquid) != null && (
-                    <p>{tr('For one spray to be {0} mg, dissolve {1} mg in {2} mL.', { 0: round(target), 1: round((target / perSpray) * num(liquid)!), 2: round(num(liquid)!) })}</p>
+                    <p>
+                        <Roll text={tr('For one spray to be {0} mg, dissolve {1} mg in {2} mL.', { 0: round(target), 1: round((target / perSpray) * num(liquid)!), 2: round(num(liquid)!) })} />
+                    </p>
                 )}
                 {perSpray == null && <p className={muted}>{tr('Count some sprays into a measuring cup and fill in what they made.')}</p>}
             </div>

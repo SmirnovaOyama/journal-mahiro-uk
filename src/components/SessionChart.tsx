@@ -1,3 +1,4 @@
+import { Roll } from './RollText';
 import { useEffect, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { headerAction } from './PageHeader';
@@ -323,7 +324,8 @@ export function SessionChart({ doses, now, height = H0, corner, marks }: { doses
                     style={onRight ? { left: cx! + 10 } : { right: W - cx! + 10 }}
                     aria-live="polite"
                 >
-                    <p className="font-medium tabular-nums text-[var(--text)]">{clock(T)}</p>
+                    <p className="font-medium tabular-nums text-[var(--text)]"><Roll text={clock(T)} />
+                    </p>
                     {reading.map(r => (
                         <p key={r.d.id} className="flex items-center gap-1.5 whitespace-nowrap text-[var(--text-muted)]">
                             {/* The name in its curve's colour: which line is which, without a dot. */}

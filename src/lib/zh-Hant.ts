@@ -2449,7 +2449,8 @@ const zh: Record<string, string> = {
     'A source’s name, such as PubChem, is no longer split across two lines; it moves to the next line whole.': '來源名稱（比如 PubChem）不會再被拆成兩行，放不下時整個換到下一行。',
     'On a phone, the intro now suggests adding the site to the Home Screen, right after the language.': '在手機上，導覽選完語言後就會建議把本站加入主畫面。',
     'Opened from the Home Screen on an iPad, the app no longer slips down and leaves an empty band at the top.': '從主畫面打開時，iPad 上的應用程式不會再往下滑，頂部也不會再留出一大塊空白',
-    'Overview opens on the last 30 days. Its numbers and dates, and the weight on Weight, roll up or down to the new value with a small bounce, and a unit after a number slides over as the number gets longer or shorter.': '概覽預設顯示過去 30 天，概覽和體重頁的數字與日期會上下滾動到新的值並輕輕彈一下，數字變長或變短時後面的單位會順勢滑過去',
+    'Overview opens on the last 30 days.': '概覽預設顯示過去 30 天',
+    'Numbers that change on screen across the site now roll up or down to the new value with a small bounce: the dose ruler as you drag it, tolerance, HRT levels, chart readings, times, calculators and counts. A unit after a number slides over as the number gets longer or shorter.': '全站會變化的數字現在都會上下滾動到新的值並輕輕彈一下，包括拖動中的劑量尺、耐受性、HRT 水平、圖表讀數、時間、計算器和計數，數字變長或變短時後面的單位會順勢滑過去',
     'Pulling the page down at the top no longer drags it away from the sidebar; it stays put.': '在頁面頂部往下拉時，頁面不會再被拖離側邊欄，會穩穩停在原處',
 
     // PsychonautWiki Journal’s other features: the dose form, places, calendar and map, Safer use

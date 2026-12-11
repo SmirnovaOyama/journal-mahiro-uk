@@ -1,3 +1,4 @@
+import { Roll } from './RollText';
 import { useMemo, useRef, useState } from 'react';
 import {
     CPA_MIN_NGML,
@@ -837,16 +838,18 @@ export function HrtLog({ now, adding, setAdding }: { now: number; adding: boolea
                         <section className="mb-8">
                             <p className={`text-sm ${muted}`}>{masc ? tr('Estimated total testosterone') : tr('Estimated estradiol')}</p>
                             <div className="mt-3 flex items-baseline gap-2">
-                                <span className={`text-[44px] leading-none font-light tracking-tight tabular-nums ${on}`}>{current > 0 ? current.toFixed(masc ? 0 : 1) : '--'}</span>
+                                <span className={`text-[44px] leading-none font-light tracking-tight tabular-nums ${on}`}>
+                                    <Roll text={current > 0 ? current.toFixed(masc ? 0 : 1) : '--'} />
+                                </span>
                                 <span className={`text-sm ${muted}`}>{unit}</span>
                                 {masc && current > 0 && (
                                     <span className={`ms-auto whitespace-nowrap text-sm tabular-nums ${muted}`}>
-                                        <span className={on}>{(current / 28.842).toFixed(1)}</span> nmol/L
+                                        <Roll className={on} text={(current / 28.842).toFixed(1)} /> nmol/L
                                     </span>
                                 )}
                                 {!masc && cpa >= CPA_MIN_NGML && (
                                     <span className={`ms-auto whitespace-nowrap text-sm tabular-nums ${muted}`}>
-                                        CPA <span className={on}>{cpa.toFixed(1)}</span> ng/mL
+                                        CPA <Roll className={on} text={cpa.toFixed(1)} /> ng/mL
                                     </span>
                                 )}
                             </div>
@@ -986,7 +989,7 @@ export function HrtLog({ now, adding, setAdding }: { now: number; adding: boolea
                                 >
                                     <span className={`text-sm ${on}`}>{pageNames[id]}</span>
                                     <span className="flex items-center gap-2">
-                                        <span className={`text-sm tabular-nums ${muted}`}>{value}</span>
+                                        <Roll className={`text-sm tabular-nums ${muted}`} text={value} />
                                         <ChevronRight size={16} className={`${muted} shrink-0`} />
                                     </span>
                                 </button>

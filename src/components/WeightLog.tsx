@@ -1,3 +1,4 @@
+import { Roll } from './RollText';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { reducedMotion, springTo } from '../lib/spring';
 import { Odometer } from './Odometer';
@@ -335,7 +336,9 @@ function WeightChart({ weights, unit }: { weights: WeightEntry[]; unit: WeightUn
                 </svg>
                 {hit && (
                     <div className="chart-readout pointer-events-none absolute top-1" style={onRight ? { left: hx + 10 } : { right: W - hx + 10 }} aria-live="polite">
-                        <p className="font-medium tabular-nums text-[var(--text)]">{`${fmt(hit.kg, unit)} ${unit}`}</p>
+                        <p className="font-medium tabular-nums text-[var(--text)]">
+                            <Roll text={`${fmt(hit.kg, unit)} ${unit}`} />
+                        </p>
                         <p className="whitespace-nowrap text-[var(--text-muted)]">{`${dateOf(hit.time)}, ${clockOf(hit.time)}`}</p>
                     </div>
                 )}

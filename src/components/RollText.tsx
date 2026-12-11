@@ -1,5 +1,5 @@
-import { useId, useLayoutEffect, useRef, useState } from 'react';
-import { bump, bumpRate } from './Odometer';
+import { useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { Odometer, bump, bumpRate } from './Odometer';
 
 /* A line of text that rolls, like the Odometer's digits, when it changes:
    the old line goes out one way and the new one comes in after it, up when
@@ -14,11 +14,39 @@ const BOUNCE = 0.08; // of a step: how far the line runs past before it settles
 const easeOut = (t: number) => 1 - (1 - t) ** 3;
 const easeOutRate = (t: number) => 3 * (1 - t) ** 2;
 
-export function RollText({ text, dir, className }: { text: string; dir: 1 | -1; className?: string }) {
+/** Which way a value went: by its numbers, the first that differs, else up. */
+export function dirOf(from: string, to: string): 1 | -1 {
+    const a = from.match(/\d+(?:[.,]\d+)?/g) ?? [];
+    const b = to.match(/\d+(?:[.,]\d+)?/g) ?? [];
+    for (let i = 0; i < Math.min(a.length, b.length); i++) {
+        const x = parseFloat(a[i].replace(',', '.'));
+        const y = parseFloat(b[i].replace(',', '.'));
+        if (x !== y) return y > x ? 1 : -1;
+    }
+    return 1;
+}
+
+export function RollText({
+    text,
+    dir,
+    rollKey = text,
+    children,
+    className,
+}: {
+    text: string;
+    /** Up (1) or down (-1); by default, the way its numbers went. */
+    dir?: 1 | -1;
+    /** The line rolls whole only when this changes; by default, the text. */
+    rollKey?: string;
+    /** What the line shows, if not the text itself (digits that roll on their own). */
+    children?: ReactNode;
+    className?: string;
+}) {
     const id = useId().replace(/:/g, '');
     // The line on its way out, and a count that starts a roll each change.
     const [roll, setRoll] = useState<{ n: number; from: string; dir: 1 | -1 } | null>(null);
     const seen = useRef(text);
+    const seenKey = useRef(rollKey);
     const wrap = useRef<HTMLSpanElement>(null);
     const a = useRef<HTMLSpanElement>(null); // the new line
     const b = useRef<HTMLSpanElement>(null); // the old one
@@ -26,13 +54,14 @@ export function RollText({ text, dir, className }: { text: string; dir: 1 | -1; 
     const raf = useRef(0);
 
     useLayoutEffect(() => {
-        if (text === seen.current) return;
         const from = seen.current;
         seen.current = text;
+        if (rollKey === seenKey.current) return;
+        seenKey.current = rollKey;
         if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
-        setRoll(r => ({ n: (r?.n ?? 0) + 1, from, dir }));
+        setRoll(r => ({ n: (r?.n ?? 0) + 1, from, dir: dir ?? dirOf(from, text) }));
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [text]);
+    }, [text, rollKey]);
 
     useLayoutEffect(() => {
         if (!roll || !a.current || !b.current || !wrap.current) return;
@@ -72,7 +101,7 @@ export function RollText({ text, dir, className }: { text: string; dir: 1 | -1; 
     useLayoutEffect(() => () => cancelAnimationFrame(raf.current), []);
 
     return (
-        <span className={`roll ${className ?? ''}`} aria-live="polite">
+        <span className={`roll ${className ?? ''}`}>
             <svg width="0" height="0" aria-hidden="true" className="odo-defs">
                 <filter id={id} x="0" y="-20%" width="100%" height="140%">
                     <feGaussianBlur ref={blur} stdDeviation="0 0" />
@@ -80,7 +109,7 @@ export function RollText({ text, dir, className }: { text: string; dir: 1 | -1; 
             </svg>
             <span ref={wrap} className="roll-window">
                 <span ref={a} className="roll-line">
-                    {text}
+                    {children ?? text}
                 </span>
                 {roll && (
                     <span ref={b} className="roll-line" aria-hidden="true">
@@ -89,5 +118,34 @@ export function RollText({ text, dir, className }: { text: string; dir: 1 | -1; 
                 )}
             </span>
         </span>
+    );
+}
+
+/** Any value shown as text, a number with its unit or a time: each run of
+ *  digits rolls on its own reels while the words around it stay (a unit
+ *  slides over as the number gets longer or shorter), and when the words
+ *  change too the whole line rolls. Use it wherever a number on screen can
+ *  change while it is looked at. */
+export function Roll({ text, dir, className }: { text: string | number; dir?: 1 | -1; className?: string }) {
+    const s = String(text);
+    const parts = s.split(/(\d+)/);
+    // Words with the digits taken out: while these stay, only the digits roll.
+    const shape = parts.map((p, i) => (i % 2 ? '#' : p)).join('');
+    const prev = useRef(s);
+    const way = useRef<1 | -1>(1);
+    if (prev.current !== s) {
+        way.current = dir ?? dirOf(prev.current, s);
+        prev.current = s;
+    }
+    return (
+        <RollText text={s} rollKey={shape} dir={dir} className={className}>
+            {parts.map((p, i) => {
+                if (!(i % 2)) return p ? <span key={i}>{p}</span> : null;
+                const before = parts[i - 1] ?? '';
+                // Minutes, seconds and decimals keep their leading zeros.
+                const fixed = p.length > 1 && (p[0] === '0' || /[.,:]$/.test(before));
+                return <Odometer key={shape + i} value={Number(p)} decimals={0} places={p.length} fixed={fixed} bounce dir={way.current} />;
+            })}
+        </RollText>
     );
 }

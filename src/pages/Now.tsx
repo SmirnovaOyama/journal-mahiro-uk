@@ -1,3 +1,4 @@
+import { Roll } from '../components/RollText';
 import { useEffect, useMemo, useState } from 'react';
 import { AlcoholLine } from '../components/AlcoholLine';
 import { ParacetamolLine } from '../components/JournalNotes';
@@ -155,7 +156,7 @@ export function Now({ byId }: { byId: Map<string, IndexEntry> }) {
             <PageHeader backTo title={tr('Now')} />
             <div className={`${PAGE_COLUMN} mt-2 pb-12`}>
                 <p className="font-display font-light text-[4.5rem] leading-none tracking-[-0.04em] tabular-nums text-[var(--text)]" aria-label={tr('The time is {0}', { 0: time })}>
-                    {time}
+                    <Roll text={time} />
                 </p>
 
                 {!live ? (
