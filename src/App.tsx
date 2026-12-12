@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import PixelTree from './components/PixelTree';
 import { PixelCatProvider } from './contexts/PixelCatContext';
-import { go, useRoute, type Route } from './lib/router';
+import { cameBack, entryKey, go, useRoute, type Route } from './lib/router';
 import { useIndex } from './lib/useIndex';
 import { useLang } from './lib/lang';
 import Sidebar from './components/Sidebar';
@@ -103,8 +103,40 @@ function AppContent() {
                 : route.page === 'journal'
                   ? `journal:${route.session ?? route.substance ?? ''}`
                   : route.page;
+    // Each page in the history keeps how far down it was scrolled, so going
+    // back to it puts it where it was left. Its content may still be loading
+    // (the index, the journal), so the place is tried again for a moment
+    // until the page is long enough, unless the reader scrolls first.
+    const scrolled = useRef(new Map<string, number>());
     useLayoutEffect(() => {
-        scroller.current?.scrollTo(0, 0);
+        const el = scroller.current;
+        if (!el) return;
+        const at = entryKey();
+        const top = cameBack() ? (scrolled.current.get(at) ?? 0) : 0;
+        if (!cameBack()) scrolled.current.delete(at);
+        el.scrollTo(0, top);
+        let raf = 0;
+        let stop = false;
+        const quit = () => {
+            stop = true;
+        };
+        const save = () => scrolled.current.set(at, el.scrollTop);
+        if (top > 0) {
+            const until = performance.now() + 1500;
+            const again = () => {
+                if (stop || performance.now() > until) return;
+                if (Math.abs(el.scrollTop - top) > 1) el.scrollTo(0, top);
+                if (Math.abs(el.scrollTop - top) > 1) raf = requestAnimationFrame(again);
+            };
+            raf = requestAnimationFrame(again);
+        }
+        el.addEventListener('scroll', save, { passive: true });
+        for (const t of ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const) el.addEventListener(t, quit, { passive: true });
+        return () => {
+            cancelAnimationFrame(raf);
+            el.removeEventListener('scroll', save);
+            for (const t of ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const) el.removeEventListener(t, quit);
+        };
     }, [key]);
     useEffect(() => {
         if (route.page === 'home') document.title = 'Oyama Journal';

@@ -3,7 +3,7 @@
   "short_name": "Journal",
   "description": "Doses, durations and what not to mix, for 3,000 psychoactive substances, and a journal kept on your device.",
   "lang": "en",
-  "start_url": "/",
+  "start_url": "/journal",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
