@@ -2456,6 +2456,7 @@ const zh: Record<string, string> = {
     'The Christmas snow in the title bar carries on where it was when you go to another page, instead of starting its fall again.': '切换页面时，标题栏里的圣诞雪花会接着之前的位置飘落，不再从头开始',
     'Going back to a page puts it where you had scrolled it to, instead of at its top.': '返回上一页时会停在之前滚动到的位置，不再回到页面顶部',
     'On Overview, each substance is a card, two to a row: when it was last used, its sessions as a big number and as a row of dots, and its tolerance now as a ring.': '概览里的物质改为每行两张卡片，显示上次使用时间、场次数和一排场次圆点，右上角的圆环表示当前耐受',
+    'On Overview, the choice of 30 days, 12 months or All sits on the line of the Sessions heading, and weight is at the bottom with its chart over the same range.': '概览里 30 天、12 个月和全部的选择移到场次标题的同一行，体重移到最下面，并配上同一时间范围的曲线',
     'Overview opens on the last 30 days.': '概览默认显示过去 30 天',
     'Numbers that change on screen across the site now roll up or down to the new value with a small bounce: the dose ruler as you drag it, tolerance, HRT levels, chart readings, times, calculators and counts. A unit after a number slides over as the number gets longer or shorter.': '全站会变化的数字现在都会上下滚动到新的值并轻轻弹一下，包括拖动中的剂量尺、耐受性、HRT 水平、图表读数、时间、计算器和计数，数字变长或变短时后面的单位会顺势滑过去',
     'Pulling the page down at the top no longer drags it away from the sidebar; it stays put.': '在页面顶部往下拉时，页面不会再被拖离侧边栏，会稳稳停在原处',

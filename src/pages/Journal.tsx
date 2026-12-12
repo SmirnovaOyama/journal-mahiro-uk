@@ -35,7 +35,7 @@ import { IngestionForm } from '../components/IngestionForm';
 import { DoseLink } from '../components/DoseLink';
 import { useFeature } from '../lib/features';
 import type { JournalView } from '../lib/routes';
-import { JournalOverview } from '../components/JournalOverview';
+import { JournalOverview, OverviewWeight } from '../components/JournalOverview';
 import { ShareNight } from '../components/ShareNight';
 import { ProductForm } from '../components/ProductForm';
 import { LimitEditor, ParacetamolLine, PatternNotes } from '../components/JournalNotes';
@@ -1360,23 +1360,25 @@ function Stats({ byId, now }: { byId: Map<string, IndexEntry>; now: number }) {
 
     return (
         <div>
-            <Segmented
-                className="mb-6"
-                aria-label={tr('Over', undefined, 'range')}
-                options={[
-                    { id: '30', label: tr('30 days') },
-                    { id: '365', label: tr('12 months') },
-                    { id: 'all', label: tr('All') },
-                ]}
-                value={range}
-                onChange={v => {
-                    setRead(null);
-                    setRange(v);
-                }}
-            />
-
             <section className="mb-9">
-                <h2 className="group-heading mb-1">{tr('Sessions')}</h2>
+                {/* The range sits on the heading's line: it sets this count,
+                    the cards under it and the weight chart at the bottom. */}
+                <div className="mb-1 flex items-center justify-between gap-3">
+                    <h2 className="group-heading">{tr('Sessions')}</h2>
+                    <Segmented
+                        aria-label={tr('Over', undefined, 'range')}
+                        options={[
+                            { id: '30', label: tr('30 days') },
+                            { id: '365', label: tr('12 months') },
+                            { id: 'all', label: tr('All') },
+                        ]}
+                        value={range}
+                        onChange={v => {
+                            setRead(null);
+                            setRange(v);
+                        }}
+                    />
+                </div>
                 <p className="flex items-baseline gap-2" aria-live="polite">
                     <span className="font-display font-light text-[2.5rem] leading-none tracking-[-0.03em] tabular-nums text-[var(--text)]">
                         <Odometer value={count} decimals={0} places={String(count).length} bounce />
@@ -1443,6 +1445,8 @@ function Stats({ byId, now }: { byId: Map<string, IndexEntry>; now: number }) {
             )}
 
             {(data.ingestions.length > 0 || (data.hrt?.doses.length ?? 0) > 0) && <SummaryCopy byId={byId} now={now} />}
+
+            <OverviewWeight range={range} />
         </div>
     );
 }
