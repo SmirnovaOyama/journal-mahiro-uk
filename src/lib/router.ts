@@ -94,8 +94,16 @@ function sync() {
     notify();
 }
 
+/** Whether the page showing was come back to, by Back or Forward, rather
+ *  than opened: a page come back to is put back where it was scrolled. */
+let returned = false;
+export const cameBack = () => returned;
+/** Which history entry is showing, to keep its scroll by. */
+export const entryKey = () => `${entry().depth ?? 0}:${here()}`;
+
 window.addEventListener('popstate', () => {
     if (here() === currentPath) return;
+    returned = true;
     const e = entry();
     depth = e.depth ?? 0;
     via = e.via ?? null;
@@ -120,6 +128,7 @@ export function go(r: Route, opts: { replace?: boolean; move?: ViewMove; via?: V
         return;
     }
     const apply = () => {
+        returned = false;
         if (opts.replace) history.replaceState(history.state, '', next);
         else {
             depth += 1;

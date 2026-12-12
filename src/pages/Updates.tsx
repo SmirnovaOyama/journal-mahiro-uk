@@ -16,7 +16,7 @@ interface Day {
 const days = (): Day[] => [
     {
         date: '2026-12-12',
-        lines: [tr('Opening the site, or the app on your Home Screen, now starts on the journal instead of search once you keep a journal here.'), tr('On Overview, each substance is a card, two to a row: when it was last used, its sessions as a big number and as a row of dots, and its tolerance now as a ring.')],
+        lines: [tr('Going back to a page puts it where you had scrolled it to, instead of at its top.'), tr('Opening the site, or the app on your Home Screen, now starts on the journal instead of search once you keep a journal here.'), tr('On Overview, each substance is a card, two to a row: when it was last used, its sessions as a big number and as a row of dots, and its tolerance now as a ring.')],
     },
     {
         date: '2026-12-11',
