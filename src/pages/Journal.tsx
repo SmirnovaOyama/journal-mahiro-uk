@@ -1357,7 +1357,6 @@ function Stats({ byId, now }: { byId: Map<string, IndexEntry>; now: number }) {
         return m;
     }, [tolDoses, details, now]);
     const tolOf = (k: string) => levels.get(k) ?? levels.get(activeIngredientOf(k));
-    const anyTol = rows.some(([k]) => tolOf(k) !== undefined);
 
     return (
         <div>
@@ -1395,52 +1394,45 @@ function Stats({ byId, now }: { byId: Map<string, IndexEntry>; now: number }) {
 
             {rows.length ? (
                 <section>
-                    {/* One row a substance: its sessions over the same columns as the
-                        chart above, how many, and how tolerant it leaves you now. */}
-                    <div className="mb-1 flex min-h-8 items-center gap-3">
-                        <h2 className="group-heading flex-1">{tr('Substances')}</h2>
-                        <span className={`w-14 shrink-0 text-end text-xs ${muted}`}>{tr('Sessions')}</span>
-                        {anyTol && <span className={`w-16 shrink-0 text-end text-xs ${muted}`}>{tr('Tolerance')}</span>}
-                    </div>
-                    <div className="settings-section">
+                    {/* A card a substance, two to a row: when it was last used,
+                        its sessions as a number and as a dot a chart column,
+                        and how tolerant it leaves you now as a ring. */}
+                    <h2 className="group-heading mb-2">{tr('Substances')}</h2>
+                    <div className="grid grid-cols-2 gap-2">
                         {rows.map(([k, r]) => {
                             const n = b ? countIn(k, b) : r.sessions;
                             const lvl = tolOf(k);
                             const pct = lvl === undefined ? null : Math.round(lvl * 100);
                             return (
-                                <Link key={k} to={{ page: 'journal', substance: k }} className={`w-full min-h-14 flex items-center gap-3 py-2.5 no-underline ${rowBleed}`}>
-                                    <span className="w-28 shrink-0 min-w-0">
-                                        <span className={`block text-sm font-medium truncate transition-colors duration-300 ${b && !n ? muted : on}`}>{r.name}</span>
-                                        <span className={`block text-xs ${muted} mt-0.5 truncate`}>{isZh() ? tr('Last {0}', { 0: ago(r.last, now, true) }) : ago(r.last, now, true)}</span>
+                                <Link key={k} to={{ page: 'journal', substance: k }} className="flex min-w-0 flex-col rounded-[14px] bg-[var(--surface-muted)] p-3.5 no-underline">
+                                    <span className="flex items-start gap-2">
+                                        <span className="min-w-0 flex-1">
+                                            <span className={`block truncate text-sm font-medium transition-colors duration-300 ${b && !n ? muted : on}`}>{r.name}</span>
+                                            <span className={`mt-0.5 block truncate text-xs ${muted}`}>{isZh() ? tr('Last {0}', { 0: ago(r.last, now, true) }) : ago(r.last, now, true)}</span>
+                                        </span>
+                                        {pct !== null && <ToleranceRing pct={pct} />}
                                     </span>
-                                    <span className="flex h-7 flex-1 min-w-0 items-end gap-px" aria-hidden="true">
+                                    <span className={`mt-3 flex items-baseline gap-1.5 transition-colors duration-300 ${n ? on : muted}`}>
+                                        <span className="font-display font-light text-[2rem] leading-none tracking-[-0.03em] tabular-nums">
+                                            <Odometer value={n} decimals={0} places={String(n).length} bounce />
+                                        </span>
+                                        <span className={`text-xs ${muted}`}>{tr('Sessions')}</span>
+                                    </span>
+                                    <span className="mt-3 grid gap-[3px]" style={{ gridTemplateColumns: `repeat(${buckets.length > 15 ? Math.ceil(buckets.length / 2) : Math.max(buckets.length, 8)}, minmax(0, 1fr))` }} aria-hidden="true">
                                         {buckets.map((bk, j) => {
                                             const c = countIn(k, bk);
                                             return (
                                                 <span
                                                     key={j}
-                                                    className="min-w-0 flex-1 rounded-[1.5px] transition-[height,opacity] duration-300"
+                                                    className="aspect-square min-w-0 rounded-full transition-[background-color,opacity] duration-300"
                                                     style={{
-                                                        height: c ? `${Math.max(18, (c / peak) * 100)}%` : '1.5px',
-                                                        background: c ? color(k) : 'var(--chart-grid)',
+                                                        background: c ? `color-mix(in oklch, ${color(k)} ${Math.round(45 + 55 * (c / peak))}%, transparent)` : 'var(--chart-grid)',
                                                         opacity: read === null || read === j ? 1 : 0.32,
                                                     }}
                                                 />
                                             );
                                         })}
                                     </span>
-                                    <span className={`w-14 shrink-0 text-end text-sm tabular-nums transition-colors duration-300 ${n ? on : muted}`}>
-                                        <Odometer value={n} decimals={0} places={String(n).length} bounce />
-                                    </span>
-                                    {anyTol && (
-                                        <span className={`w-16 shrink-0 text-end text-sm tabular-nums ${pct ? zoneOf(pct).tone : muted}`}>
-                                            {pct === null ? '' : (
-                                                <>
-                                                    <Odometer value={pct} decimals={0} places={String(pct).length} bounce />%
-                                                </>
-                                            )}
-                                        </span>
-                                    )}
                                 </Link>
                             );
                         })}
@@ -1452,6 +1444,24 @@ function Stats({ byId, now }: { byId: Map<string, IndexEntry>; now: number }) {
 
             {(data.ingestions.length > 0 || (data.hrt?.doses.length ?? 0) > 0) && <SummaryCopy byId={byId} now={now} />}
         </div>
+    );
+}
+
+/** Tolerance now as a ring in its zone's colour, the percent inside. */
+function ToleranceRing({ pct }: { pct: number }) {
+    const size = 34;
+    const r = size / 2 - 2.5;
+    const c = 2 * Math.PI * r;
+    return (
+        <span className={`relative inline-flex shrink-0 items-center justify-center text-[10px] font-medium tabular-nums ${pct ? zoneOf(pct).tone : muted}`} style={{ width: size, height: size }} title={tr('Tolerance')}>
+            <svg width={size} height={size} className="absolute inset-0 -rotate-90" aria-hidden="true">
+                <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--chart-grid)" strokeWidth="3" />
+                <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={zoneOf(pct).color} strokeWidth="3" strokeLinecap="round" strokeDasharray={`${(c * pct) / 100} ${c}`} opacity={pct ? 1 : 0} className="transition-[stroke-dasharray] duration-500" />
+            </svg>
+            <span className="relative">
+                <Odometer value={pct} decimals={0} places={String(pct).length} bounce />
+            </span>
+        </span>
     );
 }
 
