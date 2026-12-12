@@ -57,8 +57,10 @@ import { levelAt } from '../lib/tolerance';
 import { activeIngredientOf } from '../lib/traits';
 import { useDetails as useDetailsOf } from '../lib/useIndex';
 import { SessionMark } from '../components/SessionMark';
+import { JournalCalendar } from '../components/JournalCalendar';
+import { setJournalLook, useJournalLook } from '../lib/journal-look';
 import { PlaceField } from '../components/PlaceField';
-import { SessionCalendar, SessionMap } from '../components/SessionViews';
+import { SessionMap } from '../components/SessionViews';
 import { rowBleed } from '../components/SettingsListItem';
 import { ChevronDown, ChevronRight, Close, Heart, Plus, Trash } from '../components/icons';
 import { DangerAsk } from '../components/DangerAsk';
@@ -596,7 +598,9 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
     const details = useDetails(latest ? latest.ingestions : [], byId);
     const live = latest && !sessionOver(latest, details, now) ? latest : null;
     const color = (s: string) => colorOf(data, s);
-    const [logLook, setLogLook] = useState<'list' | 'calendar' | 'map'>('list');
+    // The log as a list, a calendar (components/JournalCalendar.tsx) or a
+    // map, kept on this device (lib/journal-look.ts).
+    const look = useJournalLook();
     const previous = sessions.filter(s => (!onlyStarred || data.meta?.[s.id]?.favorite));
     // Each year its own heading once the record runs past this one.
     const years = new Map<number, Session[]>();
@@ -768,8 +772,8 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
                                         { id: 'calendar', label: tr('Calendar', undefined, 'sessions') },
                                         { id: 'map', label: tr('Map') },
                                     ]}
-                                    value={logLook}
-                                    onChange={setLogLook}
+                                    value={look}
+                                    onChange={setJournalLook}
                                 />
                             </div>
 
@@ -777,9 +781,16 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
                             <PatternNotes byId={byId} now={now} />
                             <KeepNote />
 
-                            {logLook === 'calendar' ? (
-                                <SessionCalendar sessions={previous} data={data} />
-                            ) : logLook === 'map' ? (
+                            {look === 'calendar' && previous.length > 0 ? (
+                                <JournalCalendar
+                                    sessions={previous}
+                                    now={now}
+                                    colors={s => substancesOf(s).map(color)}
+                                    names={s => andList(substancesOf(s).map(x => nameOf(x, s, byId)))}
+                                    row={s => <SessionRow s={s} data={data} byId={byId} />}
+                                    onlyStarred={onlyStarred}
+                                />
+                            ) : look === 'map' ? (
                                 <SessionMap sessions={previous} data={data} />
                             ) : previous.length > 0 ? (
                                 [...years.entries()].map(([y, list], k) => (

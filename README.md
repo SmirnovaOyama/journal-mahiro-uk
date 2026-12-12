@@ -84,6 +84,13 @@ the device and sent nowhere, to say on the call.
 - Doses taken within 12 hours of each other form a session, drawn on one
   timeline. The session still going sits on top, with anything in it that
   doesn't mix.
+- The log can also be shown as a calendar, a month to a block, to see at a
+  glance how often and when: under each day the mark of the first session
+  begun on it, in its colours, and "+n" when more began that day. A day with
+  one session opens it; a day with more lists them. Months with nothing in
+  them fold into one summary. List and Calendar, at the end of the log's
+  first history or month heading, switch between the two, and the device
+  remembers which.
 - The form warns before a redose while the last one is still working, and
   before anything that mixes badly with what you logged in the last day,
   with a medicine you take every day, or with what you logged days ago and

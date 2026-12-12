@@ -1370,6 +1370,7 @@ const zh: Record<string, string> = {
     'Overview|tab': '概览',
     'This month': '本月',
     'Last session': '上次场次',
+    'No favourites': '没有最爱',
     'Over|range': '期间',
     'in all|range': '全部',
     '{sessions} {range}': '{range}的{sessions}',

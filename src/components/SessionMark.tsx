@@ -16,8 +16,10 @@ const GAP = 1.5;
 
 const RING = 2.25;
 
-/** A session's mark: a disc in each colour, in a row (four or more in a pinwheel). */
-export function SessionMark({ colors, size = 28, look }: { colors: string[]; size?: number; look?: MarkStyle }) {
+/** A session's mark: a disc in each colour, in a row (four or more in a pinwheel).
+ *  `tight` keeps its box only as wide as its discs, for something set beside
+ *  it; the thin cuts round them still draw in full. */
+export function SessionMark({ colors, size = 28, look, tight = false }: { colors: string[]; size?: number; look?: MarkStyle; tight?: boolean }) {
     const chosen = useMarkStyle();
     const ring = (look ?? chosen) === 'ring';
     const clip = 'sm' + useId().replace(/[^\w-]/g, '');
@@ -40,6 +42,7 @@ export function SessionMark({ colors, size = 28, look }: { colors: string[]; siz
         const a = a0 + (k * 2 * Math.PI) / n;
         return [c + R * Math.cos(a), c + R * Math.sin(a)];
     });
+    const width = tight ? 2 * (r + Math.max(...at.map(([x]) => Math.abs(x - c)))) : size;
     // The half of the first disc that meets the last: the side of the line
     // from the centre through the first that the last lies on.
     let half = '';
@@ -89,7 +92,7 @@ export function SessionMark({ colors, size = 28, look }: { colors: string[]; siz
         );
     };
     return (
-        <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="shrink-0" aria-hidden="true">
+        <svg width={width} height={size} viewBox={`${c - width / 2} 0 ${width} ${size}`} overflow={tight ? 'visible' : undefined} className="shrink-0" aria-hidden="true">
             {wheel && (
                 <defs>
                     <clipPath id={clip}>
