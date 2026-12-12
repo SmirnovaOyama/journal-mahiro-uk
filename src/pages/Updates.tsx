@@ -16,7 +16,7 @@ interface Day {
 const days = (): Day[] => [
     {
         date: '2026-12-12',
-        lines: [tr('On Overview, each substance is a card, two to a row: when it was last used, its sessions as a big number and as small columns, and its tolerance now as a ring.')],
+        lines: [tr('On Overview, each substance is a card, two to a row: when it was last used, its sessions as a big number and as a row of dots, and its tolerance now as a ring.')],
     },
     {
         date: '2026-12-11',

@@ -1395,7 +1395,7 @@ function Stats({ byId, now }: { byId: Map<string, IndexEntry>; now: number }) {
             {rows.length ? (
                 <section>
                     {/* A card a substance, two to a row: when it was last used,
-                        its sessions as a number and over the chart's columns,
+                        its sessions as a number and as a dot a chart column,
                         and how tolerant it leaves you now as a ring. */}
                     <h2 className="group-heading mb-2">{tr('Substances')}</h2>
                     <div className="grid grid-cols-2 gap-2">
@@ -1418,16 +1418,15 @@ function Stats({ byId, now }: { byId: Map<string, IndexEntry>; now: number }) {
                                         </span>
                                         <span className={`text-xs ${muted}`}>{tr('Sessions')}</span>
                                     </span>
-                                    <span className="mt-3 flex h-6 items-end gap-px" aria-hidden="true">
+                                    <span className="mt-3 grid gap-[3px]" style={{ gridTemplateColumns: `repeat(${buckets.length > 15 ? Math.ceil(buckets.length / 2) : Math.max(buckets.length, 8)}, minmax(0, 1fr))` }} aria-hidden="true">
                                         {buckets.map((bk, j) => {
                                             const c = countIn(k, bk);
                                             return (
                                                 <span
                                                     key={j}
-                                                    className="min-w-0 flex-1 rounded-[1.5px] transition-[height,opacity] duration-300"
+                                                    className="aspect-square min-w-0 rounded-full transition-[background-color,opacity] duration-300"
                                                     style={{
-                                                        height: c ? `${Math.max(22, (c / peak) * 100)}%` : '1.5px',
-                                                        background: c ? color(k) : 'var(--chart-grid)',
+                                                        background: c ? `color-mix(in oklch, ${color(k)} ${Math.round(45 + 55 * (c / peak))}%, transparent)` : 'var(--chart-grid)',
                                                         opacity: read === null || read === j ? 1 : 0.32,
                                                     }}
                                                 />
