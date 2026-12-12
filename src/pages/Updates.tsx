@@ -15,6 +15,10 @@ interface Day {
 
 const days = (): Day[] => [
     {
+        date: '2026-12-12',
+        lines: [tr('On Overview, each substance is a card, two to a row: when it was last used, its sessions as a big number and as small columns, and its tolerance now as a ring.')],
+    },
+    {
         date: '2026-12-11',
         lines: [tr('Overview opens on the last 30 days.'), tr('Numbers that change on screen across the site now roll up or down to the new value with a small bounce: the dose ruler as you drag it, tolerance, HRT levels, chart readings, times, calculators and counts. A unit after a number slides over as the number gets longer or shorter.')],
     },
