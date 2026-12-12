@@ -150,7 +150,7 @@ const RANGES = [
     { id: '365', label: '1 y', days: 365 },
     { id: 'all', label: 'All', days: 0 },
 ] as const;
-type RangeId = (typeof RANGES)[number]['id'];
+export type RangeId = (typeof RANGES)[number]['id'];
 
 /* A smooth line through the points that never swings above or below them
    (monotone cubic, Fritsch–Carlson), so a weight that only went down is
@@ -199,12 +199,15 @@ function useDomainSpring(target: Domain): Domain {
     return shown;
 }
 
-/* Every weighing on a smooth line up to today, read by sliding along it. */
-function WeightChart({ weights, unit }: { weights: WeightEntry[]; unit: WeightUnit }) {
+/* Every weighing on a smooth line up to today, read by sliding along it.
+   Given a range, it follows that one and shows no choice of its own (as on
+   Overview, where the page's range sets it). */
+export function WeightChart({ weights, unit, range: given }: { weights: WeightEntry[]; unit: WeightUnit; range?: RangeId }) {
     const box = useRef<HTMLDivElement>(null);
     const clipId = useId();
     const [W, setW] = useState(600);
-    const [range, setRange] = useState<RangeId>('90');
+    const [own, setRange] = useState<RangeId>('90');
+    const range = given ?? own;
     const scrub = useScrub();
     const now = useMemo(() => Date.now(), []);
     useEffect(() => {
@@ -281,19 +284,21 @@ function WeightChart({ weights, unit }: { weights: WeightEntry[]; unit: WeightUn
 
     return (
         <div>
-            <div role="group" aria-label={tr('How far back')} className="mb-2 flex justify-end gap-0.5">
-                {RANGES.map(o => (
-                    <button
-                        key={o.id}
-                        type="button"
-                        aria-pressed={o.id === range}
-                        onClick={() => setRange(o.id)}
-                        className={`h-7 rounded-full px-3 text-xs font-medium tabular-nums transition-colors ${o.id === range ? 'bg-[var(--surface-muted)] text-[var(--text)]' : muted}`}
-                    >
-                        {o.id === 'all' ? tr('All') : o.label}
-                    </button>
-                ))}
-            </div>
+            {!given && (
+                <div role="group" aria-label={tr('How far back')} className="mb-2 flex justify-end gap-0.5">
+                    {RANGES.map(o => (
+                        <button
+                            key={o.id}
+                            type="button"
+                            aria-pressed={o.id === range}
+                            onClick={() => setRange(o.id)}
+                            className={`h-7 rounded-full px-3 text-xs font-medium tabular-nums transition-colors ${o.id === range ? 'bg-[var(--surface-muted)] text-[var(--text)]' : muted}`}
+                        >
+                            {o.id === 'all' ? tr('All') : o.label}
+                        </button>
+                    ))}
+                </div>
+            )}
             <div ref={box} className="relative -mx-4 md:-mx-6 cursor-crosshair" style={{ touchAction: 'pan-y' }} {...scrub.handlers}>
                 <svg width={W} height={H} className="block tabular-nums select-none" role="img" aria-label={tr('Body weight over time; press and slide along it to read each weighing')}>
                     <defs>
