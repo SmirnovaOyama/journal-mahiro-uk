@@ -240,7 +240,7 @@ export default {
                     JSON.stringify({
                         name: plain,
                         short_name: plain,
-                        start_url: '/',
+                        start_url: '/journal',
                         scope: '/',
                         display: 'standalone',
                         orientation: 'portrait',

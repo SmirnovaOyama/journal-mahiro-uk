@@ -25,6 +25,7 @@ import { runViewMove, type ViewMove } from '../motion/viewMove';
    where you are and has none (useOpenedFromLink). */
 
 import { href, parse, type Route } from './routes';
+import { isInstalled } from './installed';
 export { href, parse };
 export type { Route, SettingsSub } from './routes';
 
@@ -40,6 +41,22 @@ function migrateLegacy() {
     if (location.hash.startsWith('#/')) history.replaceState(null, '', location.hash.slice(1) || '/');
 }
 migrateLegacy();
+
+/* Opening the site at its front door opens the journal, for whoever keeps
+   one here or opened it from the Home Screen: search is a tab away. A
+   shared link to any other page, or / with something after it, opens as
+   it says. */
+function openOnJournal() {
+    if (location.pathname !== '/' || location.search || location.hash) return;
+    let keeps = false;
+    try {
+        keeps = ['journal.log.v1', 'journal.lock.v1'].some(k => localStorage.getItem(k) != null);
+    } catch {
+        /* storage closed off: leave it on search */
+    }
+    if (keeps || isInstalled()) history.replaceState(null, '', '/journal');
+}
+openOnJournal();
 
 const here = () => location.pathname;
 let current: Route = parse(here());
