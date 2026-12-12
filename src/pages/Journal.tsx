@@ -1395,56 +1395,126 @@ function Stats({ byId, now }: { byId: Map<string, IndexEntry>; now: number }) {
 
             {rows.length ? (
                 <section>
-                    {/* One row a substance: its sessions over the same columns as the
-                        chart above, how many, and how tolerant it leaves you now. */}
-                    <div className="mb-1 flex min-h-8 items-center gap-3">
-                        <h2 className="group-heading flex-1">{tr('Substances')}</h2>
-                        <span className={`w-14 shrink-0 text-end text-xs ${muted}`}>{tr('Sessions')}</span>
-                        {anyTol && <span className={`w-16 shrink-0 text-end text-xs ${muted}`}>{tr('Tolerance')}</span>}
-                    </div>
-                    <div className="settings-section">
-                        {rows.map(([k, r]) => {
+                    {(() => {
+                        const v = (typeof localStorage !== 'undefined' && localStorage.getItem('sv')) || 'A';
+                        const items = rows.map(([k, r]) => {
                             const n = b ? countIn(k, b) : r.sessions;
                             const lvl = tolOf(k);
                             const pct = lvl === undefined ? null : Math.round(lvl * 100);
+                            return { k, r, n, pct };
+                        });
+                        const top = Math.max(1, ...items.map(x => x.n));
+                        const lastText = (r: { last: number }) => (isZh() ? tr('Last {0}', { 0: ago(r.last, now, true) }) : ago(r.last, now, true));
+                        const ring = (pct: number, size = 30) => {
+                            const rr = size / 2 - 2.5;
+                            const c = 2 * Math.PI * rr;
                             return (
-                                <Link key={k} to={{ page: 'journal', substance: k }} className={`w-full min-h-14 flex items-center gap-3 py-2.5 no-underline ${rowBleed}`}>
-                                    <span className="w-28 shrink-0 min-w-0">
-                                        <span className={`block text-sm font-medium truncate transition-colors duration-300 ${b && !n ? muted : on}`}>{r.name}</span>
-                                        <span className={`block text-xs ${muted} mt-0.5 truncate`}>{isZh() ? tr('Last {0}', { 0: ago(r.last, now, true) }) : ago(r.last, now, true)}</span>
-                                    </span>
-                                    <span className="flex h-7 flex-1 min-w-0 items-end gap-px" aria-hidden="true">
-                                        {buckets.map((bk, j) => {
-                                            const c = countIn(k, bk);
-                                            return (
-                                                <span
-                                                    key={j}
-                                                    className="min-w-0 flex-1 rounded-[1.5px] transition-[height,opacity] duration-300"
-                                                    style={{
-                                                        height: c ? `${Math.max(18, (c / peak) * 100)}%` : '1.5px',
-                                                        background: c ? color(k) : 'var(--chart-grid)',
-                                                        opacity: read === null || read === j ? 1 : 0.32,
-                                                    }}
-                                                />
-                                            );
-                                        })}
-                                    </span>
-                                    <span className={`w-14 shrink-0 text-end text-sm tabular-nums transition-colors duration-300 ${n ? on : muted}`}>
-                                        <Odometer value={n} decimals={0} places={String(n).length} bounce />
-                                    </span>
-                                    {anyTol && (
-                                        <span className={`w-16 shrink-0 text-end text-sm tabular-nums ${pct ? zoneOf(pct).tone : muted}`}>
-                                            {pct === null ? '' : (
-                                                <>
-                                                    <Odometer value={pct} decimals={0} places={String(pct).length} bounce />%
-                                                </>
-                                            )}
-                                        </span>
-                                    )}
-                                </Link>
+                                <span className="relative inline-flex shrink-0 items-center justify-center" style={{ width: size, height: size }}>
+                                    <svg width={size} height={size} className="-rotate-90" aria-hidden="true">
+                                        <circle cx={size / 2} cy={size / 2} r={rr} fill="none" stroke="var(--chart-grid)" strokeWidth="3" />
+                                        <circle cx={size / 2} cy={size / 2} r={rr} fill="none" stroke={zoneOf(pct).color} strokeWidth="3" strokeLinecap="round" strokeDasharray={`${(c * pct) / 100} ${c}`} opacity={pct ? 1 : 0} className="transition-[stroke-dasharray] duration-500" />
+                                    </svg>
+                                </span>
                             );
-                        })}
-                    </div>
+                        };
+                        const heading = <h2 className="group-heading mb-2">{tr('Substances')}</h2>;
+                        if (v === 'A')
+                            return (
+                                <>
+                                    {heading}
+                                    <div className="flex flex-col gap-1.5">
+                                        {items.map(({ k, r, n, pct }) => (
+                                            <Link key={k} to={{ page: 'journal', substance: k }} className="relative flex min-h-[3.25rem] items-center gap-3 overflow-hidden rounded-[10px] px-3.5 no-underline" style={{ background: 'var(--surface-muted)' }}>
+                                                <span
+                                                    className="absolute inset-y-0 start-0 rounded-[10px] transition-[width] duration-500"
+                                                    style={{ width: `${n ? Math.max(6, (n / top) * 100) : 0}%`, background: `color-mix(in oklch, ${color(k)} 26%, transparent)` }}
+                                                    aria-hidden="true"
+                                                />
+                                                <span className="relative min-w-0 flex-1">
+                                                    <span className={`block truncate text-sm font-medium ${b && !n ? muted : on}`}>{r.name}</span>
+                                                    <span className={`mt-0.5 block truncate text-xs ${muted}`}>{lastText(r)}</span>
+                                                </span>
+                                                <span className={`relative text-base font-medium tabular-nums ${n ? on : muted}`}>
+                                                    <Odometer value={n} decimals={0} places={String(n).length} bounce />
+                                                </span>
+                                                {anyTol && (
+                                                    <span className={`relative flex w-14 items-center justify-end gap-1.5 text-xs tabular-nums ${pct ? zoneOf(pct).tone : muted}`}>
+                                                        {pct !== null && (
+                                                            <>
+                                                                <span><Odometer value={pct} decimals={0} places={String(pct).length} bounce />%</span>
+                                                                {ring(pct, 18)}
+                                                            </>
+                                                        )}
+                                                    </span>
+                                                )}
+                                            </Link>
+                                        ))}
+                                    </div>
+                                </>
+                            );
+                        if (v === 'B')
+                            return (
+                                <>
+                                    {heading}
+                                    <div className="grid grid-cols-2 gap-2">
+                                        {items.map(({ k, r, n, pct }) => (
+                                            <Link key={k} to={{ page: 'journal', substance: k }} className="flex min-w-0 flex-col rounded-[14px] p-3.5 no-underline" style={{ background: 'var(--surface-muted)' }}>
+                                                <span className="flex items-start gap-2">
+                                                    <span className="min-w-0 flex-1">
+                                                        <span className={`block truncate text-sm font-medium ${on}`}>{r.name}</span>
+                                                        <span className={`mt-0.5 block truncate text-xs ${muted}`}>{lastText(r)}</span>
+                                                    </span>
+                                                    {pct !== null && (
+                                                        <span className={`relative inline-flex items-center justify-center text-[10px] font-medium tabular-nums ${zoneOf(pct).tone}`}>
+                                                            {ring(pct, 34)}
+                                                            <span className="absolute">{pct}</span>
+                                                        </span>
+                                                    )}
+                                                </span>
+                                                <span className={`mt-3 font-display font-light text-[2rem] leading-none tracking-[-0.03em] tabular-nums ${n ? on : muted}`}>
+                                                    <Odometer value={n} decimals={0} places={String(n).length} bounce />
+                                                    <span className={`ms-1.5 align-baseline text-xs tracking-normal ${muted}`}>{tr('Sessions')}</span>
+                                                </span>
+                                                <span className="mt-3 flex h-6 items-end gap-px" aria-hidden="true">
+                                                    {buckets.map((bk, j) => {
+                                                        const c = countIn(k, bk);
+                                                        return (
+                                                            <span key={j} className="min-w-0 flex-1 rounded-[1.5px] transition-[height,opacity] duration-300" style={{ height: c ? `${Math.max(22, (c / peak) * 100)}%` : '1.5px', background: c ? color(k) : 'var(--chart-grid)', opacity: read === null || read === j ? 1 : 0.32 }} />
+                                                        );
+                                                    })}
+                                                </span>
+                                            </Link>
+                                        ))}
+                                    </div>
+                                </>
+                            );
+                        // C: one lane a substance on the chart's own columns, a square a column, stronger the more sessions
+                        return (
+                            <>
+                                {heading}
+                                <div className="flex flex-col gap-4">
+                                    {items.map(({ k, r, n, pct }) => (
+                                        <Link key={k} to={{ page: 'journal', substance: k }} className="block no-underline">
+                                            <span className="mb-1.5 flex items-baseline gap-2">
+                                                <span className={`truncate text-sm font-medium ${b && !n ? muted : on}`}>{r.name}</span>
+                                                <span className={`flex-1 truncate text-xs ${muted}`}>{lastText(r)}</span>
+                                                <span className={`text-sm tabular-nums ${n ? on : muted}`}><Odometer value={n} decimals={0} places={String(n).length} bounce /></span>
+                                                {anyTol && <span className={`w-10 text-end text-xs tabular-nums ${pct ? zoneOf(pct).tone : muted}`}>{pct === null ? '' : `${pct}%`}</span>}
+                                            </span>
+                                            <span className="flex gap-[3px]" aria-hidden="true">
+                                                {buckets.map((bk, j) => {
+                                                    const c = countIn(k, bk);
+                                                    return (
+                                                        <span key={j} className="aspect-square min-w-0 flex-1 rounded-[3px] transition-opacity duration-300" style={{ background: c ? `color-mix(in oklch, ${color(k)} ${Math.round(35 + 65 * (c / peak))}%, transparent)` : 'var(--surface-muted)', opacity: read === null || read === j ? 1 : 0.32 }} />
+                                                    );
+                                                })}
+                                            </span>
+                                        </Link>
+                                    ))}
+                                </div>
+                            </>
+                        );
+                    })()}
                 </section>
             ) : (
                 <p className={`text-sm ${muted}`}>{tr('Nothing logged in this period.')}</p>
