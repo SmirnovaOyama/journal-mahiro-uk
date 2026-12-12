@@ -75,7 +75,7 @@ const Sidebar: React.FC<SidebarProps> = ({ navItems, currentView, onViewChange }
                             />
                         </button>
                         <span className="side-label">
-                            <span className="font-semibold text-[var(--text)]">Oyama</span>{' '}
+                            <span className="font-medium text-[var(--text)]">Oyama</span>{' '}
                             <span className="font-normal text-[var(--text-muted)]">Journal</span>
                         </span>
                     </h1>
