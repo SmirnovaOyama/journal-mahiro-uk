@@ -1045,6 +1045,7 @@ const zh: Record<string, string> = {
     'Chemical structures': '化学结构',
     'Source code': '源代码',
     // pages/Updates.tsx
+    'The name Oyama Journal beside the logo in the sidebar is larger.': '侧边栏标志旁的 Oyama Journal 字样变大了',
     'A combination now shows when one medicine changes how fast the body clears another through a liver enzyme, so the other builds up or wears off sooner; each substance’s page lists the enzymes it uses and the ones it slows or speeds. From the FDA’s table.': '混用现在会说明一种药会不会改变身体清除另一种的快慢（通过某个肝酶），让另一种在体内累积或更早消退；每种物质的页面也列出它走哪些酶、抑制或诱导哪些酶。数据来自 FDA 的表。',
     'Switches, the reading box on charts, the dose dial, the colour dots in the structure legend and the intro’s icon lose their shadows too, and are flat.': '开关、图表上的读数框、剂量转盘、结构图例的色点和介绍页的图标也都去掉了阴影，改成平的。',
     'Picking another substance on the Tolerance tab eases everything to it: the number counts, the marker slides along the scale, the curve bends into the new one and the calendar changes colour in place.': '在耐受性页切换物质时，所有内容缓动过渡：数字递变，刻度标记沿刻度滑动，曲线弯折成新的曲线，日历原地变色。',
