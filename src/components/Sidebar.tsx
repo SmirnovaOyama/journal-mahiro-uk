@@ -52,7 +52,7 @@ const Sidebar: React.FC<SidebarProps> = ({ navItems, currentView, onViewChange }
                 <div className="px-[1.375rem] pt-6 pb-5 touch-short:pt-4 touch-short:pb-3">
                     <h1
                         aria-label="Oyama Journal"
-                        className="flex items-center gap-3.5 font-sans text-[1.0625rem] leading-none tracking-[-0.02em]"
+                        className="flex items-center gap-3.5 font-sans text-xl leading-none tracking-[-0.02em]"
                     >
                         {/* Out of the tab order and hidden from screen readers:
                             a keyboard opens the panel by moving focus into it,
