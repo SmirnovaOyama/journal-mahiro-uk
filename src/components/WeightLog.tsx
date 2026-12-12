@@ -1,5 +1,8 @@
+import { Roll } from './RollText';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { reducedMotion, springTo, useSpring } from '../lib/spring';
+import { reducedMotion, springTo } from '../lib/spring';
+import { Odometer } from './Odometer';
+import { RollText } from './RollText';
 import { useWeights, type WeightEntry } from '../lib/journal';
 import { KG_PER_LB, WEIGHT_KG_MAX, WEIGHT_KG_MIN, setWeightUnit, useWeight } from '../lib/store';
 import Doodle from './Doodle';
@@ -147,7 +150,7 @@ const RANGES = [
     { id: '365', label: '1 y', days: 365 },
     { id: 'all', label: 'All', days: 0 },
 ] as const;
-type RangeId = (typeof RANGES)[number]['id'];
+export type RangeId = (typeof RANGES)[number]['id'];
 
 /* A smooth line through the points that never swings above or below them
    (monotone cubic, Fritsch–Carlson), so a weight that only went down is
@@ -196,12 +199,15 @@ function useDomainSpring(target: Domain): Domain {
     return shown;
 }
 
-/* Every weighing on a smooth line up to today, read by sliding along it. */
-function WeightChart({ weights, unit }: { weights: WeightEntry[]; unit: WeightUnit }) {
+/* Every weighing on a smooth line up to today, read by sliding along it.
+   Given a range, it follows that one and shows no choice of its own (as on
+   Overview, where the page's range sets it). */
+export function WeightChart({ weights, unit, range: given }: { weights: WeightEntry[]; unit: WeightUnit; range?: RangeId }) {
     const box = useRef<HTMLDivElement>(null);
     const clipId = useId();
     const [W, setW] = useState(600);
-    const [range, setRange] = useState<RangeId>('90');
+    const [own, setRange] = useState<RangeId>('90');
+    const range = given ?? own;
     const scrub = useScrub();
     const now = useMemo(() => Date.now(), []);
     useEffect(() => {
@@ -278,19 +284,21 @@ function WeightChart({ weights, unit }: { weights: WeightEntry[]; unit: WeightUn
 
     return (
         <div>
-            <div role="group" aria-label={tr('How far back')} className="mb-2 flex justify-end gap-0.5">
-                {RANGES.map(o => (
-                    <button
-                        key={o.id}
-                        type="button"
-                        aria-pressed={o.id === range}
-                        onClick={() => setRange(o.id)}
-                        className={`h-7 rounded-full px-3 text-xs font-medium tabular-nums transition-colors ${o.id === range ? 'bg-[var(--surface-muted)] text-[var(--text)]' : muted}`}
-                    >
-                        {o.id === 'all' ? tr('All') : o.label}
-                    </button>
-                ))}
-            </div>
+            {!given && (
+                <div role="group" aria-label={tr('How far back')} className="mb-2 flex justify-end gap-0.5">
+                    {RANGES.map(o => (
+                        <button
+                            key={o.id}
+                            type="button"
+                            aria-pressed={o.id === range}
+                            onClick={() => setRange(o.id)}
+                            className={`h-7 rounded-full px-3 text-xs font-medium tabular-nums transition-colors ${o.id === range ? 'bg-[var(--surface-muted)] text-[var(--text)]' : muted}`}
+                        >
+                            {o.id === 'all' ? tr('All') : o.label}
+                        </button>
+                    ))}
+                </div>
+            )}
             <div ref={box} className="relative -mx-4 md:-mx-6 cursor-crosshair" style={{ touchAction: 'pan-y' }} {...scrub.handlers}>
                 <svg width={W} height={H} className="block tabular-nums select-none" role="img" aria-label={tr('Body weight over time; press and slide along it to read each weighing')}>
                     <defs>
@@ -333,7 +341,9 @@ function WeightChart({ weights, unit }: { weights: WeightEntry[]; unit: WeightUn
                 </svg>
                 {hit && (
                     <div className="chart-readout pointer-events-none absolute top-1" style={onRight ? { left: hx + 10 } : { right: W - hx + 10 }} aria-live="polite">
-                        <p className="font-medium tabular-nums text-[var(--text)]">{`${fmt(hit.kg, unit)} ${unit}`}</p>
+                        <p className="font-medium tabular-nums text-[var(--text)]">
+                            <Roll text={`${fmt(hit.kg, unit)} ${unit}`} />
+                        </p>
                         <p className="whitespace-nowrap text-[var(--text-muted)]">{`${dateOf(hit.time)}, ${clockOf(hit.time)}`}</p>
                     </div>
                 )}
@@ -398,8 +408,10 @@ export function WeightLog() {
     const month = latest ? weights.filter(w => w.time <= latest.time - 30 * 86400_000).pop() : undefined;
     const change = latest && month ? toUnit(latest.kg, unit) - toUnit(month.kg, unit) : null;
     const newestFirst = [...weights].reverse();
-    // The big number counts to the other unit instead of jumping there.
-    const heroShown = useSpring(latest ? Math.round(toUnit(latest.kg, unit) * 10) / 10 : 0);
+    // The big number rolls to the other unit instead of jumping there, and
+    // the unit after it slides over as the number gains or loses a place.
+    const hero = latest ? Math.round(toUnit(latest.kg, unit) * 10) / 10 : 0;
+    const unitDir: 1 | -1 = unit === 'lb' ? 1 : -1;
 
     return (
         <div>
@@ -458,12 +470,16 @@ export function WeightLog() {
                 <>
                     <section className="mb-8">
                         <div className="flex items-baseline gap-3">
-                            <span className={`text-3xl font-semibold tabular-nums ${on}`}>{heroShown.toFixed(1)}</span>
-                            <span className={`text-sm ${muted}`}>{unit}</span>
+                            <span className={`text-3xl font-semibold tabular-nums ${on}`}>
+                                <Odometer value={hero} decimals={1} places={hero.toFixed(1).length - 1} bounce />
+                            </span>
+                            <RollText dir={unitDir} className={`text-sm ${muted}`} text={unit} />
                             {change !== null && (
-                                <span className={`ms-auto text-sm tabular-nums ${muted}`}>
-                                    {tr('{0}{1} {2} in 30 days', { 0: change > 0 ? '+' : change < 0 ? '−' : '±', 1: Math.abs(Math.round(change * 10) / 10).toFixed(1), 2: unit })}
-                                </span>
+                                <RollText
+                                    dir={unitDir}
+                                    className={`ms-auto text-sm tabular-nums ${muted}`}
+                                    text={tr('{0}{1} {2} in 30 days', { 0: change > 0 ? '+' : change < 0 ? '−' : '±', 1: Math.abs(Math.round(change * 10) / 10).toFixed(1), 2: unit })}
+                                />
                             )}
                         </div>
                         <p className={`text-xs ${muted} mt-0.5`}>{tr('Last weighed {0}', { 0: dateOf(latest.time) })}</p>

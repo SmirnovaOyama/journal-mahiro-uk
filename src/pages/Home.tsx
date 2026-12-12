@@ -23,9 +23,18 @@ const QUICK = ['alcohol', 'caffeine', 'monster-energy', 'coffee', 'nicotine', 'e
 
 /** The way to the emergency page: under a search for help, and under the
  *  kinds for anyone who came looking for it. */
-function EmergencyRow() {
+function EmergencyRow({ safer = false }: { safer?: boolean }) {
     return (
         <div className="settings-section">
+            {safer && (
+                <Link to={{ page: 'safer' }} className={`w-full min-h-14 flex items-center gap-3 py-2.5 text-start no-underline ${rowBleed}`}>
+                    <span className="flex-1 min-w-0">
+                        <span className="block text-sm font-medium text-[var(--text)]">{tr('Safer use')}</span>
+                        <span className="mt-0.5 block text-xs text-[var(--text-muted)]">{tr('Testing, doses, routes, and not using alone.')}</span>
+                    </span>
+                    <ChevronRight size={18} className="shrink-0 text-[var(--text-muted)] opacity-70" />
+                </Link>
+            )}
             <Link to={{ page: 'emergency' }} className={`w-full min-h-14 flex items-center gap-3 py-2.5 text-start no-underline ${rowBleed}`}>
                 <span className="flex-1 min-w-0">
                     <span className="block text-sm font-medium text-[var(--text)]">{tr('In an emergency')}</span>
@@ -191,7 +200,7 @@ export function Home({ index, byId }: { index: IndexEntry[] | null; byId: Map<st
                         </section>
                         <section className="mt-10">
                             <h2 className="group-heading mb-1">{tr('Help')}</h2>
-                            <EmergencyRow />
+                            <EmergencyRow safer />
                         </section>
                     </>
                 )}

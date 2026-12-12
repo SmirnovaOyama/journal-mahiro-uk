@@ -1,3 +1,4 @@
+import { Roll } from './RollText';
 import { useEffect, useId, useRef, useState } from 'react';
 import { useScrub } from './scrub';
 import { reducedMotion, springTo, useSpring } from '../lib/spring';
@@ -312,7 +313,8 @@ export function HrtChart({
             </svg>
             {hit && (
                 <div className="chart-readout pointer-events-none absolute top-1" style={onRight ? { left: hx + 10 } : { right: W - hx + 10 }} aria-live="polite">
-                    <p className="font-medium tabular-nums text-[var(--text)]">{`${fmt(hit.v)} ${unit}`}</p>
+                    <p className="font-medium tabular-nums text-[var(--text)]"><Roll text={`${fmt(hit.v)} ${unit}`} />
+                    </p>
                     <p className="whitespace-nowrap text-[var(--text-muted)]">{`${dayOf(hit.t)}, ${clockOf(hit.t)}${hit.t > now ? `, ${aheadNote ?? tr('if the plan is kept')}` : ''}`}</p>
                 </div>
             )}

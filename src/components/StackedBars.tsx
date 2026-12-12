@@ -1,3 +1,4 @@
+import { Roll } from './RollText';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { tr } from '../lib/i18n';
 
@@ -26,6 +27,7 @@ export function StackedBars({
     count = n => (n === 1 ? tr('1 session') : tr('{0} sessions', { 0: n })),
     what = tr('Sessions over time'),
     empty = tr('Nothing logged'),
+    onRead,
 }: {
     buckets: Bucket[];
     names: (key: string) => string;
@@ -33,8 +35,12 @@ export function StackedBars({
     count?: (n: number) => string;
     what?: string;
     empty?: string;
+    /** Someone else shows the column read, in place of the line above the
+     *  chart: the page's own number and list read it instead. */
+    onRead?: (k: number | null) => void;
 }) {
     const [sel, setSel] = useState<number | null>(null);
+    useEffect(() => onRead?.(sel), [sel]); // eslint-disable-line react-hooks/exhaustive-deps
     // Columns are matched from the right, the latest with the latest, so a
     // new span (30 days to 12 months) reshapes the chart rather than redraws
     // it: each column eases to its new height, the parts in it to their new
@@ -70,10 +76,11 @@ export function StackedBars({
     const b = sel === null ? null : buckets[sel];
     return (
         <div>
-            <div className="mb-2 min-h-[2.75rem] text-xs" aria-live="polite">
+            {!onRead && <div className="mb-2 min-h-[2.75rem] text-xs" aria-live="polite">
                 {b ? (
                     <>
-                        <p className="font-medium text-[var(--text)]">{`${b.span}: ${count(b.total)}`}</p>
+                        <p className="font-medium text-[var(--text)]"><Roll text={`${b.span}: ${count(b.total)}`} />
+                        </p>
                         <p className="mt-0.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[var(--text-muted)]">
                             {b.counts.length
                                 ? b.counts.map(c => (
@@ -90,7 +97,7 @@ export function StackedBars({
                 ) : (
                     <p className="text-[var(--text-muted)]">{idle ?? tr('Tap a bar to read it.')}</p>
                 )}
-            </div>
+            </div>}
             <div
                 role="slider"
                 tabIndex={0}

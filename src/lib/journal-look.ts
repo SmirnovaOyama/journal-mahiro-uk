@@ -1,13 +1,13 @@
 import { useSyncExternalStore } from 'react';
 
 /* How the journal's log is shown: as the list of its sessions, newest
-   first, or as a calendar of the months they fall in
-   (components/JournalCalendar.tsx), chosen at the end of the log's first
-   history or month heading (pages/Journal.tsx). A look, kept on this
-   device like the session marks' (lib/session-mark.ts); only a look other
-   than the first is stored. */
+   first, as a calendar of the months they fall in
+   (components/JournalCalendar.tsx), or on a map (components/SessionViews.tsx),
+   chosen above the log (pages/Journal.tsx). A look, kept on this device like
+   the session marks' (lib/session-mark.ts); only a look other than the first
+   is stored. */
 
-export type JournalLook = 'list' | 'calendar';
+export type JournalLook = 'list' | 'calendar' | 'map';
 
 /** What the log is shown as until the other look is chosen. */
 const FIRST: JournalLook = 'list';
@@ -30,7 +30,7 @@ function read(): JournalLook {
     if (kept) return kept;
     try {
         const look = localStorage.getItem(KEY);
-        return look === 'list' || look === 'calendar' ? look : FIRST;
+        return look === 'list' || look === 'calendar' || look === 'map' ? look : FIRST;
     } catch {
         return FIRST;
     }

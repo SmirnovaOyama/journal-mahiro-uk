@@ -1,3 +1,4 @@
+import { Roll } from './RollText';
 import { useMemo, useState } from 'react';
 import { fmtAmount, type DoseRow } from '../lib/data';
 import { useFeature } from '../lib/features';
@@ -122,7 +123,7 @@ export function Volumetric({ row, substance, name, benzo }: { row: DoseRow; subs
                 <div className="mt-5" role="status">
                     <p className="text-sm">
                         {eachBefore}
-                        <span className="text-lg font-medium tabular-nums">{massText(strength, unit)}</span>
+                        <Roll className="text-lg font-medium tabular-nums" text={massText(strength, unit)} />
                         {eachAfter}
                     </p>
                     <div className="settings-section mt-3 max-w-md">
@@ -138,7 +139,7 @@ export function Volumetric({ row, substance, name, benzo }: { row: DoseRow; subs
                                         {b.id === 'heavy' ? tr('{0} or more', { 0: `${fmtAmount(s[0])} ${unit}` }) : `${fmtAmount(s[0])}–${fmtAmount(s[1])} ${unit}`}
                                     </span>
                                     <span className="shrink-0 tabular-nums font-medium">
-                                        {b.id === 'heavy' ? tr('{0} or more', { 0: mlText(a) }) : `${mlNum(a)}–${mlText(z)}`}
+                                        <Roll text={b.id === 'heavy' ? tr('{0} or more', { 0: mlText(a) }) : `${mlNum(a)}–${mlText(z)}`} />
                                     </span>
                                 </div>
                             );
@@ -169,7 +170,7 @@ export function Volumetric({ row, substance, name, benzo }: { row: DoseRow; subs
                         {dose > 0 && (
                             <p className="mt-2 text-sm">
                                 {isBefore}
-                                <span className="font-medium tabular-nums">{mlText(mlFor(dose, strength))}</span>
+                                <Roll className="font-medium tabular-nums" text={mlText(mlFor(dose, strength))} />
                                 {isAfter}
                             </p>
                         )}

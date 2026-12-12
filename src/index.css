@@ -226,6 +226,27 @@ h1.font-sans {
     width: 100%;
 }
 
+/* Opened from the Home Screen, the page itself never scrolls: the app
+   scrolls inside its own panes. iPadOS still let the whole document slip
+   down after a rotation, the keyboard or a bounce, and left it there, a
+   wide empty band over the app and its foot cut off. Pinned to the screen,
+   there is no document scroll left to get stuck (lib/pinViewport.ts puts
+   back any that slips through). */
+@media (display-mode: standalone) {
+    body {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+    }
+}
+
+/* Nor does the page's own pane bounce at its ends: pulled down at the top
+   (or up at the foot), Safari dragged the whole page, title and lights with
+   it, away from the sidebar and left a gap until it let go. */
+.main-view {
+    overscroll-behavior-y: none;
+}
+
 /* The app's own words can't be selected: a button, a tab, a row that opens
    something, a chip, the title bar and the bars that move between pages. A
    finger resting on one (or a mouse dragged across a menu) highlighted its

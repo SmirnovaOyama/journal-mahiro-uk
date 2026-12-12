@@ -23,13 +23,14 @@ import {
 import { historyOf, logFrom, useJournal } from '../lib/journal';
 import { RANK, mixRows, type MixRow, type Verdict } from '../lib/mix';
 import { pushRecent, useSaved, formatWeight, useWeight } from '../lib/store';
-import { courseFor, formatMinutes } from '../lib/time';
+import { courseForDose, formatMinutes } from '../lib/time';
 import { useDetail } from '../lib/useIndex';
 import { DOSE_BANDS, reportedRuler } from '../lib/reportedDose';
 import { DoseRuler } from '../components/DoseRuler';
 import { Absorption } from '../components/Absorption';
 import { Volumetric } from '../components/Volumetric';
 import { tooSmallToWeigh } from '../lib/volumetric';
+import { cnControlled, cnHidesDose } from '../lib/cnControlled';
 import { hrtLine, isHrt, sparkleFrom, toast } from '../lib/eggs';
 import { SongCard } from '../components/SongCard';
 import { Route } from '../components/Doodle';
@@ -501,13 +502,17 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
     // A dose of this, taken this way, is too small for a milligram scale.
     const tooSmall = !tablets && tooSmallToWeigh(dose);
     const isSaved = saved.ids.includes(detail.id);
+    // Controlled in mainland China: in Chinese, no doses, no measuring in a
+    // liquid, and no street names (lib/cnControlled.ts).
+    const cnHidden = cnHidesDose(detail.id);
     const aliases = aliasList(detail)
         .filter(a => a && squash(a) !== squash(detail.name));
     // Under its Chinese name, the other Chinese names come first among the
     // others, then the name the sources use, then the names they list. Each
     // is in the writing being read.
     const hans = currentLang() === 'zh-Hans';
-    if (isZh() && (hans ? detail.zhHans ?? detail.zh : detail.zh)) {
+    if (cnHidden) aliases.splice(0, aliases.length, ...(squash(nameOf(detail)) !== squash(detail.name) ? [detail.name] : []));
+    else if (isZh() && (hans ? detail.zhHans ?? detail.zh : detail.zh)) {
         const other = (hans ? detail.zhHansOther ?? detail.zhOther : detail.zhOther) ?? '';
         aliases.unshift(...other.split(',').map(a => a.trim()).filter(Boolean), detail.name);
     }
@@ -567,7 +572,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
     // What the journal says: the last time it was logged, and whether that's still working.
     const last = historyOf(journal.data.ingestions, detail.id)[0];
     // By the route it was taken; if that isn't documented, the longest any route lasts.
-    const lastC = last ? courseFor(detail.durationRows, last.route) : null;
+    const lastC = last ? courseForDose(detail.durationRows, last) : null;
     const lastCourse = lastC?.course ?? null;
     const sinceLast = last ? Math.max(1, Math.round((Date.now() - last.time) / 60000)) : 0;
     const stillOn = !!(last && lastCourse && sinceLast < lastCourse.over && last.time <= Date.now());
@@ -722,6 +727,7 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                     </button>
                                 </p>
                             )}
+                            {cnControlled(detail.id) && <p className="text-xs text-[var(--text)] mt-0.5">{tr('Controlled in mainland China')}</p>}
                             {detail.parts && detail.parts.length > 0 && <Parts parts={detail.parts} basis={detail.partsBasis} />}
                             {!detail.formula && !detail.parts && ai?.contains && ai.contains.length > 0 && (
                                 <p className="text-sm text-[var(--text)] mt-1">
@@ -839,7 +845,14 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                         </p>
                     )}
 
-                    {!reference && !detail.learn && (
+                    {!reference && !detail.learn && cnHidden && (
+                        <div className="mt-6">
+                            <p className="text-sm">{tr('Doses aren’t shown for a controlled substance.')}</p>
+                            <div className="mt-3">{mixLink}</div>
+                        </div>
+                    )}
+
+                    {!reference && !detail.learn && !cnHidden && (
                     <>
                     {/* The routes sit beside the heading while they fit, and take a
                         line of their own under it when there are too many. */}
@@ -1179,6 +1192,21 @@ export function Substance({ id, index, byId }: { id: string; index: IndexEntry[]
                                 </dl>
                             </Fold>
                         )}
+                        {/* What a medicine's own label warns of, in full (gabapentin's, from its leaflet). */}
+                        {detail.labelWarnings?.length ? (
+                            <Fold title={tr('Label')} icon="leaflet" hint={firstSentence(dataText(detail.labelWarnings[0].text))}>
+                                <div className="advisories">
+                                    {detail.labelWarnings.map((w, i, all) => (
+                                        <Advisory
+                                            key={w.text.slice(0, 24)}
+                                            meta={i === all.length - 1 || all[i + 1].source !== w.source ? <Cite className="!mt-0" items={[{ name: citeSentence(dataText(w.source)), url: w.url || undefined }]} /> : undefined}
+                                        >
+                                            <Linked text={dataText(w.text)} />
+                                        </Advisory>
+                                    ))}
+                                </div>
+                            </Fold>
+                        ) : null}
                         {detail.availability && detail.availability.length > 0 && (
                             <Fold title={tr('Where it’s sold')} hint={detail.availability.map(a => dataText(a.where)).join(tr(', '))}>
                                 <div className="grid gap-5">

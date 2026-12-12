@@ -47,6 +47,9 @@ export const Lollipop = glyph('lollipop', 'Lollipop');
 export const Select = glyph('select', 'Select');
 export const Merge = glyph('merge', 'Merge');
 export const ImagePlus = glyph('image-plus', 'ImagePlus');
+export const ShareUp = glyph('share-up', 'ShareUp');
+export const AddSquare = glyph('add-square', 'AddSquare');
+export const MoreV = glyph('more-v', 'MoreV');
 
 // State
 export const Alert = glyph('alert', 'Alert');
@@ -71,6 +74,7 @@ export const CloudOff = glyph('cloud-off', 'CloudOff');
 export const Users = glyph('users', 'Users');
 export const Calendar = glyph('calendar', 'Calendar');
 export const Clock = glyph('clock', 'Clock');
+export const Pin = glyph('pin', 'Pin');
 
 // Calibration methods
 export const Gauge = glyph('gauge', 'Gauge');

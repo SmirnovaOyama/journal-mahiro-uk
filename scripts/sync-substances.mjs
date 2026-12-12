@@ -12,6 +12,7 @@ import { AVIZAFONE } from './lib/avizafone.mjs';
 import { COUGH_MEDICINES } from './lib/cough-medicines.mjs';
 import { ISRIB } from './lib/isrib.mjs';
 import { CAFFEINE_TOLERANCE, TOLERANCE_WARNINGS } from './lib/caffeine-tolerance.mjs';
+import { GABAPENTIN_LABEL_WARNINGS } from './lib/gabapentin-label.mjs';
 import { withExtendedRelease } from './lib/extended-release.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -1975,6 +1976,10 @@ async function main() {
     e.tolerance = CAFFEINE_TOLERANCE;
     e.warnings = [...(e.warnings ?? []).filter((w) => !TOLERANCE_WARNINGS.some((t) => t.url === w.url)), ...TOLERANCE_WARNINGS];
   }
+
+  // Gabapentin's warnings from its Chinese label (scripts/lib/gabapentin-label.mjs).
+  const gabapentin = mergedMap.get('gabapentin');
+  if (gabapentin) gabapentin.labelWarnings = GABAPENTIN_LABEL_WARNINGS;
 
   // 4. And the hand-written ones that fit no group (water, oxygen, air,
   // metformin), glucose, sugar and starch (scripts/lib/sugars.mjs), the vitamins

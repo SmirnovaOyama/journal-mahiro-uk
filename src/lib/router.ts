@@ -25,6 +25,7 @@ import { runViewMove, type ViewMove } from '../motion/viewMove';
    where you are and has none (useOpenedFromLink). */
 
 import { href, parse, type Route } from './routes';
+import { isInstalled } from './installed';
 export { href, parse };
 export type { Route, SettingsSub } from './routes';
 
@@ -40,6 +41,22 @@ function migrateLegacy() {
     if (location.hash.startsWith('#/')) history.replaceState(null, '', location.hash.slice(1) || '/');
 }
 migrateLegacy();
+
+/* Opening the site at its front door opens the journal, for whoever keeps
+   one here or opened it from the Home Screen: search is a tab away. A
+   shared link to any other page, or / with something after it, opens as
+   it says. */
+function openOnJournal() {
+    if (location.pathname !== '/' || location.search || location.hash) return;
+    let keeps = false;
+    try {
+        keeps = ['journal.log.v1', 'journal.lock.v1'].some(k => localStorage.getItem(k) != null);
+    } catch {
+        /* storage closed off: leave it on search */
+    }
+    if (keeps || isInstalled()) history.replaceState(null, '', '/journal');
+}
+openOnJournal();
 
 const here = () => location.pathname;
 let current: Route = parse(here());
@@ -77,8 +94,16 @@ function sync() {
     notify();
 }
 
+/** Whether the page showing was come back to, by Back or Forward, rather
+ *  than opened: a page come back to is put back where it was scrolled. */
+let returned = false;
+export const cameBack = () => returned;
+/** Which history entry is showing, to keep its scroll by. */
+export const entryKey = () => `${entry().depth ?? 0}:${here()}`;
+
 window.addEventListener('popstate', () => {
     if (here() === currentPath) return;
+    returned = true;
     const e = entry();
     depth = e.depth ?? 0;
     via = e.via ?? null;
@@ -103,6 +128,7 @@ export function go(r: Route, opts: { replace?: boolean; move?: ViewMove; via?: V
         return;
     }
     const apply = () => {
+        returned = false;
         if (opts.replace) history.replaceState(history.state, '', next);
         else {
             depth += 1;

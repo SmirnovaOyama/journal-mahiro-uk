@@ -1,3 +1,4 @@
+import { RollText } from './RollText';
 import React from 'react';
 import { useElementSize } from '../hooks/useElementSize';
 
@@ -129,7 +130,7 @@ const LevelRail: React.FC<LevelRailProps> = ({ value, band, domain, label, tone 
                         animationDelay: `${cur * WAVE_MS + 180}ms`,
                     }}
                 >
-                    {label}
+                    <RollText text={label} />
                 </span>
             )}
 

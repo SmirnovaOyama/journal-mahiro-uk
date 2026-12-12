@@ -1,3 +1,4 @@
+import { Roll } from './RollText';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { PARACETAMOL, paracetamolMg } from '../lib/advice';
 import { doseText, nameOf, type IndexEntry } from '../lib/data';
@@ -78,7 +79,9 @@ export function CrewCard({ byId }: { byId?: Map<string, IndexEntry> }) {
                 <ul className="settings-section">
                     {doses.map(i => (
                         <li key={i.id} className="flex items-center gap-3 py-2.5">
-                            <span className={`shrink-0 tabular-nums ${muted} ${big ? 'w-24' : 'w-[4.5rem] text-sm'}`}>{when(i.time, now)}</span>
+                            <span className={`shrink-0 tabular-nums ${muted} ${big ? 'w-24' : 'w-[4.5rem] text-sm'}`}>
+                                <Roll text={when(i.time, now)} />
+                            </span>
                             {byId?.get(i.substance) && <Molecule id={i.substance} form={byId.get(i.substance)!.form} size="sm" />}
                             <span className="min-w-0 flex-1">
                                 <span className="block font-semibold text-[var(--text)] [overflow-wrap:anywhere]">

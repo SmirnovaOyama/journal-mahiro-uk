@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { cnHidesDose } from '../lib/cnControlled';
 import { describe, nameOf, type IndexEntry } from '../lib/data';
 import { ChevronRight } from './icons';
 import { Link } from './Link';
@@ -18,7 +19,8 @@ interface Props {
  *  molecule), its name over what it is, a common dose, and a chevron. A link,
  *  unless the caller picks it into something (the mix). */
 export function SubstanceRow({ entry, sub, active, onPick, id }: Props) {
-    const band = entry.primaryBand;
+    // None for one controlled in mainland China, read in Chinese.
+    const band = cnHidesDose(entry.id) ? null : entry.primaryBand;
     const cls = `w-full min-h-14 flex items-center gap-3 py-2.5 text-start text-[var(--text)] no-underline ${rowBleed} ${active ? 'bg-[var(--surface-hover)]' : ''}`;
     const style = { '--divider-inset': '3.25rem' } as CSSProperties;
     const body = (

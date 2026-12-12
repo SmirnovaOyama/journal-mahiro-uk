@@ -39,11 +39,25 @@ function flakes(n: number) {
 
 const FLAKES = flakes(30);
 
+/**
+ * Every page has its own title bar, so each page mounts its own snow, and a
+ * CSS animation starts over when it mounts: on every page change the flakes
+ * jumped back to where they began. Pinning each fall to the start of the
+ * document's clock instead means a new bar picks up the same flakes at the
+ * same point in their fall, so the snow carries on across pages.
+ */
+function pinToClock(box: HTMLDivElement | null) {
+    if (!box || typeof box.getAnimations !== 'function') return;
+    for (const a of box.getAnimations({ subtree: true })) {
+        if (a.startTime !== 0) a.startTime = 0;
+    }
+}
+
 const PixelSnow: React.FC = () => {
     const on = useChristmas().snow;
     if (!on) return null;
     return (
-        <div className="pixel-snow" aria-hidden="true">
+        <div className="pixel-snow" aria-hidden="true" ref={pinToClock}>
             {FLAKES.map((f, i) => (
                 <svg
                     key={i}

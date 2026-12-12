@@ -5,12 +5,13 @@ import { Molecule } from '../components/Molecule';
 import { Odometer } from '../components/Odometer';
 import { SessionChart, type ChartDose } from '../components/SessionChart';
 import { SessionMark } from '../components/SessionMark';
-import { Check, ChevronLeft, Clover, Heart } from '../components/icons';
+import { AddSquare, Check, ChevronLeft, Clover, Heart, MoreV, ShareUp } from '../components/icons';
+import { clearsUnvisited, hasHomeScreen, installOffer, isInstalled, onTouch } from '../lib/installed';
 import { PALETTE } from '../lib/journal';
 import { VERDICT, type Verdict } from '../lib/mix';
 import type { Course } from '../lib/time';
 import type { DosageForm } from '../components/doodles';
-import { tr } from '../lib/i18n';
+import { isZh, tr } from '../lib/i18n';
 import { LANG_NAMES, useLang } from '../lib/lang';
 import type { Lang } from '../lib/i18n';
 import KeptImage from '../components/KeptImage';
@@ -473,14 +474,62 @@ function LanguageStage() {
     );
 }
 
+/** Adding the site to the Home Screen, the two taps it takes in the
+ *  browser's own menu drawn as two of our rows, each lit in turn, then the
+ *  icon it leaves. Where the browser offers its own sheet (Android), a
+ *  button opens it. */
+function HomeScreenStage({ active }: { active: boolean }) {
+    const k = useCycle(3, 1600, active, still() ? 1 : 0);
+    const offer = useSyncExternalStore(installOffer.subscribe, installOffer.get);
+    const ios = onTouch();
+    const rows: [ReactNode, string][] = [
+        [ios ? <ShareUp size={20} /> : <MoreV size={20} />, ios ? 'Share' : 'Menu'],
+        [<AddSquare size={20} />, ios ? 'Add to Home Screen' : 'Install app'],
+    ];
+    return (
+        <div className="flex w-full max-w-[18rem] flex-col items-center">
+            {/* The browser's menu as one grouped list, the way the sheet
+                shows it, the row to tap lit in turn. */}
+            <ul className="w-full overflow-hidden rounded-[1.25rem] border border-[var(--border)] bg-[var(--bg)]">
+                {rows.map(([icon, label], i) => {
+                    const on = k === i;
+                    return (
+                        <li
+                            key={label}
+                            className={`flex items-center gap-3 px-4 py-3.5 text-[0.9375rem] transition-colors duration-300 ${
+                                i > 0 ? 'border-t border-[var(--border)]' : ''
+                            } ${on ? 'bg-[var(--accent-subtle)] text-[var(--accent-ink)]' : 'text-[var(--text)]'}`}
+                        >
+                            <span className="grid size-6 shrink-0 place-items-center">{icon}</span>
+                            <span className="min-w-0 flex-1 truncate">{tr(label)}</span>
+                        </li>
+                    );
+                })}
+            </ul>
+            <div
+                className="mt-6 flex flex-col items-center gap-2 transition-opacity duration-300"
+                style={{ opacity: k === 2 ? 1 : 0.3 }}
+            >
+                <img src="/logo.png" alt="" width={56} height={56} className="size-14 rounded-[14px]" />
+                <span className="text-[0.6875rem] leading-none text-[var(--text)]">{'Oyama Journal'}</span>
+            </div>
+            {offer && (
+                <button type="button" onClick={() => void installOffer.show()} className="btn-secondary mt-5 w-full">
+                    {tr('Add to Home Screen')}
+                </button>
+            )}
+        </div>
+    );
+}
+
 /** What the reader agrees to before the site opens. The same ground as
  *  Settings › Disclaimer, said shortly. */
 const DISCLAIMER_POINTS = [
-    'This site is harm-reduction and educational information only. It is not medical advice and not legal advice.',
-    'Nothing here encourages, promotes or helps anyone to get or use an illegal drug, and it is not a reason to take anything.',
-    'Many of these substances are controlled by law, including in mainland China, Hong Kong and Taiwan. You are responsible for following the law where you are.',
-    'Doses, durations and mix warnings come from public sources such as TripSit and PsychonautWiki, and some are AI’s estimates. Any of them can be wrong.',
-    'Your journal is your own record. It stays on this device unless you turn on encrypted sync, and what you log is your own responsibility.',
+    'This site is harm-reduction and educational information only, not medical advice and not legal advice',
+    'Nothing here encourages, promotes or helps anyone to get or use an illegal drug, and it is not a reason to take anything',
+    'Many of these substances are controlled by law, including in mainland China, Hong Kong and Taiwan, and you are responsible for following the law where you are',
+    'Doses, durations and mix warnings come from public sources such as TripSit and PsychonautWiki, some are AI’s estimates, and any of them can be wrong',
+    'Your journal is your own record: it stays on this device unless you turn on encrypted sync, and what you log is your own responsibility',
 ];
 
 function DisclaimerStage() {
@@ -508,7 +557,7 @@ function Agree({ agreed, onChange }: { agreed: boolean; onChange: (v: boolean) =
                 onChange={e => onChange(e.target.checked)}
                 className="mt-0.5 size-5 shrink-0 accent-[var(--accent)]"
             />
-            <span>{tr('I have read and understood this, and I will follow the law where I am.')}</span>
+            <span>{tr('I have read and understood this, and I will follow the law where I am')}</span>
         </label>
     );
 }
@@ -529,8 +578,12 @@ interface Screen {
 function LastWords() {
     return (
         <>
-            {tr('For information only, not advice. Start low, test what you have, and don’t use alone. ')}
-            <span className="text-[var(--danger)]">{tr('If someone is unresponsive or breathing slowly, call emergency services.')}</span>
+            {/* In Chinese, what the site is for and the law, where the English
+                speaks to someone who will take something anyway. */}
+            {isZh()
+                ? tr('Oyama Journal is for looking things up and keeping records only, and it doesn’t encourage any non-medical use; in mainland China, taking drugs and misusing narcotic or psychotropic medicines is illegal')
+                : tr('Oyama Journal is for information only and is not advice, so start low, test what you have, and don’t use alone')}
+            <span className="mt-2 block text-[var(--danger)]">{tr('If someone is unresponsive or breathing slowly, call emergency services')}</span>
         </>
     );
 }
@@ -543,39 +596,53 @@ const SCREENS: Screen[] = [
         stage: () => <LanguageStage />,
         bare: true,
     },
+    // Right after the language, on a phone or tablet not already opened
+    // from its Home Screen.
+    ...(!isInstalled() && hasHomeScreen()
+        ? [
+              {
+                  kicker: 'Install',
+                  title: 'Add to Home Screen',
+                  body: clearsUnvisited()
+                      ? 'Opened from the Home Screen, Oyama Journal fills the screen, and Safari won’t delete your journal'
+                      : 'Opened from the Home Screen, Oyama Journal fills the screen, and the browser won’t delete your journal to free up space',
+                  stage: (active: boolean) => <HomeScreenStage active={active} />,
+              },
+          ]
+        : []),
     {
         kicker: 'Oyama Journal',
-        title: 'Know what you take.',
-        body: 'Look up over 3,000 substances, check combinations, and keep a journal. Free, and stored on your device.',
+        title: 'Know what you take',
+        body: 'With Oyama Journal you can look up over 3,000 substances, check combinations and keep a journal, and it’s free and stays on your device',
         stage: () => <WelcomeStage />,
     },
     {
         kicker: 'Look it up',
-        title: 'Doses and durations.',
-        body: 'Doses for each route, from light to heavy, and when effects start, peak and end.',
+        title: 'Doses and durations',
+        body: 'Each route has its doses from light to heavy, and the times its effects start, peak and end',
         stage: active => <DoseStage active={active} />,
     },
     {
         kicker: 'Mix',
-        title: 'Check any combination.',
-        body: 'Check two or more substances together, including alcohol and medicines. The most serious risk is shown first.',
+        title: 'Check any combination',
+        body: 'You can check two or more substances together, alcohol and medicines included, and the most serious risk comes first',
         stage: active => <MixStage active={active} />,
     },
     {
         kicker: 'Journal',
-        title: 'Keep a journal.',
-        body: 'Log what you take. You’ll be warned before redosing or a risky mix, and you can see your stats.',
+        title: 'Keep a journal',
+        body: 'You can log what you take, Oyama Journal warns you before a redose or a risky mix, and you can see your stats',
         stage: active => <JournalStage active={active} />,
     },
     {
         kicker: 'Yours',
-        title: 'Private by default.',
+        title: 'Private by default',
         body: <LastWords />,
         stage: () => <PrivateStage />,
     },
     {
         kicker: 'Before you start',
-        title: 'Please read this.',
+        title: 'Please read this',
         body: null, // the box to tick, drawn by Onboarding
         stage: () => <DisclaimerStage />,
     },

@@ -1,3 +1,4 @@
+import { Roll } from './RollText';
 import { useMemo, useState } from 'react';
 import { PARACETAMOL, PARACETAMOL_DAY_MG, PARACETAMOL_SOURCE, paracetamolMg } from '../lib/advice';
 import { convertAmount, fmtAmount, nameOf, search, type IndexEntry } from '../lib/data';
@@ -383,7 +384,7 @@ export function ProductForm({
                                 {taken.map(p => (
                                     <div key={p.substance} className="flex min-h-10 items-center justify-between gap-3 py-2 text-sm">
                                         {part(p, 'text-[var(--text)]')}
-                                        <span className="tabular-nums font-medium text-[var(--text)]">{amountText(p.total, p.unit)}</span>
+                                        <Roll className="tabular-nums font-medium text-[var(--text)]" text={amountText(p.total, p.unit)} />
                                     </div>
                                 ))}
                             </div>

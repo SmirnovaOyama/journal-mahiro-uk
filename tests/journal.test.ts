@@ -170,7 +170,7 @@ test('every page’s path reads back as the same page', () => {
         { page: 'mix', ids: [] },
         { page: 'kind', category: 'Stimulant' },
         { page: 'journal' },
-        { page: 'journal', view: 'stats' },
+        { page: 'journal', view: 'log' },
         { page: 'journal', session: 'abc' },
         { page: 'journal', substance: '2c-b' },
         { page: 'settings', sub: 'medicines' },

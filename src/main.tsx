@@ -3,6 +3,8 @@ import './styles/app.css';
 import { lockState } from './lib/kv';
 import { askCode, lockWhenAway } from './lib/lockscreen';
 import { applyQuiet, readQuiet } from './lib/quiet';
+import { leaveOldHost } from './lib/oldHost';
+import { pinViewport } from './lib/pinViewport';
 
 /* What runs first. With a lock on the journal (lib/kv.ts) nothing of the
    app is loaded until the code is typed: the app's own files read the
@@ -13,7 +15,12 @@ import { applyQuiet, readQuiet } from './lib/quiet';
 // put them on; this keeps the title that way as pages change).
 applyQuiet(readQuiet());
 
+// Opened from the Home Screen, keep the app flush with the top (lib/pinViewport.ts).
+pinViewport();
+
 void (async () => {
+    // od. and trip. are closing (lib/oldHost.ts).
+    if (leaveOldHost()) return;
     if (lockState() === 'locked') await askCode(document.getElementById('root')!);
     lockWhenAway();
     await import('./boot');

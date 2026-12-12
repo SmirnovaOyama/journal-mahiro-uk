@@ -14,6 +14,7 @@ import { currentLang, dataText, dataWhole, isZh, phraseList, roaName, spaced, te
 import { RANK, VERDICT, type Verdict } from './mix';
 import { formatSpan, parseSpan } from './time';
 import { XUNXUN_ID, xunxunName, xunxunWhat } from './xunxun';
+import { cnHidesDose } from './cnControlled';
 
 /* What a link to each page says about itself when it's shared: the title,
    the line under it and the picture, as a chat app or a search engine shows
@@ -159,7 +160,7 @@ export function substancePreview(d: Detail, entry?: IndexEntry, index?: IndexEnt
     });
     const parts = [tr('{0}.', { 0: kindLine(d, entry) })];
     const way = roa ? (isZh() ? roaName(roa) : roa.toLowerCase()) : '';
-    if (dose?.common)
+    if (dose?.common && !cnHidesDose(d.id))
         parts.push(
             total
                 ? tr('Common dose {0}{1}, lasting {2}.', { 0: dose.common, 1: way ? tr(' {0}', { 0: way }) : '', 2: total })
@@ -254,8 +255,14 @@ export function structuresPreview(count?: number): Preview {
     };
 }
 
-export function pagePreview(page: 'browse' | 'saved' | 'settings' | 'journal' | 'emergency', count?: number): Preview {
+export function pagePreview(page: 'browse' | 'saved' | 'settings' | 'journal' | 'emergency' | 'safer', count?: number): Preview {
     const base = sitePreview(count);
+    if (page === 'safer')
+        return {
+            ...base,
+            title: tr('Safer use'),
+            description: tr('Testing, doses, routes, and not using alone.'),
+        };
     if (page === 'browse')
         return {
             ...base,

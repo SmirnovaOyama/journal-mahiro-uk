@@ -1,3 +1,4 @@
+import { Roll } from './RollText';
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import type { Course } from '../lib/time';
 import { tr } from '../lib/i18n';
@@ -157,7 +158,7 @@ export function ClockDial({
 
       <div className="dial-centre">
         <span className="dial-label">{tr('Taken at')}</span>
-        <span className="dial-time tabular">{clock(start)}</span>
+        <Roll className="dial-time tabular" text={clock(start)} />
         {isNow ? (
           <span className="dial-label">{tr('now')}</span>
         ) : (

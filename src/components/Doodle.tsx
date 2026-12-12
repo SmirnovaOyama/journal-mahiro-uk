@@ -58,6 +58,7 @@ export type DoodleName =
     | 'pencil'
     | 'shield'
     | 'molecule'
+    | 'leaflet'
     | 'question';
 
 const DRAWINGS: Partial<Record<DoodleName, React.ReactNode>> = {
@@ -488,6 +489,29 @@ const DRAWINGS: Partial<Record<DoodleName, React.ReactNode>> = {
             <Line d="M11.4 17.5 C 13.1 16.5, 14.8 15.5, 16.4 14.6" w={1.5} />
             {/* The chain off the ring */}
             <Line d="M25 16.2 C 27 15, 29 13.7, 31 12.4 C 32.2 14, 33.4 15.6, 34.4 17.4" />
+        </>
+    ),
+    // A medicine's leaflet, folded in three like the paper in the box: the
+    // middle panel turned away and shaded, lines of small print on the two
+    // that face out, the first with its heading.
+    leaflet: (
+        <>
+            <path className={WASH} stroke="none" d="M7.2 10.4 C 10.2 9.6, 13.2 8.8, 16.2 8 C 16.1 15.4, 16.3 22.8, 16.2 30.2 C 13.2 31, 10.2 31.8, 7.2 32.6 C 7.4 25.2, 7.1 17.8, 7.2 10.4 Z" />
+            <path className={SHADE} stroke="none" d="M16.2 8 C 18.9 8.7, 21.5 9.4, 24.2 10.1 C 24.1 17.5, 24.3 24.9, 24.2 32.3 C 21.5 31.6, 18.9 30.9, 16.2 30.2 C 16.3 22.8, 16.1 15.4, 16.2 8 Z" />
+            <path className={WASH} stroke="none" d="M24.2 10.1 C 27.1 9.3, 30 8.6, 32.9 7.8 C 32.8 15.2, 33 22.6, 32.9 30 C 30 30.8, 27.1 31.5, 24.2 32.3 C 24.3 24.9, 24.1 17.5, 24.2 10.1 Z" />
+            <Line d="M7.2 10.4 C 10.2 9.6, 13.2 8.8, 16.2 8 C 18.9 8.7, 21.5 9.4, 24.2 10.1 C 27.1 9.3, 30 8.6, 32.9 7.8 C 32.8 15.2, 33 22.6, 32.9 30 C 30 30.8, 27.1 31.5, 24.2 32.3 C 21.5 31.6, 18.9 30.9, 16.2 30.2 C 13.2 31, 10.2 31.8, 7.2 32.6 C 7.4 25.2, 7.1 17.8, 7.3 9.8" />
+            {/* The folds */}
+            <Line d="M16.2 8 C 16.1 15.4, 16.3 22.8, 16.2 30.2" w={1.5} />
+            <Line d="M24.2 10.1 C 24.1 17.5, 24.3 24.9, 24.2 32.3" w={1.5} />
+            {/* The heading, then the small print */}
+            <Line d="M9.4 14.2 C 10.8 13.8, 12.4 13.4, 14 13" w={2.2} />
+            <Line d="M9.4 19 C 10.8 18.6, 12.4 18.2, 14 17.8" w={1.3} />
+            <Line d="M9.4 22.8 C 10.8 22.4, 12.4 22, 14 21.6" w={1.3} />
+            <Line d="M9.4 26.6 C 10.4 26.3, 11.4 26.1, 12.4 25.8" w={1.3} />
+            <Line d="M26.4 13.6 C 27.8 13.2, 29.3 12.8, 30.8 12.5" w={1.3} />
+            <Line d="M26.4 17.4 C 27.8 17, 29.3 16.6, 30.8 16.3" w={1.3} />
+            <Line d="M26.4 21.2 C 27.8 20.8, 29.3 20.4, 30.8 20.1" w={1.3} />
+            <Line d="M26.4 25 C 27.6 24.7, 28.6 24.4, 29.6 24.1" w={1.3} />
         </>
     ),
     // A question mark in a ring, the ring washed. How a drug works: the

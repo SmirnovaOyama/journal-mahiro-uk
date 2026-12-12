@@ -1109,22 +1109,43 @@ path.ink-draw {
 }
 
 /* Christmas snow in the title bar (PixelSnow). It falls in 2px steps, the
-   grain of the pixels themselves, and fades out before the bar's lower edge. */
+   grain of the pixels themselves, and fades out before the bar's lower edge.
+   The fall and the fade are measured in pixels, not in the bar's height:
+   title bars are 60 or 80px tall, and a flake should be at the same place
+   and as faint on every page it carries on into. */
 .pixel-snow {
     position: absolute;
     inset: 0;
     overflow: hidden;
     pointer-events: none;
-    container-type: size;
-    -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent);
-    mask-image: linear-gradient(to bottom, #000 50%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, #000 30px, transparent 60px);
+    mask-image: linear-gradient(to bottom, #000 30px, transparent 60px);
+    /* Kept still while a page slides in or away, like the lights below:
+       the arriving bar's snow is already at the same point in its fall. */
+    view-transition-name: pixel-snow;
+}
+::view-transition-group(pixel-snow),
+::view-transition-old(pixel-snow),
+::view-transition-new(pixel-snow) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+::view-transition-old(pixel-snow) {
+    opacity: 0;
+}
+::view-transition-old(pixel-snow):only-child {
+    opacity: 1;
+    animation: fade-out var(--duration-base) var(--ease-standard) both;
+}
+::view-transition-new(pixel-snow):only-child {
+    animation: fade-in var(--duration-base) var(--ease-standard) both;
 }
 .pixel-flake {
     position: absolute;
     top: -6px;
     fill: var(--pixel-snow);
     animation: pixel-fall linear infinite;
-    animation-timing-function: steps(45);
+    animation-timing-function: steps(33);
 }
 @media (max-width: 639px) {
     .pixel-flake-wide {
@@ -1136,10 +1157,10 @@ path.ink-draw {
         transform: translate(0, 0);
     }
     50% {
-        transform: translate(var(--drift), 50cqh);
+        transform: translate(var(--drift), 33px);
     }
     to {
-        transform: translate(0, calc(100cqh + 6px));
+        transform: translate(0, 66px);
     }
 }
 

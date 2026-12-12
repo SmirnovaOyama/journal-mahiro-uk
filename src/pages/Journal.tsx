@@ -1,5 +1,5 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { useSpring } from '../lib/spring';
+import { Roll } from '../components/RollText';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { sessionEnd, sessionOver } from '../lib/advice';
 import { loadCombos, loadDetail, type ComboMatrix, type Detail, type IndexEntry, convertAmount, doseText, fmtDose, unitText, nameOf as shownName } from '../lib/data';
 import { wordingOf } from '../lib/wording';
@@ -9,9 +9,12 @@ import {
     colorOf,
     historyOf,
     peekPrefill,
+    othersOf,
     sessionsOf,
+    useOthers,
     useJournal,
     type Ingestion,
+    type OtherDose,
     type JournalData,
     type Prefill,
     type Session,
@@ -22,7 +25,7 @@ import WhyPair from '../components/WhyPair';
 import { go, useOpenedFromLink } from '../lib/router';
 import { useAccount } from '../lib/account';
 import { isHrt, sparkleFrom, toast } from '../lib/eggs';
-import { courseFor, formatMinutes } from '../lib/time';
+import { courseForDose, formatMinutes } from '../lib/time';
 import Doodle from '../components/Doodle';
 import { WeightLog } from '../components/WeightLog';
 import { HrtLog } from '../components/HrtLog';
@@ -31,7 +34,8 @@ import { SummaryCopy } from '../components/SummaryCopy';
 import { IngestionForm } from '../components/IngestionForm';
 import { DoseLink } from '../components/DoseLink';
 import { useFeature } from '../lib/features';
-import { useShare } from '../lib/watch';
+import type { JournalView } from '../lib/routes';
+import { JournalOverview, OverviewWeight } from '../components/JournalOverview';
 import { ShareNight } from '../components/ShareNight';
 import { ProductForm } from '../components/ProductForm';
 import { LimitEditor, ParacetamolLine, PatternNotes } from '../components/JournalNotes';
@@ -40,16 +44,23 @@ import PageHeader, { PAGE_COLUMN, headerAction, headerActionAccent } from '../co
 import Segmented from '../components/Segmented';
 import Tabs, { useSwitchAnimation } from '../components/Tabs';
 import { StackedBars, type Bucket } from '../components/StackedBars';
+import { Odometer } from '../components/Odometer';
+import { RollText } from '../components/RollText';
 import { AlcoholLine } from '../components/AlcoholLine';
 import { ShowMore } from '../components/ShowMore';
 import { KeepNote } from '../components/KeepNote';
 import { LoadSwatch, SessionChart, SessionChartLarge, loadColor, loadName, whereEach, type ChartDose } from '../components/SessionChart';
 import { loadKindOf, loads, stacks } from '../lib/curve';
-import { ToleranceChart } from '../components/ToleranceChart';
-import { TolerancePanel } from '../components/TolerancePanel';
+import { ToleranceChart, toleranceRows } from '../components/ToleranceChart';
+import { TolerancePanel, zoneOf } from '../components/TolerancePanel';
+import { levelAt } from '../lib/tolerance';
+import { activeIngredientOf } from '../lib/traits';
+import { useDetails as useDetailsOf } from '../lib/useIndex';
 import { SessionMark } from '../components/SessionMark';
 import { JournalCalendar } from '../components/JournalCalendar';
 import { setJournalLook, useJournalLook } from '../lib/journal-look';
+import { PlaceField } from '../components/PlaceField';
+import { SessionMap } from '../components/SessionViews';
 import { rowBleed } from '../components/SettingsListItem';
 import { ChevronDown, ChevronRight, Close, Heart, Plus, Trash } from '../components/icons';
 import { DangerAsk } from '../components/DangerAsk';
@@ -92,8 +103,10 @@ function dayLabel(t: number) {
     });
 }
 
-function ago(t: number, now: number) {
-    const m = Math.max(0, Math.round((now - t) / 60000));
+/** `round`: past an hour, in whole hours, to fit a narrow column. */
+function ago(t: number, now: number, round = false) {
+    let m = Math.max(0, Math.round((now - t) / 60000));
+    if (round && m >= 60) m = Math.round(m / 60) * 60;
     if (m < 1) return tr('just now');
     if (m < 60 * 48) return tr('{0} ago', { 0: formatMinutes(m) });
     const d = Math.round(m / 1440);
@@ -147,12 +160,32 @@ const dark = () => typeof document !== 'undefined' && document.documentElement.c
 /** Timed only by its half-life: its times are the level's, estimated. */
 const halfLifeOnly = (d?: Detail) => !!d?.durationRows.length && d.durationRows.every(r => r.halfLife);
 
+/** Saves a dose from the form: the journal's own, or, with a name
+ *  (`who`), one logged for someone else. A dose that changes hands moves
+ *  from the one list to the other. `was`: the dose being edited. */
+export function useSaveDose() {
+    const { add, update, remove } = useJournal();
+    const others = useOthers();
+    return (next: Omit<Ingestion, 'id'> & { id?: string; who?: string }, was?: Ingestion & { who?: string }) => {
+        const { who, ...dose } = next;
+        const name = who?.trim();
+        if (name) {
+            if (was && !was.who) remove(was.id);
+            others.save({ ...dose, who: name, id: was && !was.who ? undefined : dose.id });
+        } else if (was?.who) {
+            others.remove(was.id);
+            add({ ...dose, id: undefined });
+        } else if (was) update({ ...dose, id: was.id } as Ingestion);
+        else add(dose);
+    };
+}
+
 export function chartDoses(s: Session, details: Record<string, Detail>, colors: (id: string) => string): ChartDose[] {
     return s.ingestions.map(i => {
         const d = details[i.substance];
         // Its own route's, or the longest any route lasts (a General row, or
         // the infobox's Oral row for a dose logged another way).
-        const course = courseFor(d?.durationRows, i.route)?.course ?? null;
+        const course = courseForDose(d?.durationRows, i)?.course ?? null;
         const row = d?.doseRows.find(r => r.roa === i.route);
         const common = row?.segments?.common;
         // In the row's own unit: 0.1 mg of LSD is 100 µg against its µg doses.
@@ -204,7 +237,9 @@ function DoseRow({
     /** Where this substance is now, in a session still going. */
     status?: { phase: string; end: number; over: boolean };
 }) {
-    const { update, remove } = useJournal();
+    const { remove } = useJournal();
+    const saveDose = useSaveDose();
+    const { remove: removeOther } = useOthers();
     const entry = byId.get(i.substance);
     return (
         <div>
@@ -224,12 +259,12 @@ function DoseRow({
                             className={`mt-1 inline-block rounded-full px-2 py-px text-xs tabular-nums ${status.over ? muted : on}`}
                             style={{ background: status.over ? 'var(--surface-muted)' : `color-mix(in oklch, ${color} 16%, transparent)` }}
                         >
-                            {status.over ? tr('over') : tr('{0}, until about {1}', { 0: status.phase, 1: clock(status.end) })}
+                            <Roll text={status.over ? tr('over') : tr('{0}, until about {1}', { 0: status.phase, 1: clock(status.end) })} />
                         </span>
                     )}
                     {!inProduct && (
                         <span className={`mt-1 flex flex-wrap items-baseline gap-x-2.5 text-xs tabular-nums ${muted}`}>
-                            <span>{clock(i.time)}</span>
+                            <span>{i.end ? `${clock(i.time)}–${clock(i.end)}` : clock(i.time)}</span>
                             <span>{roaName(i.route)}</span>
                             {i.note && <span className="truncate max-w-[14rem]">{i.note}</span>}
                         </span>
@@ -247,12 +282,13 @@ function DoseRow({
                                 byId={byId}
                                 editing={i}
                                 onSave={next => {
-                                    update({ ...i, ...next, id: i.id });
+                                    saveDose({ ...i, ...next, id: i.id }, i);
                                     onToggle();
                                 }}
                                 onCancel={onToggle}
                                 onDelete={() => {
-                                    remove(i.id);
+                                    if ('who' in i && i.who) removeOther(i.id);
+                                    else remove(i.id);
                                     onToggle();
                                 }}
                             />
@@ -516,7 +552,7 @@ export function Journal({
     index: IndexEntry[] | null;
     byId: Map<string, IndexEntry>;
     session?: string;
-    view?: 'stats' | 'tolerance' | 'weight' | 'hrt';
+    view?: JournalView;
     substance?: string;
 }) {
     if (substance) return <SubstanceHistory id={substance} byId={byId} />;
@@ -524,17 +560,18 @@ export function Journal({
     return <JournalHome index={index} byId={byId} view={view} />;
 }
 
-const JOURNAL_TAB_ORDER = ['log', 'stats', 'tolerance', 'weight', 'hrt'] as const;
+const JOURNAL_TAB_ORDER = ['overview', 'log', 'tolerance', 'weight', 'hrt'] as const;
 const JOURNAL_TABS = [
+    { id: 'overview', label: 'Overview' },
     { id: 'log', label: 'Log' },
-    { id: 'stats', label: 'Stats' },
     { id: 'tolerance', label: 'Tolerance' },
     { id: 'weight', label: 'Weight' },
     { id: 'hrt', label: 'HRT' },
 ] as const;
 
-function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: Map<string, IndexEntry>; view?: 'stats' | 'tolerance' | 'weight' | 'hrt' }) {
+function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: Map<string, IndexEntry>; view?: JournalView }) {
     const { data, add } = useJournal();
+    const saveDose = useSaveDose();
     const now = useNow();
     // Opened from a substance's Log: the way back to it.
     const fromLink = useOpenedFromLink();
@@ -546,11 +583,8 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
     // place: true, or the id of the one to open on (a liquid the form offered).
     const [product, setProduct] = useState<boolean | string>(false);
     const [onlyStarred, setOnlyStarred] = useState(false);
-    const nowOn = useFeature('now');
     const hrtOn = useFeature('hrt');
     const [hrtAdding, setHrtAdding] = useState(false);
-    const shareOn = useFeature('watch');
-    const shared = useShare();
     const [matrix, setMatrix] = useState<ComboMatrix>();
     useEffect(() => {
         document.title = tr('Journal');
@@ -564,40 +598,10 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
     const details = useDetails(latest ? latest.ingestions : [], byId);
     const live = latest && !sessionOver(latest, details, now) ? latest : null;
     const color = (s: string) => colorOf(data, s);
-    const previous = sessions.filter(s => s !== live && (!onlyStarred || data.meta?.[s.id]?.favorite));
-    // The log as a list or as a calendar (lib/journal-look.ts), chosen at the
-    // end of its first history or month heading. The calendar has the
-    // session still going on its day too. With no earlier session there is
-    // nothing to choose between: the log is as it was, and the device keeps
-    // its choice.
+    // The log as a list, a calendar (components/JournalCalendar.tsx) or a
+    // map, kept on this device (lib/journal-look.ts).
     const look = useJournalLook();
-    const marked = useMemo(() => sessions.filter(s => !onlyStarred || data.meta?.[s.id]?.favorite), [sessions, onlyStarred, data.meta]);
-    // Choosing draws the choice again at the end of the other look's first
-    // history or month heading. If it had the focus (a key chose it), the
-    // focus moves to it there; a tap leaves the focus where it was, and a
-    // click's shows no ring.
-    const lookHadFocus = useRef(false);
-    useLayoutEffect(() => {
-        if (!lookHadFocus.current) return;
-        lookHadFocus.current = false;
-        document.querySelector<HTMLElement>('.journal-look [aria-selected="true"]')?.focus();
-    }, [look]);
-    const lookChoice = (
-        <Segmented
-            className="journal-look"
-            aria-label={tr('Show')}
-            options={[
-                { id: 'list', label: tr('List') },
-                { id: 'calendar', label: tr('Calendar', undefined, 'view') },
-            ]}
-            value={look}
-            onChange={next => {
-                if (next === look) return;
-                lookHadFocus.current = !!document.activeElement?.closest('.journal-look');
-                setJournalLook(next);
-            }}
-        />
-    );
+    const previous = sessions.filter(s => (!onlyStarred || data.meta?.[s.id]?.favorite));
     // Each year its own heading once the record runs past this one.
     const years = new Map<number, Session[]>();
     for (const s of previous) {
@@ -608,7 +612,34 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
     const thisYear = new Date().getFullYear();
 
     const count = sessions.length;
-    const tab = view ?? 'log';
+    // The session going on, at the top of Overview: its curve, where each
+    // thing is, and what mixes badly in one line. The rest is on its page.
+    const risky = live ? pairsOf(live, byId, details, matrix).filter(p => RANK[p.verdict] >= RANK.Caution) : [];
+    const liveSection = live && (
+        <section className="mb-9">
+            <h2 className="group-heading mb-1">{tr('Current')}</h2>
+            <div className="settings-section">
+                <SessionRow s={live} data={data} byId={byId} now={now} />
+            </div>
+            <div className="mt-3">
+                <SessionChart doses={chartDoses(live, details, color)} now={now} />
+                <ChartCaption doses={chartDoses(live, details, color)} now={now} />
+                <AlcoholLine s={live} now={now} />
+                <ParacetamolLine doses={live.ingestions} now={now} />
+            </div>
+            {/* What doesn't mix, as one line: the reasons are on the session's page. */}
+            {risky.length > 0 && (
+                <Link to={{ page: 'journal', session: live.id }} className={`w-full min-h-12 flex items-center gap-3 py-2.5 text-start no-underline ${rowBleed}`}>
+                    <span className={`flex-1 min-w-0 truncate text-sm ${on}`}>
+                        {risky.length === 1 ? `${shownName(risky[0].a)} + ${shownName(risky[0].b)}` : tr('{0} combinations', { 0: risky.length })}
+                    </span>
+                    <span className={`text-sm font-semibold shrink-0 ${TONE_TEXT[VERDICT[risky[0].verdict].tone]}`}>{tr(VERDICT[risky[0].verdict].label)}</span>
+                    <ChevronRight size={16} className={`${muted} shrink-0 opacity-70`} />
+                </Link>
+            )}
+        </section>
+    );
+    const tab = view ?? 'overview';
     const anim = useSwitchAnimation(tab, JOURNAL_TAB_ORDER);
     return (
         <div className="md:pb-32">
@@ -618,7 +649,7 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
                 subtitle={count ? (count === 1 ? tr('1 session') : tr('{0} sessions', { 0: count })) : account ? tr('Synced with your account') : tr('Only on this device')}
                 actions={
                     <>
-                        {count > 0 && !view && (
+                        {count > 0 && view === 'log' && (
                             <button
                                 type="button"
                                 className={`${onlyStarred ? headerActionAccent : headerAction} tap-target`}
@@ -657,9 +688,9 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
                     like Settings': a strip across the column, straight under
                     the title, that the form opening below never moves. */}
                 <Tabs
-                    tabs={JOURNAL_TABS.filter(x => x.id !== 'hrt' || hrtOn || view === 'hrt').map(x => ({ ...x, label: tr(x.label, undefined, x.id === 'log' ? 'tab' : undefined) }))}
+                    tabs={JOURNAL_TABS.filter(x => x.id !== 'hrt' || hrtOn || view === 'hrt').map(x => ({ ...x, label: tr(x.label, undefined, x.id === 'log' || x.id === 'overview' ? 'tab' : undefined) }))}
                     value={tab}
-                    onChange={v => go(v === 'log' ? { page: 'journal' } : { page: 'journal', view: v }, { replace: true })}
+                    onChange={v => go(v === 'overview' ? { page: 'journal' } : { page: 'journal', view: v }, { replace: true })}
                     className="mb-6"
                 />
                 <div className="disclosure disclosure-bleed" data-open={adding} {...(adding ? {} : { inert: '' })}>
@@ -688,7 +719,7 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
                                     initial={prefill ?? undefined}
                                     onProduct={id => setProduct(id ?? true)}
                                     onSave={i => {
-                                        add(i);
+                                        saveDose(i);
                                         if (isHrt(i.substance)) {
                                             sparkleFrom(document.activeElement);
                                             toast(tr('Dose logged.'));
@@ -709,10 +740,10 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
                         <HrtLog now={now} adding={hrtAdding} setAdding={setHrtAdding} />
                     ) : view === 'weight' ? (
                         <WeightLog />
-                    ) : view === 'stats' ? (
-                        <Stats byId={byId} now={now} />
                     ) : view === 'tolerance' ? (
                         <TolerancePanel byId={byId} now={now} names={x => nameOf(x, data.ingestions, byId)} since={since} />
+                    ) : !view && count > 0 ? (
+                        <JournalOverview now={now} current={liveSection} stats={<Stats byId={byId} now={now} />} />
                     ) : count === 0 ? (
                         adding ? null : (
                             <div className="flex flex-col items-center text-center pt-6 pb-10">
@@ -732,84 +763,41 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
                         )
                     ) : (
                         <>
-                            {live && (
-                                <section className="mb-9">
-                                    <h2 className="group-heading mb-1">{tr('Current')}</h2>
-                                    <div className="settings-section">
-                                        <SessionRow s={live} data={data} byId={byId} now={now} />
-                                    </div>
-                                    <div className="mt-3">
-                                        <SessionChart doses={chartDoses(live, details, color)} now={now} />
-                                        <ChartCaption doses={chartDoses(live, details, color)} now={now} />
-                                        <AlcoholLine s={live} now={now} />
-                                        <ParacetamolLine doses={live.ingestions} now={now} />
-                                    </div>
-                                    <div className="mt-3">
-                                        <Interactions pairs={pairsOf(live, byId, details, matrix).filter(p => RANK[p.verdict] >= RANK.Caution)} />
-                                    </div>
-                                    {/* Thinking of adding something: check it against what's already in. */}
-                                    <Link
-                                        to={{ page: 'mix', ids: substancesOf(live).filter(x => byId.has(x)) }}
-                                        className={`${headerActionAccent} tap-target -ms-2.5 !h-auto min-h-8 py-1 mt-2 no-underline`}
-                                    >
-                                        {tr('See the risks of mixing with {0}', { 0: andList(substancesOf(live).map(x => nameOf(x, live, byId))) })}
-                                        <ChevronRight size={15} />
-                                    </Link>
-                                    {/* The same night on one calm screen, large, for the hours it lasts. */}
-                                    {nowOn && (
-                                        <p className="mt-1">
-                                            <Link to={{ page: 'now' }} className={`${headerActionAccent} tap-target -ms-2.5 !h-auto min-h-8 py-1 no-underline`}>
-                                                {tr('Show this session full screen, for others to see or to do more')}
-                                                <ChevronRight size={15} />
-                                            </Link>
-                                        </p>
-                                    )}
-                                    {/* Sharing this session with someone trusted: its own page, where the
-                                        link, the check-ins and stopping all are (ShareNight). */}
-                                    {shareOn && (
-                                        <p className="mt-1">
-                                            <Link
-                                                to={{ page: 'journal', session: live.id }}
-                                                className={`${headerActionAccent} tap-target -ms-2.5 !h-auto min-h-8 py-1 no-underline`}
-                                                onClick={() => {
-                                                    openAtShare = true;
-                                                }}
-                                            >
-                                                {shared ? tr('Shared until {0}: sharing options', { 0: clock(shared.expires) }) : tr('Share this session with someone you trust')}
-                                                <ChevronRight size={15} />
-                                            </Link>
-                                        </p>
-                                    )}
-                                    {/* And if it goes wrong tonight, the way there is one tap from here. */}
-                                    <p className="footnote">
-                                        <Link to={{ page: 'emergency' }}>{tr('If something goes wrong: what to do until help arrives')}</Link>
-                                    </p>
-                                </section>
-                            )}
+                            {/* The sessions as a list, on a calendar, or on a map. */}
+                            <div className="mb-5">
+                                <Segmented
+                                    aria-label={tr('Show sessions as')}
+                                    options={[
+                                        { id: 'list', label: tr('List') },
+                                        { id: 'calendar', label: tr('Calendar', undefined, 'sessions') },
+                                        { id: 'map', label: tr('Map') },
+                                    ]}
+                                    value={look}
+                                    onChange={setJournalLook}
+                                />
+                            </div>
 
                             {/* Below the session going on, which comes first. */}
                             <PatternNotes byId={byId} now={now} />
                             <KeepNote />
 
-                            {previous.length > 0 && look === 'calendar' ? (
+                            {look === 'calendar' && previous.length > 0 ? (
                                 <JournalCalendar
-                                    sessions={marked}
+                                    sessions={previous}
                                     now={now}
                                     colors={s => substancesOf(s).map(color)}
                                     names={s => andList(substancesOf(s).map(x => nameOf(x, s, byId)))}
                                     row={s => <SessionRow s={s} data={data} byId={byId} />}
-                                    action={lookChoice}
                                     onlyStarred={onlyStarred}
                                 />
+                            ) : look === 'map' ? (
+                                <SessionMap sessions={previous} data={data} />
                             ) : previous.length > 0 ? (
                                 [...years.entries()].map(([y, list], k) => (
                                     <section key={y} className="mb-8">
-                                        <div className={`flex items-center justify-between gap-3 ${k === 0 ? 'mb-3' : 'mb-1'}`}>
-                                            <h2 className="group-heading">
-                                                {k === 0 && (y === thisYear || years.size === 1) ? (live ? tr('Previous') : onlyStarred ? tr('Favourites') : tr('Sessions')) : String(y)}
-                                            </h2>
-                                            {k === 0 && lookChoice}
-                                        </div>
+                                        <h2 className="group-heading mb-1">
+                                            {k === 0 && (y === thisYear || years.size === 1) ? (onlyStarred ? tr('Favourites') : tr('Sessions')) : String(y)}
+                                        </h2>
                                         <div className="settings-section">
                                             {list.map(s => (
                                                 <SessionRow key={s.id} s={s} data={data} byId={byId} />
@@ -830,12 +818,11 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
 
 /* ── one session ────────────────────────────────────────────────────── */
 
-/** Set by the journal's "share this session": the session's page opens
- *  scrolled to its sharing. */
-let openAtShare = false;
-
 function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | null; byId: Map<string, IndexEntry> }) {
     const { data, add, setMeta } = useJournal();
+    const saveDose = useSaveDose();
+    const nowOn = useFeature('now');
+    const { others: allOthers } = useOthers();
     const now = useNow();
     const sessions = useMemo(() => sessionsOf(data.ingestions), [data.ingestions]);
     // Its doses as last seen: when the dose its address names is deleted, the
@@ -850,6 +837,12 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
     }, [s, id]);
     const meta = (s && data.meta?.[s.id]) || {};
     const felt = useSessionFeels(s, sessions);
+    // Doses logged for the people who were there, by name.
+    const theirs = useMemo(() => {
+        const by = new Map<string, OtherDose[]>();
+        for (const o of s ? othersOf(s, sessions, allOthers) : []) by.set(o.who, [...(by.get(o.who) ?? []), o]);
+        return [...by.entries()];
+    }, [s, sessions, allOthers]);
     const details = useDetails(s ? s.ingestions : [], byId);
     // Every dose that may still leave tolerance at the session: up to its
     // end, from far enough back for the longest reset (2.5 months) to reach
@@ -866,13 +859,6 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
     const [product, setProduct] = useState<boolean | string>(false);
     const [openRow, setOpenRow] = useState<string | null>(null);
     const picturesOn = usePictures();
-    const shareBox = useRef<HTMLDivElement>(null);
-    useEffect(() => {
-        if (!openAtShare) return;
-        openAtShare = false;
-        const t = window.setTimeout(() => shareBox.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 350);
-        return () => window.clearTimeout(t);
-    }, []);
     const pictureStyle = usePictureStyle();
     const pictureLook = usePictureLook();
     useEffect(() => {
@@ -1051,7 +1037,7 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
                                     joinByDefault
                                     onProduct={id => setProduct(id ?? true)}
                                     onSave={i => {
-                                        add(i);
+                                        saveDose(i);
                                         if (isHrt(i.substance)) {
                                             sparkleFrom(document.activeElement);
                                             toast(tr('Dose logged.'));
@@ -1073,6 +1059,12 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
                     aria-label={tr('Session name')}
                     value={meta.title ?? ''}
                     onChange={e => setMeta(s.id, { title: e.target.value })}
+                />
+                <PlaceField
+                    place={meta.place}
+                    lat={meta.lat}
+                    lon={meta.lon}
+                    onChange={p => setMeta(s.id, p)}
                 />
 
                 {/* The night itself first: drawn large, and over the whole screen on a tap. */}
@@ -1097,6 +1089,14 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
                         statuses={live ? new Map(whereEach(chartDoses(s, details, color), now).map(w => [w.d.group ?? w.d.id, w])) : undefined}
                     />
                 </section>
+
+                {/* Friends' doses, logged with the dose form's Taken by: each under their name. */}
+                {theirs.map(([who, ds]) => (
+                    <section key={who} className="mt-8">
+                        <h2 className="group-heading mb-1">{who}</h2>
+                        <DoseList doses={ds} index={index} byId={byId} openRow={openRow} setOpenRow={setOpenRow} color={color} />
+                    </section>
+                ))}
 
                 <section className="mt-8">
                     <div className="flex items-center justify-between gap-3 mb-3">
@@ -1175,8 +1175,31 @@ function SessionPage({ id, index, byId }: { id: string; index: IndexEntry[] | nu
                 {/* The session going on, shared with someone trusted: start, send
                     the link again, how often to check in, or stop. */}
                 {live && (
-                    <div ref={shareBox} className="scroll-mt-24">
-                        <ShareNight byId={byId} />
+                    <ShareNight byId={byId} />
+                )}
+
+                {/* While it is going on: check something more against what's in,
+                    the same session on one large screen, and the way to help. */}
+                {live && (
+                    <div className="mt-6">
+                        <Link
+                            to={{ page: 'mix', ids: [...totals.keys()].filter(x => byId.has(x)) }}
+                            className={`${headerActionAccent} tap-target -ms-2.5 !h-auto min-h-8 py-1 no-underline`}
+                        >
+                            {tr('See the risks of mixing with {0}', { 0: andList([...totals.values()].map(t => t.name)) })}
+                            <ChevronRight size={15} />
+                        </Link>
+                        {nowOn && (
+                            <p className="mt-1">
+                                <Link to={{ page: 'now' }} className={`${headerActionAccent} tap-target -ms-2.5 !h-auto min-h-8 py-1 no-underline`}>
+                                    {tr('Show this session full screen, for others to see or to do more')}
+                                    <ChevronRight size={15} />
+                                </Link>
+                            </p>
+                        )}
+                        <p className="footnote">
+                            <Link to={{ page: 'emergency' }}>{tr('If something goes wrong: what to do until help arrives')}</Link>
+                        </p>
                     </div>
                 )}
 
@@ -1285,7 +1308,7 @@ const RANGE_WORDS = { '30': 'in the last 30 days', '365': 'in the last 12 months
 
 function Stats({ byId, now }: { byId: Map<string, IndexEntry>; now: number }) {
     const { data } = useJournal();
-    const [range, setRange] = useState<'30' | '365' | 'all'>('365');
+    const [range, setRange] = useState<'30' | '365' | 'all'>('30');
     const days = RANGE_DAYS[range];
     const from = days ? now - days * 86_400_000 : 0;
     const sessions = useMemo(() => sessionsOf(data.ingestions).filter(s => s.start >= from && s.start <= now + 86_400_000), [data.ingestions, from, now]);
@@ -1317,87 +1340,115 @@ function Stats({ byId, now }: { byId: Map<string, IndexEntry>; now: number }) {
     const color = (x: string) => colorOf(data, x);
     const order = rows.map(([k]) => k);
     const buckets = useMemo(() => bucketsOf(sessions, range, now, color, order), [sessions, range, now, order.join('|'), data.colors]); // eslint-disable-line react-hooks/exhaustive-deps
-    const top = rows.slice(0, 5);
-    const most = top[0];
-    // Another span: the count runs to its new number.
-    const shownCount = Math.round(useSpring(sessions.length));
+    // A column read on the chart: the number, and every row under it, say that span.
+    const [read, setRead] = useState<number | null>(null);
+    const b = read === null ? null : buckets[read];
+    const countIn = (k: string, bk: Bucket) => bk.counts.find(c => c.key === k)?.n ?? 0;
+    const peak = Math.max(1, ...buckets.flatMap(bk => bk.counts.map(c => c.n)));
+    const count = b ? b.total : sessions.length;
+    // Which way the numbers roll: up when the count goes up; for the same
+    // count, up when the column read is later (the whole span reads as last).
+    const lastRead = useRef<{ count: number; at: number }>({ count, at: Infinity });
+    const at = read ?? Infinity;
+    const dir: 1 | -1 = count !== lastRead.current.count ? (count > lastRead.current.count ? 1 : -1) : at >= lastRead.current.at ? 1 : -1;
+    useEffect(() => {
+        lastRead.current = { count, at };
+    });
+
+    // Tolerance now, from every dose far enough back for the slowest to have faded.
+    const tolDoses = useMemo(() => data.ingestions.filter(i => i.time <= now && i.time >= now - 110 * 86_400_000), [data.ingestions, now]);
+    const tolIds = useMemo(() => [...new Set(tolDoses.map(i => i.substance).filter(x => byId.has(x)))], [tolDoses, byId]);
+    const details = useDetailsOf(tolIds);
+    const levels = useMemo(() => {
+        const m = new Map<string, number>();
+        for (const r of toleranceRows(tolDoses, details, now).rows) {
+            const level = levelAt(r.steps, r.tol, now);
+            for (const x of [r.id, ...r.sources]) m.set(x, level);
+        }
+        return m;
+    }, [tolDoses, details, now]);
+    const tolOf = (k: string) => levels.get(k) ?? levels.get(activeIngredientOf(k));
 
     return (
         <div>
-            <Segmented
-                className="mb-6"
-                aria-label={tr('Over', undefined, 'range')}
-                options={[
-                    { id: '30', label: tr('30 days') },
-                    { id: '365', label: tr('12 months') },
-                    { id: 'all', label: tr('All') },
-                ]}
-                value={range}
-                onChange={setRange}
-            />
-
             <section className="mb-9">
-                <h2 className="group-heading mb-1">{tr('Sessions')}</h2>
-                <p className="flex items-baseline gap-2">
-                    <span className="font-display font-light text-[2.5rem] leading-none tracking-[-0.03em] tabular-nums text-[var(--text)]">{shownCount}</span>
-                    <span className={`text-sm ${muted}`}>{tr('{sessions} {range}', { sessions: sessions.length === 1 ? tr('session') : tr('sessions'), range: tr(RANGE_WORDS[range], undefined, 'range') })}</span>
-                </p>
-                <div className="mt-4">
-                    <StackedBars
-                        buckets={buckets}
-                        names={k => rows.find(([x]) => x === k)?.[1].name ?? k}
-                        idle={range === '30' ? tr('One bar per day. Tap a bar for details.') : tr('One bar per month. Tap a bar for details.')}
+                {/* The range sits on the heading's line: it sets this count,
+                    the cards under it and the weight chart at the bottom. */}
+                <div className="mb-1 flex items-center justify-between gap-3">
+                    <h2 className="group-heading">{tr('Sessions')}</h2>
+                    <Segmented
+                        aria-label={tr('Over', undefined, 'range')}
+                        options={[
+                            { id: '30', label: tr('30 days') },
+                            { id: '365', label: tr('12 months') },
+                            { id: 'all', label: tr('All') },
+                        ]}
+                        value={range}
+                        onChange={v => {
+                            setRead(null);
+                            setRange(v);
+                        }}
                     />
+                </div>
+                <p className="flex items-baseline gap-2" aria-live="polite">
+                    <span className="font-display font-light text-[2.5rem] leading-none tracking-[-0.03em] tabular-nums text-[var(--text)]">
+                        <Odometer value={count} decimals={0} places={String(count).length} bounce />
+                    </span>
+                    <RollText
+                        dir={dir}
+                        className={`text-sm transition-colors duration-300 ${b ? on : muted}`}
+                        text={b ? b.span : tr('{sessions} {range}', { sessions: sessions.length === 1 ? tr('session') : tr('sessions'), range: tr(RANGE_WORDS[range], undefined, 'range') })}
+                    />
+                </p>
+                <div className="mt-5">
+                    <StackedBars buckets={buckets} names={k => rows.find(([x]) => x === k)?.[1].name ?? k} onRead={setRead} />
                 </div>
             </section>
 
-            {most && (
-                <section className="mb-9">
-                    <h2 className="group-heading mb-1">{tr('Most used')}</h2>
-                    <p className="font-display font-light text-[2rem] leading-tight tracking-[-0.02em] text-[var(--text)] truncate">{most[1].name}</p>
-                    <div className="mt-3 flex flex-col gap-2.5">
-                        {top.map(([k, r]) => (
-                            <Link
-                                key={k}
-                                to={{ page: 'journal', substance: k }}
-                                className="group -mx-2 flex items-center gap-3 rounded-[var(--radius-sm)] px-2 py-1 no-underline hover:bg-[var(--surface-hover)]"
-                                aria-label={tr('{0}: {1} sessions', { 0: r.name, 1: r.sessions })}
-                            >
-                                <span className={`w-24 shrink-0 truncate text-xs ${muted} group-hover:text-[var(--text)]`}>{r.name}</span>
-                                <div className="flex-1 h-2.5 rounded-full bg-[var(--surface-muted)] overflow-hidden">
-                                    <div
-                                        className="h-full rounded-full transition-[width] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
-                                        style={{ width: `${(r.sessions / most[1].sessions) * 100}%`, background: color(k) }}
-                                    />
-                                </div>
-                                <span className={`w-6 shrink-0 text-end text-xs tabular-nums ${muted}`}>{r.sessions}</span>
-                                <ChevronRight size={14} className={`${muted} shrink-0 opacity-0 transition-opacity group-hover:opacity-70`} />
-                            </Link>
-                        ))}
-                    </div>
-                </section>
-            )}
-
             {rows.length ? (
                 <section>
-                    <h2 className="group-heading mb-1">{tr('Substances')}</h2>
-                    <div className="settings-section">
-                        {rows.map(([k, r]) => (
-                            <Link
-                                key={k}
-                                to={{ page: 'journal', substance: k }}
-                                className={`w-full min-h-14 flex items-center gap-3 py-2.5 no-underline ${rowBleed}`}
-                            >
-                                <span className="flex-1 min-w-0">
-                                    <span className={`block text-sm font-medium ${on} truncate`}>{r.name}</span>
-                                    <span className={`block text-xs ${muted} mt-0.5`}>
-                                        {tr('{0}, last {1}', { 0: r.sessions === 1 ? tr('1 session') : tr('{0} sessions', { 0: r.sessions }), 1: ago(r.last, now) })}
+                    {/* A card a substance, two to a row: when it was last used,
+                        its sessions as a number and as a dot a chart column,
+                        and how tolerant it leaves you now as a ring. */}
+                    <h2 className="group-heading mb-2">{tr('Substances')}</h2>
+                    <div className="grid grid-cols-2 gap-2">
+                        {rows.map(([k, r]) => {
+                            const n = b ? countIn(k, b) : r.sessions;
+                            const lvl = tolOf(k);
+                            const pct = lvl === undefined ? null : Math.round(lvl * 100);
+                            return (
+                                <Link key={k} to={{ page: 'journal', substance: k }} className="flex min-w-0 flex-col rounded-[14px] bg-[var(--surface-muted)] p-3.5 no-underline">
+                                    <span className="flex items-start gap-2">
+                                        <span className="min-w-0 flex-1">
+                                            <span className={`block truncate text-sm font-medium transition-colors duration-300 ${b && !n ? muted : on}`}>{r.name}</span>
+                                            <span className={`mt-0.5 block truncate text-xs ${muted}`}>{isZh() ? tr('Last {0}', { 0: ago(r.last, now, true) }) : ago(r.last, now, true)}</span>
+                                        </span>
+                                        {pct !== null && <ToleranceRing pct={pct} />}
                                     </span>
-                                </span>
-                                <span className={`text-sm tabular-nums ${on} shrink-0`}>{r.sum && !r.mixed ? `${fmtDose(r.sum)} ${unitOf(r.unit)}` : ''}</span>
-                                <ChevronRight size={16} className={`${muted} shrink-0 opacity-70`} />
-                            </Link>
-                        ))}
+                                    <span className={`mt-3 flex items-baseline gap-1.5 transition-colors duration-300 ${n ? on : muted}`}>
+                                        <span className="font-display font-light text-[2rem] leading-none tracking-[-0.03em] tabular-nums">
+                                            <Odometer value={n} decimals={0} places={String(n).length} bounce />
+                                        </span>
+                                        <span className={`text-xs ${muted}`}>{tr('Sessions')}</span>
+                                    </span>
+                                    <span className="mt-3 grid gap-[3px]" style={{ gridTemplateColumns: `repeat(${buckets.length > 15 ? Math.ceil(buckets.length / 2) : Math.max(buckets.length, 8)}, minmax(0, 1fr))` }} aria-hidden="true">
+                                        {buckets.map((bk, j) => {
+                                            const c = countIn(k, bk);
+                                            return (
+                                                <span
+                                                    key={j}
+                                                    className="aspect-square min-w-0 rounded-full transition-[background-color,opacity] duration-300"
+                                                    style={{
+                                                        background: c ? `color-mix(in oklch, ${color(k)} ${Math.round(45 + 55 * (c / peak))}%, transparent)` : 'var(--chart-grid)',
+                                                        opacity: read === null || read === j ? 1 : 0.32,
+                                                    }}
+                                                />
+                                            );
+                                        })}
+                                    </span>
+                                </Link>
+                            );
+                        })}
                     </div>
                 </section>
             ) : (
@@ -1405,7 +1456,27 @@ function Stats({ byId, now }: { byId: Map<string, IndexEntry>; now: number }) {
             )}
 
             {(data.ingestions.length > 0 || (data.hrt?.doses.length ?? 0) > 0) && <SummaryCopy byId={byId} now={now} />}
+
+            <OverviewWeight range={range} />
         </div>
+    );
+}
+
+/** Tolerance now as a ring in its zone's colour, the percent inside. */
+function ToleranceRing({ pct }: { pct: number }) {
+    const size = 34;
+    const r = size / 2 - 2.5;
+    const c = 2 * Math.PI * r;
+    return (
+        <span className={`relative inline-flex shrink-0 items-center justify-center text-[10px] font-medium tabular-nums ${pct ? zoneOf(pct).tone : muted}`} style={{ width: size, height: size }} title={tr('Tolerance')}>
+            <svg width={size} height={size} className="absolute inset-0 -rotate-90" aria-hidden="true">
+                <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--chart-grid)" strokeWidth="3" />
+                <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={zoneOf(pct).color} strokeWidth="3" strokeLinecap="round" strokeDasharray={`${(c * pct) / 100} ${c}`} opacity={pct ? 1 : 0} className="transition-[stroke-dasharray] duration-500" />
+            </svg>
+            <span className="relative">
+                <Odometer value={pct} decimals={0} places={String(pct).length} bounce />
+            </span>
+        </span>
     );
 }
 
@@ -1470,7 +1541,9 @@ function SubstanceHistory({ id, byId }: { id: string; byId: Map<string, IndexEnt
                                 [sameUnit && amounts.length ? `${fmtDose(total / amounts.length)} ${sameUnit}` : String(doses.length), sameUnit && amounts.length ? tr('on average') : tr('doses')],
                             ].map(([v, l]) => (
                                 <div key={l}>
-                                    <div className="font-display font-light text-[1.5rem] leading-tight tracking-[-0.02em] tabular-nums text-[var(--text)]">{v}</div>
+                                    <div className="font-display font-light text-[1.5rem] leading-tight tracking-[-0.02em] tabular-nums text-[var(--text)]">
+                                        <Roll text={v} />
+                                    </div>
                                     <div className={`mt-0.5 text-xs ${muted}`}>{l}</div>
                                 </div>
                             ))}
