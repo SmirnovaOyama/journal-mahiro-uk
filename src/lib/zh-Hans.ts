@@ -2453,6 +2453,7 @@ const zh: Record<string, string> = {
     'On a phone, the intro now suggests adding the site to the Home Screen, right after the language.': '在手机上，引导页选完语言后就会建议把本站添加到主屏幕。',
     'Opened from the Home Screen on an iPad, the app no longer slips down and leaves an empty band at the top.': '从主屏幕打开时，iPad 上的应用不会再往下滑，顶部也不会再留出一大块空白',
     'Opening the site, or the app on your Home Screen, now starts on the journal instead of search once you keep a journal here.': '在这里记日志后，打开网站或主屏幕上的应用会先显示日志而不是搜索',
+    'The Christmas snow in the title bar carries on where it was when you go to another page, instead of starting its fall again.': '切换页面时，标题栏里的圣诞雪花会接着之前的位置飘落，不再从头开始',
     'Going back to a page puts it where you had scrolled it to, instead of at its top.': '返回上一页时会停在之前滚动到的位置，不再回到页面顶部',
     'On Overview, each substance is a card, two to a row: when it was last used, its sessions as a big number and as a row of dots, and its tolerance now as a ring.': '概览里的物质改为每行两张卡片，显示上次使用时间、场次数和一排场次圆点，右上角的圆环表示当前耐受',
     'Overview opens on the last 30 days.': '概览默认显示过去 30 天',
