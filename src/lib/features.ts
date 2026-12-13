@@ -31,12 +31,11 @@ export type Feature =
     | 'picture'
     | 'report'
     | 'together'
-    | 'hrt'
     | 'levels';
 
 /** Off until turned on: an estimate some would rather not see unasked, and
- *  HRT, which most who keep a journal here have no use for. */
-const DEFAULT_OFF: ReadonlySet<Feature> = new Set(['together', 'hrt', 'levels']);
+ *  blood levels, which most who keep a journal here have no use for. */
+const DEFAULT_OFF: ReadonlySet<Feature> = new Set(['together', 'levels']);
 
 /** Every feature, grouped as Settings lists them, with what its switch says. */
 export const FEATURES: { group: string; items: { id: Feature; label: string; says: string }[] }[] = [
@@ -61,11 +60,6 @@ export const FEATURES: { group: string; items: { id: Feature; label: string; say
                 id: 'together',
                 label: 'Drugs of one kind added up',
                 says: 'When two different depressants or opioids, or two stimulants, are active at once, the session chart adds them up in a dashed line, each against its own common dose. An estimate.',
-            },
-            {
-                id: 'hrt',
-                label: 'HRT',
-                says: 'A tab in the journal for hormone therapy, feminizing or masculinizing: log doses, see the estimated hormone level over time, follow a plan, add blood tests and keep count of supplies. From Oyama’s HRT Tracker.',
             },
             {
                 id: 'levels',
