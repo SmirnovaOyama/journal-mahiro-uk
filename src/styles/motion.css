@@ -1263,10 +1263,13 @@ path.ink-draw {
     }
 }
 
-/* The calendar's hover fill (components/JournalCalendar.tsx): it fades in
-   on the first day, glides from day to day and fades out, on --ease-spring,
-   a critically damped spring's curve: off quickly, easing a long way in,
-   with no overshoot. */
+/* The calendar's hover fill (components/JournalCalendar.tsx). One block
+   behind the day pointed at: it fades in on the first day, glides from day
+   to day, and fades out. Once the day's discs have spread, its foot unfolds
+   down over the days below as a shelf naming each disc, as if the block
+   had grown; going to another day, the shelf takes that day's height as
+   it glides. All on --ease-spring, a critically damped spring's curve: off
+   quickly, easing a long way in, with no overshoot. */
 .cal-glide {
     animation: fade-in 160ms var(--ease-standard) both;
 }
@@ -1280,14 +1283,34 @@ path.ink-draw {
 .cal-glide[data-leaving] {
     animation: fade-out 140ms var(--ease-standard) both;
 }
-.cal-glide-names {
-    animation: fade-in 200ms var(--ease-standard) 60ms both;
+.cal-glide-top {
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+.cal-glide-shelf {
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    clip-path: inset(0 0 0 0);
+    animation: shelf-unfold 520ms var(--ease-spring) 140ms both;
+    transition: height 460ms var(--ease-spring);
+}
+@keyframes shelf-unfold {
+    from {
+        clip-path: inset(0 0 100% 0);
+    }
+}
+.cal-glide-row {
+    animation: fade-in 200ms var(--ease-standard) both;
+    animation-delay: calc(200ms + var(--i) * 30ms);
+}
+.cal-glide[data-gliding] .cal-glide-row {
+    animation-delay: calc(80ms + var(--i) * 20ms);
 }
 @media (prefers-reduced-motion: reduce) {
-    .cal-glide[data-gliding] {
+    .cal-glide[data-gliding],
+    .cal-glide-shelf {
         transition: none;
     }
-    .cal-glide-names {
+    .cal-glide-shelf,
+    .cal-glide-row {
         animation: none;
     }
 }

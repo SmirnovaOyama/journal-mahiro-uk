@@ -49,6 +49,7 @@ function formats(locale: string) {
         month: new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'long' }),
         day: new Intl.DateTimeFormat(locale, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }),
         weekday: new Intl.DateTimeFormat(locale, { weekday: 'narrow' }),
+        clock: new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit' }),
     };
 }
 type Formats = ReturnType<typeof formats>;
@@ -66,6 +67,7 @@ export function JournalCalendar({
     now,
     colors,
     names,
+    parts,
     row,
     action,
     onlyStarred = false,
@@ -76,6 +78,9 @@ export function JournalCalendar({
     colors: (s: Session) => string[];
     /** What was in a session, in words, for a screen reader. */
     names: (s: Session) => string;
+    /** What was in a session, one thing each, in its mark's order: its
+     *  name and its colour. */
+    parts: (s: Session) => { name: string; color: string }[];
     /** A session's row, as the list draws it. */
     row: (s: Session) => ReactNode;
     /** At the end of the first month's title: the choice of list or calendar. */
@@ -223,9 +228,12 @@ export function JournalCalendar({
                 );
             })}
             {glide.at && (
-                <Glide at={glide.at} gliding={glide.gliding} leaving={glide.leaving}>
-                    {(days.get(glide.at.k) ?? []).map(names).join(tr(', '))}
-                </Glide>
+                <Glide
+                    at={glide.at}
+                    gliding={glide.gliding}
+                    leaving={glide.leaving}
+                    rows={(days.get(glide.at.k) ?? []).flatMap(s => parts(s).map((p, i) => ({ ...p, time: i === 0 ? f.clock.format(new Date(s.start)) : '' })))}
+                />
             )}
         </div>
     );
@@ -297,8 +305,19 @@ function useGlide() {
     return { frame, at, leaving, gliding, on, hide };
 }
 
-function Glide({ at, gliding, leaving, children }: { at: GlideAt; gliding: boolean; leaving: boolean; children: ReactNode }) {
-    const side = at.align === 'start' ? 'left-0' : at.align === 'end' ? 'right-0' : 'left-1/2 -translate-x-1/2';
+/** A name's row under the day, and how many show before "+n". */
+const ROW = 24;
+const ROWS = 6;
+const SHELF_PAD = 6;
+
+type GlideRow = { name: string; color: string; time: string };
+
+function Glide({ at, gliding, leaving, rows }: { at: GlideAt; gliding: boolean; leaving: boolean; rows: GlideRow[] }) {
+    const shown = rows.slice(0, ROWS);
+    const more = rows.length - shown.length;
+    const shelf = (shown.length + (more > 0 ? 1 : 0)) * ROW + SHELF_PAD * 2;
+    // Too narrow a day for the times beside the names: the names alone.
+    const times = at.w >= 116;
     const layer = (z: string, inner: ReactNode) => (
         <span
             aria-hidden
@@ -312,15 +331,29 @@ function Glide({ at, gliding, leaving, children }: { at: GlideAt; gliding: boole
     );
     return (
         <>
-            {/* Behind the days: the fill. */}
-            {layer('-z-10', <span className="absolute inset-0 rounded-[var(--radius-md)] bg-[var(--surface-hover)]" />)}
-            {/* Over them: what was taken, under the day. It travels with the
-                fill, and each day's names fade in as it arrives. */}
+            {/* Behind the day: the fill, its foot squared off where the
+                shelf hangs from it. */}
+            {layer('-z-10', <span className="cal-glide-top absolute inset-0 bg-[var(--surface-hover)]" />)}
+            {/* Over the days below: the same fill, carried on down as a shelf
+                that unfolds once the day's discs have spread, with a row for
+                each of them: its colour, its name and when its session
+                began. Its height follows the day it is on. */}
             {layer(
                 'z-20',
-                <span className={`absolute top-full mt-1 ${side} w-max max-w-[min(22rem,80vw)]`}>
-                    <span key={at.k} className="cal-glide-names block truncate rounded-[var(--radius-xs)] bg-[var(--bg)] px-1.5 py-0.5 text-xs text-[var(--text)]">
-                        {children}
+                <span className="cal-glide-shelf absolute top-full right-0 left-0 overflow-hidden bg-[var(--surface-hover)]" style={{ height: shelf }}>
+                    <span key={at.k} className="block" style={{ padding: `${SHELF_PAD}px 0.625rem` }}>
+                        {shown.map((r, i) => (
+                            <span key={i} className="cal-glide-row flex items-center gap-2 text-xs text-[var(--text)]" style={{ height: ROW, '--i': i } as CSSProperties}>
+                                <span className="size-2 shrink-0 rounded-full" style={{ background: r.color }} />
+                                <span className="min-w-0 flex-1 truncate">{r.name}</span>
+                                {times && r.time && <span className="shrink-0 tabular-nums text-[var(--text-muted)]">{r.time}</span>}
+                            </span>
+                        ))}
+                        {more > 0 && (
+                            <span className="cal-glide-row flex items-center ps-4 text-xs text-[var(--text-muted)]" style={{ height: ROW, '--i': shown.length } as CSSProperties}>
+                                +{more}
+                            </span>
+                        )}
                     </span>
                 </span>,
             )}
