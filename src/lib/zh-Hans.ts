@@ -1045,7 +1045,7 @@ const zh: Record<string, string> = {
     'Chemical structures': '化学结构',
     'Source code': '源代码',
     // pages/Updates.tsx
-    'With a mouse, resting on a day in the calendar shows that day\'s sessions in a card under it, and the card glides along as you move from day to day.': '用鼠标停在日历中的某一天上，会在下方的卡片里显示当天的场次，在日期之间移动时卡片会跟着滑过去',
+    'In the calendar, the grey fill behind a day you point at with a mouse now glides from day to day as you move along the month.': '在日历里用鼠标指着某一天时，它后面的灰色底块会随着你在日期之间移动而滑过去',
     'The name Oyama Journal beside the logo in the sidebar is larger.': '侧边栏标志旁的 Oyama Journal 字样变大了',
     'A combination now shows when one medicine changes how fast the body clears another through a liver enzyme, so the other builds up or wears off sooner; each substance’s page lists the enzymes it uses and the ones it slows or speeds. From the FDA’s table.': '混用现在会说明一种药会不会改变身体清除另一种的快慢（通过某个肝酶），让另一种在体内累积或更早消退；每种物质的页面也列出它走哪些酶、抑制或诱导哪些酶。数据来自 FDA 的表。',
     'Switches, the reading box on charts, the dose dial, the colour dots in the structure legend and the intro’s icon lose their shadows too, and are flat.': '开关、图表上的读数框、剂量转盘、结构图例的色点和介绍页的图标也都去掉了阴影，改成平的。',

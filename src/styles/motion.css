@@ -1263,6 +1263,29 @@ path.ink-draw {
     }
 }
 
+/* The calendar's hover fill (components/JournalCalendar.tsx): it fades in
+   on the first day, glides from day to day and fades out, on --ease-spring,
+   a critically damped spring's curve: off quickly, easing a long way in,
+   with no overshoot. */
+.cal-glide {
+    animation: fade-in 160ms var(--ease-standard) both;
+}
+.cal-glide[data-gliding] {
+    animation: none;
+    transition:
+        transform 460ms var(--ease-spring),
+        width 460ms var(--ease-spring),
+        height 460ms var(--ease-spring);
+}
+.cal-glide[data-leaving] {
+    animation: fade-out 140ms var(--ease-standard) both;
+}
+@media (prefers-reduced-motion: reduce) {
+    .cal-glide[data-gliding] {
+        transition: none;
+    }
+}
+
 /* ── reduced motion ─────────────────────────────────────────────────────────
    Everything still lands in the same end state; it just gets there at once.
    Collapsibles keep grid-template-rows, so they still open and close. */

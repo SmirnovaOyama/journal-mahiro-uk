@@ -26,7 +26,7 @@ const TITLE_ROW = 'flex min-h-8 items-center justify-between gap-3 mb-4.5';
 const WEEKDAYS = 'grid grid-cols-7 text-center text-[0.6875rem] leading-none font-medium text-[var(--text-muted)]';
 const WEEKS = 'mt-5.5 grid grid-cols-7';
 const CELL = 'flex flex-col items-center rounded-[var(--radius-md)] py-1.5';
-const PRESSABLE = `${CELL} no-underline transition-colors hover:bg-[var(--surface-hover)] active:bg-[var(--surface-pressed)]`;
+const PRESSABLE = `${CELL} no-underline transition-colors active:bg-[var(--surface-pressed)]`;
 const FOLD = 'mt-0.5 mb-5 flex min-h-5 items-center text-[0.8125rem] leading-snug text-[var(--text-muted)]';
 
 /** Under a day's date, the room for its mark: every day keeps it, marked or
@@ -50,8 +50,6 @@ function formats(locale: string) {
         month: new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'long' }),
         day: new Intl.DateTimeFormat(locale, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }),
         weekday: new Intl.DateTimeFormat(locale, { weekday: 'narrow' }),
-        peek: new Intl.DateTimeFormat(locale, { month: 'long', day: 'numeric', weekday: 'short' }),
-        clock: new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit' }),
     };
 }
 type Formats = ReturnType<typeof formats>;
@@ -115,11 +113,10 @@ export function JournalCalendar({
     // The rows a day lays out, named for its button (aria-controls).
     const panel = useId();
     const today = dayKey(now);
-    const peek = usePeek();
+    const glide = useGlide();
 
-    const peeked = peek.at ? days.get(peek.at.k) : undefined;
     return (
-        <div ref={peek.frame} className="relative">
+        <div ref={glide.frame} className="relative isolate">
             {blocks.map((b, n) => {
                 if ('gap' in b)
                     return (
@@ -194,7 +191,7 @@ export function JournalCalendar({
                                     });
                                     if (list.length === 1)
                                         return (
-                                            <Link key={k} to={{ page: 'journal', session: list[0].id }} aria-label={label} data-day={k} className={PRESSABLE} {...peek.on(k)}>
+                                            <Link key={k} to={{ page: 'journal', session: list[0].id }} aria-label={label} data-day={k} className={PRESSABLE} {...glide.on(k)}>
                                                 {number}
                                                 {marks}
                                             </Link>
@@ -207,9 +204,8 @@ export function JournalCalendar({
                                             aria-label={label}
                                             aria-expanded={open === k}
                                             aria-controls={open === k ? panel + k : undefined}
-                                            {...peek.on(k)}
+                                            {...glide.on(k)}
                                             onClick={() => {
-                                                peek.hide(true);
                                                 setOpen(o => (o === k ? null : k));
                                             }}
                                             className={`${PRESSABLE} ${open === k ? 'bg-[var(--surface-hover)]' : ''}`}
@@ -231,66 +227,44 @@ export function JournalCalendar({
                     </section>
                 );
             })}
-            {peek.at && peeked && (
-                <Peek at={peek.at} gliding={peek.gliding} leaving={peek.leaving}>
-                    <p className="mb-1.5 text-xs font-medium text-[var(--text-muted)]">{f.peek.format(new Date(peeked[0].start))}</p>
-                    {peeked.slice(0, PEEK_ROWS).map(s => (
-                        <p key={s.id} className="flex min-h-7 items-center gap-2 text-sm text-[var(--text)]">
-                            <SessionMark colors={colors(s)} size={20} />
-                            <span className="min-w-0 flex-1 truncate">{names(s)}</span>
-                            <span className="shrink-0 text-xs tabular-nums text-[var(--text-muted)]">{f.clock.format(new Date(s.start))}</span>
-                        </p>
-                    ))}
-                    {peeked.length > PEEK_ROWS && <p className="mt-0.5 ps-7 text-xs text-[var(--text-muted)]">+{peeked.length - PEEK_ROWS}</p>}
-                </Peek>
-            )}
+            {glide.at && <Glide at={glide.at} gliding={glide.gliding} leaving={glide.leaving} />}
         </div>
     );
 }
 
-/* ── the hover preview ─────────────────────────────────────────────────────
-   With a mouse, resting on a day with sessions shows them in a card under
-   it: each one's mark, what was in it and when it began. The card fades in
-   where it stands as it grows to size, then glides from day to day while the
-   pointer moves along the month, both on a spring's curve (motion.css,
-   .cal-peek), and fades out once the pointer has left the days. A finger
-   has no hover, so a tap still only opens the day. */
+/* ── the hover fill ────────────────────────────────────────────────────────
+   With a mouse, a day with sessions is filled while it is pointed at, as
+   other rows are. The fill is one block behind the days: it fades in on the
+   first day, glides from day to day on a spring's curve while the pointer
+   moves along the month (motion.css, .cal-glide), and fades out once the
+   pointer has left the days. */
 
-/** Rows shown before "+n". */
-const PEEK_ROWS = 6;
-const PEEK_WIDTH = 256;
-/** How long the pointer rests on the first day before the card shows, and
- *  how long it may be off the days before the card goes. */
-const PEEK_DELAY = 140;
-const PEEK_LINGER = 120;
+/** How long the pointer may be off the days before the fill goes. */
+const GLIDE_LINGER = 80;
 /** The fade out's length (motion.css). */
-const PEEK_OUT = 140;
+const GLIDE_OUT = 140;
 
-type PeekAt = { k: string; x: number; y: number; above: boolean };
+type GlideAt = { x: number; y: number; w: number; h: number };
 
-function usePeek() {
+function useGlide() {
     const frame = useRef<HTMLDivElement>(null);
-    const [at, setAt] = useState<PeekAt | null>(null);
+    const [at, setAt] = useState<GlideAt | null>(null);
     const [leaving, setLeaving] = useState(false);
-    // Moving from one day to the next glides; the first day of a hover doesn't.
+    // Moving from one day to the next glides; the first day doesn't.
     const [gliding, setGliding] = useState(false);
     const timer = useRef<number>(0);
     const shown = useRef(false);
     useEffect(() => () => clearTimeout(timer.current), []);
 
-    const place = (k: string, cell: HTMLElement): PeekAt | null => {
+    const place = (cell: HTMLElement): GlideAt | null => {
         const box = frame.current?.getBoundingClientRect();
         if (!box) return null;
         const r = cell.getBoundingClientRect();
-        const centre = r.left + r.width / 2 - box.left;
-        const x = Math.min(Math.max(centre - PEEK_WIDTH / 2, 0), Math.max(box.width - PEEK_WIDTH, 0));
-        // Under the day, or over it when the day is low in the window.
-        const above = r.bottom > window.innerHeight - 220;
-        return { k, x, y: (above ? r.top - 6 : r.bottom + 6) - box.top, above };
+        return { x: r.left - box.left, y: r.top - box.top, w: r.width, h: r.height };
     };
     const hide = (now = false) => {
         clearTimeout(timer.current);
-        if (!shown.current) return setAt(null);
+        if (!shown.current) return;
         const out = () => {
             shown.current = false;
             setLeaving(true);
@@ -298,28 +272,20 @@ function usePeek() {
                 setAt(null);
                 setLeaving(false);
                 setGliding(false);
-            }, PEEK_OUT);
+            }, GLIDE_OUT);
         };
         if (now) out();
-        else timer.current = window.setTimeout(out, PEEK_LINGER);
+        else timer.current = window.setTimeout(out, GLIDE_LINGER);
     };
-    const on = (k: string) => ({
+    const on = (_k: string) => ({
         onPointerEnter: (e: PointerEvent<HTMLElement>) => {
             if (e.pointerType !== 'mouse') return;
-            const cell = e.currentTarget;
             clearTimeout(timer.current);
-            if (shown.current) {
-                setGliding(true);
-                setLeaving(false);
-                setAt(place(k, cell));
-                return;
-            }
-            timer.current = window.setTimeout(() => {
-                shown.current = true;
-                setGliding(false);
-                setLeaving(false);
-                setAt(place(k, cell));
-            }, PEEK_DELAY);
+            // Still on screen (or fading out): glide from where it is.
+            setGliding(shown.current || leaving);
+            shown.current = true;
+            setLeaving(false);
+            setAt(place(e.currentTarget));
         },
         onPointerLeave: (e: PointerEvent<HTMLElement>) => {
             if (e.pointerType === 'mouse') hide();
@@ -328,21 +294,14 @@ function usePeek() {
     return { frame, at, leaving, gliding, on, hide };
 }
 
-function Peek({ at, gliding, leaving, children }: { at: PeekAt; gliding: boolean; leaving: boolean; children: ReactNode }) {
+function Glide({ at, gliding, leaving }: { at: GlideAt; gliding: boolean; leaving: boolean }) {
     return (
-        <div
+        <span
             aria-hidden
-            className="cal-peek pointer-events-none absolute top-0 left-0 z-20"
+            className="cal-glide pointer-events-none absolute top-0 left-0 -z-10 rounded-[var(--radius-md)] bg-[var(--surface-hover)]"
             data-gliding={gliding || undefined}
             data-leaving={leaving || undefined}
-            style={{ width: PEEK_WIDTH, transform: `translate(${at.x}px, ${at.y}px)` }}
-        >
-            <div
-                className="cal-peek-card rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg)] px-3.5 pt-2.5 pb-2"
-                style={{ transformOrigin: at.above ? 'bottom center' : 'top center', translate: at.above ? '0 -100%' : undefined }}
-            >
-                {children}
-            </div>
-        </div>
+            style={{ width: at.w, height: at.h, transform: `translate(${at.x}px, ${at.y}px)` }}
+        />
     );
 }
