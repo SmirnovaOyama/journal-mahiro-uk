@@ -1225,6 +1225,44 @@ path.ink-draw {
     }
 }
 
+/* The calendar's hover preview (components/JournalCalendar.tsx). It grows a
+   little to size where it stands as it fades in, glides from day to day, and
+   fades out. Both on --ease-spring: a critically damped spring's curve, off
+   quickly and easing a long way in, with no overshoot. */
+@keyframes peek-in {
+    from {
+        opacity: 0;
+        scale: 0.94;
+    }
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+.cal-peek[data-gliding] {
+    transition: transform 520ms var(--ease-spring);
+}
+@keyframes peek-out {
+    to {
+        opacity: 0;
+        scale: 0.97;
+    }
+}
+.cal-peek-card {
+    animation: peek-in 360ms var(--ease-spring) both;
+}
+.cal-peek[data-leaving] .cal-peek-card {
+    animation: peek-out 140ms var(--ease-standard) both;
+}
+@media (prefers-reduced-motion: reduce) {
+    .cal-peek[data-gliding] {
+        transition: none;
+    }
+    .cal-peek-card {
+        animation: none;
+    }
+}
+
 /* ── reduced motion ─────────────────────────────────────────────────────────
    Everything still lands in the same end state; it just gets there at once.
    Collapsibles keep grid-template-rows, so they still open and close. */

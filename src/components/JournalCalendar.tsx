@@ -1,4 +1,4 @@
-import { Fragment, useId, useMemo, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useId, useMemo, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import { SessionMark } from './SessionMark';
 import { Link } from './Link';
 import { dateLocale, tr } from '../lib/i18n';
@@ -50,6 +50,8 @@ function formats(locale: string) {
         month: new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'long' }),
         day: new Intl.DateTimeFormat(locale, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }),
         weekday: new Intl.DateTimeFormat(locale, { weekday: 'narrow' }),
+        peek: new Intl.DateTimeFormat(locale, { month: 'long', day: 'numeric', weekday: 'short' }),
+        clock: new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit' }),
     };
 }
 type Formats = ReturnType<typeof formats>;
@@ -113,9 +115,11 @@ export function JournalCalendar({
     // The rows a day lays out, named for its button (aria-controls).
     const panel = useId();
     const today = dayKey(now);
+    const peek = usePeek();
 
+    const peeked = peek.at ? days.get(peek.at.k) : undefined;
     return (
-        <>
+        <div ref={peek.frame} className="relative">
             {blocks.map((b, n) => {
                 if ('gap' in b)
                     return (
@@ -190,7 +194,7 @@ export function JournalCalendar({
                                     });
                                     if (list.length === 1)
                                         return (
-                                            <Link key={k} to={{ page: 'journal', session: list[0].id }} aria-label={label} data-day={k} className={PRESSABLE}>
+                                            <Link key={k} to={{ page: 'journal', session: list[0].id }} aria-label={label} data-day={k} className={PRESSABLE} {...peek.on(k)}>
                                                 {number}
                                                 {marks}
                                             </Link>
@@ -203,7 +207,11 @@ export function JournalCalendar({
                                             aria-label={label}
                                             aria-expanded={open === k}
                                             aria-controls={open === k ? panel + k : undefined}
-                                            onClick={() => setOpen(o => (o === k ? null : k))}
+                                            {...peek.on(k)}
+                                            onClick={() => {
+                                                peek.hide(true);
+                                                setOpen(o => (o === k ? null : k));
+                                            }}
                                             className={`${PRESSABLE} ${open === k ? 'bg-[var(--surface-hover)]' : ''}`}
                                         >
                                             {number}
@@ -223,6 +231,118 @@ export function JournalCalendar({
                     </section>
                 );
             })}
-        </>
+            {peek.at && peeked && (
+                <Peek at={peek.at} gliding={peek.gliding} leaving={peek.leaving}>
+                    <p className="mb-1.5 text-xs font-medium text-[var(--text-muted)]">{f.peek.format(new Date(peeked[0].start))}</p>
+                    {peeked.slice(0, PEEK_ROWS).map(s => (
+                        <p key={s.id} className="flex min-h-7 items-center gap-2 text-sm text-[var(--text)]">
+                            <SessionMark colors={colors(s)} size={20} />
+                            <span className="min-w-0 flex-1 truncate">{names(s)}</span>
+                            <span className="shrink-0 text-xs tabular-nums text-[var(--text-muted)]">{f.clock.format(new Date(s.start))}</span>
+                        </p>
+                    ))}
+                    {peeked.length > PEEK_ROWS && <p className="mt-0.5 ps-7 text-xs text-[var(--text-muted)]">+{peeked.length - PEEK_ROWS}</p>}
+                </Peek>
+            )}
+        </div>
+    );
+}
+
+/* ── the hover preview ─────────────────────────────────────────────────────
+   With a mouse, resting on a day with sessions shows them in a card under
+   it: each one's mark, what was in it and when it began. The card fades in
+   where it stands as it grows to size, then glides from day to day while the
+   pointer moves along the month, both on a spring's curve (motion.css,
+   .cal-peek), and fades out once the pointer has left the days. A finger
+   has no hover, so a tap still only opens the day. */
+
+/** Rows shown before "+n". */
+const PEEK_ROWS = 6;
+const PEEK_WIDTH = 256;
+/** How long the pointer rests on the first day before the card shows, and
+ *  how long it may be off the days before the card goes. */
+const PEEK_DELAY = 140;
+const PEEK_LINGER = 120;
+/** The fade out's length (motion.css). */
+const PEEK_OUT = 140;
+
+type PeekAt = { k: string; x: number; y: number; above: boolean };
+
+function usePeek() {
+    const frame = useRef<HTMLDivElement>(null);
+    const [at, setAt] = useState<PeekAt | null>(null);
+    const [leaving, setLeaving] = useState(false);
+    // Moving from one day to the next glides; the first day of a hover doesn't.
+    const [gliding, setGliding] = useState(false);
+    const timer = useRef<number>(0);
+    const shown = useRef(false);
+    useEffect(() => () => clearTimeout(timer.current), []);
+
+    const place = (k: string, cell: HTMLElement): PeekAt | null => {
+        const box = frame.current?.getBoundingClientRect();
+        if (!box) return null;
+        const r = cell.getBoundingClientRect();
+        const centre = r.left + r.width / 2 - box.left;
+        const x = Math.min(Math.max(centre - PEEK_WIDTH / 2, 0), Math.max(box.width - PEEK_WIDTH, 0));
+        // Under the day, or over it when the day is low in the window.
+        const above = r.bottom > window.innerHeight - 220;
+        return { k, x, y: (above ? r.top - 6 : r.bottom + 6) - box.top, above };
+    };
+    const hide = (now = false) => {
+        clearTimeout(timer.current);
+        if (!shown.current) return setAt(null);
+        const out = () => {
+            shown.current = false;
+            setLeaving(true);
+            timer.current = window.setTimeout(() => {
+                setAt(null);
+                setLeaving(false);
+                setGliding(false);
+            }, PEEK_OUT);
+        };
+        if (now) out();
+        else timer.current = window.setTimeout(out, PEEK_LINGER);
+    };
+    const on = (k: string) => ({
+        onPointerEnter: (e: PointerEvent<HTMLElement>) => {
+            if (e.pointerType !== 'mouse') return;
+            const cell = e.currentTarget;
+            clearTimeout(timer.current);
+            if (shown.current) {
+                setGliding(true);
+                setLeaving(false);
+                setAt(place(k, cell));
+                return;
+            }
+            timer.current = window.setTimeout(() => {
+                shown.current = true;
+                setGliding(false);
+                setLeaving(false);
+                setAt(place(k, cell));
+            }, PEEK_DELAY);
+        },
+        onPointerLeave: (e: PointerEvent<HTMLElement>) => {
+            if (e.pointerType === 'mouse') hide();
+        },
+    });
+    return { frame, at, leaving, gliding, on, hide };
+}
+
+function Peek({ at, gliding, leaving, children }: { at: PeekAt; gliding: boolean; leaving: boolean; children: ReactNode }) {
+    return (
+        <div
+            aria-hidden
+            className="cal-peek pointer-events-none absolute top-0 left-0 z-20"
+            data-gliding={gliding || undefined}
+            data-leaving={leaving || undefined}
+            style={{ width: PEEK_WIDTH, transform: `translate(${at.x}px, ${at.y}px)` }}
+        >
+            <div
+                className="cal-peek-card rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--bg)] px-3.5 pt-2.5 pb-2"
+                style={{ transformOrigin: at.above ? 'bottom center' : 'top center', translate: at.above ? '0 -100%' : undefined }}
+            >
+                {children}
+            </div>
+        </div>
     );
 }
