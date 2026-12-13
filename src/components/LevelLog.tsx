@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { Roll } from './RollText';
+import { Roll, RollText } from './RollText';
 import { Odometer } from './Odometer';
 import LevelRail from './LevelRail';
 import Doodle from './Doodle';
@@ -306,8 +306,37 @@ function niceStep(raw: number) {
 
 /* Every result of one drug as a point where it was measured, joined by a
    thin straight line (nothing is known between two draws), over its
-   status bands. Read by sliding along it. */
-function LevelChart({ entries, drug, unit }: { entries: LevelEntry[]; drug?: LevelDrug; unit: string }) {
+   status bands. Read by sliding along it.
+
+   Switching to another drug doesn't redraw it: every point, the line and
+   the bands spring from where they were to where the new drug puts them
+   (critically damped, no overshoot), and the scale's numbers fade over. */
+
+interface Geo {
+    pts: { x: number; y: number }[];
+    /** The four status bands, below to alert, as y from and to; a band a
+     *  drug hasn't got (lithium has no "above") is drawn with no height. */
+    bands: { y0: number; y1: number }[];
+    alertY: number | null;
+}
+
+const BAND_ORDER: LevelStatus[] = ['below', 'within', 'above', 'alert'];
+
+function lerpGeo(a: Geo, b: Geo, e: number): Geo {
+    const m = (p: number, q: number) => p + (q - p) * e;
+    const n = b.pts.length;
+    const pts = b.pts.map((q, i) => {
+        // Each new point starts from the old point at the same share along.
+        const j = a.pts.length ? Math.round((i * (a.pts.length - 1)) / Math.max(1, n - 1)) : -1;
+        const p = j >= 0 ? a.pts[j] : q;
+        return { x: m(p.x, q.x), y: m(p.y, q.y) };
+    });
+    const bands = b.bands.map((q, i) => ({ y0: m(a.bands[i].y0, q.y0), y1: m(a.bands[i].y1, q.y1) }));
+    const alertY = b.alertY === null ? null : a.alertY === null ? b.alertY : m(a.alertY, b.alertY);
+    return { pts, bands, alertY };
+}
+
+function LevelChart({ id, entries, drug, unit }: { id: string; entries: LevelEntry[]; drug?: LevelDrug; unit: string }) {
     const box = useRef<HTMLDivElement>(null);
     const clipId = useId();
     const [W, setW] = useState(600);
@@ -320,6 +349,7 @@ function LevelChart({ entries, drug, unit }: { entries: LevelEntry[]; drug?: Lev
         ro.observe(el);
         return () => ro.disconnect();
     }, []);
+    // The line draws on from the left once, on the first visit.
     const [reveal, setReveal] = useState(() => (reducedMotion() ? 1 : 0));
     useEffect(() => (reducedMotion() ? undefined : springTo(setReveal, 7)), []);
 
@@ -340,16 +370,50 @@ function LevelChart({ entries, drug, unit }: { entries: LevelEntry[]; drug?: Lev
 
     const x = (t: number) => LEFT + ((t - t0) / (t1 - t0)) * plotW;
     const y = (v: number) => BASE - (Math.min(v, top) / top) * (BASE - TOP);
-    const pts = entries.map(e => ({ x: x(e.time), y: y(e.value) }));
+
+    const target = useMemo<Geo>(() => {
+        const zones = drug ? zonesOf(drug) : [];
+        const fromOf = (s: LevelStatus) => (s === 'below' ? 0 : s === 'within' ? drug?.low : s === 'above' ? (drug && drug.alert > drug.high ? drug.high : drug?.alert) : drug?.alert) ?? 0;
+        const bands = BAND_ORDER.map((s, i) => {
+            if (!drug) return { y0: BASE, y1: BASE };
+            const lo = Math.min(fromOf(s), top);
+            const hi = Math.min(i < 3 ? fromOf(BAND_ORDER[i + 1]) : top, top);
+            return { y0: y(lo), y1: y(Math.max(lo, hi)) };
+        });
+        void zones;
+        return {
+            pts: entries.map(e => ({ x: x(e.time), y: y(e.value) })),
+            bands,
+            alertY: drug && drug.alert < top ? y(drug.alert) : null,
+        };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [entries, drug, W, top, t0, t1]);
+
+    const [geo, setGeo] = useState(target);
+    const shown = useRef(geo);
+    shown.current = geo;
+    const lastId = useRef(id);
+    useEffect(() => {
+        const a = shown.current;
+        // A resize or a new result of the same drug is followed at once.
+        if (lastId.current === id || reducedMotion()) {
+            lastId.current = id;
+            setGeo(target);
+            return;
+        }
+        lastId.current = id;
+        return springTo(e => setGeo(e === 1 ? target : lerpGeo(a, target, e)), 10);
+    }, [target, id]);
+
+    const pts = geo.pts.length === entries.length ? geo.pts : target.pts;
     const line = pts.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
-    const zones = drug ? zonesOf(drug) : null;
     const colorOf = (v: number) => (drug ? STATUS_COLOR[statusOf(drug, v)] : 'var(--accent)');
 
     const cx = scrub.x === null ? null : Math.min(LEFT + plotW, Math.max(LEFT, scrub.x));
     let near = -1;
     if (cx !== null) {
         let best = Infinity;
-        pts.forEach((p, i) => {
+        target.pts.forEach((p, i) => {
             const dist = Math.abs(p.x - cx);
             if (dist < best) {
                 best = dist;
@@ -358,8 +422,10 @@ function LevelChart({ entries, drug, unit }: { entries: LevelEntry[]; drug?: Lev
         });
     }
     const hit = near >= 0 ? entries[near] : null;
-    const hx = hit ? pts[near].x : 0;
+    const hx = hit ? target.pts[near].x : 0;
     const onRight = hx < W / 2;
+    const hitStatus = hit && drug ? statusOf(drug, hit.value) : null;
+    const hitAfter = hit ? afterDose(hit) : null;
 
     return (
         <div ref={box} className="relative -mx-4 md:-mx-6 cursor-crosshair" style={{ touchAction: 'pan-y' }} {...scrub.handlers}>
@@ -369,41 +435,51 @@ function LevelChart({ entries, drug, unit }: { entries: LevelEntry[]; drug?: Lev
                         <rect x={LEFT - 8} y={0} width={(plotW + 16) * reveal} height={H} />
                     </clipPath>
                 </defs>
-                {zones?.map((z, i) => {
-                    const hi = Math.min(zones[i + 1]?.from ?? top, top);
-                    if (z.from >= top) return null;
-                    return <rect key={z.from} x={LEFT} width={plotW} y={y(hi)} height={Math.max(0, y(z.from) - y(hi))} fill={z.color} opacity={0.08} />;
-                })}
-                {drug && drug.alert < top && (
-                    <line x1={LEFT} x2={LEFT + plotW} y1={y(drug.alert)} y2={y(drug.alert)} stroke={STATUS_COLOR.alert} strokeWidth={1} strokeDasharray="3 4" opacity={0.7} />
-                )}
-                {grid.map(g => (
-                    <g key={g} className="chart-appear">
-                        <line x1={LEFT} x2={LEFT + plotW} y1={y(g)} y2={y(g)} className="tl-grid" opacity={g === 0 ? 1 : 0.55} />
-                        <text x={LEFT - 6} y={y(g) + 4} className="tl-axis" textAnchor="end">
-                            {fmtLevel(g)}
-                        </text>
-                    </g>
+                {geo.bands.map((b, i) => (
+                    <rect
+                        key={BAND_ORDER[i]}
+                        x={LEFT}
+                        width={plotW}
+                        y={b.y1}
+                        height={Math.max(0, b.y0 - b.y1)}
+                        fill={STATUS_COLOR[BAND_ORDER[i]]}
+                        opacity={drug ? 0.08 : 0}
+                        style={{ transition: 'opacity 420ms var(--ease-spring)' }}
+                    />
                 ))}
-                <text x={LEFT} y={H - 8} className="tl-axis" textAnchor="start">
-                    {shortDate(t0)}
-                </text>
-                <text x={LEFT + plotW} y={H - 8} className="tl-axis" textAnchor="end">
-                    {shortDate(t1)}
-                </text>
+                {geo.alertY !== null && (
+                    <line x1={LEFT} x2={LEFT + plotW} y1={geo.alertY} y2={geo.alertY} stroke={STATUS_COLOR.alert} strokeWidth={1} strokeDasharray="3 4" opacity={0.7} />
+                )}
+                <g key={`${id}|${top}`}>
+                    {grid.map(g => (
+                        <g key={g} className="chart-appear">
+                            <line x1={LEFT} x2={LEFT + plotW} y1={y(g)} y2={y(g)} className="tl-grid" opacity={g === 0 ? 1 : 0.55} />
+                            <text x={LEFT - 6} y={y(g) + 4} className="tl-axis" textAnchor="end">
+                                {fmtLevel(g)}
+                            </text>
+                        </g>
+                    ))}
+                    <text x={LEFT} y={H - 8} className="tl-axis chart-appear" textAnchor="start">
+                        {shortDate(t0)}
+                    </text>
+                    <text x={LEFT + plotW} y={H - 8} className="tl-axis chart-appear" textAnchor="end">
+                        {shortDate(t1)}
+                    </text>
+                </g>
                 <g clipPath={`url(#${clipId})`}>
                     {pts.length > 1 && <path d={line} fill="none" stroke="var(--text-muted)" strokeWidth={1.25} strokeLinejoin="round" opacity={0.6} />}
                     {entries.map((e, i) => (
                         <rect
-                            key={e.id}
+                            key={i}
                             x={-4.5}
                             y={-4.5}
                             width={9}
                             height={9}
-                            transform={`translate(${pts[i].x} ${pts[i].y}) rotate(45)`}
+                            transform={`translate(${pts[i].x} ${pts[i].y}) rotate(45) scale(${i === near ? 1.35 : 1})`}
                             fill={colorOf(e.value)}
                             stroke="var(--bg)"
                             strokeWidth={1.5}
+                            style={{ transition: 'fill 420ms var(--ease-spring)' }}
                         />
                     ))}
                 </g>
@@ -414,10 +490,45 @@ function LevelChart({ entries, drug, unit }: { entries: LevelEntry[]; drug?: Lev
                     <p className="font-medium tabular-nums text-[var(--text)]">
                         <Roll text={`${fmtLevel(hit.value)} ${unit}`} />
                     </p>
-                    <p className="whitespace-nowrap text-[var(--text-muted)]">{`${dateOf(hit.time)}, ${clockOf(hit.time)}`}</p>
+                    {hitStatus && (
+                        <p className="whitespace-nowrap" style={{ color: STATUS_COLOR[hitStatus] }}>
+                            <Roll text={tr(STATUS_SHORT[hitStatus])} />
+                        </p>
+                    )}
+                    <p className="whitespace-nowrap text-[var(--text-muted)]">
+                        <Roll text={`${dateOf(hit.time)}, ${clockOf(hit.time)}`} />
+                    </p>
+                    {hitAfter && (
+                        <p className="whitespace-nowrap text-[var(--text-muted)]">
+                            <Roll text={hitAfter} />
+                        </p>
+                    )}
                 </div>
             )}
         </div>
+    );
+}
+
+/* Where one reading sits on its drug's range, as a short bar: the range
+   tinted, the reading a tick that slides along it. Log-spaced like the
+   rail above, so a low range isn't squashed against the left. */
+function MiniRange({ drug, value, sel }: { drug?: LevelDrug; value: number; sel: boolean }) {
+    if (!drug) return <span className="h-2.5 flex-1" />;
+    const lo = Math.log10(drug.low / 3);
+    const hi = Math.log10(drug.alert * 1.4);
+    const at = (v: number) => Math.min(1, Math.max(0, (Math.log10(Math.max(v, drug.low / 3)) - lo) / (hi - lo))) * 100;
+    const s = statusOf(drug, value);
+    return (
+        <span className="relative h-2.5 flex-1 overflow-hidden rounded-full bg-[var(--surface-muted)]">
+            <span
+                className="absolute inset-y-0 rounded-full"
+                style={{ left: `${at(drug.low)}%`, width: `${at(drug.high) - at(drug.low)}%`, background: STATUS_COLOR.within, opacity: sel ? 0.3 : 0.18, transition: 'opacity 500ms var(--ease-spring)' }}
+            />
+            <span
+                className="absolute inset-y-0 w-[3px] -translate-x-1/2 rounded-full"
+                style={{ left: `${at(value)}%`, background: STATUS_COLOR[s], opacity: sel ? 1 : 0.6, transition: 'left 700ms var(--ease-spring), opacity 500ms var(--ease-spring)' }}
+            />
+        </span>
     );
 }
 
@@ -562,9 +673,10 @@ export function LevelLog() {
                         const xs = xd ? statusOf(xd, x.last.value) : null;
                         return (
                             <button key={x.key} type="button" role="tab" aria-selected={sel} onClick={() => setPicked(x.key)} className="tap-target flex items-center gap-3 py-2 text-start">
-                                <span className={`flex-1 min-w-0 truncate text-sm transition-colors duration-500 ${sel ? `font-medium ${on}` : muted}`}>{nameOfLevel(x.last)}</span>
-                                <span className={`shrink-0 text-sm tabular-nums transition-opacity duration-500 ${xs ? '' : on}`} style={{ ...(xs ? { color: STATUS_COLOR[xs] } : {}), opacity: sel ? 1 : 0.6 }}>
-                                    {`${fmtLevel(x.last.value)} ${unitOfLevel(x.last)}`}
+                                <span className={`w-24 shrink-0 truncate text-sm transition-colors duration-500 ${sel ? `font-medium ${on}` : muted}`}>{nameOfLevel(x.last)}</span>
+                                <MiniRange drug={xd} value={x.last.value} sel={sel} />
+                                <span className="w-24 shrink-0 text-end text-sm tabular-nums transition-opacity duration-500" style={{ color: xs ? STATUS_COLOR[xs] : 'var(--text)', opacity: sel ? 1 : 0.6 }}>
+                                    <Roll text={`${fmtLevel(x.last.value)} ${unitOfLevel(x.last)}`} />
                                 </span>
                             </button>
                         );
@@ -573,13 +685,15 @@ export function LevelLog() {
             )}
 
             <section className="mb-8">
-                <p className={`text-sm ${muted}`}>{nameOfLevel(cur.last)}</p>
+                <p className={`text-sm ${muted}`}>
+                    <RollText text={nameOfLevel(cur.last)} />
+                </p>
                 <div className="mt-3 flex items-baseline gap-2">
                     <span className={`text-[44px] leading-none font-light tracking-tight tabular-nums ${on}`}>
                         <Odometer value={v} decimals={decimals} places={shown.replace('.', '').length} bounce />
                     </span>
-                    <span className={`text-sm ${muted}`}>{unit}</span>
-                    <span className={`ms-auto whitespace-nowrap text-sm tabular-nums ${muted}`}>{dateOf(cur.last.time)}</span>
+                    <RollText className={`text-sm ${muted}`} text={unit} />
+                    <RollText className={`ms-auto whitespace-nowrap text-sm tabular-nums ${muted}`} text={dateOf(cur.last.time)} />
                 </div>
                 {d && status && (
                     <div className="mt-7">
@@ -598,12 +712,12 @@ export function LevelLog() {
             <section className="mb-9 border-t-(length:--hairline) border-[var(--border)] pt-6">
                 <h2 className={`text-base font-medium ${on}`}>{tr('Results over time')}</h2>
                 <div className="mt-3">
-                    <LevelChart key={cur.key} entries={cur.list} drug={d} unit={unit} />
+                    <LevelChart id={cur.key} entries={cur.list} drug={d} unit={unit} />
                 </div>
             </section>
 
             {d && (
-                <section className="mb-9">
+                <section key={`ref|${cur.key}`} className="mb-9 chart-appear">
                     <h2 className={`mb-1 text-base font-medium ${on}`}>{tr('Reference')}</h2>
                     <dl>
                         <div className="fact-row">
@@ -639,7 +753,7 @@ export function LevelLog() {
                 </section>
             )}
 
-            <section className="mb-8">
+            <section key={`list|${cur.key}`} className="mb-8 chart-appear">
                 <h2 className="group-heading mb-1">{cur.list.length === 1 ? tr('1 result') : tr('{0} results', { 0: cur.list.length })}</h2>
                 <div className="settings-section">
                     {newestFirst.map(e => (
