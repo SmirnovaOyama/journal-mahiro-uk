@@ -222,7 +222,11 @@ export function JournalCalendar({
                     </section>
                 );
             })}
-            {glide.at && <Glide at={glide.at} gliding={glide.gliding} leaving={glide.leaving} />}
+            {glide.at && (
+                <Glide at={glide.at} gliding={glide.gliding} leaving={glide.leaving}>
+                    {(days.get(glide.at.k) ?? []).map(names).join(tr(', '))}
+                </Glide>
+            )}
         </div>
     );
 }
@@ -239,7 +243,9 @@ const GLIDE_LINGER = 80;
 /** The fade out's length (motion.css). */
 const GLIDE_OUT = 140;
 
-type GlideAt = { x: number; y: number; w: number; h: number };
+/** Where the fill is, and which way its names hang: from the middle of the
+ *  day, or from its edge on the first and last days of the week. */
+type GlideAt = { k: string; x: number; y: number; w: number; h: number; align: 'start' | 'center' | 'end' };
 
 function useGlide() {
     const frame = useRef<HTMLDivElement>(null);
@@ -251,11 +257,13 @@ function useGlide() {
     const shown = useRef(false);
     useEffect(() => () => clearTimeout(timer.current), []);
 
-    const place = (cell: HTMLElement): GlideAt | null => {
+    const place = (k: string, cell: HTMLElement): GlideAt | null => {
         const box = frame.current?.getBoundingClientRect();
         if (!box) return null;
         const r = cell.getBoundingClientRect();
-        return { x: r.left - box.left, y: r.top - box.top, w: r.width, h: r.height };
+        const x = r.left - box.left;
+        const align = x < r.width / 2 ? 'start' : x + r.width > box.width - r.width / 2 ? 'end' : 'center';
+        return { k, x, y: r.top - box.top, w: r.width, h: r.height, align };
     };
     const hide = (now = false) => {
         clearTimeout(timer.current);
@@ -272,7 +280,7 @@ function useGlide() {
         if (now) out();
         else timer.current = window.setTimeout(out, GLIDE_LINGER);
     };
-    const on = (_k: string) => ({
+    const on = (k: string) => ({
         onPointerEnter: (e: PointerEvent<HTMLElement>) => {
             if (e.pointerType !== 'mouse') return;
             clearTimeout(timer.current);
@@ -280,7 +288,7 @@ function useGlide() {
             setGliding(shown.current || leaving);
             shown.current = true;
             setLeaving(false);
-            setAt(place(e.currentTarget));
+            setAt(place(k, e.currentTarget));
         },
         onPointerLeave: (e: PointerEvent<HTMLElement>) => {
             if (e.pointerType === 'mouse') hide();
@@ -289,15 +297,34 @@ function useGlide() {
     return { frame, at, leaving, gliding, on, hide };
 }
 
-function Glide({ at, gliding, leaving }: { at: GlideAt; gliding: boolean; leaving: boolean }) {
-    return (
+function Glide({ at, gliding, leaving, children }: { at: GlideAt; gliding: boolean; leaving: boolean; children: ReactNode }) {
+    const side = at.align === 'start' ? 'left-0' : at.align === 'end' ? 'right-0' : 'left-1/2 -translate-x-1/2';
+    const layer = (z: string, inner: ReactNode) => (
         <span
             aria-hidden
-            className="cal-glide pointer-events-none absolute top-0 left-0 -z-10 rounded-[var(--radius-md)] bg-[var(--surface-hover)]"
+            className={`cal-glide pointer-events-none absolute top-0 left-0 ${z}`}
             data-gliding={gliding || undefined}
             data-leaving={leaving || undefined}
             style={{ width: at.w, height: at.h, transform: `translate(${at.x}px, ${at.y}px)` }}
-        />
+        >
+            {inner}
+        </span>
+    );
+    return (
+        <>
+            {/* Behind the days: the fill. */}
+            {layer('-z-10', <span className="absolute inset-0 rounded-[var(--radius-md)] bg-[var(--surface-hover)]" />)}
+            {/* Over them: what was taken, under the day. It travels with the
+                fill, and each day's names fade in as it arrives. */}
+            {layer(
+                'z-20',
+                <span className={`absolute top-full mt-1 ${side} w-max max-w-[min(22rem,80vw)]`}>
+                    <span key={at.k} className="cal-glide-names block truncate rounded-[var(--radius-xs)] bg-[var(--bg)] px-1.5 py-0.5 text-xs text-[var(--text)]">
+                        {children}
+                    </span>
+                </span>,
+            )}
+        </>
     );
 }
 

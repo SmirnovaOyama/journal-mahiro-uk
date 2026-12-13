@@ -1280,9 +1280,15 @@ path.ink-draw {
 .cal-glide[data-leaving] {
     animation: fade-out 140ms var(--ease-standard) both;
 }
+.cal-glide-names {
+    animation: fade-in 200ms var(--ease-standard) 60ms both;
+}
 @media (prefers-reduced-motion: reduce) {
     .cal-glide[data-gliding] {
         transition: none;
+    }
+    .cal-glide-names {
+        animation: none;
     }
 }
 
