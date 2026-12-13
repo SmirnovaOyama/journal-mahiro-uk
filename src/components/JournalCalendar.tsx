@@ -1,5 +1,5 @@
-import { Fragment, useEffect, useId, useMemo, useRef, useState, type PointerEvent, type ReactNode } from 'react';
-import { SessionMark } from './SessionMark';
+import { Fragment, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react';
+import { useMarkStyle } from '../lib/session-mark';
 import { Link } from './Link';
 import { dateLocale, tr } from '../lib/i18n';
 import { blocksOf, byDay, dateOf, dayKey, firstDayOf, monthKey, monthOfDay, monthsOf, weeksOf, type Month } from '../lib/calendar';
@@ -8,11 +8,10 @@ import type { Session } from '../lib/journal';
 /* The journal's log as a calendar, when that is chosen at the end of its
    first history or month heading (lib/journal-look.ts): how often, and
    when, is easier seen than read. A month to a block, newest first, as the
-   list runs. Under each day, the mark of the first session begun on it, as
-   the list draws it (SessionMark), and "+n" when more began that day; a day
-   without one is grey, and today is in the accent. A mark alone opens its
-   session, as its row would; a mark with "+n" lays the day's rows out under
-   its month. Months with nothing in them fold into one summary, so a long
+   list runs. Under each day, a disc for each thing in each session begun
+   on it, tucked together, and "+n" past six (DayDiscs); a day without one
+   is grey, and today is in the accent. A day with one session opens it, as
+   its row would; a day with more lays its rows out under its month. Months with nothing in them fold into one summary, so a long
    record stays short. Days, months and their names are the device's, by
    its time zone as it is now. */
 
@@ -171,15 +170,11 @@ export function JournalCalendar({
                                                 <Band />
                                             </span>
                                         );
-                                    // The first session's mark, and "+n" beside it when more began that day:
-                                    // "9+" past nine, to fit the narrowest day; its name has the count.
-                                    const more = list.length - 1;
+                                    // The day's discs, overlapped, every session's colours in the order
+                                    // they began; pointed at, they spread apart (DayDiscs).
                                     const marks = (
                                         <Band>
-                                            <SessionMark colors={colors(list[0])} size={MARK} tight={list.length > 1} />
-                                            {list.length > 1 && (
-                                                <span className="ms-1 text-[0.625rem] leading-none font-medium text-[var(--text-muted)] [text-box:trim-both_cap_alphabetic]">{more > 9 ? '9+' : `+${more}`}</span>
-                                            )}
+                                            <DayDiscs colors={list.flatMap(colors)} />
                                         </Band>
                                     );
                                     const label = tr('{0}: {1}', {
@@ -303,5 +298,51 @@ function Glide({ at, gliding, leaving }: { at: GlideAt; gliding: boolean; leavin
             data-leaving={leaving || undefined}
             style={{ width: at.w, height: at.h, transform: `translate(${at.x}px, ${at.y}px)` }}
         />
+    );
+}
+
+/* ── the day's discs ───────────────────────────────────────────────────────
+   Under a day, a disc for each thing taken in each session begun on it,
+   tucked well under one another so a busy day still fits its column. When
+   the day is pointed at they spread apart on --ease-spring, each a little
+   after the one before it from the middle out, so every colour shows
+   (motion.css, .day-disc); past DISCS the rest are counted. */
+
+const DISCS = 6;
+const DISC = 9;
+const REST = 4.5;
+const SPREAD = 12;
+
+function DayDiscs({ colors }: { colors: string[] }) {
+    const ring = useMarkStyle() === 'ring';
+    const shown = colors.slice(0, DISCS);
+    const more = colors.length - shown.length;
+    const n = shown.length + (more > 0 ? 1 : 0);
+    const mid = (n - 1) / 2;
+    const at = (i: number) => ({ '--rest': `${(i - mid) * REST}px`, '--spread': `${(i - mid) * SPREAD}px`, '--wait': `${Math.abs(i - mid) * 25}ms` }) as CSSProperties;
+    return (
+        <span className="relative block h-full" style={{ width: DISC + (n - 1) * REST }}>
+            {shown.map((c, i) => (
+                <span
+                    key={i}
+                    className="day-disc absolute top-1/2 left-1/2 rounded-full"
+                    style={{
+                        ...at(i),
+                        width: DISC,
+                        height: DISC,
+                        margin: -DISC / 2,
+                        zIndex: i,
+                        background: ring ? 'var(--bg)' : c,
+                        border: ring ? `1.75px solid ${c}` : undefined,
+                        boxShadow: '0 0 0 1.5px var(--bg)',
+                    }}
+                />
+            ))}
+            {more > 0 && (
+                <span className="day-disc absolute top-1/2 left-1/2 -mt-[0.3125rem] text-[0.625rem] leading-none font-medium text-[var(--text-muted)]" style={{ ...at(n - 1), marginLeft: -2 }}>
+                    +{more > 9 ? '9' : more}
+                </span>
+            )}
+        </span>
     );
 }

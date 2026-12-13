@@ -16,7 +16,7 @@ interface Day {
 const days = (): Day[] => [
     {
         date: '2026-12-13',
-        lines: [tr('In the calendar, the grey fill behind a day you point at with a mouse now glides from day to day as you move along the month.')],
+        lines: [tr('In the calendar, each day\'s dots sit overlapped and spread apart when you point at the day with a mouse, and the grey fill behind it glides from day to day as you move along the month.')],
     },
     {
         date: '2026-12-12',

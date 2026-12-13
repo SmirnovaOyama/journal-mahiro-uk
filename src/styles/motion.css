@@ -1286,6 +1286,25 @@ path.ink-draw {
     }
 }
 
+/* A day's discs in the calendar (components/JournalCalendar.tsx): tucked
+   together at rest, spread apart while the day is pointed at, on
+   the spring's curve, from the middle out. */
+.day-disc {
+    translate: var(--rest) 0;
+    transition: translate 520ms var(--ease-spring);
+    transition-delay: 0ms;
+}
+:where(:root:not([data-input="touch"])) [data-day]:hover .day-disc,
+[data-day]:focus-visible .day-disc {
+    translate: var(--spread) 0;
+    transition-delay: var(--wait);
+}
+@media (prefers-reduced-motion: reduce) {
+    .day-disc {
+        transition: none;
+    }
+}
+
 /* ── reduced motion ─────────────────────────────────────────────────────────
    Everything still lands in the same end state; it just gets there at once.
    Collapsibles keep grid-template-rows, so they still open and close. */
