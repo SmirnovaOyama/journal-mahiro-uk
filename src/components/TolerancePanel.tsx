@@ -249,7 +249,7 @@ export function TolerancePanel({
                             </span>
                             <span className={`text-sm ${muted}`}>%</span>
                             {run > 0 && (
-                                <span className={`ms-auto whitespace-nowrap text-sm tabular-nums ${muted}`}>
+                                <span className={`ms-5 whitespace-nowrap text-sm tabular-nums ${muted}`}>
                                     {tr('Streak')} <Roll className={on} text={run === 1 ? tr('1 day') : tr('{0} days', { 0: run })} />
                                 </span>
                             )}
