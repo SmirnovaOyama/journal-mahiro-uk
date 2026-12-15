@@ -16,7 +16,7 @@ interface Day {
 const days = (): Day[] => [
     {
         date: '2026-12-15',
-        lines: [tr('In Chinese, the doses of a controlled substance can be shown after ticking a disclaimer on its page, and hidden again in Settings.')],
+        lines: [tr('In Chinese, the doses of a controlled substance can be shown after ticking a disclaimer on its page, and hidden again in Settings.'), tr('On a narrow phone, the times under Duration and the reading over its chart no longer run past the edge of the screen.')],
     },
     {
         date: '2026-12-14',
