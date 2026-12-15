@@ -7,11 +7,11 @@ and the in-app logos (pwa-192x192.png, logo.png, and the small one the link
 preview cards carry, scripts/og/pictures) are the picture cut to a circle
 whose edge both cat ear tips sit right on, with see-through corners.
 The apple-touch icon is the same framing as a full square, since iOS cuts
-it to its own shape. The maskable one keeps the whole circle inside
-Android's safe zone (the middle 80%), on the picture's own blue to pink."""
+it to its own shape. The maskable one is the whole picture with the ear
+circle inside Android's safe zone (the middle 80%)."""
 from pathlib import Path
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = Image.open(ROOT / 'design/logo.png').convert('RGB')
@@ -56,19 +56,30 @@ def circle(img, size):
 
 
 def maskable(size):
-    """The circle at 80% on a corner-to-corner blend of the picture's own
-    background colours."""
-    a = np.asarray(SRC).astype(float)
-    W, H = SRC.size
-    tl = a[: H // 14, : W // 14].reshape(-1, 3).mean(0)
-    br = a[H * 5 // 8 : H * 3 // 4, W * 15 // 16 :].reshape(-1, 3).mean(0)
-    y, x = np.mgrid[0:size, 0:size] / (size - 1)
-    t = ((x + y) / 2)[..., None]
-    bg = Image.fromarray((tl * (1 - t) + br * t).astype(np.uint8))
-    inner = round(size * 0.8)
-    c = circle(whole, inner)
-    bg.paste(c, ((size - inner) // 2,) * 2, c)
-    return bg
+    """Android cuts this one to its own shape and only promises the middle
+    80% (a circle) survives, so the ear circle is drawn at 80% of the side.
+    The picture is too tight for that, so it stands on a wider background
+    of its own: the blue to pink as a plane fitted to the empty edges, with
+    the pencil grain of the empty top band tiled over it. Its bottom edge
+    stays the picture's own, so the cardigan is not stretched."""
+    a = np.asarray(SRC).astype(np.float32)
+    H, W = a.shape[:2]
+    half = round(R / 0.8)
+    top, left, right = half - (H - half), half - CX, CX + half - W
+    pts = [np.mgrid[y0:y1:4, x0:x1:4] for y0, y1, x0, x1 in ((0, 200, 0, W), (0, 1300, 0, 60), (0, 1200, W - 60, W))]
+    ys = np.concatenate([p[0].ravel() for p in pts])
+    xs = np.concatenate([p[1].ravel() for p in pts])
+    coef, *_ = np.linalg.lstsq(np.stack([np.ones_like(xs), xs, ys], 1).astype(np.float32), a[ys, xs], rcond=None)
+    ch, cw = H + top, W + left + right
+    gy, gx = np.mgrid[0:ch, 0:cw].astype(np.float32)
+    gy -= top
+    gx -= left
+    plane = coef[0] + gx[..., None] * coef[1] + gy[..., None] * coef[2]
+    band = a[:200]
+    grain = band - np.asarray(Image.fromarray(band.astype(np.uint8)).filter(ImageFilter.GaussianBlur(20))).astype(np.float32)
+    canvas = np.clip(plane + np.tile(grain, (ch // 200 + 1, cw // W + 1, 1))[:ch, :cw], 0, 255)
+    canvas[top : top + H, left : left + W] = a
+    return Image.fromarray(canvas.astype(np.uint8)).resize((size, size), Image.LANCZOS)
 
 
 circle(whole, 64).save(OUT / 'favicon.png', optimize=True)
