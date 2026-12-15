@@ -9,14 +9,12 @@ import { reducedMotion } from '../lib/spring';
    The height is watched, not told: whenever the content's height changes,
    the box is held at the height it had and eased to the new one before the
    frame is drawn. A change while it's moving carries on from where it is.
-
-   `swap` names what is shown. When it changes, the new content fades in in
-   place as the box changes height around it. Nothing rises or drops. */
+   What's inside is simply there, with no fade: only the box moves. */
 
 const cssVar = (name: string, fallback: string) =>
     getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
 
-export default function Smooth({ swap, className = '', children }: { swap?: string; className?: string; children: React.ReactNode }) {
+export default function Smooth({ className = '', children }: { className?: string; children: React.ReactNode }) {
     const outer = useRef<HTMLDivElement>(null);
     const inner = useRef<HTMLDivElement>(null);
     const last = useRef<number | null>(null);
@@ -49,17 +47,6 @@ export default function Smooth({ swap, className = '', children }: { swap?: stri
         ro.observe(i);
         return () => ro.disconnect();
     }, []);
-
-    const first = useRef(true);
-    useLayoutEffect(() => {
-        if (first.current) {
-            first.current = false;
-            return;
-        }
-        const i = inner.current;
-        if (!i || reducedMotion() || !i.animate) return;
-        i.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: cssVar('--ease-standard', 'ease-out') });
-    }, [swap]);
 
     return (
         <div ref={outer} className={className}>

@@ -776,7 +776,7 @@ function JournalHome({ index, byId, view }: { index: IndexEntry[] | null; byId: 
                             <PatternNotes byId={byId} now={now} />
                             <KeepNote />
 
-                            <Smooth swap={`${look}${onlyStarred ? '-starred' : ''}`}>
+                            <Smooth>
                             {look === 'calendar' && previous.length > 0 ? (
                                 <JournalCalendar
                                     sessions={previous}

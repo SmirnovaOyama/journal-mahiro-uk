@@ -1,4 +1,3 @@
-import Smooth from '../components/Smooth';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { loadCombos, loadDetail, search, type ComboMatrix, type Detail, type IndexEntry, nameOf } from '../lib/data';
 import { RANK, VERDICT, checkPair, worst, type PairResult } from '../lib/mix';
@@ -217,7 +216,6 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
                     </p>
                 )}
 
-                <Smooth>
                 {chosen.length > 0 && (
                     <ul className="grid grid-cols-2 gap-2 mb-3" aria-label={tr('Added')}>
                         {chosen.map(e => (
@@ -247,7 +245,6 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
                         ))}
                     </ul>
                 )}
-                </Smooth>
 
                 <SearchField
                     ref={input}
@@ -260,7 +257,6 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
                     onKeyDown={e => listKeys(e, hits.length, active, setActive, n => hits[n] && add(hits[n].entry))}
                     autoFocus={chosen.length < 2 && !('ontouchstart' in window)}
                 />
-                <Smooth>
                 {isCareSearch(q) && <CareNote q={q} />}
                 {q.trim() && (hits.length > 0 || !isCareSearch(q)) && (
                     <div className="settings-section mt-1" id="mix-results" role="listbox">
@@ -282,9 +278,7 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
                         )}
                     </div>
                 )}
-                </Smooth>
 
-                <Smooth swap={chosen.length === 0 ? 'none' : enough ? 'verdict' : 'one'}>
                 {chosen.length === 0 && (
                     <section className="mt-8">
                         <h2 className="group-heading mb-1">{tr('Common checks')}</h2>
@@ -403,7 +397,6 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
                         </p>
                     </section>
                 )}
-                </Smooth>
             </div>
         </>
     );

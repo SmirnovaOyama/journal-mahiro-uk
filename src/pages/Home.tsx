@@ -124,7 +124,7 @@ export function Home({ index, byId }: { index: IndexEntry[] | null; byId: Map<st
                     </div>
                 )}
                 {care ? <CareNote q={q} /> : n55 ? <N55Egg /> : isHrtSearch(q) && <HrtEgg q={q} />}
-                <Smooth swap={q.trim() ? 'results' : 'browse'}>
+                <Smooth>
                 {q.trim() ? (
                     <section className="mt-6" aria-live="polite">
                         {hits.length === 0 ? (
