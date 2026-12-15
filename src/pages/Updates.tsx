@@ -16,7 +16,7 @@ interface Day {
 const days = (): Day[] => [
     {
         date: '2026-12-16',
-        lines: [tr('On a session’s page, the name and place fields now sit at the bottom, above Delete this session.')],
+        lines: [tr('On a session’s page, Doses comes right under the chart and before Feelings, and the name and place fields sit at the bottom, above Delete this session.')],
     },
     {
         date: '2026-12-15',

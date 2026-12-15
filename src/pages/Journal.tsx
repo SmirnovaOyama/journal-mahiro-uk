@@ -1151,10 +1151,7 @@ function SessionPage({ id, index, byId, pane }: { id: string; index: IndexEntry[
                     <ParacetamolLine doses={s.ingestions} now={now} />
                 </SessionChartLarge>
 
-                {/* How it felt along the way, marked on the chart above. */}
-                <Feelings s={s} sessions={sessions} live={live} />
-
-                {/* What was taken and the tolerance it leaves come next. */}
+                {/* What was taken comes right under the chart. */}
                 <section className="mt-8">
                     <h2 className="group-heading mb-1">{tr('Doses')}</h2>
                     <DoseList
@@ -1175,6 +1172,9 @@ function SessionPage({ id, index, byId, pane }: { id: string; index: IndexEntry[
                         <DoseList doses={ds} index={index} byId={byId} openRow={openRow} setOpenRow={setOpenRow} color={color} />
                     </section>
                 ))}
+
+                {/* How it felt along the way, marked on the chart above, after what was taken. */}
+                <Feelings s={s} sessions={sessions} live={live} />
 
                 <section className="mt-8">
                     <div className="flex items-center justify-between gap-3 mb-3">
