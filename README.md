@@ -459,7 +459,7 @@ npm run dev
 | `npm run og` | Draw the link preview cards into `public/og/`, one per substance, and list any whose name doesn't fit its card (`-- --out=<folder>` draws them elsewhere to look at first). About half a minute |
 | `npm run sitemap` | Write `public/sitemap.xml` |
 | `npm run deploy` | Cards, sitemap, build, and deploy to Cloudflare, by hand: a push to main does all of it (see [Who deploys](#who-deploys)) |
-| `python3 scripts/icons.py` | Cut the favicon and app icons from `design/logo.jpg` |
+| `python3 scripts/icons.py` | Cut the favicon and app icons from `design/logo.png` |
 
 The cards need nothing of the machine: each is an SVG (`scripts/og/card.mjs`)
 that resvg draws in the fonts kept in `scripts/og/fonts/` (Inter and Source
