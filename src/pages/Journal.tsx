@@ -1,7 +1,7 @@
 import { Roll } from '../components/RollText';
 import Smooth from '../components/Smooth';
 import { useSplit } from '../hooks/useWide';
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { sessionEnd, sessionOver } from '../lib/advice';
 import { loadCombos, loadDetail, type ComboMatrix, type Detail, type IndexEntry, convertAmount, doseText, fmtDose, unitText, nameOf as shownName } from '../lib/data';
 import { wordingOf } from '../lib/wording';
@@ -653,6 +653,22 @@ function JournalHome({ index, byId, view, selected }: { index: IndexEntry[] | nu
             )}
         </section>
     );
+    const sessionsHead = (
+        <div className="-mt-2 mb-1 flex items-center justify-between gap-3">
+            <h2 className="group-heading">{onlyStarred ? tr('Favourites') : tr('Sessions')}</h2>
+            <IconPick
+                label={tr('Show sessions as')}
+                options={[
+                    { id: 'list', glyph: 'list', label: tr('List') },
+                    { id: 'calendar', glyph: 'calendar', label: tr('Calendar', undefined, 'sessions') },
+                    { id: 'map', glyph: 'map', label: tr('Map') },
+                ]}
+                value={look}
+                onChange={setJournalLook}
+                className="-me-2 -my-2"
+            />
+        </div>
+    );
     const tab = view ?? 'overview';
     const anim = useSwitchAnimation(tab, JOURNAL_TAB_ORDER);
     return (
@@ -692,7 +708,7 @@ function JournalHome({ index, byId, view, selected }: { index: IndexEntry[] | nu
                     </>
                 }
             />
-            <div className={`${WIDE_COLUMN} mt-3 pb-10`}>
+            <div className={`${WIDE_COLUMN} pb-10`}>
                 {/* Log and Stats are two panels of the page, so they are tabs
                     like Settings': a strip across the column, straight under
                     the title, that the form opening below never moves. */}
@@ -776,26 +792,16 @@ function JournalHome({ index, byId, view, selected }: { index: IndexEntry[] | nu
                             <PatternNotes byId={byId} now={now} />
                             <KeepNote />
 
-                            {/* The heading's line carries how the sessions are shown, at its
-                                end, drawn as one icon that opens out into the three. */}
-                            <div className="-mt-2 mb-1 flex items-center justify-between gap-3">
-                                <h2 className="group-heading">{onlyStarred ? tr('Favourites') : tr('Sessions')}</h2>
-                                <IconPick
-                                    label={tr('Show sessions as')}
-                                    options={[
-                                        { id: 'list', glyph: 'list', label: tr('List') },
-                                        { id: 'calendar', glyph: 'calendar', label: tr('Calendar', undefined, 'sessions') },
-                                        { id: 'map', glyph: 'map', label: tr('Map') },
-                                    ]}
-                                    value={look}
-                                    onChange={setJournalLook}
-                                    className="-me-2 -my-2"
-                                />
-                            </div>
 
+                            {/* The heading's line carries how the sessions are shown, at its
+                                end, drawn as one icon that opens out into the three. Two
+                                panes side by side, it heads the list's column alone, so the
+                                chosen session starts level with it. */}
                             {split && look === 'list' && previous.length > 0 ? (
-                                <LogPanes years={years} heading={(k, y) => (k === 0 && (y === thisYear || years.size === 1) ? '' : String(y))} data={data} byId={byId} index={index} selected={selected} />
+                                <LogPanes head={sessionsHead} years={years} heading={(k, y) => (k === 0 && (y === thisYear || years.size === 1) ? '' : String(y))} data={data} byId={byId} index={index} selected={selected} />
                             ) : (
+                            <>
+                            {sessionsHead}
                             <Smooth>
                             {look === 'calendar' && previous.length > 0 ? (
                                 <JournalCalendar
@@ -825,6 +831,7 @@ function JournalHome({ index, byId, view, selected }: { index: IndexEntry[] | nu
                                 <p className={`text-sm ${muted}`}>{tr('No favourites yet. Tap the heart on a session to add it here.')}</p>
                             ) : null}
                             </Smooth>
+                            </>
                             )}
                         </>
                     )}
@@ -841,6 +848,7 @@ function JournalHome({ index, byId, view, selected }: { index: IndexEntry[] | nu
  *  chosen row's fill glides to the next one chosen, and coming to the Log the
  *  list narrows from the whole column into its own, all on the spring. */
 function LogPanes({
+    head,
     years,
     heading,
     data,
@@ -848,6 +856,7 @@ function LogPanes({
     index,
     selected,
 }: {
+    head: ReactNode;
     years: Map<number, Session[]>;
     heading: (k: number, y: number) => string;
     data: JournalData;
@@ -884,6 +893,7 @@ function LogPanes({
                         style={{ top: fill.top, left: fill.left, width: fill.width, height: fill.height }}
                     />
                 )}
+                {head}
                 {[...years.entries()].map(([y, list], k) => (
                     <section key={y} className="relative mb-8">
                         {heading(k, y) && <h2 className="group-heading mb-1">{heading(k, y)}</h2>}
