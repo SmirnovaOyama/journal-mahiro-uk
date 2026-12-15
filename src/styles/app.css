@@ -1645,6 +1645,9 @@ a.cite-pill .cite-name > span:not(.cite-page) {
   gap: 14px;
   padding: 14px 16px;
   border-radius: var(--radius-md);
+  /* The bar is a plain upright strip: the left corners stay square. */
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
   border-inline-start: 4px solid var(--sheet-tone);
   background:
     repeating-linear-gradient(
