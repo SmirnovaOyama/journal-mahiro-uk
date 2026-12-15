@@ -15,6 +15,10 @@ interface Day {
 
 const days = (): Day[] => [
     {
+        date: '2026-12-15',
+        lines: [tr('Whatever moves or changes size across the site now settles on one smooth, slowing curve: tab underlines and range chips, switches, folds and the sidebar. Lists that change, such as the log between list, calendar and map, search results and the mix check, ease to their new height instead of jumping, and what replaces them fades in where it stands.')],
+    },
+    {
         date: '2026-12-14',
         lines: [tr('On a wide screen, the journal is wider, and Overview shows the substance cards three to a row.'), tr('On a wide screen, the Tolerance tab lists the substances on the left and shows the one you pick on the right, and its percentage appears once.'), tr('A journal exported from PsyLog can be imported in Settings, Data, Import a journal. In PsyLog and PsychonautWiki Journal files, the ratings, how full the stomach was, and doses in the newer Journal’s own units now come through too.'), tr('Pregabalin’s page has a warning from a reader’s letter: after long-term overdosing, they had seizures at doses that were not very large, the last of them leaving seven stitches in their face.')],
     },
