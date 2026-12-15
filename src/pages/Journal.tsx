@@ -778,7 +778,7 @@ function JournalHome({ index, byId, view, selected }: { index: IndexEntry[] | nu
 
                             {/* The heading's line carries how the sessions are shown, at its
                                 end, drawn as one icon that opens out into the three. */}
-                            <div className="mb-1 flex items-center justify-between gap-3">
+                            <div className="-mt-2 mb-1 flex items-center justify-between gap-3">
                                 <h2 className="group-heading">{onlyStarred ? tr('Favourites') : tr('Sessions')}</h2>
                                 <IconPick
                                     label={tr('Show sessions as')}
@@ -789,7 +789,7 @@ function JournalHome({ index, byId, view, selected }: { index: IndexEntry[] | nu
                                     ]}
                                     value={look}
                                     onChange={setJournalLook}
-                                    className="-me-2"
+                                    className="-me-2 -my-2"
                                 />
                             </div>
 
