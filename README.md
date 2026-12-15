@@ -469,7 +469,7 @@ and no system font, so they come out the same on any machine. A picture a
 card holds has to be a PNG, JPEG or GIF: one kept as WebP needs a PNG of the
 same name in `scripts/og/pictures/`, and the script stops if there is none.
 The plain icon is drawn in Chromium through playwright-core
-(`npx playwright install chromium`). The icons need Pillow. Deploying needs
+(`npx playwright install chromium`). The icons need Pillow and NumPy (`pip install pillow numpy`). Deploying needs
 `wrangler login` to the Cloudflare account that owns the Worker.
 
 ## How it's deployed
