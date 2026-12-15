@@ -2527,6 +2527,7 @@ const zh: Record<string, string> = {
     'On a wide screen, the journal is wider, and Overview shows the substance cards three to a row.': '在寬螢幕上，日誌頁變寬了，概覽裡的物質卡片改為每行三張',
     'On a wide screen, the Tolerance tab lists the substances on the left and shows the one you pick on the right, and its percentage appears once.': '在寬螢幕上，耐受性頁左邊列出物質，右邊顯示選中的那一個，百分比只出現一次',
     'A journal exported from PsyLog can be imported in Settings, Data, Import a journal. In PsyLog and PsychonautWiki Journal files, the ratings, how full the stomach was, and doses in the newer Journal’s own units now come through too.': '現可在設定的資料中匯入 PsyLog 匯出的日誌；匯入 PsyLog 和 PsychonautWiki Journal 檔案時，評分、進食狀態以及新版 Journal 自訂單位下的劑量現也會一併匯入',
+    'Pregabalin’s page has a warning from a reader’s letter: after long-term overdosing, they had seizures at doses that were not very large, the last of them leaving seven stitches in their face.': '普瑞巴林頁面加了一條來自讀者來信的警示：長期過量服用後，在劑量並不算大時也曾癲癇發作，最後一次臉上縫了七針',
 };
 
 export default zh;
