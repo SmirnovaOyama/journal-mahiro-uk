@@ -2546,12 +2546,8 @@ const zh: Record<string, string> = {
     'In Chinese, the doses of a controlled substance can be shown after ticking a disclaimer on its page, and hidden again in Settings.': '中文介面下，列管物質的劑量可在其頁面勾選免責聲明後顯示，也可在「設定」中重新隱藏',
     'On a narrow phone, the times under Duration and the reading over its chart no longer run past the edge of the screen.': '在較窄的手機上，「持續時間」下的時間和曲線上的讀數不會再超出螢幕邊緣',
     /* Usage intervals (components/UsageTrend.tsx). */
-    'Intervals': '使用間隔',
     'Last 12 weeks': '近 12 週',
     'Last 4 weeks': '近 4 週',
-    'Shorter|interval': '變短',
-    'Longer|interval': '變長',
-    'Steady|interval': '持平',
     'Interval': '間隔',
     'Interval shorter': '間隔變短',
     'Interval longer': '間隔變長',
@@ -2564,7 +2560,7 @@ const zh: Record<string, string> = {
     'Weekly amount': '每週用量',
     'Uses a week': '每週次數',
     'This week': '本週',
-    'Overview shows how often each substance was used over the last 12 weeks, as a row of ticks with the average gap of the last 4 weeks beside it, and whether that gap is getting shorter. A substance’s history shows its gaps on a chart and its amount week by week.': '概覽新增使用間隔：每種物質近 12 週每用一次記一道刻度，旁邊是近 4 週的平均間隔，並標出間隔是否在變短，物質的歷史頁新增間隔圖和每週用量',
+    'On Overview, each substance card says how many days apart it was used over the last 4 weeks, in coral when that is clearly shorter than before. A substance’s history shows the days between uses and the amount each week over the last 12 weeks, both as lines.': '概覽的每張物質卡片會顯示近 4 週平均每幾天使用一次，明顯比之前頻繁時以珊瑚色標出，物質的歷史頁新增近 12 週的使用間隔和每週用量折線',
 };
 
 export default zh;

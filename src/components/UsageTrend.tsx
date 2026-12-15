@@ -1,107 +1,21 @@
 import { useMemo } from 'react';
 import { colorOf, useJournal } from '../lib/journal';
-import { fmtDose, nameOf as shownName, type IndexEntry } from '../lib/data';
+import { fmtDose } from '../lib/data';
 import { dateLocale, tr } from '../lib/i18n';
 import { DAY, RECENT_WEEKS, WEEKS, trendOf, type Change, type Trend } from '../lib/intervals';
-import { Link } from './Link';
 
-/* How often each substance is used lately, and how much a week: the
-   Overview's Intervals strips (a tick a use over the last twelve weeks, the
-   average gap lately beside it) and, on a substance's history, its Interval
-   chart and Weekly amount line. The numbers come from lib/intervals.ts. */
+/* How often a substance is used lately, and how much a week, on its
+   history: its Interval chart and Weekly amount line. The numbers come from
+   lib/intervals.ts; Overview's cards show the gap lately in one line. */
 
 const muted = 'text-[var(--text-muted)]';
-const on = 'text-[var(--text)]';
 /** Gaps clearly shorter than before are the one thing here worth a colour. */
-const SHORTER = 'text-[oklch(58%_0.15_25)] dark:text-[oklch(72%_0.14_25)]';
+export const SHORTER = 'text-[oklch(58%_0.15_25)] dark:text-[oklch(72%_0.14_25)]';
 
 const tone = (c: Change) => (c === 'shorter' ? SHORTER : muted);
-const dayNumber = (d: number) => (d < 1 ? '<1' : fmtDose(Math.round(d * 10) / 10));
+export const dayNumber = (d: number) => (d < 1 ? '<1' : fmtDose(Math.round(d * 10) / 10));
 const daysText = (d: number | null) => (d == null ? '–' : tr('{0} days', { 0: dayNumber(d) }));
 const shortDay = (t: number) => new Date(t).toLocaleDateString(dateLocale(), { day: 'numeric', month: 'short' });
-
-/* ── Overview ───────────────────────────────────────────────────────── */
-
-const CHANGE_SHORT: Record<Change, () => string> = {
-    shorter: () => tr('Shorter', undefined, 'interval'),
-    longer: () => tr('Longer', undefined, 'interval'),
-    same: () => tr('Steady', undefined, 'interval'),
-};
-
-/** Each substance used at least twice in the last twelve weeks, as a strip
- *  with a tick a use, taller for more of it; its average gap over the last
- *  four weeks beside it, and whether that is shorter or longer than before. */
-export function IntervalStrips({ byId, now }: { byId: Map<string, IndexEntry>; now: number }) {
-    const { data } = useJournal();
-    const rows = useMemo(() => {
-        const from = now - WEEKS * 7 * DAY;
-        const ids = [...new Set(data.ingestions.filter(i => i.time >= from && i.time <= now).map(i => i.substance))];
-        return ids
-            .map(id => {
-                const e = byId.get(id);
-                const name = (e && shownName(e)) || data.ingestions.find(i => i.substance === id)?.name || id;
-                return { id, name, color: colorOf(data, id), t: trendOf(data.ingestions, id, now) };
-            })
-            .filter(r => r.t.uses.length >= 2)
-            .sort((a, b) => b.t.uses.length - a.t.uses.length || a.name.localeCompare(b.name));
-    }, [data, byId, now]);
-    if (!rows.length) return null;
-    const from = now - WEEKS * 7 * DAY;
-    const x = (t: number) => ((t - from) / (now - from)) * 100;
-    const months: number[] = [];
-    for (let d = new Date(now); ; d = new Date(d.getFullYear(), d.getMonth() - 1, 1)) {
-        const first = new Date(d.getFullYear(), d.getMonth(), 1).getTime();
-        if (first <= from) break;
-        months.unshift(first);
-    }
-    const cols = 'grid grid-cols-[minmax(0,5.5rem)_minmax(0,1fr)_3.75rem] items-center gap-x-3';
-    return (
-        <section className="mt-9">
-            <div className="mb-3 flex items-baseline justify-between gap-3">
-                <h2 className="group-heading">{tr('Intervals')}</h2>
-                <span className={`text-xs ${muted}`}>{tr('Last 12 weeks')}</span>
-            </div>
-            <div className="grid gap-y-3">
-                {rows.map(r => {
-                    const peak = Math.max(0, ...r.t.uses.map(u => u.amount ?? 0));
-                    return (
-                        <Link key={r.id} to={{ page: 'journal', substance: r.id }} className={`${cols} min-h-11 no-underline`}>
-                            <span className={`truncate text-sm ${on}`}>{r.name}</span>
-                            <span className="relative h-7" aria-hidden="true">
-                                <span className="absolute inset-x-0 bottom-0 h-px bg-[var(--chart-grid)]" />
-                                {r.t.uses.map(u => (
-                                    <span
-                                        key={u.time}
-                                        className="absolute bottom-0 w-[1.5px] -translate-x-1/2"
-                                        style={{ left: `${x(u.time)}%`, height: `${peak && u.amount ? 45 + 55 * (u.amount / peak) : 70}%`, background: r.color }}
-                                    />
-                                ))}
-                            </span>
-                            <span className="text-right">
-                                <span className={`block whitespace-nowrap font-display text-[1.25rem] font-light leading-none tabular-nums ${r.t.change === 'shorter' ? SHORTER : on}`}>
-                                    {r.t.recent == null ? '–' : dayNumber(r.t.recent)}
-                                    {r.t.recent != null && <span className="ms-0.5 text-xs">{tr('days', undefined, 'unit')}</span>}
-                                </span>
-                                <span className={`mt-1 block text-[11px] ${muted}`}>{CHANGE_SHORT[r.t.change]()}</span>
-                            </span>
-                        </Link>
-                    );
-                })}
-                <div className={cols} aria-hidden="true">
-                    <span />
-                    <span className={`relative h-4 text-[11px] ${muted}`}>
-                        {months.map(t => (
-                            <span key={t} className="absolute -translate-x-1/2 whitespace-nowrap" style={{ left: `${x(t)}%` }}>
-                                {new Date(t).toLocaleDateString(dateLocale(), { month: 'short' })}
-                            </span>
-                        ))}
-                    </span>
-                    <span />
-                </div>
-            </div>
-        </section>
-    );
-}
 
 /* ── a substance's history ──────────────────────────────────────────── */
 
