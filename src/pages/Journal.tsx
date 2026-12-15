@@ -1145,23 +1145,6 @@ function SessionPage({ id, index, byId, pane }: { id: string; index: IndexEntry[
                     </div>
                 </div>
 
-                {/* Name and place as one block: two rules of the same width, close together. */}
-                <div className="mb-6">
-                    <input
-                        className={`input-base w-full text-[1.0625rem] font-medium ${meta.title ? 'is-inked' : ''}`}
-                        placeholder={tr('Name this session')}
-                        aria-label={tr('Session name')}
-                        value={meta.title ?? ''}
-                        onChange={e => setMeta(s.id, { title: e.target.value })}
-                    />
-                    <PlaceField
-                        place={meta.place}
-                        lat={meta.lat}
-                        lon={meta.lon}
-                        onChange={p => setMeta(s.id, p)}
-                    />
-                </div>
-
                 {/* The night itself first: drawn large, and over the whole screen on a tap. */}
                 <SessionChartLarge doses={chartDoses(s, details, color)} now={now} title={meta.title || dayLabel(s.start)} marks={felt}>
                     <AlcoholLine s={s} now={now} />
@@ -1297,6 +1280,23 @@ function SessionPage({ id, index, byId, pane }: { id: string; index: IndexEntry[
                         </p>
                     </div>
                 )}
+
+                {/* Name and place as one block at the foot, above Delete: two rules of the same width, close together. */}
+                <div className="mt-8">
+                    <input
+                        className={`input-base w-full text-[1.0625rem] font-medium ${meta.title ? 'is-inked' : ''}`}
+                        placeholder={tr('Name this session')}
+                        aria-label={tr('Session name')}
+                        value={meta.title ?? ''}
+                        onChange={e => setMeta(s.id, { title: e.target.value })}
+                    />
+                    <PlaceField
+                        place={meta.place}
+                        lat={meta.lat}
+                        lon={meta.lon}
+                        onChange={p => setMeta(s.id, p)}
+                    />
+                </div>
 
                 <DeleteSession s={s} />
             </div>
