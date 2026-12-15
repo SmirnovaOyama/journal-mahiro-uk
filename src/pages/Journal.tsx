@@ -44,6 +44,7 @@ import { LimitEditor, ParacetamolLine, PatternNotes } from '../components/Journa
 import { Link } from '../components/Link';
 import PageHeader, { WIDE_COLUMN, headerAction, headerActionAccent } from '../components/PageHeader';
 import Segmented from '../components/Segmented';
+import IconPick from '../components/IconPick';
 import Tabs, { useSwitchAnimation } from '../components/Tabs';
 import { StackedBars, type Bucket } from '../components/StackedBars';
 import { Odometer } from '../components/Odometer';
@@ -776,18 +777,19 @@ function JournalHome({ index, byId, view, selected }: { index: IndexEntry[] | nu
                             <KeepNote />
 
                             {/* The heading's line carries how the sessions are shown, at its
-                                end, as Overview's range sits on its own heading. */}
+                                end, drawn as one icon that opens out into the three. */}
                             <div className="mb-1 flex items-center justify-between gap-3">
                                 <h2 className="group-heading">{onlyStarred ? tr('Favourites') : tr('Sessions')}</h2>
-                                <Segmented
-                                    aria-label={tr('Show sessions as')}
+                                <IconPick
+                                    label={tr('Show sessions as')}
                                     options={[
-                                        { id: 'list', label: tr('List') },
-                                        { id: 'calendar', label: tr('Calendar', undefined, 'sessions') },
-                                        { id: 'map', label: tr('Map') },
+                                        { id: 'list', glyph: 'list', label: tr('List') },
+                                        { id: 'calendar', glyph: 'calendar', label: tr('Calendar', undefined, 'sessions') },
+                                        { id: 'map', glyph: 'map', label: tr('Map') },
                                     ]}
                                     value={look}
                                     onChange={setJournalLook}
+                                    className="-me-2"
                                 />
                             </div>
 
