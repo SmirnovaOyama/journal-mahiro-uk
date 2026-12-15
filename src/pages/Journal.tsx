@@ -37,7 +37,7 @@ import { IngestionForm } from '../components/IngestionForm';
 import { DoseLink } from '../components/DoseLink';
 import { useFeature } from '../lib/features';
 import type { JournalView } from '../lib/routes';
-import { TrendRows, UseStrips, SubstanceTrend, mockLook } from '../components/InsightsMock';
+import { IntervalStrips, SubstanceInterval } from '../components/UsageTrend';
 import { JournalOverview, OverviewWeight } from '../components/JournalOverview';
 import { ShareNight } from '../components/ShareNight';
 import { ProductForm } from '../components/ProductForm';
@@ -1553,8 +1553,8 @@ function Stats({ byId, now }: { byId: Map<string, IndexEntry>; now: number }) {
                 <p className={`text-sm ${muted}`}>{tr('Nothing logged in this period.')}</p>
             )}
 
-            {mockLook() === 'B' && <TrendRows byId={byId} now={now} />}
-            {mockLook() === 'C' && <UseStrips byId={byId} now={now} />}
+            <IntervalStrips byId={byId} now={now} />
+
             {data.ingestions.length > 0 && <SummaryCopy byId={byId} now={now} />}
 
             <OverviewWeight range={range} />
@@ -1660,7 +1660,8 @@ function SubstanceHistory({ id, byId }: { id: string; byId: Map<string, IndexEnt
                             );
                         })()}
 
-                        {mockLook() === 'A' && <SubstanceTrend id={id} byId={byId} now={now} />}
+                        <SubstanceInterval id={id} now={now} />
+
                         <LimitEditor id={id} unit={sameUnit ?? undefined} />
 
                         {!oneRoute && (

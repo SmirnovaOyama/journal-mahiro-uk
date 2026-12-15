@@ -2548,6 +2548,26 @@ const zh: Record<string, string> = {
     'Shown on this device after the disclaimer was ticked. Turn this off to hide them again.': '勾选免责声明后已在此设备上显示，关闭即重新隐藏',
     'In Chinese, the doses of a controlled substance can be shown after ticking a disclaimer on its page, and hidden again in Settings.': '中文界面下，列管物质的剂量可在其页面勾选免责声明后显示，也可在“设置”中重新隐藏',
     'On a narrow phone, the times under Duration and the reading over its chart no longer run past the edge of the screen.': '在较窄的手机上，“持续时间”下的时间和曲线上的读数不会再超出屏幕边缘',
+    /* Usage intervals (components/UsageTrend.tsx). */
+    'Intervals': '使用间隔',
+    'Last 12 weeks': '近 12 周',
+    'Last 4 weeks': '近 4 周',
+    'Shorter|interval': '变短',
+    'Longer|interval': '变长',
+    'Steady|interval': '持平',
+    'Interval': '间隔',
+    'Interval shorter': '间隔变短',
+    'Interval longer': '间隔变长',
+    'Interval steady': '间隔持平',
+    'Interval, last 4 weeks': '近 4 周间隔',
+    'Interval before': '此前间隔',
+    'A week, last 4 weeks': '近 4 周周均',
+    'Uses a week, last 4 weeks': '近 4 周每周次数',
+    'Days between uses': '两次使用之间的天数',
+    'Weekly amount': '每周用量',
+    'Uses a week': '每周次数',
+    'This week': '本周',
+    'Overview shows how often each substance was used over the last 12 weeks, as a row of ticks with the average gap of the last 4 weeks beside it, and whether that gap is getting shorter. A substance’s history shows its gaps on a chart and its amount week by week.': '概览新增使用间隔：每种物质近 12 周每用一次记一道刻度，旁边是近 4 周的平均间隔，并标出间隔是否在变短，物质的历史页新增间隔图和每周用量',
 };
 
 export default zh;
