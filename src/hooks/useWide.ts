@@ -13,6 +13,3 @@ export function useWide(q = '(min-width: 768px)') {
     return wide;
 }
 
-/** Room for the journal's sessions and the one open side by side, as Mail
- *  and Notes do: an iPad held sideways, or a computer. */
-export const useSplit = () => useWide('(min-width: 1024px)');
