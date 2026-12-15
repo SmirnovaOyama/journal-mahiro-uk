@@ -6,12 +6,11 @@ The site's own picture is round: the favicons, the manifest's "any" icons
 and the in-app logos (pwa-192x192.png, logo.png, and the small one the link
 preview cards carry, scripts/og/pictures) are the picture cut to a circle
 whose edge both cat ear tips sit right on, with see-through corners.
-The apple-touch icon is the same framing as a full square, since iOS cuts
-it to its own shape. The maskable one is the whole picture with the ear
-circle inside Android's safe zone (the middle 80%)."""
+The apple-touch icon and Android's maskable one are the same framing as a
+full square, since iOS and Android cut them to their own shape."""
 from pathlib import Path
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = Image.open(ROOT / 'design/logo.png').convert('RGB')
@@ -55,33 +54,6 @@ def circle(img, size):
     return out
 
 
-def maskable(size):
-    """Android cuts this one to its own shape and only promises the middle
-    80% (a circle) survives, so the ear circle is drawn at 80% of the side.
-    The picture is too tight for that, so it stands on a wider background
-    of its own: the blue to pink as a plane fitted to the empty edges, with
-    the pencil grain of the empty top band tiled over it. Its bottom edge
-    stays the picture's own, so the cardigan is not stretched."""
-    a = np.asarray(SRC).astype(np.float32)
-    H, W = a.shape[:2]
-    half = round(R / 0.8)
-    top, left, right = half - (H - half), half - CX, CX + half - W
-    pts = [np.mgrid[y0:y1:4, x0:x1:4] for y0, y1, x0, x1 in ((0, 200, 0, W), (0, 1300, 0, 60), (0, 1200, W - 60, W))]
-    ys = np.concatenate([p[0].ravel() for p in pts])
-    xs = np.concatenate([p[1].ravel() for p in pts])
-    coef, *_ = np.linalg.lstsq(np.stack([np.ones_like(xs), xs, ys], 1).astype(np.float32), a[ys, xs], rcond=None)
-    ch, cw = H + top, W + left + right
-    gy, gx = np.mgrid[0:ch, 0:cw].astype(np.float32)
-    gy -= top
-    gx -= left
-    plane = coef[0] + gx[..., None] * coef[1] + gy[..., None] * coef[2]
-    band = a[:200]
-    grain = band - np.asarray(Image.fromarray(band.astype(np.uint8)).filter(ImageFilter.GaussianBlur(20))).astype(np.float32)
-    canvas = np.clip(plane + np.tile(grain, (ch // 200 + 1, cw // W + 1, 1))[:ch, :cw], 0, 255)
-    canvas[top : top + H, left : left + W] = a
-    return Image.fromarray(canvas.astype(np.uint8)).resize((size, size), Image.LANCZOS)
-
-
 circle(whole, 64).save(OUT / 'favicon.png', optimize=True)
 circle(whole, 32).save(OUT / 'favicon-32.png', optimize=True)
 # The same cut as one .ico, for whatever asks for /favicon.ico by name
@@ -96,7 +68,9 @@ circle(whole, 512).save(OUT / 'app-icon-512.png', optimize=True)
 circle(whole, 192).save(OUT / 'pwa-192x192.png', optimize=True)
 circle(whole, 256).save(OUT / 'logo.png', optimize=True)
 whole.resize((180, 180), Image.LANCZOS).save(OUT / 'apple-touch-icon.png', optimize=True)
-maskable(512).save(OUT / 'app-icon-512-maskable.png', optimize=True)
+# Android's icon is the same square as iOS's (she wanted the two alike):
+# cut to a circle it is exactly the round picture, ears on the edge.
+whole.resize((512, 512), Image.LANCZOS).save(OUT / 'app-icon-512-maskable.png', optimize=True)
 # The logo at the foot of a link preview card (scripts/og), at the 40 pixels
 # it is drawn there. The cards' renderer scales a picture down without
 # smoothing it first: from the 256-pixel logo it came out speckled.
