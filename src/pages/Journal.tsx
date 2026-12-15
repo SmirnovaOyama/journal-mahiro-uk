@@ -726,7 +726,7 @@ function JournalHome({ index, byId, view, selected }: { index: IndexEntry[] | nu
                     tabs={JOURNAL_TABS.filter(x => x.id !== 'levels' || levelsOn || view === 'levels').map(x => ({ ...x, label: tr(x.label, undefined, x.id === 'log' || x.id === 'overview' ? 'tab' : undefined) }))}
                     value={tab}
                     onChange={v => go(v === 'overview' ? { page: 'journal' } : { page: 'journal', view: v }, { replace: true })}
-                    className="mb-6"
+                    className={paned ? 'mb-3' : 'mb-6'}
                 />
                 <div className="disclosure disclosure-bleed" data-open={adding} {...(adding ? {} : { inert: '' })}>
                     <div className="disclosure-inner">
@@ -919,7 +919,7 @@ function LogPanes({
     return (
         <div className="flex items-start">
             <div ref={left} className="relative w-[19rem] shrink-0 pe-5 pb-16">
-                {head}
+                <div className="mt-2">{head}</div>
                 {fill && (
                     <div
                         aria-hidden="true"
