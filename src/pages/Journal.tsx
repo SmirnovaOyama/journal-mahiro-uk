@@ -1,7 +1,6 @@
 import { Roll } from '../components/RollText';
 import Smooth from '../components/Smooth';
 import { useSplit } from '../hooks/useWide';
-import { reducedMotion } from '../lib/spring';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { sessionEnd, sessionOver } from '../lib/advice';
 import { loadCombos, loadDetail, type ComboMatrix, type Detail, type IndexEntry, convertAmount, doseText, fmtDose, unitText, nameOf as shownName } from '../lib/data';
@@ -772,8 +771,14 @@ function JournalHome({ index, byId, view, selected }: { index: IndexEntry[] | nu
                         )
                     ) : (
                         <>
-                            {/* The sessions as a list, on a calendar, or on a map. */}
-                            <div className="mb-5">
+                            {/* Below the session going on, which comes first. */}
+                            <PatternNotes byId={byId} now={now} />
+                            <KeepNote />
+
+                            {/* The heading's line carries how the sessions are shown, at its
+                                end, as Overview's range sits on its own heading. */}
+                            <div className="mb-1 flex items-center justify-between gap-3">
+                                <h2 className="group-heading">{onlyStarred ? tr('Favourites') : tr('Sessions')}</h2>
                                 <Segmented
                                     aria-label={tr('Show sessions as')}
                                     options={[
@@ -786,12 +791,8 @@ function JournalHome({ index, byId, view, selected }: { index: IndexEntry[] | nu
                                 />
                             </div>
 
-                            {/* Below the session going on, which comes first. */}
-                            <PatternNotes byId={byId} now={now} />
-                            <KeepNote />
-
                             {split && look === 'list' && previous.length > 0 ? (
-                                <LogPanes years={years} heading={(k, y) => (k === 0 && (y === thisYear || years.size === 1) ? (onlyStarred ? tr('Favourites') : tr('Sessions')) : String(y))} data={data} byId={byId} index={index} selected={selected} />
+                                <LogPanes years={years} heading={(k, y) => (k === 0 && (y === thisYear || years.size === 1) ? '' : String(y))} data={data} byId={byId} index={index} selected={selected} />
                             ) : (
                             <Smooth>
                             {look === 'calendar' && previous.length > 0 ? (
@@ -809,9 +810,8 @@ function JournalHome({ index, byId, view, selected }: { index: IndexEntry[] | nu
                             ) : previous.length > 0 ? (
                                 [...years.entries()].map(([y, list], k) => (
                                     <section key={y} className="mb-8">
-                                        <h2 className="group-heading mb-1">
-                                            {k === 0 && (y === thisYear || years.size === 1) ? (onlyStarred ? tr('Favourites') : tr('Sessions')) : String(y)}
-                                        </h2>
+                                        {/* This year's sit under the heading above. */}
+                                        {!(k === 0 && (y === thisYear || years.size === 1)) && <h2 className="group-heading mb-1">{y}</h2>}
                                         <div className="settings-section">
                                             {list.map(s => (
                                                 <SessionRow key={s.id} s={s} data={data} byId={byId} />
@@ -872,17 +872,6 @@ function LogPanes({
         ro?.observe(box);
         return () => ro?.disconnect();
     }, [open, years]);
-    // In from the whole column: the list starts as wide as it was and narrows.
-    useLayoutEffect(() => {
-        const el = left.current;
-        const whole = el?.parentElement?.clientWidth;
-        if (!el || !whole || reducedMotion() || !el.animate) return;
-        const css = getComputedStyle(document.documentElement);
-        el.animate([{ width: `${whole}px` }, { width: `${el.offsetWidth}px` }], {
-            duration: parseFloat(css.getPropertyValue('--duration-spring')) || 560,
-            easing: css.getPropertyValue('--ease-spring').trim() || 'ease-out',
-        });
-    }, []);
     return (
         <div className="flex items-start">
             <div ref={left} className="relative w-[19rem] shrink-0 pe-5">
@@ -895,7 +884,7 @@ function LogPanes({
                 )}
                 {[...years.entries()].map(([y, list], k) => (
                     <section key={y} className="relative mb-8">
-                        <h2 className="group-heading mb-1">{heading(k, y)}</h2>
+                        {heading(k, y) && <h2 className="group-heading mb-1">{heading(k, y)}</h2>}
                         <div className="settings-section">
                             {list.map(s => (
                                 <SessionRow key={s.id} s={s} data={data} byId={byId} selected={s.id === open} chosen={!!open} />
