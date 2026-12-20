@@ -493,7 +493,8 @@ function opening(text) {
 /* ── sorting each item into the site's kinds ─────────────────────────── */
 
 const SALT = /\b(hydrochloride|dihydrochloride|hydrobromide|hydroiodide|sulfate|sulphate|bisulfate|maleate|citrate|tartrate|bitartrate|fumarate|mesylate|mesilate|besylate|besilate|phosphate|succinate|oxalate|nitrate|lactate|pamoate|napsylate|tosylate|hydrate|monohydrate|dihydrate|HCl|sodium|potassium|calcium|magnesium|bromide salt)\b/i;
-const NOT_SUBSTANCE = /pharmaceutical product|brand|trade name|mixture|combination drug|taxon|clinical trial|chemical reaction|protein|gene|receptor$/i;
+// `(?<![a-z])genes?\b` avoids matching "generation" in drug classes such as "second-generation antidepressive agents" (mianserin, Q416701).
+const NOT_SUBSTANCE = /pharmaceutical product|brand|trade name|mixture|combination drug|taxon|clinical trial|chemical reaction|protein|(?<![a-z])genes?\b|receptor$/i;
 
 const kindText = d => [...d.kinds, ...(d.hints ?? [])].join(' | ').toLowerCase();
 

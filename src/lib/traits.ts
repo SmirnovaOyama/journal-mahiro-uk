@@ -134,6 +134,7 @@ export const AI_TRAITS: Record<string, Trait[]> = {
     lofepramine: T('serotonin anticholinergic qt'),
     // Other antidepressants
     mirtazapine: T('sedating dizzy'),
+    mianserin: T('sedating dizzy lowbp seizure'),
     trazodone: T('serotonin sedating qt lowbp'),
     bupropion: T('stimulant seizure'),
     agomelatine: T('liver'),
