@@ -1,8 +1,6 @@
-import './setup';
+import { data } from './setup';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import path from 'node:path';
 import { LEVEL_DRUGS, drugKey, levelDrug, statusOf, validLevel, zonesOf } from '../src/lib/drugLevels';
 import { search, type Detail, type IndexEntry } from '../src/lib/data';
 import { sessionEnd } from '../src/lib/advice';
@@ -69,9 +67,8 @@ test('mianserin is in Drug levels, searchable in the catalogue, and draws a half
     assert.equal(statusOf(mia, 140), 'alert');
     assert.deepEqual(zonesOf(mia).map(z => z.from), [0, 15, 70, 140]);
 
-    const root = (globalThis as { __ROOT__?: string }).__ROOT__ ?? process.cwd();
-    const index = JSON.parse(fs.readFileSync(path.join(root, 'public/data/index.json'), 'utf8')) as IndexEntry[];
-    const detail = JSON.parse(fs.readFileSync(path.join(root, 'public/data/substances/mianserin.json'), 'utf8')) as Detail;
+    const index = data<IndexEntry[]>('index.json');
+    const detail = data<Detail>('substances/mianserin.json');
     assert.equal(detail.id, 'mianserin');
     assert.equal(detail.cas, '24219-97-4');
     assert.equal(detail.summaryZh, undefined);
@@ -79,6 +76,8 @@ test('mianserin is in Drug levels, searchable in the catalogue, and draws a half
     assert.equal(detail.zhOther, '米塞林');
     assert.ok(detail.summaryTr?.zh && detail.summaryTr?.zhHans);
     assert.ok(detail.pharmacology?.tr?.zh && detail.uses?.tr?.zh);
+    assert.equal(detail.uses?.brands, 'Tolvon');
+    assert.ok(detail.pharmacology?.body?.some(r => r.what === 'absorbed'));
     assert.equal(detail.pharmacology?.guide, 135);
     assert.deepEqual(detail.pharmacology?.acts, [
         { how: 'antagonist', on: ['5-HT2A receptor', '5-HT2B receptor', '5-HT6 receptor', '5-HT7 receptor', 'LPA1 receptor', 'α1-adrenoceptor'] },
@@ -100,8 +99,11 @@ test('mianserin is in Drug levels, searchable in the catalogue, and draws a half
     assert.equal(end - t0, 720 * 60_000);
     const entry = index.find(e => e.id === 'mianserin');
     assert.ok(entry);
-    for (const t of ['sedating', 'dizzy', 'lowbp', 'seizure'] as const) assert.ok(traitsOf(entry).has(t), t);
-    const shape = JSON.parse(fs.readFileSync(path.join(root, 'public/data/shapes/4184.json'), 'utf8')) as { a: [string, number, number, number][]; b: [number, number, number][] };
+    for (const t of ['sedating', 'dizzy', 'lowbp', 'seizure', 'qt'] as const) {
+        assert.ok(traitsOf(entry).has(t), t);
+        assert.ok(entry.traits?.includes(t), t);
+    }
+    const shape = data<{ a: [string, number, number, number][]; b: [number, number, number][] }>('shapes/4184.json');
     assert.equal(shape.a.length, 40);
     assert.equal(shape.a.filter(x => x[0] === 'C').length, 18);
     assert.equal(shape.a.filter(x => x[0] === 'N').length, 2);
@@ -110,7 +112,7 @@ test('mianserin is in Drug levels, searchable in the catalogue, and draws a half
     for (const [from, to, order] of shape.b) {
         assert.ok(from >= 0 && from < shape.a.length && to >= 0 && to < shape.a.length && from !== to && (order === 1 || order === 2));
     }
-    for (const q of ['mianserin', '米安色林', '米塞林', '24219-97-4']) {
+    for (const q of ['mianserin', '(RS)-mianserin', 'Tolvon', '米安色林', '米塞林', '24219-97-4']) {
         assert.equal(search(index, q)[0]?.entry.id, 'mianserin', q);
     }
 });
