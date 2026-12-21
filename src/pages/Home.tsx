@@ -8,6 +8,7 @@ import { isCareSearch, isHelpSearch } from '../lib/care';
 import { CareNote } from '../components/CareNote';
 import { N55Egg, isN55Search } from '../components/N55Egg';
 import { xunxunEntry } from '../lib/xunxun';
+import { huEntry } from '../lib/hujintao';
 import { useRecent } from '../lib/store';
 import { Link } from '../components/Link';
 import PixelCat from '../components/PixelCat';
@@ -59,7 +60,7 @@ export function Home({ index, byId }: { index: IndexEntry[] | null; byId: Map<st
 
     // 寻寻 isn't in the catalogue's files, but it is searched as a substance
     // is: "xu", "寻" or "尋" finds it while the name is still being typed.
-    const searched = useMemo(() => (index ? [...index, xunxunEntry()] : null), [index]);
+    const searched = useMemo(() => (index ? [...index, xunxunEntry(), huEntry()] : null), [index]);
     const hits = useMemo(() => (searched ? search(searched, q, 200) : []), [searched, q]);
     const care = isCareSearch(q);
     const n55 = isN55Search(q);

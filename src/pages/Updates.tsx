@@ -15,6 +15,10 @@ interface Day {
 
 const days = (): Day[] => [
     {
+        date: '2026-12-21',
+        lines: [tr('A search for Hu Jintao, 胡锦涛 or hjt now finds a page for him, added on his birthday, 21 December, with his portrait, his life and the offices he held.')],
+    },
+    {
         date: '2026-12-20',
         lines: [tr('Going back by swiping in from the edge of the screen now shows the page you go back to once, instead of the page you left sliding away a second time.')],
     },
