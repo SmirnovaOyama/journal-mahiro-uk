@@ -8,7 +8,7 @@ import { isCareSearch, isHelpSearch } from '../lib/care';
 import { CareNote } from '../components/CareNote';
 import { N55Egg, isN55Search } from '../components/N55Egg';
 import { xunxunEntry } from '../lib/xunxun';
-import { huEntry } from '../lib/hujintao';
+import { HU_ID, huEntry, huName, isHuBirthday } from '../lib/hujintao';
 import { useRecent } from '../lib/store';
 import { Link } from '../components/Link';
 import PixelCat from '../components/PixelCat';
@@ -16,7 +16,7 @@ import PageHeader, { PAGE_COLUMN, headerAction } from '../components/PageHeader'
 import { SearchField, listKeys } from '../components/SearchField';
 import { SubstanceRow } from '../components/SubstanceRow';
 import { rowBleed } from '../components/SettingsListItem';
-import { ChevronRight } from '../components/icons';
+import { Cake, ChevronRight } from '../components/icons';
 import { KindList } from './Browse';
 import { tr } from '../lib/i18n';
 
@@ -170,6 +170,14 @@ export function Home({ index, byId }: { index: IndexEntry[] | null; byId: Map<st
                     </section>
                 ) : (
                     <>
+                        {/* On a birthday, one button under the field to that
+                            person's page, as one-among.us does on its home. */}
+                        {isHuBirthday() && (
+                            <Link to={{ page: 'substance', id: HU_ID }} className="btn-secondary no-underline mt-6 gap-2">
+                                <Cake size={18} />
+                                {tr('Today is {0}’s birthday', { 0: huName() })}
+                            </Link>
+                        )}
                         {recentList.length > 0 ? (
                             <section className="mt-8">
                                 <div className="flex items-center justify-between mb-1">

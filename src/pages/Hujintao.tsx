@@ -1,15 +1,19 @@
 import { useEffect } from 'react';
 import { pushRecent, useSaved } from '../lib/store';
-import { HU_ID, HU_PICTURE, HU_PORTRAIT, huAliases, huName, huSections, huWhat } from '../lib/hujintao';
+import { HU_ID, HU_PICTURE, HU_PORTRAIT, huAliases, huName, huSections, huWhat, isHuBirthday } from '../lib/hujintao';
+import { sparkleFrom, toast } from '../lib/eggs';
 import PageHeader, { PAGE_COLUMN, headerAction, headerActionAccent } from '../components/PageHeader';
-import { Heart } from '../components/icons';
+import { Cake, Heart } from '../components/icons';
 import { tr } from '../lib/i18n';
 
 /* 胡锦涛's page, set out as 寻寻's is (pages/Xunxun.tsx) and so as a
    substance's: the name as the title with the heart to save it, the
    reading block with his portrait where the structure is drawn, what he is
    and what else he's called, then the sections (lib/hujintao.ts). The whole
-   portrait closes it, at the size it was given. No dose and nothing to log. */
+   portrait closes it, at the size it was given. No dose and nothing to log.
+
+   On his birthday, as one-among.us marks one on a person's page: a cake
+   beside the heart, and a tap on it says happy birthday. */
 
 export function Hujintao() {
     const saved = useSaved();
@@ -27,6 +31,21 @@ export function Hujintao() {
                 title={name}
                 backTo
                 actions={
+                    <>
+                    {isHuBirthday() && (
+                        <button
+                            type="button"
+                            className={`${headerAction} tap-target max-sm:w-9 max-sm:justify-center max-sm:px-0`}
+                            aria-label={tr('Happy birthday')}
+                            onClick={e => {
+                                sparkleFrom(e.currentTarget);
+                                toast(tr('Happy birthday, {0}', { 0: name }));
+                            }}
+                        >
+                            <Cake size={18} />
+                            <span className="max-sm:hidden">{tr('Happy birthday')}</span>
+                        </button>
+                    )}
                     <button
                         type="button"
                         className={`${isSaved ? headerActionAccent : headerAction} tap-target max-sm:w-9 max-sm:justify-center max-sm:px-0`}
@@ -37,6 +56,7 @@ export function Hujintao() {
                         <Heart size={18} fill={isSaved ? 'currentColor' : 'none'} />
                         <span className="max-sm:hidden">{isSaved ? tr('Saved', undefined, 'bookmark') : tr('Save', undefined, 'bookmark')}</span>
                     </button>
+                    </>
                 }
             />
 
