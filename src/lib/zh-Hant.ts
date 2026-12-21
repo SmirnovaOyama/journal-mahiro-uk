@@ -2577,6 +2577,7 @@ const zh: Record<string, string> = {
     'Today is {0}’s birthday': '今天是{0}的生日',
     'Happy birthday': '生日快樂',
     'Happy birthday, {0}': '{0}，生日快樂',
+    '寻寻’s and Hu Jintao’s pages have a Share button, as a substance’s page does.': '尋尋和胡錦濤的頁面和物質頁一樣有了分享按鈕',
 };
 
 export default zh;

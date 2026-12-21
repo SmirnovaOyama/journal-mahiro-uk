@@ -3,7 +3,8 @@ import { pushRecent, useSaved } from '../lib/store';
 import { HU_ID, HU_PICTURE, HU_PORTRAIT, huAliases, huName, huSections, huWhat, isHuBirthday } from '../lib/hujintao';
 import { sparkleFrom, toast } from '../lib/eggs';
 import PageHeader, { PAGE_COLUMN, headerAction, headerActionAccent } from '../components/PageHeader';
-import { Cake, Heart } from '../components/icons';
+import { Cake, Heart, Share } from '../components/icons';
+import { sharePage, substanceUrl } from '../lib/share';
 import { tr } from '../lib/i18n';
 
 /* 胡锦涛's page, set out as 寻寻's is (pages/Xunxun.tsx) and so as a
@@ -46,6 +47,15 @@ export function Hujintao() {
                             <span className="max-sm:hidden">{tr('Happy birthday')}</span>
                         </button>
                     )}
+                    <button
+                        type="button"
+                        className={`${headerAction} tap-target max-sm:w-9 max-sm:justify-center max-sm:px-0`}
+                        aria-label={tr('Share')}
+                        onClick={() => void sharePage(name, substanceUrl(HU_ID))}
+                    >
+                        <Share size={18} />
+                        <span className="max-sm:hidden">{tr('Share')}</span>
+                    </button>
                     <button
                         type="button"
                         className={`${isSaved ? headerActionAccent : headerAction} tap-target max-sm:w-9 max-sm:justify-center max-sm:px-0`}
