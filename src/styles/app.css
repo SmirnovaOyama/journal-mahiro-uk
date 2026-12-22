@@ -240,6 +240,21 @@
   pointer-events: auto;
 }
 
+/* The four seasons under a session's curves, when they're in colour: spring
+   green, blossom pink, summer gold, autumn red. The Android app's own. */
+:root {
+  --season-wind: #5ea94c;
+  --season-blossom: #e07ba3;
+  --season-cicadas: #d9a21e;
+  --season-leaves: #d2602f;
+}
+.dark {
+  --season-wind: #8fd37e;
+  --season-blossom: #f2a2c0;
+  --season-cicadas: #f0c75a;
+  --season-leaves: #f08a5b;
+}
+
 /* The timeline, in the hues of hrt's hormone chart. */
 .tl-grid {
   stroke: var(--chart-grid);

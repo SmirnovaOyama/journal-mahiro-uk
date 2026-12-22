@@ -1,5 +1,5 @@
 import { Roll } from './RollText';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useId, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { headerAction } from './PageHeader';
 import { Close, Expand } from './icons';
@@ -11,6 +11,8 @@ import { chartTop, clockTimes, loads, nightSpan, stackEnd, stackPieces, stackSta
 import { useScrub, yOnPieces, type Piece } from './scrub';
 import { tr } from '../lib/i18n';
 import { useFeature } from '../lib/features';
+import { useCurveShade } from '../lib/curve-shade';
+import { seasonLines, seasonsAlong } from '../lib/seasons';
 
 /* A session on one clock: each dose's curve from the time it was taken, in
    its substance's colour, drawn as the substance page draws one (Timeline):
@@ -18,6 +20,11 @@ import { useFeature } from '../lib/features';
    timing isn't documented is a dot on the baseline, not a guessed curve.
    A dose's curve is as tall as its amount is against the common dose (a
    light one lower, a strong one taller), within reason.
+
+   Under each curve its stages are the four seasons, each in lines of its own
+   (lib/seasons.ts), or a plain wash, or nothing, as Settings has it. While a
+   session is going on, its curves are inked as far as now and fainter from
+   there on, with a dot on each where it is now.
 
    Press and slide along it (or point at it) to read any moment: a cursor
    with the time, a point on each curve, and where each dose is then.
@@ -161,6 +168,8 @@ export function SessionChart({ doses, now, height = H0, corner, marks }: { doses
     const scrub = useScrub();
     // The dashed line for drugs of one kind is off until turned on in Settings.
     const together0 = useFeature('together');
+    const { shade, colourful } = useCurveShade();
+    const uid = useId().replace(/:/g, '');
     if (!doses.length) return null;
 
     // The span shown, each curve and the clock times are lib/curve.ts's, as
@@ -194,6 +203,19 @@ export function SessionChart({ doses, now, height = H0, corner, marks }: { doses
     const axis = clockTimes(night, plotW, x);
 
     const showNow = now >= start && now <= end;
+    // While it's going on, what is still ahead is drawn fainter.
+    const ahead = showNow && doses.some(d => d.course && now < d.time + d.course.over * MIN);
+    const dim = scrub.x === null ? 1 : 0.7;
+    const washOpacity = { seasons: 0.035, plain: 0.1, none: 0 }[shade] * dim;
+    // In a season's own colour a little stronger, so the lighter hues still read.
+    const linesOpacity = (colourful ? 0.5 : 0.34) * dim;
+    const linesOf = (ds: ChartDose[]) =>
+        shade !== 'seasons'
+            ? []
+            : seasonsAlong(ds)
+                  .map(([a, b, season]) => ({ season, from: x(a), to: Math.min(x(b), LEFT + plotW) }))
+                  .filter(l => l.to > l.from)
+                  .map(l => ({ ...l, d: seasonLines(l.season, l.from, l.to, TOP, BASE), color: colourful ? `var(--season-${l.season})` : undefined }));
     // In the order taken: each dose's turn to be drawn.
     const order = new Map([...doses].sort((a, b) => a.time - b.time).map((d, k) => [d.id, k * STAGGER]));
     const landed = (doses.length - 1) * STAGGER + DRAW_MS * 0.7;
@@ -233,6 +255,14 @@ export function SessionChart({ doses, now, height = H0, corner, marks }: { doses
                 {[0, 0.5, 1].map(l => (
                     <line key={l} x1={LEFT} x2={LEFT + plotW} y1={y(l)} y2={y(l)} className="tl-grid" />
                 ))}
+                {ahead && (
+                    <defs>
+                        <mask id={`ahead-${uid}`} maskUnits="userSpaceOnUse" x={-20} y={-50} width={W + 40} height={H + 100}>
+                            <rect x={-20} y={-50} width={x(now) + 20} height={H + 100} fill="#fff" />
+                            <rect x={x(now)} y={-50} width={W + 20 - x(now)} height={H + 100} fill="#fff" fillOpacity={0.42} />
+                        </mask>
+                    </defs>
+                )}
                 {/* What's drawn on the grid, apart from it: the intro fades this
                     away and leaves the grid standing when it moves to the next night. */}
                 <g className="session-drawing">
@@ -243,13 +273,16 @@ export function SessionChart({ doses, now, height = H0, corner, marks }: { doses
                                 {clock(t)}
                             </text>
                         ))}
+                    <g mask={ahead ? `url(#ahead-${uid})` : undefined}>
                     {groups.map(ds =>
                         ds.some(d => d.course) ? (
                             <DrawnCurve
                                 key={ds[0].id}
                                 d={path(pieces(ds))}
                                 color={ds[0].color}
-                                fillOpacity={cx === null ? 0.1 : 0.07}
+                                fillOpacity={washOpacity}
+                                lines={linesOf(ds)}
+                                linesOpacity={linesOpacity}
                                 delay={(order.get(ds[0].id) ?? 0) + 60}
                                 height={H}
                             />
@@ -270,6 +303,7 @@ export function SessionChart({ doses, now, height = H0, corner, marks }: { doses
                             style={{ animationDelay: `${landed}ms` }}
                         />
                     ))}
+                    </g>
                     {doses.map(d => (
                         <circle
                             key={`dot-${d.id}`}
@@ -299,6 +333,11 @@ export function SessionChart({ doses, now, height = H0, corner, marks }: { doses
                     {showNow && (
                         <g className="chart-appear" style={{ animationDelay: `${landed}ms` }} visibility={cx === null ? 'visible' : 'hidden'}>
                             <line x1={x(now)} x2={x(now)} y1={TOP} y2={BASE} className="tl-now" />
+                            {/* Where each is now, on its own curve: read without a finger on it. */}
+                            {groups.map(ds => {
+                                const cy = ds.some(d => d.course) ? yOnPieces(pieces(ds), x(now)) : null;
+                                return cy === null ? null : <circle key={ds[0].id} cx={x(now)} cy={cy} r={5} fill={ds[0].color} stroke="var(--bg)" strokeWidth={2} />;
+                            })}
                             <text x={x(now)} y={TOP - 2} textAnchor={x(now) > LEFT + plotW - 30 ? 'end' : 'middle'} className="tl-axis">
                                 {tr('now')}
                             </text>

@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { usePixelCats, type CatStyle } from '../contexts/PixelCatContext';
 import { useChristmas, type ChristmasParts } from '../lib/season';
 import { setMarkStyle, useMarkStyle, type MarkStyle } from '../lib/session-mark';
+import { setCurveColourful, setCurveShade, useCurveShade, type CurveShade } from '../lib/curve-shade';
 import { setCnDosesShown, useCnDosesShown } from '../lib/cnDoses';
 import { SessionMark } from '../components/SessionMark';
 import PixelCat from '../components/PixelCat';
@@ -15,6 +16,8 @@ import { rowBleed, settingsSection } from '../components/SettingsListItem';
 import Switch from '../components/Switch';
 import Tabs, { useSwitchAnimation } from '../components/Tabs';
 import Tick from '../components/Tick';
+import { SessionChart } from '../components/SessionChart';
+import type { Course } from '../lib/time';
 import { DangerAsk } from '../components/DangerAsk';
 import { ChevronRight, Database, External, General, Info } from '../components/icons';
 import { showOnboardingAgain } from './Onboarding';
@@ -150,9 +153,22 @@ const CAT_STYLE_SWATCHES: { id: CatStyle; background: string }[] = [
     { id: 'pink', background: 'var(--pixel-pink)' },
 ];
 
+/** A session's chart with one made-up dose, to see the choice on: every
+ *  stage of it wide enough to read, and no session of the reader's own. */
+const SAMPLE_COURSE: Course = { firstEffects: 45, peakStart: 120, peakEnd: 240, over: 420, afterEnd: null, total: null, spans: {} };
+function CurveSample() {
+    const [now] = useState(() => Date.now());
+    return (
+        <div className="mb-2" aria-hidden="true">
+            <SessionChart doses={[{ id: 'sample', time: now - 200 * 60_000, color: PALETTE[0], course: SAMPLE_COURSE, strength: 1 }]} now={now} />
+        </div>
+    );
+}
+
 export function Settings({ sub }: { sub?: SettingsSub }) {
     const { choice, setChoice } = useTheme();
     const markStyle = useMarkStyle();
+    const { shade, colourful } = useCurveShade();
     const cnDoses = useCnDosesShown();
     const { showCats, setShowCats, catStyle, setCatStyle } = usePixelCats();
     const christmas = useChristmas();
@@ -219,6 +235,8 @@ export function Settings({ sub }: { sub?: SettingsSub }) {
             mono: tr('Black & white'),
         })[c];
 
+    const shadeLabel = (s: CurveShade) => ({ seasons: tr('Four seasons'), plain: tr('Plain shading'), none: tr('Off') })[s];
+
     const open = (s: SettingsSub) => go({ page: 'settings', sub: s });
     const cats: { id: Cat; label: string; Icon: React.ElementType; hint: string }[] = [
         {
@@ -247,6 +265,7 @@ export function Settings({ sub }: { sub?: SettingsSub }) {
                         value={themeLabel(choice)}
                         onClick={() => open('appearance')}
                     />
+                    <NavRow label={tr('Under the curves')} value={shadeLabel(shade)} onClick={() => open('curves')} />
                     {/* Drawn as they'd look, so the choice is seen rather than named. */}
                     <div className={`${rowBase} cursor-default`}>
                         <span className={rowLabel}>{tr('Session marks')}</span>
@@ -600,6 +619,38 @@ export function Settings({ sub }: { sub?: SettingsSub }) {
                             <Tick on={current === value} />
                         </button>
                     ))}
+                </div>
+            </div>
+        );
+    }
+
+    // What is under a session's curves, the same way, with how it looks above.
+    if (sub === 'curves') {
+        return (
+            <div className="relative space-y-4 md:pb-32">
+                <PageHeader backTo title={tr('Under the curves')} />
+                <div className={PAGE_COLUMN}>
+                    <CurveSample />
+                    {(['seasons', 'plain', 'none'] as CurveShade[]).map(value => (
+                        <button
+                            key={value}
+                            onClick={() => setCurveShade(value)}
+                            aria-pressed={shade === value}
+                            className="w-full flex items-center justify-between py-4 border-b-(length:--hairline) border-[var(--border)] last:border-b-0 text-start"
+                        >
+                            <span className={`text-sm ${shade === value ? 'font-semibold text-[var(--text)]' : 'text-[var(--text)]'}`}>{shadeLabel(value)}</span>
+                            <Tick on={shade === value} />
+                        </button>
+                    ))}
+                    {/* Only the seasons have colours of their own to be drawn in. */}
+                    {shade === 'seasons' && (
+                        <SwitchRow
+                            label={tr('Colourful')}
+                            desc={tr('Each season in its own colour: spring green, blossom pink, summer gold, autumn red.')}
+                            checked={colourful}
+                            onChange={setCurveColourful}
+                        />
+                    )}
                 </div>
             </div>
         );

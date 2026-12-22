@@ -33,6 +33,7 @@ export function StackedBars({
     what = tr('Sessions over time'),
     empty = tr('Nothing logged'),
     onRead,
+    tall = false,
 }: {
     buckets: Bucket[];
     names: (key: string) => string;
@@ -43,6 +44,8 @@ export function StackedBars({
     /** Someone else shows the column read, in place of the line above the
      *  chart: the page's own number and list read it instead. */
     onRead?: (k: number | null) => void;
+    /** Taller, where it is the page's main chart. */
+    tall?: boolean;
 }) {
     const [sel, setSel] = useState<number | null>(null);
     useEffect(() => onRead?.(sel), [sel]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -111,7 +114,7 @@ export function StackedBars({
                 aria-valuemax={buckets.length - 1}
                 aria-valuenow={sel ?? undefined}
                 aria-valuetext={b ? `${b.span}, ${count(b.total)}` : undefined}
-                className="flex items-end -mx-[1.5px] h-28 cursor-pointer rounded-[4px] outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-ink)]"
+                className={`flex items-end -mx-[1.5px] ${tall ? 'h-34' : 'h-28'} cursor-pointer rounded-[4px] outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-ink)]`}
                 style={{ touchAction: 'pan-y' }}
                 onPointerDown={e => {
                     pressing.current = true;

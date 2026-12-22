@@ -2591,6 +2591,15 @@ const zh: Record<string, string> = {
     '3,4-MD-PCPy, also written MDPCPY, has a page: a new dissociative, with the dose, the times and the binding figures FreeODwiki gives it, and a note at every turn that the reports behind them are few.': '3,4-MD-PCPy（也写作 MDPCPY）有了自己的页面：一种新的解离剂，剂量、时长与受体结合数据都来自 FreeODwiki，页面上也逐处说明这些数据背后的报告极少',
     'Amantadine’s page has the same warning about dizziness, from its FDA label.': '金刚烷胺的页面也加上了同样的头晕警告，出自美国 FDA 药品说明书',
     'Hu Jintao’s page has a lollipop to give him beside what else he’s called, as 寻寻’s does, one a day, with its own count.': '胡锦涛的页面和寻寻的一样，在别名旁边有一根棒棒糖可以送给他，每天一根，单独计数',
+    // lib/curve-shade.ts, pages/Settings.tsx, pages/Updates.tsx
+    'Under the curves': '曲线下方',
+    'Four seasons': '四季',
+    'Plain shading': '平涂',
+    'Colourful': '彩色',
+    'Each season in its own colour: spring green, blossom pink, summer gold, autumn red.': '每个季节用自己的颜色：春绿、樱粉、夏金、秋红',
+    'Under each curve of a session, its stages are drawn as the four seasons, each in lines of its own. Settings, General, Under the curves has a plain shading, none, or each season in its own colour.': '场次图表的曲线下方，每个阶段按四季各用自己的线条画出，在“设置”的“一般”里打开“曲线下方”，可以改成平涂、关闭，或让每个季节用自己的颜色',
+    'While a session is going on, its chart is drawn fainter after now, with a dot on each curve where it is now, and Overview’s chart has the feelings you noted.': '场次进行中时，图表在现在之后的部分画得更淡，每条曲线上有一个圆点标出现在的位置，概览的图表也会显示您记下的感受',
+    'On Overview, the sessions chart is taller.': '概览的场次图表变高了',
 };
 
 export default zh;
