@@ -1,4 +1,5 @@
 import { useId, useLayoutEffect, useRef } from 'react';
+import type { Season } from '../lib/seasons';
 
 /* A dose's curve, drawn on as a pen would: left to right along the clock,
    quick through the middle and slowing as it lands, with the wash under it
@@ -52,6 +53,8 @@ export function DrawnCurve({
     d,
     color,
     fillOpacity,
+    lines = [],
+    linesOpacity = 1,
     delay = 0,
     height,
 }: {
@@ -59,6 +62,10 @@ export function DrawnCurve({
     d: string;
     color: string;
     fillOpacity: number;
+    /** Lines under the curve, a stretch of it at a time (lib/seasons.ts):
+     *  each from x `from` to `to`, in the curve's colour unless given one. */
+    lines?: { season: Season; from: number; to: number; d: string; color?: string }[];
+    linesOpacity?: number;
     /** When to start, ms after it appears: doses in the order taken. */
     delay?: number;
     /** The chart's height, for the cuts. */
@@ -149,11 +156,31 @@ export function DrawnCurve({
                 {cut(sharpCut, 'cs')}
                 {cut(streakCut, 'ck')}
                 {cut(washCut, 'cw')}
+                {lines.length > 0 && (
+                    <clipPath id={`cu-${uid}`}>
+                        <path d={`${d} Z`} />
+                    </clipPath>
+                )}
+                {lines.map((l, k) => (
+                    <clipPath key={k} id={`cl${k}-${uid}`}>
+                        <rect x={l.from} y={-50} width={Math.max(0, l.to - l.from)} height={height + 100} />
+                    </clipPath>
+                ))}
                 <filter id={`mb-${uid}`} x="-50%" y="-20%" width="200%" height="140%">
                     <feGaussianBlur ref={blur} stdDeviation="0 0" />
                 </filter>
             </defs>
             <path d={`${d} Z`} fill={color} opacity={fillOpacity} stroke="none" clipPath={`url(#cw-${uid})`} />
+            {/* Uncovered with the wash, cut to under the curve, each stretch to its own part of it. */}
+            {lines.length > 0 && (
+                <g clipPath={`url(#cw-${uid})`} opacity={linesOpacity}>
+                    <g clipPath={`url(#cu-${uid})`} fill="none" strokeWidth={1.1}>
+                        {lines.map((l, k) => (
+                            <path key={k} d={l.d} stroke={l.color ?? color} clipPath={`url(#cl${k}-${uid})`} data-season={l.season} />
+                        ))}
+                    </g>
+                </g>
+            )}
             <path ref={line} {...stroke} clipPath={`url(#cs-${uid})`} />
             {/* The streak: cut first, then blurred, so it has no hard edge. */}
             <g ref={streak} filter={`url(#mb-${uid})`}>

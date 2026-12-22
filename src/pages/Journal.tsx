@@ -617,6 +617,7 @@ function JournalHome({ index, byId, view, selected }: { index: IndexEntry[] | nu
     const latest = sessions[0];
     const details = useDetails(latest ? latest.ingestions : [], byId);
     const live = latest && !sessionOver(latest, details, now) ? latest : null;
+    const liveFelt = useSessionFeels(live ?? undefined, sessions);
     const color = (s: string) => colorOf(data, s);
     // The log as a list, a calendar (components/JournalCalendar.tsx) or a
     // map, kept on this device (lib/journal-look.ts).
@@ -642,7 +643,7 @@ function JournalHome({ index, byId, view, selected }: { index: IndexEntry[] | nu
                 <SessionRow s={live} data={data} byId={byId} now={now} />
             </div>
             <div className="mt-3">
-                <SessionChart doses={chartDoses(live, details, color)} now={now} />
+                <SessionChart doses={chartDoses(live, details, color)} now={now} marks={liveFelt} />
                 <ChartCaption doses={chartDoses(live, details, color)} now={now} />
                 <AlcoholLine s={live} now={now} />
                 <ParacetamolLine doses={live.ingestions} now={now} />
@@ -1542,7 +1543,7 @@ function Stats({ byId, now }: { byId: Map<string, IndexEntry>; now: number }) {
                     />
                 </p>
                 <div className="mt-5">
-                    <StackedBars buckets={buckets} names={k => rows.find(([x]) => x === k)?.[1].name ?? k} onRead={setRead} />
+                    <StackedBars buckets={buckets} names={k => rows.find(([x]) => x === k)?.[1].name ?? k} onRead={setRead} tall />
                 </div>
             </section>
 
@@ -1577,7 +1578,7 @@ function Stats({ byId, now }: { byId: Map<string, IndexEntry>; now: number }) {
                                         </span>
                                         {pct !== null && <ToleranceRing pct={pct} />}
                                     </span>
-                                    <span className={`mt-3 flex items-baseline gap-1.5 transition-colors duration-300 ${n ? on : muted}`}>
+                                    <span className={`mt-auto flex items-baseline gap-1.5 pt-3 transition-colors duration-300 ${n ? on : muted}`}>
                                         <span className="font-display font-light text-[2rem] leading-none tracking-[-0.03em] tabular-nums">
                                             <Odometer value={n} decimals={0} places={String(n).length} bounce />
                                         </span>
