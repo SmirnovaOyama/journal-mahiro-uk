@@ -2587,6 +2587,7 @@ const zh: Record<string, string> = {
     'There is an Android version to try: Settings, About, has the link to download it.': '可以试试我们的 Android 版本了，下载链接在“设置”的“关于”里',
     'On Overview, the chart’s bars are slimmer.': '概览图表的长条变细了',
     'On Overview, when you switch between 30 days, 12 months and All, each substance’s dots glide to their new places and the card eases to its new height, instead of jumping between one row and two.': '在概览切换 30 天、12 个月和全部时，每张物质卡片的圆点会滑到新的位置，卡片也平滑过渡到新的高度，不再在一行和两行之间突然跳动',
+    'Opening the site, or the app on your Home Screen, now shows its picture over a small curve that writes itself until the first page is ready, instead of a blank page. With a lock or a plain name on, only the curve shows.': '打开网站或主屏幕上的应用时，第一页准备好之前会显示网站头像和一条逐渐画出的小曲线，不再是一片空白；开启锁定或换了显示名称时只显示曲线',
     '3,4-MD-PCPy, also written MDPCPY, has a page: a new dissociative, with the dose, the times and the binding figures FreeODwiki gives it, and a note at every turn that the reports behind them are few.': '3,4-MD-PCPy（也写作 MDPCPY）有了自己的页面：一种新的解离剂，剂量、时长与受体结合数据都来自 FreeODwiki，页面上也逐处说明这些数据背后的报告极少',
     'Amantadine’s page has the same warning about dizziness, from its FDA label.': '金刚烷胺的页面也加上了同样的头晕警告，出自美国 FDA 药品说明书',
     'Hu Jintao’s page has a lollipop to give him beside what else he’s called, as 寻寻’s does, one a day, with its own count.': '胡锦涛的页面和寻寻的一样，在别名旁边有一根棒棒糖可以送给他，每天一根，单独计数',
