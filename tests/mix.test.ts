@@ -70,7 +70,6 @@ const AT_LEAST: [string, string, Verdict][] = [
     ['mianserin', 'escitalopram', 'Unsafe'],
     ['mianserin', 'hydroxyzine', 'Unsafe'],
     ['mianserin', 'amiodarone', 'Unsafe'],
-    ['mianserin', 'droperidol', 'Unsafe'],
     ['lithium', 'lsd', 'Dangerous'],
     ['tramadol', 'alcohol', 'Dangerous'],
     ['cocaine', 'alcohol', 'Caution'],
@@ -340,7 +339,10 @@ test('mianserin warnings survive partial loading and agree with the catalogue pa
             assert.ok(RANK[check(a, b, false).verdict] >= RANK.Unsafe, `${a} + ${b} without details`);
     }
     assert.equal(check('mianserin', 'phenelzine').source, 'UK SmPC');
-    assert.equal(check('mianserin', 'droperidol').source, 'ANSM');
+    assert.equal(check('mianserin', 'quinidine').source, 'ANSM');
+    // The French label doesn't name droperidol, so it isn't given as the source.
+    assert.equal(check('mianserin', 'droperidol').verdict, 'Unsafe');
+    assert.equal(check('mianserin', 'droperidol').source, 'AI');
 });
 
 test('a page’s Mixing covers the chart, families read as one', () => {
