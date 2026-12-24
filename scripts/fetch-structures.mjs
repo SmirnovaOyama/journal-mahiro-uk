@@ -384,7 +384,8 @@ for (const e of index) {
         name = e.name;
     } else if (prevCid) cid = prevCid;
     else {
-        for (const n of [e.name, e.id, ...e.aliases.split(',').map(x => x.trim())].filter(Boolean).slice(0, 4)) {
+        // A curated profile added above has no aliases.
+        for (const n of [e.name, e.id, ...(e.aliases ?? '').split(',').map(x => x.trim())].filter(Boolean).slice(0, 4)) {
             cid = await cidByName(n);
             await sleep(220);
             if (cid) break;

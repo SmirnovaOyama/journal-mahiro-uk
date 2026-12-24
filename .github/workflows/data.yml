@@ -48,6 +48,13 @@ jobs:
 
       - run: npm ci
 
+      # scripts/shapes.py works out the 3D shapes with RDKit.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: pip install rdkit
+
       - name: Fetch and write the data
         env:
           GTP_API_KEY: ${{ secrets.GTP_API_KEY }}
