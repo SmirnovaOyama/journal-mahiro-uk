@@ -15,6 +15,8 @@ import { CAFFEINE_TOLERANCE, TOLERANCE_WARNINGS } from './lib/caffeine-tolerance
 import { GABAPENTIN_LABEL_WARNINGS } from './lib/gabapentin-label.mjs';
 import { READER_WARNINGS } from './lib/reader-warnings.mjs';
 import { withExtendedRelease } from './lib/extended-release.mjs';
+import { asSourced } from './lib/dose-levels.mjs';
+import { withLabelDoses } from './lib/label-doses.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -482,7 +484,10 @@ function buildDoseRowFromPW(roa) {
         : `Bioavailability ${formatNum(bio.min)}–${formatNum(bio.max)}%`
       : 'PsychonautWiki ladder';
 
-  return {
+  const given = new Set(['light', 'common', 'strong'].filter((k) => d[k]?.min != null || d[k]?.max != null));
+  if (d.heavy != null) given.add('heavy');
+
+  return asSourced({
     roa: capitalizeRoa(roa.name),
     bioavailability,
     source: 'PsychonautWiki',
@@ -501,7 +506,7 @@ function buildDoseRowFromPW(roa) {
       strong: [Number(formatNum(strongMin)), Number(formatNum(strongMax))],
       heavy: [Number(formatNum(heavyMin)), Number(formatNum(domainMax * 0.96))],
     },
-  };
+  }, given);
 }
 
 function buildDoseRowsFromTripSit(formattedDose) {
@@ -529,7 +534,9 @@ function buildDoseRowsFromTripSit(formattedDose) {
     const domainMax = Math.max(heavyLo * 1.35, hi * 2.2);
     const commonEst = Number(((lo + hi) / 2).toFixed(lo < 5 ? 2 : 0));
 
-    rows.push({
+    const given = new Set(Object.entries({ light: lightP, common: commonP, strong: strongP, heavy: heavyP }).filter(([, p]) => p).map(([k]) => k));
+
+    rows.push(asSourced({
       roa: capitalizeRoa(roaRaw),
       bioavailability: 'TripSit reference',
       source: 'TripSit',
@@ -548,7 +555,7 @@ function buildDoseRowsFromTripSit(formattedDose) {
         strong: [Number(formatNum(strongLo)), Number(formatNum(strongHi))],
         heavy: [Number(formatNum(heavyLo)), Number(formatNum(domainMax * 0.96))],
       },
-    });
+    }, given));
   }
   return rows;
 }
@@ -2014,7 +2021,8 @@ async function main() {
   const indexEntries = [];
 
   for (const entry of allEntries) {
-    const { _richness, ...clean } = entry;
+    // Six medicines have their label's doses (scripts/lib/label-doses.mjs).
+    const { _richness, ...clean } = withLabelDoses(entry);
     await fs.writeFile(
       path.join(SUB_DIR, `${clean.id}.json`),
       JSON.stringify(clean),
@@ -2031,7 +2039,7 @@ async function main() {
       form: clean.form,
       status: clean.status,
       chemicalClass: clean.chemicalClass || '',
-      primaryBand: primaryDose
+      primaryBand: primaryDose?.band
         ? {
             low: primaryDose.band.low,
             high: primaryDose.band.high,
