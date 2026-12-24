@@ -456,6 +456,18 @@ function inferForm(id, name, category, roas, pwChem = []) {
   return 'capsule';
 }
 
+/** Slips in what PsychonautWiki's API gives, by substance and route. Its
+ *  tizanidine is in μg with a threshold of 25, where the page itself has mg
+ *  and 0.25, as the drug's label does (tablets of 2 and 4 mg). */
+const PW_DOSE_SLIPS = {
+  'tizanidine|oral': { units: 'mg', threshold: 0.25 },
+};
+
+function mendedRoa(id, roa) {
+  const fix = PW_DOSE_SLIPS[`${id}|${roa.name?.toLowerCase()}`];
+  return fix && roa.dose ? { ...roa, dose: { ...roa.dose, ...fix } } : roa;
+}
+
 function buildDoseRowFromPW(roa) {
   const d = roa.dose;
   if (!d || !d.units) return null;
@@ -1637,7 +1649,7 @@ async function main() {
     }
     if (pw) matchedPwKeys.add(normKey(pw.name));
 
-    const pwDoseRows = (pw?.roas || []).map(buildDoseRowFromPW).filter(Boolean);
+    const pwDoseRows = (pw?.roas || []).map((roa) => buildDoseRowFromPW(mendedRoa(id, roa))).filter(Boolean);
     const tsDoseRows = buildDoseRowsFromTripSit(ts.formatted_dose);
 
     // Combine doseRows without duplicating same ROA + source
@@ -1862,7 +1874,7 @@ async function main() {
 
     const preferSub = /lsd|-lad|nbome|nboh/i.test(`${id} ${pw.name}`);
     const doseRows = (pw.roas || [])
-      .map(buildDoseRowFromPW)
+      .map((roa) => buildDoseRowFromPW(mendedRoa(id, roa)))
       .filter(Boolean)
       .sort((a, b) => roaPriority(a.roa, preferSub) - roaPriority(b.roa, preferSub));
     const durationRows = buildDurationRowsFromPW(pw.roas || []).sort(

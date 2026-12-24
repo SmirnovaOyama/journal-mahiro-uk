@@ -16,7 +16,7 @@ interface Day {
 const days = (): Day[] => [
     {
         date: '2026-12-23',
-        lines: [tr('Ibuprofen, naproxen, paracetamol, aspirin, citalopram and naloxone show the doses on their labels, instead of levels from Light to Heavy.'), tr('Where a source gives no dose above Common, the dose ruler stops there and says so, instead of showing Strong, Heavy and Extreme it had worked out itself. PMMA and ibogaine are two of these.'), tr('Where Oyama works out one of a substance’s levels because its source leaves it out, the lines under the dose ruler name that level.'), tr('4-HO-MPMI and DOiP no longer call an ordinary dose “Below threshold”: their threshold is in μg and was read as mg.')],
+        lines: [tr('Tizanidine’s doses are in mg, as they should be: they were shown in μg, a thousand times too small.'), tr('Ibuprofen, naproxen, paracetamol, aspirin, citalopram and naloxone show the doses on their labels, instead of levels from Light to Heavy.'), tr('Where a source gives no dose above Common, the dose ruler stops there and says so, instead of showing Strong, Heavy and Extreme it had worked out itself. PMMA and ibogaine are two of these.'), tr('Where Oyama works out one of a substance’s levels because its source leaves it out, the lines under the dose ruler name that level.'), tr('4-HO-MPMI and DOiP no longer call an ordinary dose “Below threshold”: their threshold is in μg and was read as mg.')],
     },
     {
         date: '2026-12-22',

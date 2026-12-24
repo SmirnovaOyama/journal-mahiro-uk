@@ -2595,6 +2595,7 @@ const zh: Record<string, string> = {
     'Memantine’s page has a warning that it commonly causes dizziness, from its FDA label.': '美金剛的頁面加上了一條警告：它很容易引起頭暈，出自美國 FDA 藥品說明書',
     'There is an Android version to try: Settings, About, has the link to download it.': '可以試試我們的 Android 版本了，下載連結在「設定」的「關於」裡',
     'On Overview, the chart’s bars are slimmer.': '概覽圖表的長條變細了',
+    'Tizanidine’s doses are in mg, as they should be: they were shown in μg, a thousand times too small.': '替扎尼定的劑量單位更正為 mg，先前誤標為 μg，差了一千倍',
     'Ibuprofen, naproxen, paracetamol, aspirin, citalopram and naloxone show the doses on their labels, instead of levels from Light to Heavy.': '布洛芬、萘普生、乙醯胺酚、阿斯匹靈、西酞普蘭和納洛酮改為顯示說明書上的劑量，不再分輕度到重度',
     'Where a source gives no dose above Common, the dose ruler stops there and says so, instead of showing Strong, Heavy and Extreme it had worked out itself. PMMA and ibogaine are two of these.': '來源沒有給出高於中度的用量時，劑量尺就到此為止並加以說明，不再顯示自行推算的強烈、重度和超重度，PMMA 和伊波加因即是如此',
     'Where Oyama works out one of a substance’s levels because its source leaves it out, the lines under the dose ruler name that level.': '來源缺少某一級、由 Oyama 推算時，劑量尺下方會寫明是哪一級',

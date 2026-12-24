@@ -52,8 +52,12 @@ test('a threshold is read in its row’s unit', () => {
     assert.equal(bandOf(row('4-ho-mpmi'), 0.6), 'threshold');
     assert.equal(bandOf(row('4-ho-mpmi'), 0.3), 'below');
     assert.equal(bandOf(row('doip'), 2), 'common');
-    // Its source's threshold, 25 μg, is above its own Heavy.
-    assert.equal(bandOf(row('tizanidine'), 4.5), 'common');
+});
+
+test('tizanidine is in mg, though its source’s API says μg', () => {
+    const tizanidine = row('tizanidine');
+    assert.deepEqual([tizanidine.unit, tizanidine.threshold, tizanidine.common], ['mg', '0.25 mg', '4–5 mg']);
+    assert.equal(bandOf(tizanidine, 4), 'common');
 });
 
 test('a level shown is its source’s, or named as worked out', () => {
@@ -68,9 +72,9 @@ test('a level shown is its source’s, or named as worked out', () => {
 test('the index gives each one’s first dose', () => {
     const index = JSON.parse(fs.readFileSync(path.join(DATA, 'index.json'), 'utf8')) as IndexEntry[];
     const byId = new Map(details.map(d => [d.id, d]));
-    for (const id of ['ibuprofen', 'apap', 'naloxone', 'pmma', 'valerylfentanyl']) {
+    for (const id of ['ibuprofen', 'apap', 'naloxone', 'pmma', 'valerylfentanyl', 'tizanidine']) {
         const first = byId.get(id)!.doseRows[0];
         const band = index.find(e => e.id === id)!.primaryBand;
-        assert.deepEqual(band && [band.low, band.high, band.roa], first.band ? [first.band.low, first.band.high, first.roa] : null, id);
+        assert.deepEqual(band && [band.low, band.high, band.roa, band.unit], first.band ? [first.band.low, first.band.high, first.roa, first.unit] : null, id);
     }
 });
