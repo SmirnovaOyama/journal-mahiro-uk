@@ -123,6 +123,20 @@ test('a long half-life-only curve caps its nightSpan contribution at 12 hours', 
     assert.equal(longSpan.end, docEnd + (docEnd - longSpan.start) * 0.06);
 });
 
+test('now stays on the chart while a half-life-only dose is still at work', () => {
+    const desven = halfLifeCourse({ halfLife: '11 h' })!;
+    const d = dose(t0, { course: desven });
+    const at = (h: number) => t0 + h * 60 * MIN;
+    for (const h of [3, 14, 20, 30]) {
+        const { start, end } = nightSpan([d], at(h));
+        assert.ok(at(h) >= start && at(h) <= end, `now at ${h} h is off the chart`);
+    }
+    // Never past 36 hours, and once the dose is over the chart is its own length again.
+    const { start, end } = nightSpan([d], at(40));
+    assert.equal(end, start + 36 * 60 * MIN);
+    assert.equal(nightSpan([d], at(46)).end, nightSpan([d], null).end);
+});
+
 test('clipPieces and stackPieces(until) stop a long curve at the right edge without distorting it', () => {
     const desven = halfLifeCourse({ halfLife: '11 h' })!;
     const d = dose(t0, { course: desven });

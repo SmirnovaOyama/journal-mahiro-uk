@@ -24,7 +24,9 @@ const MAX_HALF_LIFE_SPAN = 12 * 60;
 
 /** The time a night is shown over: from a quarter of an hour before its
  *  first dose to a little after its last curve lands, and to "now" if
- *  that's in it or just after. `now` null leaves now out of it. */
+ *  that's in it, just after, or while any dose is still at work (a
+ *  half-life-only curve runs on past its 12 hours). `now` null leaves now
+ *  out of it. */
 export function nightSpan(doses: CurveDose[], now: number | null): { first: number; start: number; end: number } {
     const first = Math.min(...doses.map(d => d.time));
     const ends = doses.map(d => {
@@ -36,8 +38,9 @@ export function nightSpan(doses: CurveDose[], now: number | null): { first: numb
     // A little room after the last curve lands, so it doesn't run into the edge.
     end += (end - start) * 0.06;
     if (now !== null) {
-        // Now inside the night, or just after it: show it.
-        if (now > start && now < end + 3 * 3600_000) end = Math.max(end, now + 20 * MIN);
+        // Now inside the night, just after it, or with a dose still at work: show it.
+        const atWork = doses.some(d => d.course && now >= d.time && now < d.time + d.course.over * MIN);
+        if (now > start && (atWork || now < end + 3 * 3600_000)) end = Math.max(end, now + 20 * MIN);
     }
     end = Math.min(end, start + 36 * 3600_000);
     if (now !== null && now < start) start = Math.min(start, now);
