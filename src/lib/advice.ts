@@ -3,6 +3,7 @@ import { courseForDose, latestOf, type Course } from './time';
 import { alcoholGrams, bloodAlcohol } from './alcohol';
 import { getWeight } from './store';
 import { mianserinWithMaoi } from './traits';
+import { wordingOf } from './wording';
 import { SESSION_GAP, historyOf, sessionsOf, type Ingestion, type JournalData, type Session } from './journal';
 
 /* What the journal says back, worked out from what's in it. Nothing here
@@ -288,13 +289,13 @@ export function lastTaken(list: Ingestion[], id: string, detail: Detail | null |
  *  doesn't hold a session open past `hold` minutes, 12 hours, or a medicine
  *  taken daily would make one session of every day. */
 export function sessionEnd(s: Session, details: Record<string, Detail>, hold = 720) {
-    return Math.max(
-        ...s.ingestions.map(i => {
-            const c = courseIn(s, i, details);
-            const latest = c ? latestOf(c) : 360;
-            return i.time + (c?.fromHalfLife ? Math.min(latest, hold) : latest) * 60_000;
-        }),
-    );
+    return Math.max(...s.ingestions.map(i => doseEnd(s, i, details, hold)));
+}
+
+function doseEnd(s: Session, i: Ingestion, details: Record<string, Detail>, hold = 720) {
+    const c = courseIn(s, i, details);
+    const latest = c ? latestOf(c) : 360;
+    return i.time + (c?.fromHalfLife ? Math.min(latest, hold) : latest) * 60_000;
 }
 
 /** Whether a session is over at `t`: everything in it has ended, as each
@@ -303,3 +304,65 @@ export function sessionEnd(s: Session, details: Record<string, Detail>, hold = 7
 export function sessionOver(s: Session, details: Record<string, Detail>, t: number) {
     return t >= sessionEnd(s, details);
 }
+
+/* ── what's going on now ────────────────────────────────────────────── */
+
+/** How far back a dose can still be going on: the longest any lasts,
+ *  estradiol cypionate injected, is two weeks. */
+export const GOING_DAYS = 15;
+
+export interface Going {
+    session: Session;
+    /** Its doses to show. */
+    doses: Ingestion[];
+    /** The newest session, with all of them; else only what's still active. */
+    whole?: boolean;
+}
+
+/** The sessions still going on at `now`, the newest first. A dose is logged as
+ *  a new session of its own unless it's added to one, so what was taken before
+ *  can still be at work beside it.
+ *
+ *  The newest that has begun, or begins within the hour, is there with all its
+ *  doses until it's over. Of one before it, only what's still active, with
+ *  every dose of it. Not what's always there and isn't felt: a medicine on the
+ *  daily list, a hormone, heart medicine or vitamin, water, sugar. An injection
+ *  that lasts two weeks would keep something "going on" all the time.
+ *
+ *  `known`: whether it's known yet how long a session's doses last. Until it
+ *  is, one that came before isn't counted, and one that seems to be over isn't
+ *  passed over for them. With nothing going on, one logged for later. */
+export function goingOn(
+    sessions: Session[], details: Record<string, Detail>, now: number,
+    known: (s: Session) => boolean = () => true, daily: ReadonlySet<string> = new Set(),
+): Going[] {
+    const begun = sessions.filter(s => s.start <= now + HOUR && now - s.end < GOING_DAYS * DAY);
+    const [newest, ...before] = begun;
+    const whole = (s?: Session) => (s && !sessionOver(s, details, now) ? [{ session: s, doses: s.ingestions, whole: true }] : []);
+    if (!newest) return whole(sessions[0]);
+    const out: Going[] = whole(newest);
+    if (!out.length && !known(newest)) return out;
+    const always = (id: string) => {
+        const d = details[id];
+        const w = wordingOf(d);
+        return daily.has(id) || w === 'absorb' || w === 'sugar' || (w === 'level' && d.category !== 'Antidepressant' && d.category !== 'Antipsychotic');
+    };
+    for (const s of before) {
+        if (!known(s)) continue;
+        const active = new Set(s.ingestions.filter(i => !always(i.substance) && now < doseEnd(s, i, details)).map(i => i.substance));
+        if (active.size) out.push({ session: s, doses: s.ingestions.filter(i => active.has(i.substance)) });
+    }
+    return out.length ? out : sessions[0] !== newest ? whole(sessions[0]) : out;
+}
+
+/** Those sessions as one, for a chart and what doesn't mix: what was drunk in
+ *  one is still in the blood in the next. */
+export function asOne(going: Going[]): Session {
+    const ingestions = going.flatMap(g => g.doses).sort((a, b) => a.time - b.time);
+    return { id: going[0].session.id, start: ingestions[0].time, end: ingestions[ingestions.length - 1].time, ingestions };
+}
+
+/** Which of those doses a chart has room for: all of the newest session's, and
+ *  a day of those before it. */
+export const chartable = (going: Going[], now: number) => (id: string) =>
+    going.some(g => g.doses.some(i => i.id === id && (g.whole || now - i.time < DAY)));

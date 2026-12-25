@@ -83,7 +83,7 @@ the device and sent nowhere, to say on the call.
 
 - Doses taken within 12 hours of each other form a session, drawn on one
   timeline. The session still going sits on top, with anything in it that
-  doesn't mix.
+  doesn't mix, and with what's still active from the ones before it.
 - The log can also be shown as a calendar, a month to a block, to see at a
   glance how often and when: under each day the mark of the first session
   begun on it, in its colours, and "+n" when more began that day. A day with
@@ -113,7 +113,8 @@ the device and sent nowhere, to say on the call.
   benzodiazepine, an opioid, a Z-drug), logged seven days in a row, gets one
   note, in the NHS's words for its kind.
 - Now (`/now`): the night that's going on, on one screen, in large type,
-  with the screen kept on. "I don't feel right" asks first whether it's an
+  with the screen kept on, and what's still active from an earlier session
+  under it. "I don't feel right" asks first whether it's an
   emergency, then says what FRANK says for panic, with a slow breath to
   follow.
 - A dose has an address, `/log/caffeine/100mg/oral`, that opens the form

@@ -3,7 +3,8 @@ import Smooth from '../components/Smooth';
 import { useSplit } from '../hooks/useWide';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { useKept } from '../lib/spring';
-import { courseIn, sessionEnd, sessionOver } from '../lib/advice';
+import { GOING_DAYS, asOne, chartable, courseIn, goingOn, sessionEnd, sessionOver } from '../lib/advice';
+import { medicinesOf, usePerson } from '../lib/person';
 import { loadCombos, loadDetail, type ComboMatrix, type Detail, type IndexEntry, convertAmount, doseText, fmtDose, unitText, nameOf as shownName } from '../lib/data';
 import { wordingOf } from '../lib/wording';
 import {
@@ -111,7 +112,7 @@ function dayLabel(t: number) {
 }
 
 /** `round`: past an hour, in whole hours, to fit a narrow column. */
-function ago(t: number, now: number, round = false) {
+export function ago(t: number, now: number, round = false) {
     let m = Math.max(0, Math.round((now - t) / 60000));
     if (round && m >= 60) m = Math.round(m / 60) * 60;
     if (m < 1) return tr('just now');
@@ -178,6 +179,24 @@ export function useTimes(ingestions: Ingestion[], byId: Map<string, IndexEntry>,
     }, [ids, details, tries]);
     // Without the catalogue, none of them is known to be in it yet.
     return { details, waiting: ingestions.length > 0 && (index === null || ids.some(id => !details[id] && !failed.has(id))) };
+}
+
+/** The sessions still going on, the newest first (lib/advice.ts, goingOn), and
+ *  as one: what they hold (`live`, null when nothing is going on), its doses
+ *  for the words, and those the chart has room for. `waiting` while it isn't
+ *  known yet how long they last. */
+export function useGoing(sessions: Session[], byId: Map<string, IndexEntry>, index: IndexEntry[] | null, now: number, color: (id: string) => string) {
+    const { person } = usePerson();
+    const daily = useMemo(() => new Set(medicinesOf(person).map(m => m.id)), [person]);
+    const hour = Math.floor(now / 3600_000);
+    const recent = useMemo(() => sessions.filter(s => hour * 3600_000 - s.end < GOING_DAYS * 86_400_000).flatMap(s => s.ingestions), [sessions, hour]);
+    const { details, waiting: loading } = useTimes(recent, byId, index);
+    const known = (s: Session) => !loading || (!!index && s.ingestions.every(i => details[i.substance] || !byId.has(i.substance)));
+    const going = goingOn(sessions, details, now, known, daily);
+    const live = going.length ? asOne(going) : null;
+    const doses = live ? chartDoses(live, details, color) : [];
+    const fits = chartable(going, now);
+    return { going, live, details, doses, charted: doses.filter(d => fits(d.id)), waiting: going.length ? !known(going[0].session) : loading };
 }
 
 /** Whether the app is in its dark theme just now: a picture is drawn in the theme it's made in. */
@@ -401,7 +420,8 @@ function DoseList({
 
 /* ── what a session holds that doesn't mix ──────────────────────────── */
 
-export function Interactions({ pairs }: { pairs: PairResult[] }) {
+/** `across`: they're of more than one session, as listed above it. */
+export function Interactions({ pairs, across = false }: { pairs: PairResult[]; across?: boolean }) {
     const shown = pairs.filter(p => p.verdict !== 'Unknown' || pairs.length <= 3);
     if (!shown.length) return null;
     // What each verdict means, said once under the list, not on every row.
@@ -438,7 +458,7 @@ export function Interactions({ pairs }: { pairs: PairResult[] }) {
                         {tr(VERDICT[k].meaning)}
                     </p>
                 ))}
-                <p>{tr('Every combination in this session, most serious first.')}</p>
+                <p>{across ? tr('Every combination of what’s listed above, most serious first.') : tr('Every combination in this session, most serious first.')}</p>
             </div>
         </div>
     );
@@ -514,8 +534,9 @@ function SessionRow({ s, data, byId, now, selected, chosen }: { s: Session; data
 }
 
 /** Under the chart of the session still going: where each substance is now
- *  and about when it will be over, and what the chart is a picture of. */
-export function ChartCaption({ doses, now, waiting }: { doses: ChartDose[]; now: number; waiting?: boolean }) {
+ *  and about when it will be over, and what the chart is a picture of.
+ *  `charted`: those drawn in it, when that isn't all of them. */
+export function ChartCaption({ doses, charted = doses, now, waiting }: { doses: ChartDose[]; charted?: ChartDose[]; now: number; waiting?: boolean }) {
     const together = useFeature('together');
     const withShade = useFeature('shade');
     return (
@@ -539,7 +560,7 @@ export function ChartCaption({ doses, now, waiting }: { doses: ChartDose[]; now:
                     <span>{tr('{0}: no data on duration', { 0: d.label ?? '' })}</span>
                 </p>
             ))}
-            {together && loads(doses).map(l => (
+            {together && loads(charted).map(l => (
                 <p key={l.kind} className={`text-sm ${on} mt-1`}>
                     <LoadSwatch kind={l.kind} />{' '}
                     <span className="font-medium" style={{ color: loadColor(l.kind) }}>
@@ -560,7 +581,7 @@ export function ChartCaption({ doses, now, waiting }: { doses: ChartDose[]; now:
                     {tr('A redose of a psychedelic or MDMA does less than its curve shows: tolerance builds within hours.')}
                 </p>
             )}
-            {withShade && stacks(doses).some(ds => shaded(ds, nightSpan(doses, now, true).end)) && (
+            {withShade && stacks(charted).some(ds => shaded(ds, nightSpan(charted, now, true).end)) && (
                 <p className={`text-xs ${muted} mt-1`}>{tr('The paler part after a curve is when it may still be active.')}</p>
             )}
             <p className={`text-xs ${muted} mt-1`}>
@@ -636,10 +657,8 @@ function JournalHome({ index, byId, view, selected }: { index: IndexEntry[] | nu
     }, []);
 
     const sessions = useMemo(() => sessionsOf(data.ingestions), [data.ingestions]);
-    const latest = sessions[0];
-    const { details, waiting } = useTimes(latest ? latest.ingestions : [], byId, index);
-    const live = latest && !sessionOver(latest, details, now) ? latest : null;
     const color = (s: string) => colorOf(data, s);
+    const { going, live, details, doses, charted, waiting } = useGoing(sessions, byId, index, now, color);
     // The log as a list, a calendar (components/JournalCalendar.tsx) or a
     // map, kept on this device (lib/journal-look.ts).
     const look = useJournalLook();
@@ -654,24 +673,30 @@ function JournalHome({ index, byId, view, selected }: { index: IndexEntry[] | nu
     const thisYear = new Date().getFullYear();
 
     const count = sessions.length;
-    // The session going on, at the top of Overview: its curve, where each
-    // thing is, and what mixes badly in one line. The rest is on its page.
+    // What's going on, at the top of Overview: each session with something
+    // still active, one curve chart for them all, where each thing is, and
+    // what mixes badly in one line. The rest is on their pages.
     const risky = live ? pairsOf(live, byId, details, matrix).filter(p => RANK[p.verdict] >= RANK.Caution) : [];
+    // A pair with one from each session is on neither's page: Mix has it.
+    const riskyIds = [...new Set(risky.flatMap(p => [p.a.id, p.b.id]))];
+    const riskyIn = going.find(g => riskyIds.every(id => g.session.ingestions.some(i => i.substance === id)));
     const liveSection = live && (
         <section className="mb-9">
             <h2 className="group-heading mb-1">{tr('Current')}</h2>
             <div className="settings-section">
-                <SessionRow s={live} data={data} byId={byId} now={now} />
+                {going.map(g => (
+                    <SessionRow key={g.session.id} s={{ ...g.session, ingestions: g.doses }} data={data} byId={byId} now={now} />
+                ))}
             </div>
             <div className="mt-3">
-                <SessionChart doses={chartDoses(live, details, color)} now={now} />
-                <ChartCaption doses={chartDoses(live, details, color)} now={now} waiting={waiting} />
+                {charted.length > 0 && <SessionChart doses={charted} now={now} />}
+                <ChartCaption doses={doses} charted={charted} now={now} waiting={waiting} />
                 <AlcoholLine s={live} now={now} />
                 <ParacetamolLine doses={live.ingestions} now={now} />
             </div>
             {/* What doesn't mix, as one line: the reasons are on the session's page. */}
             {risky.length > 0 && (
-                <Link to={{ page: 'journal', session: live.id }} className={`w-full min-h-12 flex items-center gap-3 py-2.5 text-start no-underline ${rowBleed}`}>
+                <Link to={riskyIn ? { page: 'journal', session: riskyIn.session.id } : { page: 'mix', ids: riskyIds }} className={`w-full min-h-12 flex items-center gap-3 py-2.5 text-start no-underline ${rowBleed}`}>
                     <span className={`flex-1 min-w-0 truncate text-sm ${on}`}>
                         {risky.length === 1 ? `${shownName(risky[0].a)} + ${shownName(risky[0].b)}` : tr('{0} combinations', { 0: risky.length })}
                     </span>
@@ -1063,7 +1088,8 @@ function SessionPage({ id, index, byId, pane }: { id: string; index: IndexEntry[
     const newest = live && sessions[0]?.id === s.id;
     // Until it's known whether another is over, this page offers neither: what
     // appears a moment later is better than what goes while it's written in.
-    const other = begun && begun.id !== s.id && (waiting || !sessionOver(begun, details, now));
+    const unsure = waiting && !!begun?.ingestions.some(i => !details[i.substance]);
+    const other = begun && begun.id !== s.id && (unsure || !sessionOver(begun, details, now));
     const current = begun?.id === s.id ? live : newest && !other;
 
     /* The night as a picture (lib/picture.ts), drawn on this device: its

@@ -2,7 +2,10 @@ import { data } from './setup';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
+    asOne,
+    chartable,
     daysInARow,
+    goingOn,
     halfLifeHours,
     lastNightOf,
     lastTaken,
@@ -19,7 +22,7 @@ import {
 import { whereEach, whereLine, whereNote, whereSummary } from '../src/components/SessionChart';
 import { bloodAlcohol, bloodAlcoholAt } from '../src/lib/alcohol';
 import type { Detail, IndexEntry } from '../src/lib/data';
-import { applyMerged, emptyJournal, sessionsOf, type Ingestion } from '../src/lib/journal';
+import { applyMerged, emptyJournal, sessionsOf, type Ingestion, type Session } from '../src/lib/journal';
 import { applyWeight } from '../src/lib/store';
 import { courseForDose, latestOf, parseSpan } from '../src/lib/time';
 import { snapshot } from '../src/lib/watch';
@@ -313,4 +316,59 @@ test('a line has no end time for what only a half-life is known of: days on, it�
     assert.deepEqual([whereLine(w, now), whereNote(w, now), whereSummary([daily], now)], ['Sertraline: at its peak', 'at its peak', '1 probably still in the body']);
     // Nor does it put off the time given for the rest.
     assert.equal(whereSummary([daily, dose('oxycodone', 'Oxycodone')], now), '1 still going, until 16:00 at the latest');
+});
+
+test('what’s going on: the newest session, and of those before it what’s still active', () => {
+    const t0 = new Date(2026, 11, 25, 8, 0).getTime();
+    const details = Object.fromEntries(['oxycodone', 'lsd', 'caffeine', 'water', 'estradiol-cypionate', 'digoxin', 'sertraline'].map(id => [id, detail(id)]));
+    const took = (id: string, substance: string, h: number, over: Partial<Ingestion> = {}) => dose(substance, t0 + h * HOUR, { id, route: 'Oral', dose: null, fresh: true, ...over });
+    const at = (h: number, list: Ingestion[], known?: (s: Session) => boolean, daily?: Set<string>) => goingOn(sessionsOf(list), details, t0 + h * HOUR, known, daily).map(g => g.doses.map(i => i.id).join(''));
+
+    // LSD outlasts the oxycodone taken with it; coffee is a session of its own.
+    const night = [took('o', 'oxycodone', 0), took('l', 'lsd', 1, { fresh: undefined, route: 'Sublingual' }), took('c', 'caffeine', 9)];
+    assert.deepEqual(at(5, night), ['ol']);
+    assert.deepEqual(at(9.5, night), ['c', 'l']);
+    // The newest is over and the one before it isn't.
+    const short = [took('l', 'lsd', 0, { route: 'Sublingual' }), took('w', 'water', 1)];
+    assert.deepEqual(at(8, short), ['l']);
+    // All over; nothing logged.
+    assert.deepEqual(at(60, night), []);
+    assert.deepEqual(at(0, []), []);
+
+    // Nothing of how long they last is in yet: only the newest is there, and it isn't passed over.
+    const none = () => false;
+    assert.deepEqual(at(9.5, night, none), ['c']);
+    assert.deepEqual(at(8, short, none), []);
+
+    // What's always there doesn't stand beside every session, but is there while it's the newest.
+    for (const id of ['estradiol-cypionate', 'digoxin', 'water']) assert.deepEqual(at(0.6, [took('x', id, 0), took('c', 'caffeine', 0.5)]), ['c'], id);
+    assert.deepEqual(at(30, [took('x', 'digoxin', 0)]), ['x']);
+    const pair = [took('x', 'oxycodone', 0), took('c', 'caffeine', 1)];
+    assert.deepEqual(at(2, pair), ['c', 'x']);
+    assert.deepEqual(at(2, pair, undefined, new Set(['oxycodone'])), ['c']);
+    // A half-life holds nothing past twelve hours.
+    const s = [took('x', 'sertraline', 0), took('c', 'caffeine', 11)];
+    assert.deepEqual([at(11.5, s), at(12.5, s)], [['c', 'x'], ['c']]);
+
+    // One logged for later doesn't hide what's going on; alone, it's shown as it was.
+    const later = [took('l', 'lsd', 0, { route: 'Sublingual' }), took('c', 'caffeine', 5)];
+    assert.deepEqual(at(1, later), ['l']);
+    assert.deepEqual(at(4.5, later), ['c', 'l']);
+    assert.deepEqual(at(-3, [took('c', 'caffeine', 5)]), ['c']);
+});
+
+test('sessions still going on, as one: every dose once, in order, and a day of the earlier ones on the chart', () => {
+    const t0 = new Date(2026, 11, 25, 8, 0).getTime();
+    const s = (id: string, ...h: number[]) => {
+        const doses = h.map((x, k) => dose('oxycodone', t0 + x * HOUR, { id: id + k }));
+        return { session: { id: id + 0, start: doses[0].time, end: doses[doses.length - 1].time, ingestions: doses }, doses };
+    };
+    const going = [{ ...s('n', 40), whole: true }, s('m', 20, 30), s('o', 0)];
+    const one = asOne(going);
+    assert.deepEqual(one.ingestions.map(i => i.id), ['o0', 'm0', 'm1', 'n0']);
+    assert.deepEqual([one.id, one.start, one.end], ['n0', t0, t0 + 40 * HOUR]);
+    assert.deepEqual(one.ingestions.filter(i => chartable(going, t0 + 41 * HOUR)(i.id)).map(i => i.id), ['m0', 'm1', 'n0']);
+    // The newest is on it however long ago it was, but not an older one that outlasts it.
+    assert.ok(chartable([{ ...s('n', 0), whole: true }], t0 + 41 * HOUR)('n0'));
+    assert.ok(!chartable([s('n', 0)], t0 + 41 * HOUR)('n0'));
 });

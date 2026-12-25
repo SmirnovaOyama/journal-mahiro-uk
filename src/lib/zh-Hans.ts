@@ -829,6 +829,7 @@ const zh: Record<string, string> = {
     'amount unknown': '用量不明',
     'About {0}': '关于 {0}',
     'Every combination in this session, most serious first.': '此场次的每组混用，最危险的排在前面。',
+    'Every combination of what’s listed above, most serious first.': '以上各项的每组混用，最危险的排在前面。',
     'Log': '记录',
     'Stats': '统计',
     'Synced with your account': '已与账号同步',
@@ -1769,6 +1770,8 @@ const zh: Record<string, string> = {
     'Breathe out': '吐气',
     'I don’t feel right': '我觉得不对劲',
     'No active session.': '目前没有进行中的场次。',
+    'Taken {0}': '{0}服用',
+    'From an earlier session': '来自之前的场次',
     'Call an ambulance now if you, or someone with you:': '如果您或您身边的人出现以下情况，请立刻叫救护车：',
     'If it’s fear, and none of those:': '如果只是害怕，而没有上面任何一项：',
     'Go somewhere quiet and calm.': '到安静、平静的地方去。',
@@ -2654,6 +2657,7 @@ const zh: Record<string, string> = {
     'Until something is logged, the journal has a single line going slowly by, in the shape of one substance’s time curve after another.': '日志还没有记录时，会有一条线缓缓经过，依次是不同物质的时间曲线',
     'The intro shows one large formula at a time: it comes apart into its atoms, and they travel to make the next. Switching the language answers at once.': '引导页一次只显示一个大的结构式：它拆成原子，原子再移动，拼成下一个。切换语言也会立刻反应',
     'Lists that change, such as search results, ease to their new height again, instead of jumping.': '会变动的列表（例如搜索结果）重新平滑过渡到新的高度，不再直接跳过去',
+    'Now and Overview also show what’s still active from an earlier session, and check it for mixing with what’s been taken since.': '“现在”和“概览”也会显示之前的场次里还在作用的药，并检查它和后来服用的能不能混用',
 };
 
 export default zh;
