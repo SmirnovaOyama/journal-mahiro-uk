@@ -20,6 +20,11 @@
    5. Reduced motion lands everything on its final frame at once, so nothing
       is lost, only the travel.
 
+   The formulas on the intro's welcome screen move on a canvas, so theirs is
+   in components/FormulaField.tsx: one comes apart into its atoms, and they
+   travel, on the same spring, to where the next is written. It stops with
+   its screen.
+
    Durations, shortest first: instant 90ms (a press), quick 150ms (a colour),
    base 220ms (a change of state), slow 320ms (an unfold), page 380ms, ink
    560ms (a pen stroke), sweep 900ms (the chart line). */

@@ -457,6 +457,7 @@ npm run dev
 | `npm test` | The tests in `tests/`: the mix checker against the catalogue, the journal's merging, what the journal says back, the lock, the Telegram bot, measuring in a liquid |
 | `node scripts/data-diff.mjs` | Every dose, timing and combination a data sync changed, against the last commit |
 | `node scripts/plain-icons.mjs` | Draw the plain icon into `public/` |
+| `node scripts/intro-molecules.mjs` | The formulas on the intro's welcome screen, into `src/lib/introMolecules.ts` |
 | `node scripts/telegram-webhook.mjs` | Point a Telegram bot at the site (see [Telegram](#telegram)) |
 | `npm run data` | Every data step in turn: PsychonautWiki and TripSit, then Wikidata and Wikipedia, PubChem structures, absorption by route, and the dose check |
 | `node scripts/absorption.mjs` | How much of a dose gets in, by route: PsychonautWiki's figures, and Wikipedia's drug infoboxes where the route is named |

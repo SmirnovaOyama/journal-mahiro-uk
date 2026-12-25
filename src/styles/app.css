@@ -644,10 +644,6 @@ input[type='search']::-webkit-search-cancel-button {
 
 /* ── the intro (pages/Onboarding.tsx) ─────────────────────────────────── */
 
-/* Molecules round the logo, standing still at their own tilt. */
-.ob-float {
-  transform: rotate(var(--r0, -4deg));
-}
 @keyframes ob-pop {
   from {
     opacity: 0;
