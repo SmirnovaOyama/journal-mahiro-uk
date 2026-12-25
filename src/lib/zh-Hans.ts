@@ -2659,6 +2659,7 @@ const zh: Record<string, string> = {
     'The intro shows one large formula at a time: it comes apart into its atoms, and they travel to make the next. Switching the language answers at once.': '引导页一次只显示一个大的结构式：它拆成原子，原子再移动，拼成下一个。切换语言也会立刻反应',
     'Lists that change, such as search results, ease to their new height again, instead of jumping.': '会变动的列表（例如搜索结果）重新平滑过渡到新的高度，不再直接跳过去',
     'Now and Overview also show what’s still active from an earlier session, and check it for mixing with what’s been taken since.': '“现在”和“概览”也会显示之前的场次里还在作用的药，并检查它和后来服用的能不能混用',
+    'Lithium carbonate now draws a body-level curve from its 24-hour half-life and carries lithium’s interaction warnings.': '碳酸锂现在会按 24 小时半衰期画出体内浓度曲线，并补上与锂盐一致的混用警示',
 };
 
 export default zh;

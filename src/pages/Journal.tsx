@@ -23,7 +23,7 @@ import {
     type Prefill,
     type Session,
 } from '../lib/journal';
-import { RANK, VERDICT, checkPair, type PairResult } from '../lib/mix';
+import { RANK, VERDICT, checkPair, sameDrug, type PairResult } from '../lib/mix';
 import { mechanismFor } from '../lib/mechanisms';
 import WhyPair from '../components/WhyPair';
 import { go, useOpenedFromLink } from '../lib/router';
@@ -247,8 +247,11 @@ export function pairsOf(s: Session, byId: Map<string, IndexEntry>, details: Reco
     const ids = [...new Set(s.ingestions.map(i => i.substance).filter(id => byId.has(id)))];
     const out: PairResult[] = [];
     for (let a = 0; a < ids.length; a++)
-        for (let b = a + 1; b < ids.length; b++)
-            out.push(checkPair(byId.get(ids[a])!, byId.get(ids[b])!, details[ids[a]], details[ids[b]], matrix));
+        for (let b = a + 1; b < ids.length; b++) {
+            const ea = byId.get(ids[a])!;
+            const eb = byId.get(ids[b])!;
+            if (!sameDrug(ea, eb)) out.push(checkPair(ea, eb, details[ids[a]], details[ids[b]], matrix));
+        }
     return out.sort((x, y) => RANK[y.verdict] - RANK[x.verdict]);
 }
 

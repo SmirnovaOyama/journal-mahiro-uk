@@ -59,8 +59,10 @@ const MOST_FROM_HALF_LIFE = 21 * 24;
 export function lingerHours(id: string, detail?: Detail): number {
     const wait = WAITS[id];
     if (wait) return wait * 24;
-    const says = detail?.pharmacology?.body?.find(b => b.what === 'halfLife')?.says ?? detail?.halfLife;
-    const half = halfLifeHours(says);
+    const half =
+        halfLifeHours(detail?.pharmacology?.body?.find(b => b.what === 'halfLife')?.says) ??
+        halfLifeHours(detail?.halfLife) ??
+        halfLifeHours(detail?.durationRows?.find(r => r.halfLife)?.halfLife);
     return half ? Math.min(MOST_FROM_HALF_LIFE, Math.max(24, half * 5)) : 24;
 }
 

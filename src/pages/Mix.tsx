@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { loadCombos, loadDetail, search, type ComboMatrix, type Detail, type IndexEntry, nameOf } from '../lib/data';
-import { RANK, VERDICT, checkPair, worst, type PairResult } from '../lib/mix';
+import { RANK, VERDICT, checkPair, sameDrug, worst, type PairResult } from '../lib/mix';
 import { go, useOpenedFromLink } from '../lib/router';
 import { Link } from '../components/Link';
 import { Molecule } from '../components/Molecule';
@@ -98,13 +98,13 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
                 ? []
                 : medicinesOf(person)
                       .map(m => byId.get(m.id))
-                      .filter((e): e is IndexEntry => !!e && !ids.includes(e.id)),
-        [person, byId, ids, medicinesOn],
+                      .filter((e): e is IndexEntry => !!e && !chosen.some(c => sameDrug(c, e))),
+        [person, byId, chosen, medicinesOn],
     );
 
     // What's still working from the journal, offered at the top to add.
     const working = useStillActive(byId, details);
-    const activeOff = working.ids.filter(id => !ids.includes(id)).map(id => byId.get(id)!);
+    const activeOff = working.ids.map(id => byId.get(id)!).filter(e => !chosen.some(c => sameDrug(c, e)));
     // With nothing chosen, the common checks show their answer, so their
     // substances are read too.
     const exampleIds = chosen.length ? [] : EXAMPLES.flat();
