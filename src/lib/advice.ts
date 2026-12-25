@@ -1,7 +1,9 @@
 import { convertAmount, type Detail, type IndexEntry } from './data';
-import { courseForDose } from './time';
+import { courseForDose, latestOf, type Course } from './time';
+import { alcoholGrams, bloodAlcohol } from './alcohol';
+import { getWeight } from './store';
 import { mianserinWithMaoi } from './traits';
-import { SESSION_GAP, sessionsOf, type Ingestion, type JournalData, type Session } from './journal';
+import { SESSION_GAP, historyOf, sessionsOf, type Ingestion, type JournalData, type Session } from './journal';
 
 /* What the journal says back, worked out from what's in it. Nothing here
    draws anything: the dose form, the journal's pages and the page for the
@@ -243,19 +245,54 @@ export function runs(ingestions: Ingestion[], byId: Map<string, IndexEntry>, now
     return out.sort((a, b) => b.days - a.days);
 }
 
-/** When a session is over: its last dose's effects done (or 6 hours on, if not known). */
-export function sessionEnd(s: Session, details: Record<string, Detail>) {
+/** The body weight alcohol is reckoned with when it isn't known, in kg. */
+export const SOMEONE_KG = 60;
+
+/** A dose's course in its session: by its own route, or the longest any route
+ *  lasts, never another route's shorter timing. Alcohol can still be going on
+ *  for as long as the estimate under the chart has some in the blood
+ *  (lib/alcohol.ts): after many drinks, hours past the longest its source
+ *  gives. `kg` is the weight of whoever drank them, null when it isn't known. */
+export function courseIn(s: Session, i: Ingestion, details: Record<string, Detail>, kg: number | null = getWeight()?.kg ?? null): Course | null {
+    const course = courseForDose(details[i.substance]?.durationRows, i)?.course ?? null;
+    const clearAt = course && alcoholGrams(i) != null ? bloodAlcohol(s.ingestions, kg ?? SOMEONE_KG)?.clearAt : undefined;
+    if (!course || clearAt == null) return course;
+    return { ...course, latest: Math.max(latestOf(course), (clearAt - i.time) / 60_000) };
+}
+
+/** The dose to go by when a substance is taken again at time `t`: its newest
+ *  that may not be over yet, or else its newest. One swallowed before can
+ *  outlast one snorted since. With its course (null with no timing), whether
+ *  that's its own route's (`exact`), and whether it's the blood alcohol
+ *  estimate that says how long (`byBlood`). Null when it was never logged. */
+export function lastTaken(list: Ingestion[], id: string, detail: Detail | null | undefined, t: number) {
+    // The longest any lasts, estradiol cypionate injected, is two weeks.
+    const lately = (i: Ingestion) => Math.abs(t - i.time) < 15 * DAY;
+    const doses = historyOf(list, id).filter((i, k) => !k || lately(i));
+    // Only alcohol goes by what else is in its session.
+    const sessions = detail && doses.some(i => alcoholGrams(i) != null) ? sessionsOf(list.filter(lately)) : [];
+    const read = (dose: Ingestion) => {
+        const own = courseForDose(detail?.durationRows, dose);
+        const s = own && sessions.find(x => x.ingestions.includes(dose));
+        const course = s ? courseIn(s, dose, { [id]: detail! }) : (own?.course ?? null);
+        return { dose, course, exact: !!own?.exact, byBlood: !!own && latestOf(course!) > latestOf(own.course) };
+    };
+    const reads = doses.map(read);
+    return reads.find(({ dose, course }) => course && dose.time <= t && t < dose.time + latestOf(course) * 60_000) ?? reads[0] ?? null;
+}
+
+/** When a session is over: the latest any of its doses can still be going on
+ *  (6 hours on, if not known), as each dose's own line says.
+ *
+ *  A level worked out from the half-life can run for days (lithium's 24 h): it
+ *  doesn't hold a session open past `hold` minutes, 12 hours, or a medicine
+ *  taken daily would make one session of every day. */
+export function sessionEnd(s: Session, details: Record<string, Detail>, hold = 720) {
     return Math.max(
         ...s.ingestions.map(i => {
-            const d = details[i.substance];
-            // By its own route, or the longest any route lasts: never another
-            // route's shorter timing.
-            const c = courseForDose(d?.durationRows, i);
-            // A level worked out from the half-life can run for days (lithium's
-            // 24 h): it doesn't hold a session open past 12 hours, or a
-            // medicine taken daily would make one session of every day.
-            const over = c ? (c.course.fromHalfLife ? Math.min(c.course.over, 720) : c.course.over) : 360;
-            return i.time + over * 60_000;
+            const c = courseIn(s, i, details);
+            const latest = c ? latestOf(c) : 360;
+            return i.time + (c?.fromHalfLife ? Math.min(latest, hold) : latest) * 60_000;
         }),
     );
 }

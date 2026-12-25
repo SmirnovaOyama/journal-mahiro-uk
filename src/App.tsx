@@ -225,9 +225,9 @@ function AppContent() {
                         ) : route.page === 'browse' ? (
                             <Browse index={index} />
                         ) : route.page === 'now' ? (
-                            <Now byId={byId} />
+                            <Now index={index} byId={byId} />
                         ) : route.page === 'watch' ? (
-                            <Watch id={route.id} byId={byId} />
+                            <Watch id={route.id} index={index} byId={byId} />
                         ) : route.page === 'log' ? (
                             <LogFromAddress route={route} index={index} byId={byId} />
                         ) : route.page === 'journal' ? (

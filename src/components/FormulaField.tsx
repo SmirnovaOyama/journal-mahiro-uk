@@ -206,7 +206,8 @@ class Field {
         this.t = Math.min(END, this.t + clamp(now - this.last, 0, 50));
         this.last = now;
         this.draw();
-        if (this.t < END) this.wake();
+        // The clock runs on through the drawing, however long that took.
+        if (this.t < END) this.raf = requestAnimationFrame(this.frame);
         else if (this.asked) this.next();
         else this.soon();
     };

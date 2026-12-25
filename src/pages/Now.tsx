@@ -7,14 +7,16 @@ import { Molecule } from '../components/Molecule';
 import PageHeader, { PAGE_COLUMN } from '../components/PageHeader';
 import { SessionChart, stackPhaseAt, type ChartDose } from '../components/SessionChart';
 import { ShareNight, CheckIn } from '../components/ShareNight';
+import { Waiting } from '../components/Waiting';
 import { loadCombos, type ComboMatrix, type IndexEntry } from '../lib/data';
-import { stackEnd, stacks } from '../lib/curve';
+import { stackEnd, stackLatest, stacks } from '../lib/curve';
 import { tr } from '../lib/i18n';
 import { colorOf, logFrom, sessionsOf, useJournal } from '../lib/journal';
 import { RANK } from '../lib/mix';
 import { useFeature } from '../lib/features';
 import { go } from '../lib/router';
-import { Interactions, chartDoses, clock, pairsOf, sessionOver, since, useDetails, useNow } from './Journal';
+import { clockBy } from '../lib/time';
+import { Interactions, chartDoses, clock, pairsOf, sessionOver, since, useNow, useTimes } from './Journal';
 
 /* The night that's going on, on one screen, for someone who isn't at their
    sharpest: the time, where each thing taken is on its course and about
@@ -75,7 +77,7 @@ function Breath() {
     );
 }
 
-function NotRight({ ends }: { ends: { label: string; at: number }[] }) {
+function NotRight({ ends }: { ends: { label: string; words: string }[] }) {
     return (
         <section className="mt-6 space-y-5 text-base leading-7 text-[var(--text)]" aria-label={tr('I don’t feel right')}>
             <div>
@@ -101,7 +103,7 @@ function NotRight({ ends }: { ends: { label: string; at: number }[] }) {
                 </ul>
                 {ends.map(e => (
                     <p key={e.label} className="mt-3">
-                        {tr('It will pass. {0} usually wears off around {1}.', { 0: e.label, 1: clock(e.at) })}
+                        {e.words}
                     </p>
                 ))}
                 <Breath />
@@ -120,7 +122,7 @@ function NotRight({ ends }: { ends: { label: string; at: number }[] }) {
     );
 }
 
-export function Now({ byId }: { byId: Map<string, IndexEntry> }) {
+export function Now({ index, byId }: { index: IndexEntry[] | null; byId: Map<string, IndexEntry> }) {
     const { data } = useJournal();
     const now = useNow();
     const [matrix, setMatrix] = useState<ComboMatrix>();
@@ -133,7 +135,7 @@ export function Now({ byId }: { byId: Map<string, IndexEntry> }) {
     }, []);
 
     const latest = useMemo(() => sessionsOf(data.ingestions)[0], [data.ingestions]);
-    const details = useDetails(latest ? latest.ingestions : [], byId);
+    const { details, waiting } = useTimes(latest ? latest.ingestions : [], byId, index);
     const live = latest && !sessionOver(latest, details, now) ? latest : null;
     // Turned off in Settings: the journal's own page is where the night is.
     const wanted = useFeature('now');
@@ -145,9 +147,18 @@ export function Now({ byId }: { byId: Map<string, IndexEntry> }) {
 
     const doses: ChartDose[] = live ? chartDoses(live, details, s => colorOf(data, s)) : [];
     // Each thing taken, all its doses together, says where it is.
-    const courses = stacks(doses).map(ds => ({ ...ds[ds.length - 1], ds, end: stackEnd(ds) }));
-    // Water, glucose and sugar aren't things that wear off like a drug does, so they aren't named here.
-    const ends = courses.filter(d => d.end != null && now < d.end && d.wording !== 'absorb' && d.wording !== 'sugar').map(d => ({ label: d.label ?? '', at: d.end! }));
+    const courses = stacks(doses).map(ds => ({ ...ds[ds.length - 1], ds, end: stackEnd(ds), latest: stackLatest(ds) }));
+    // Water, glucose and sugar aren't things that wear off like a drug does, and a half-life says
+    // when a level is gone, days on, not when a feeling is: they aren't named here.
+    const ends = courses
+        .filter(d => d.latest != null && now < d.latest && d.wording !== 'absorb' && d.wording !== 'sugar' && !d.course?.fromHalfLife)
+        .map(d => ({
+            label: d.label ?? '',
+            words:
+                now < d.end!
+                    ? tr('It will pass. {0} usually wears off around {1}.', { 0: d.label ?? '', 1: clockBy(d.end!, now) })
+                    : tr('It will pass. {0} can last until around {1}.', { 0: d.label ?? '', 1: clockBy(d.latest!, now) }),
+        }));
     const t = new Date(now);
     const time = `${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}`;
 
@@ -161,7 +172,12 @@ export function Now({ byId }: { byId: Map<string, IndexEntry> }) {
 
                 {!live ? (
                     <>
-                        <p className={`mt-4 text-base ${muted}`}>{tr('No active session: nothing in your journal is still active.')}</p>
+                        {/* Not said before the times are in: something that lasts a day may still be going on. */}
+                        {waiting ? (
+                            <Waiting className="mt-4 h-6" />
+                        ) : (
+                            <p className={`mt-4 text-base ${muted}`}>{tr('No active session.')}</p>
+                        )}
                         <button type="button" className={`${big} mt-6 bg-[var(--accent)] text-[var(--on-accent,white)]`} onClick={() => logFrom({ time: Date.now() })}>
                             {tr('Log a dose')}
                         </button>
@@ -174,7 +190,8 @@ export function Now({ byId }: { byId: Map<string, IndexEntry> }) {
 
                         <ul className="mt-6 space-y-4">
                             {courses.map(d => {
-                                const end = d.end;
+                                const { end, latest } = d;
+                                const phase = stackPhaseAt(d.ds, now).replace(/^./, c => c.toUpperCase());
                                 // Its structure beside its name, as everywhere a substance is shown.
                                 const e = byId.get(live.ingestions.find(i => i.id === d.id)?.substance ?? '');
                                 return (
@@ -188,13 +205,22 @@ export function Now({ byId }: { byId: Map<string, IndexEntry> }) {
                                             <p className="text-xl font-semibold leading-7 [overflow-wrap:anywhere]" style={{ color: d.color }}>
                                                 {d.label}
                                             </p>
-                                            <p className="text-lg leading-7 text-[var(--text)]">
-                                                {end == null
-                                                    ? tr('No data on how long it lasts.')
-                                                    : now >= end
-                                                      ? tr('Over.')
-                                                      : tr('{0}, over around {1}', { 0: stackPhaseAt(d.ds, now).replace(/^./, c => c.toUpperCase()), 1: clock(end) })}
-                                            </p>
+                                            {waiting && end == null ? (
+                                                <Waiting className="h-7" />
+                                            ) : (
+                                                <p className="text-lg leading-7 text-[var(--text)]">
+                                                    {end == null || latest == null
+                                                        ? tr('No data on how long it lasts.')
+                                                        : now >= latest
+                                                          ? tr('Over.')
+                                                          : d.course?.fromHalfLife
+                                                            ? // A half-life says when the body is rid of it, not when it stops working.
+                                                              phase
+                                                            : now >= end
+                                                              ? tr('{0} until {1}', { 0: phase, 1: clockBy(latest, now) })
+                                                              : tr('{0}, over around {1}', { 0: phase, 1: clockBy(end, now) })}
+                                                </p>
+                                            )}
                                         </div>
                                     </li>
                                 );
@@ -225,7 +251,7 @@ export function Now({ byId }: { byId: Map<string, IndexEntry> }) {
                         </div>
                         {help && <NotRight ends={ends} />}
 
-                        <ShareNight byId={byId} />
+                        <ShareNight byId={byId} session={live.id} />
 
                         <p className={`mt-8 text-xs ${muted}`}>{tr('Times are estimates based on typical durations and may differ for you. If your browser allows it, the screen stays on while this page is open.')}</p>
                     </>

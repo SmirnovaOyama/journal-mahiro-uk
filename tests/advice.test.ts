@@ -5,6 +5,7 @@ import {
     daysInARow,
     halfLifeHours,
     lastNightOf,
+    lastTaken,
     lastTime,
     lingerHours,
     lingering,
@@ -15,8 +16,15 @@ import {
     sessionOver,
     stopKind,
 } from '../src/lib/advice';
+import { whereEach, whereLine, whereNote, whereSummary } from '../src/components/SessionChart';
+import { bloodAlcohol, bloodAlcoholAt } from '../src/lib/alcohol';
 import type { Detail, IndexEntry } from '../src/lib/data';
-import { emptyJournal, sessionsOf, type Ingestion } from '../src/lib/journal';
+import { applyMerged, emptyJournal, sessionsOf, type Ingestion } from '../src/lib/journal';
+import { applyWeight } from '../src/lib/store';
+import { courseForDose, latestOf, parseSpan } from '../src/lib/time';
+import { snapshot } from '../src/lib/watch';
+import { takenDaily, wordingOf } from '../src/lib/wording';
+import { chartDoses } from '../src/pages/Journal';
 
 const HOUR = 3600_000;
 const DAY = 24 * HOUR;
@@ -147,8 +155,8 @@ test('a week of pregabalin every day is noticed; a week of caffeine is not', () 
 });
 
 test('a session is over once everything in it has ended, with no hour after', () => {
-    // Water at 18:53 and estradiol valerate under the tongue at 22:30: both
-    // read as ended by about 06:30, so a dose at 06:41 starts a new session.
+    // Water at 18:53 and estradiol valerate under the tongue at 22:30: once
+    // both read as over, the next dose starts a new session.
     const t0 = Date.UTC(2026, 10, 28, 10, 53);
     const s = sessionsOf([dose('water', t0), dose('estradiol-valerate', t0 + 3.6 * HOUR, { route: 'Sublingual' })])[0];
     const details = { water: detail('water'), 'estradiol-valerate': detail('estradiol-valerate') };
@@ -156,4 +164,153 @@ test('a session is over once everything in it has ended, with no hour after', ()
     assert.equal(sessionOver(s, details, end - 60_000), false);
     assert.equal(sessionOver(s, details, end), true);
     assert.equal(sessionOver(s, details, end + 10 * 60_000), true);
+});
+
+test('a session is over at the minute the lines in it say so, for everything timed', () => {
+    const t0 = Date.UTC(2026, 11, 25);
+    let n = 0;
+    for (const e of index) {
+        const d = detail(e.id);
+        for (const { roa } of d.durationRows) {
+            const i = dose(e.id, t0, { route: roa });
+            const course = courseForDose(d.durationRows, i)?.course;
+            // One worked out from its half-life lets go of a session after 12 hours.
+            if (!course || course.fromHalfLife) continue;
+            n++;
+            const s = sessionsOf([i])[0];
+            const line = (t: number) => whereEach([{ id: i.id, time: t0, color: '', course, strength: 1 }], t)[0].over;
+            const end = sessionEnd(s, { [e.id]: d });
+            assert.ok(end >= t0 + (parseSpan(d.durationRows.find(r => r.roa === roa)?.total)?.max ?? 0) * 60_000, `${e.id}, ${roa}`);
+            assert.deepEqual([line(end - 1000), line(end)], [false, true], `${e.id}, ${roa}`);
+        }
+    }
+    assert.ok(n > 900);
+});
+
+test('alcohol isn’t over while the estimate still has some in the blood', () => {
+    const t0 = Date.UTC(2026, 11, 25, 12);
+    // Ten drinks in five hours, one every half an hour.
+    const s = sessionsOf(Array.from({ length: 10 }, (_, k) => dose('alcohol', t0 + k * 0.5 * HOUR, { dose: 14, unit: 'g' })))[0];
+    const details = { alcohol: detail('alcohol') };
+    const last = s.ingestions[9].time;
+    // With no body weight known, as for someone of 60 kg.
+    applyWeight(null);
+    assert.equal(sessionEnd(s, details), bloodAlcohol(s.ingestions, 60)!.clearAt);
+    applyWeight({ kg: 70, unit: 'kg', at: 1 });
+    const end = sessionEnd(s, details);
+    assert.equal(end, bloodAlcohol(s.ingestions, 70)!.clearAt);
+    assert.ok(end > last + 12 * HOUR);
+    assert.ok(bloodAlcoholAt(s.ingestions, 70, end - 60_000));
+    assert.equal(bloodAlcoholAt(s.ingestions, 70, end + 1000), null);
+    // The lines say it's over at that same moment, and the curve lands where it did.
+    const lines = (t: number, kg?: number | null) => whereEach(chartDoses(s, details, () => '', kg), t)[0];
+    assert.deepEqual([lines(end - 1000).over, lines(end + 1).over], [false, true]);
+    assert.equal(lines(end).end, lines(end, null).end);
+    // Someone else's, whose weight isn't known, never goes by the reader's own.
+    assert.equal(lines(end, null).latest, bloodAlcohol(s.ingestions, 60)!.clearAt);
+    // So does the reminder before an eleventh.
+    const by = (list: Ingestion[], t: number) => lastTaken(list, 'alcohol', details.alcohol, t)!;
+    const again = by(s.ingestions, end - 1000);
+    assert.deepEqual([again.dose.id, again.byBlood, again.dose.time + latestOf(again.course!) * 60_000], [s.ingestions[9].id, true, end]);
+    assert.equal(by([s.ingestions[0]], t0 + HOUR).byBlood, false);
+    // One drink is gone before the source's longest.
+    const one = sessionsOf([dose('alcohol', t0, { dose: 14, unit: 'g' })])[0];
+    assert.equal(sessionEnd(one, details), t0 + 5 * HOUR);
+    applyWeight(null);
+});
+
+test('a medicine timed by its half-life lets go of its session after 12 hours, before it’s gone', () => {
+    const t0 = Date.UTC(2026, 11, 25);
+    const s = sessionsOf([dose('theophylline', t0)])[0];
+    const details = { theophylline: detail('theophylline') };
+    assert.equal(sessionEnd(s, details), t0 + 12 * HOUR);
+    assert.equal(sessionEnd(s, details, Infinity), t0 + 33 * HOUR);
+});
+
+test('someone watching sees the same end: how long it was taken over, and on how full a stomach', () => {
+    const t0 = Date.now() - 6 * HOUR;
+    const taken = dose('oxycodone', t0, { dose: 10, end: t0 + HOUR, stomach: 'full' });
+    applyMerged({ ...emptyJournal(), ingestions: [taken] });
+    const seen = snapshot({ id: 'a', token: 'b', key: 'c', expires: Date.now() + DAY, every: 0, checked: t0 }).doses as Ingestion[];
+    const details = { oxycodone: detail('oxycodone') };
+    assert.equal(sessionEnd(sessionsOf(seen)[0], details), sessionEnd(sessionsOf([taken])[0], details));
+    // On an empty stomach and all at once, 8 hours: here an hour later, and three more for the meal.
+    assert.equal(sessionEnd(sessionsOf(seen)[0], details), t0 + 12 * HOUR);
+    applyMerged(emptyJournal());
+});
+
+test('someone watching a long session sees it to its end, until a newer one begins', () => {
+    const now = Date.now();
+    const long = dose('lsd', now - 13 * HOUR, { dose: 100, unit: 'µg' });
+    const later = dose('caffeine', now + 3 * HOUR, { fresh: true });
+    const seen = (ingestions: Ingestion[], over = {}) => {
+        applyMerged({ ...emptyJournal(), ingestions });
+        return snapshot({ id: 'a', token: 'b', key: 'c', expires: now + DAY, every: 0, checked: now, ...over }).doses.map(d => d.id);
+    };
+    // Shared from its own page, it's there more than twelve hours after its last dose, beside one logged for later too.
+    assert.deepEqual(seen([long], { session: long.id }), [long.id]);
+    assert.deepEqual(seen([long, later], { session: long.id }), [long.id]);
+    // Once a newer one has begun, that's the one that's seen.
+    const newer = dose('caffeine', now - HOUR, { fresh: true });
+    assert.deepEqual(seen([long, newer], { session: long.id }), [newer.id]);
+    // One nobody chose to share isn't sent, however recent.
+    assert.deepEqual(seen([long]), []);
+    assert.deepEqual(seen([long], { session: 'another' }), []);
+    applyMerged(emptyJournal());
+});
+
+test('a line names the time it usually ends by, then the latest; the summary has the latest all along', () => {
+    const t0 = new Date(2026, 11, 25, 8, 0).getTime();
+    const d = { id: 'a', time: t0, color: '', label: 'Oxycodone', strength: 1, course: courseForDose(detail('oxycodone').durationRows, { route: 'Oral', time: t0 })!.course };
+    const at = (h: number) => {
+        const now = t0 + h * HOUR;
+        const w = whereEach([d], now)[0];
+        return [whereLine(w, now), whereNote(w, now), whereSummary([d], now)];
+    };
+    const going = '1 still going, until 16:00 at the latest';
+    assert.deepEqual(at(3.5), ['Oxycodone: wearing off, ends around 12:20', 'wearing off, until about 12:20', going]);
+    assert.deepEqual(at(5), ['Oxycodone: may still be active until 16:00', 'may still be active until 16:00', going]);
+    assert.deepEqual(at(8), ['Oxycodone is over', 'over', 'All of it is over']);
+    // Nothing is known of how long the other lasts, so not all of it is over.
+    const other = { id: 'b', time: t0, color: '', label: 'My own', strength: 1, course: null };
+    assert.equal(whereSummary([d, other], t0 + 5 * HOUR), going);
+    assert.equal(whereSummary([d, other], t0 + 8 * HOUR), 'My own: no data on duration');
+});
+
+test('taken again, it goes by the newest dose that may not be over: one swallowed can outlast one snorted since', () => {
+    const t0 = new Date(2026, 11, 25, 8, 0).getTime();
+    const oxy = detail('oxycodone');
+    const took = (id: string, route: string, h: number) => dose('oxycodone', t0 + h * HOUR, { id, route, dose: 10, unit: 'mg' });
+    const swallowed = took('a', 'Oral', 0);
+    const snorted = took('b', 'Insufflated', 1);
+    const by = (h: number) => lastTaken([swallowed, snorted], 'oxycodone', oxy, t0 + h * HOUR)!.dose.id;
+    const lasts = (i: Ingestion) => latestOf(courseForDose(oxy.durationRows, i)!.course) / 60;
+    assert.ok(lasts(swallowed) > lasts(snorted) + 1);
+    assert.equal(by(2), 'b');
+    assert.equal(by(1 + lasts(snorted) - 0.1), 'b');
+    assert.equal(by(1 + lasts(snorted)), 'a');
+    // With both over, the newest.
+    assert.equal(by(lasts(swallowed)), 'b');
+    assert.equal(lastTaken([], 'oxycodone', oxy, t0), null);
+});
+
+test('a medicine’s next dose isn’t taken for one more, whichever kind the catalogue files it under', () => {
+    const daily = (id: string) => takenDaily(data<Detail>(`substances/${id}.json`));
+    for (const id of ['quetiapine', 'mirtazapine', 'haloperidol', 'risperidone', 'prochlorperazine', 'venlafaxine', 'estradiol']) assert.ok(daily(id), id);
+    // Tianeptine is an opioid too: that one adds to what's still there.
+    for (const id of ['tianeptine', 'oxycodone', 'alprazolam', 'mdma', 'alcohol', 'caffeine', 'ketamine']) assert.ok(!daily(id), id);
+    // It's about the next dose only: quetiapine is still spoken of as something felt.
+    assert.equal(wordingOf(data<Detail>('substances/quetiapine.json')), 'feel');
+});
+
+test('a line has no end time for what only a half-life is known of: days on, it’s when the body is rid of it', () => {
+    const t0 = new Date(2026, 11, 25, 8, 0).getTime();
+    const dose = (id: string, label: string) => ({ id, time: t0, color: '', label, strength: 1, course: courseForDose(detail(id).durationRows, { route: 'Oral', time: t0 })!.course });
+    const daily = dose('sertraline', 'Sertraline');
+    const now = t0 + 3 * HOUR;
+    const w = whereEach([daily], now)[0];
+    assert.ok(w.latest > t0 + 72 * HOUR);
+    assert.deepEqual([whereLine(w, now), whereNote(w, now), whereSummary([daily], now)], ['Sertraline: at its peak', 'at its peak', '1 probably still in the body']);
+    // Nor does it put off the time given for the rest.
+    assert.equal(whereSummary([daily, dose('oxycodone', 'Oxycodone')], now), '1 still going, until 16:00 at the latest');
 });
