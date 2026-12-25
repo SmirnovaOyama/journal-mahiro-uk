@@ -12,9 +12,10 @@ import { VERDICT, type Verdict } from '../lib/mix';
 import type { Course } from '../lib/time';
 import type { DosageForm } from '../components/doodles';
 import { isZh, tr } from '../lib/i18n';
-import { LANG_NAMES, useLang } from '../lib/lang';
+import { LANG_NAMES, useLang, warmLang } from '../lib/lang';
 import type { Lang } from '../lib/i18n';
 import KeptImage from '../components/KeptImage';
+import Tick from '../components/Tick';
 
 /* The intro: a short story told with the app itself. Each screen is a
    stage (a live piece of the site: the dose rail rolling through its bands,
@@ -445,12 +446,12 @@ function PrivateStage() {
 
 /** The three languages, each under its own name. */
 function LanguageStage() {
-    const { lang, setChoice } = useLang();
+    const { going, setChoice } = useLang();
     const langs: Lang[] = ['zh-Hans', 'zh-Hant', 'en'];
     return (
         <div className="flex w-full max-w-[18rem] flex-col gap-2.5" role="radiogroup" aria-label={tr('Language')}>
             {langs.map(l => {
-                const on = l === lang;
+                const on = l === going;
                 return (
                     <button
                         key={l}
@@ -458,6 +459,8 @@ function LanguageStage() {
                         role="radio"
                         aria-checked={on}
                         lang={l === 'en' ? 'en' : l}
+                        onPointerEnter={() => warmLang(l)}
+                        onFocus={() => warmLang(l)}
                         onClick={() => void setChoice(l)}
                         className={`flex items-center justify-between rounded-2xl border px-4 py-3.5 text-start text-base transition-colors ${
                             on
@@ -466,7 +469,7 @@ function LanguageStage() {
                         }`}
                     >
                         {LANG_NAMES[l]}
-                        {on && <Check size={16} strokeWidth={2.4} />}
+                        <Tick on={on} strokeWidth={2.4} tone="current" />
                     </button>
                 );
             })}
