@@ -370,7 +370,7 @@ test('estradiol with an anti-androgen is MtF.wiki’s, whatever the route', () =
     }
 });
 
-test('lithium carbonate carries lithium’s interactions and does not warn against lithium itself', () => {
+test('lithium carbonate carries lithium’s interactions, and with lithium itself it’s the same drug twice', () => {
     for (const [other, expected] of [
         ['lsd', 'Dangerous'],
         ['psilocybin', 'Dangerous'],
@@ -403,12 +403,18 @@ test('lithium carbonate carries lithium’s interactions and does not warn again
     for (const other of ['lsd', 'psilocybin', 'mdma', 'tramadol', 'dextromethorphan']) {
         assert.equal(check('lithium-carbonate', other, false).verdict, 'Dangerous', `lithium-carbonate + ${other} without details`);
     }
-    // Same active drug: neither warns against the other (and TripSit's stray MXE self-row on lithium never fires).
+    // The same drug under two names: the doses add up, with details or without
+    // (and TripSit's stray MXE self-row on lithium never fires).
     assert.equal(sameDrug(byId.get('lithium')!, byId.get('lithium-carbonate')!), true);
     assert.equal(sameDrug(byId.get('lithium-carbonate')!, byId.get('lithium')!), true);
     assert.equal(sameDrug(byId.get('lithium')!, byId.get('lsd')!), false);
-    assert.equal(check('lithium-carbonate', 'lithium').verdict, 'Unknown');
-    assert.equal(check('lithium', 'lithium-carbonate').verdict, 'Unknown');
+    for (const loaded of [true, false])
+        for (const [a, b] of [['lithium-carbonate', 'lithium'], ['lithium', 'lithium-carbonate']]) {
+            const r = check(a, b, loaded);
+            assert.equal(r.verdict, 'Unsafe');
+            assert.match(r.note ?? '', /same drug.*add up/);
+            assert.equal(r.source, undefined);
+        }
     assert.equal(check('lithium', 'lithium').verdict, 'Unknown');
     // Its page's Mixing table mirrors lithium's chart rows and omits lithium itself.
     const page = mixOf('lithium-carbonate');

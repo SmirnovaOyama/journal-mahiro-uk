@@ -510,7 +510,7 @@ const RULES: { when: (x: Set<Trait>, y: Set<Trait>) => boolean; verdict: ComboSt
 ];
 
 /** Two catalogue entries for the same active drug (lithium and its carbonate
- *  salt): neither should warn as a mix against the other. */
+ *  salt). Not a mix: taking both is taking more of the one. */
 export const sameDrug = (a: IndexEntry, b: IndexEntry) =>
   a.id === b.id ||
   (a.id === 'lithium' && b.id === 'lithium-carbonate') ||
@@ -531,7 +531,10 @@ export function checkPair(
   detailB: Detail | undefined,
   matrix: ComboMatrix | undefined
 ): PairResult {
-  if (sameDrug(a, b)) return { a, b, verdict: 'Unknown' };
+  if (a.id === b.id) return { a, b, verdict: 'Unknown' };
+  // As serious as anything else that raises lithium (RULES).
+  if (sameDrug(a, b))
+    return { a, b, verdict: 'Unsafe', note: tr('These are the same drug. Taken together the doses add up, and lithium can build up to a poisonous level.') };
   const found: PairResult[] = [];
   const keysA = namesFor(a);
   const keysB = namesFor(b);

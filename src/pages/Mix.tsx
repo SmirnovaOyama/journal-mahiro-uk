@@ -371,7 +371,7 @@ export function Mix({ ids, index, byId }: { ids: string[]; index: IndexEntry[] |
                                                 {tr('No source covers this pair, so AI worked this out from what each one does in the body. It may be wrong: ask a pharmacist before relying on it.')}
                                             </AiCite>
                                         )}
-                                        {!p.unchecked && p.source !== 'AI' && sourceLine(p.source)}
+                                        {!p.unchecked && p.source !== 'AI' && !sameDrug(p.a, p.b) && sourceLine(p.source)}
                                         {/* And why, at length: the mechanism, what it looks
                                             like, what makes it worse and what to watch for.
                                             Open from the start where there's one pair to read. */}

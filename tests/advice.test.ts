@@ -17,6 +17,7 @@ import {
     runs,
     sessionEnd,
     sessionOver,
+    takenAs,
     stopKind,
 } from '../src/lib/advice';
 import { whereEach, whereLine, whereNote, whereSummary } from '../src/components/SessionChart';
@@ -196,9 +197,28 @@ test('a session is over once everything in it has ended, with no hour after', ()
     assert.equal(sessionEnd(liSession, liDetails), t0 + 12 * HOUR);
     const liChart = chartDoses(liSession, liDetails, () => '');
     assert.equal(whereSummary(liChart, t0 + 30 * 60_000), '1 probably still in the body');
-    // Lithium and lithium carbonate together aren't paired as an unknown interaction.
+    // Lithium and lithium carbonate together are the same drug twice, said once.
     const both = sessionsOf([liDose, dose('lithium', t0 + 60_000)])[0];
-    assert.deepEqual(pairsOf(both, byId, { ...liDetails, lithium: detail('lithium') }), []);
+    assert.deepEqual(pairsOf(both, byId, { ...liDetails, lithium: detail('lithium') }).map(p => p.verdict), ['Unsafe']);
+});
+
+test('the same drug logged under its other name in the last day is found, either way round', () => {
+    const t = Date.UTC(2026, 11, 25, 20);
+    const li = byId.get('lithium')!;
+    const carb = byId.get('lithium-carbonate')!;
+    const list = [
+        dose('lithium', t - 9 * HOUR, { id: 'a' }),
+        dose('lithium', t - 2 * HOUR, { id: 'b' }),
+        dose('lithium', t + HOUR / 2, { id: 'later' }),
+        dose('caffeine', t - HOUR, { id: 'c' }),
+        dose('lithium-carbonate', t - 3 * HOUR, { id: 'd' }),
+    ];
+    assert.equal(takenAs(list, carb, byId, t)?.id, 'b');
+    assert.equal(takenAs(list, li, byId, t)?.id, 'd');
+    assert.equal(takenAs(list, byId.get('caffeine')!, byId, t), undefined);
+    // The same entry again is the redose warning's, and a day on it's the next dose.
+    assert.equal(takenAs([dose('lithium-carbonate', t - HOUR)], carb, byId, t), undefined);
+    assert.equal(takenAs([dose('lithium', t - 25 * HOUR)], carb, byId, t), undefined);
 });
 
 test('a session is over at the minute the lines in it say so, for everything timed', () => {

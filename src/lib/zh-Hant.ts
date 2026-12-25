@@ -2658,6 +2658,9 @@ const zh: Record<string, string> = {
     'Now and Overview also show what’s still active from an earlier session, and check it for mixing with what’s been taken since.': '「現在」和「概覽」也會顯示之前的場次裡還在作用的藥，並檢查它和後來服用的能不能混用',
     'Lithium carbonate now draws a body-level curve from its 24-hour half-life and carries lithium’s interaction warnings.': '碳酸鋰現在會按 24 小時半衰期畫出體內濃度曲線，並補上與鋰鹽一致的混用警示',
     'Scrolling the page with a finger that lands on a dose scale, or on the scale for how it feels, no longer changes it. When logging a dose, a tap on the scale no longer does either: slide sideways along it.': '捲動頁面時手指碰到劑量刻度或感受的評分尺，不會再改掉數值。記錄用量時，輕點刻度也不會改，要沿著刻度橫向滑動',
+    'These are the same drug. Taken together the doses add up, and lithium can build up to a poisonous level.': '這兩個是同一種藥。一起用時劑量會疊加，鋰可能累積到中毒的程度。',
+    'You took {0}{1} {2} ago, and it’s the same drug as {3}. The doses add up, and lithium can build up to a poisonous level.': '您 {2}前用了 {0}{1}，它和{3}是同一種藥。劑量會疊加，鋰可能累積到中毒的程度。',
+    'You take {0} every day, and it’s the same drug as {1}. If this is on top of it, the doses add up, and lithium can build up to a poisonous level.': '您每天都用{0}，它和{1}是同一種藥。如果這是額外加用的，劑量會疊加，鋰可能累積到中毒的程度。',
 };
 
 export default zh;

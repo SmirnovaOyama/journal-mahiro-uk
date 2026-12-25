@@ -2,6 +2,7 @@ import { convertAmount, type Detail, type IndexEntry } from './data';
 import { courseForDose, latestOf, type Course } from './time';
 import { alcoholGrams, bloodAlcohol } from './alcohol';
 import { getWeight } from './store';
+import { sameDrug } from './mix';
 import { mianserinWithMaoi } from './traits';
 import { wordingOf } from './wording';
 import { SESSION_GAP, historyOf, sessionsOf, type Ingestion, type JournalData, type Session } from './journal';
@@ -282,6 +283,16 @@ export function lastTaken(list: Ingestion[], id: string, detail: Detail | null |
     };
     const reads = doses.map(read);
     return reads.find(({ dose, course }) => course && dose.time <= t && t < dose.time + latestOf(course) * 60_000) ?? reads[0] ?? null;
+}
+
+/** The newest dose in the day before `t` of the same drug under its other name:
+ *  lithium, when it's lithium carbonate being logged. The two add up. */
+export function takenAs(list: Ingestion[], entry: IndexEntry, byId: ReadonlyMap<string, IndexEntry>, t: number): Ingestion | undefined {
+    const other = (i: Ingestion) => {
+        const e = byId.get(i.substance);
+        return !!e && e.id !== entry.id && sameDrug(e, entry);
+    };
+    return list.filter(i => i.time <= t && t - i.time <= DAY && other(i)).sort((a, b) => b.time - a.time)[0];
 }
 
 /** When a session is over: the latest any of its doses can still be going on
