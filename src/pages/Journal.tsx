@@ -576,7 +576,7 @@ export function ChartCaption({ doses, charted = doses, now, waiting }: { doses: 
                     {tr('Doses of the same thing are added into one curve: how much is in you against a common dose, not how strong it feels.')}
                 </p>
             )}
-            {stacks(charted).some(ds => ds.length > 1 && (ds[0].category === 'Psychedelic' || ds[0].category === 'Empathogen')) && (
+            {stacks(doses).some(ds => ds.length > 1 && ds.some(d => charted.includes(d)) && (ds[0].category === 'Psychedelic' || ds[0].category === 'Empathogen')) && (
                 <p className={`text-sm ${on} mt-1`}>
                     {tr('A redose of a psychedelic or MDMA does less than its curve shows: tolerance builds within hours.')}
                 </p>

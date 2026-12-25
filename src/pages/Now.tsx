@@ -16,7 +16,7 @@ import { RANK } from '../lib/mix';
 import { useFeature } from '../lib/features';
 import { go } from '../lib/router';
 import { clockBy } from '../lib/time';
-import { Interactions, ago, clock, pairsOf, since, useGoing, useNow } from './Journal';
+import { Interactions, ago, clock, pairsOf, since, sessionOver, useGoing, useNow } from './Journal';
 
 /* The night that's going on, on one screen, for someone who isn't at their
    sharpest: the time, where each thing taken is on its course and about
@@ -166,8 +166,10 @@ export function Now({ index, byId }: { index: IndexEntry[] | null; byId: Map<str
     // a session's own page: with that one over, there's nothing to offer beside
     // an older one, but there is for one about to begin.
     const begun = sessions.find(s => s.start <= Date.now());
-    const other = !!main && !!begun && main.session.start <= Date.now() && !going.some(g => g.session.id === begun.id);
-    const shared = begun && going.some(g => g.session.id === begun.id) ? begun : main?.session;
+    const listed = !!begun && going.some(g => g.session.id === begun.id);
+    const planned = !!main && main.session.start > Date.now();
+    const other = !!begun && !listed && (!planned || !sessionOver(begun, details, now));
+    const shared = listed ? begun : main?.session;
     const t = new Date(now);
     const time = `${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}`;
 
