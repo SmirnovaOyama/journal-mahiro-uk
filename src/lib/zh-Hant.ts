@@ -1512,6 +1512,7 @@ const zh: Record<string, string> = {
     '{0}: {1}, ends around {2}': '{0} {1}，預計 {2} 左右結束',
     'The paler part after a curve is when it may still be active.': '曲線後面較淺的部分，是可能仍在作用的時間。',
     'Curve height shows strength relative to the peak. Times are estimates based on typical durations and may differ for you.': '曲線高度表示相對於高峰的強度。時間是依常見持續時間估計的，實際可能不同。',
+    'Times are estimates based on typical durations and may differ for you.': '時間是依常見持續時間估計的，實際可能不同。',
     'See the risks of mixing with {0}': '查看與 {0} 的交互風險',
     'No favourites yet. Tap the heart on a session to add it here.': '尚無最愛。在場次頁點一下愛心，就會加到這裡。',
     'Add everything you plan to take, alcohol and medicines included.': '加入所有打算一起用的物質，包括酒精和藥物。',

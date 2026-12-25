@@ -1515,6 +1515,7 @@ const zh: Record<string, string> = {
     '{0}: {1}, ends around {2}': '{0} {1}，预计 {2} 左右结束',
     'The paler part after a curve is when it may still be active.': '曲线后面较浅的部分，是可能仍在作用的时间。',
     'Curve height shows strength relative to the peak. Times are estimates based on typical durations and may differ for you.': '曲线高度表示相对于高峰的强度。时间是依常见持续时间估计的，实际可能不同。',
+    'Times are estimates based on typical durations and may differ for you.': '时间是依常见持续时间估计的，实际可能不同。',
     'See the risks of mixing with {0}': '查看与 {0} 的交互风险',
     'No favourites yet. Tap the heart on a session to add it here.': '尚无最爱。在场次页点一下爱心，就会加到这里。',
     'Add everything you plan to take, alcohol and medicines included.': '加入所有打算一起用的物质，包括酒精和药物。',

@@ -192,7 +192,7 @@ export function useGoing(sessions: Session[], byId: Map<string, IndexEntry>, ind
     const recent = useMemo(() => sessions.filter(s => hour * 3600_000 - s.end < GOING_DAYS * 86_400_000).flatMap(s => s.ingestions), [sessions, hour]);
     const { details, waiting: loading } = useTimes(recent, byId, index);
     const known = (s: Session) => !loading || (!!index && s.ingestions.every(i => details[i.substance] || !byId.has(i.substance)));
-    const going = goingOn(sessions, details, now, known, daily);
+    const going = goingOn(sessions, details, now, known, daily, byId);
     const live = going.length ? asOne(going) : null;
     const doses = live ? chartDoses(live, details, color) : [];
     const fits = chartable(going, now);
@@ -571,12 +571,12 @@ export function ChartCaption({ doses, charted = doses, now, waiting }: { doses: 
                         : tr('each against its own common dose, added up. Together they push the heart harder than any one curve shows.')}
                 </p>
             ))}
-            {stacks(doses).some(ds => ds.length > 1 && ds.some(d => d.course)) && (
+            {stacks(charted).some(ds => ds.length > 1 && ds.some(d => d.course)) && (
                 <p className={`text-sm ${on} mt-1`}>
                     {tr('Doses of the same thing are added into one curve: how much is in you against a common dose, not how strong it feels.')}
                 </p>
             )}
-            {stacks(doses).some(ds => ds.length > 1 && (ds[0].category === 'Psychedelic' || ds[0].category === 'Empathogen')) && (
+            {stacks(charted).some(ds => ds.length > 1 && (ds[0].category === 'Psychedelic' || ds[0].category === 'Empathogen')) && (
                 <p className={`text-sm ${on} mt-1`}>
                     {tr('A redose of a psychedelic or MDMA does less than its curve shows: tolerance builds within hours.')}
                 </p>
@@ -585,7 +585,9 @@ export function ChartCaption({ doses, charted = doses, now, waiting }: { doses: 
                 <p className={`text-xs ${muted} mt-1`}>{tr('The paler part after a curve is when it may still be active.')}</p>
             )}
             <p className={`text-xs ${muted} mt-1`}>
-                {tr('Curve height shows strength relative to the peak. Times are estimates based on typical durations and may differ for you.')}
+                {charted.length > 0
+                    ? tr('Curve height shows strength relative to the peak. Times are estimates based on typical durations and may differ for you.')
+                    : tr('Times are estimates based on typical durations and may differ for you.')}
             </p>
         </div>
         </ShowMore>

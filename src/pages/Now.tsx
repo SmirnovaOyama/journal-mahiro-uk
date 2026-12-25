@@ -162,8 +162,12 @@ export function Now({ index, byId }: { index: IndexEntry[] | null; byId: Map<str
     const main = going[0];
     const inMain = (d: (typeof courses)[number]) => d.ds.some(x => main.doses.some(i => i.id === x.id));
     const earlier = main ? courses.filter(d => !inMain(d)) : [];
-    // What's shared is the newest session that has begun (lib/watch.ts).
-    const shared = sessions.find(s => s.start <= now);
+    // What's shared is the newest session that has begun (lib/watch.ts), as on
+    // a session's own page: with that one over, there's nothing to offer beside
+    // an older one, but there is for one about to begin.
+    const begun = sessions.find(s => s.start <= Date.now());
+    const other = !!main && !!begun && main.session.start <= Date.now() && !going.some(g => g.session.id === begun.id);
+    const shared = begun && going.some(g => g.session.id === begun.id) ? begun : main?.session;
     const t = new Date(now);
     const time = `${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}`;
 
@@ -245,7 +249,7 @@ export function Now({ index, byId }: { index: IndexEntry[] | null; byId: Map<str
                             <ParacetamolLine doses={live.ingestions} now={now} />
                         </div>
                         <div className="mt-3">
-                            <Interactions across={going.length > 1} pairs={pairsOf(live, byId, details, matrix).filter(p => RANK[p.verdict] >= RANK.Caution)} />
+                            <Interactions across={going.length > 1 || !main.whole} pairs={pairsOf(live, byId, details, matrix).filter(p => RANK[p.verdict] >= RANK.Caution)} />
                         </div>
 
                         <div className="mt-8 flex flex-col gap-3">
@@ -263,7 +267,7 @@ export function Now({ index, byId }: { index: IndexEntry[] | null; byId: Map<str
                         </div>
                         {help && <NotRight ends={ends} />}
 
-                        <ShareNight byId={byId} session={(shared ?? main.session).id} other={!!shared && !going.some(g => g.session.id === shared.id)} />
+                        <ShareNight byId={byId} session={shared.id} other={other} />
 
                         <p className={`mt-8 text-xs ${muted}`}>{tr('Times are estimates based on typical durations and may differ for you. If your browser allows it, the screen stays on while this page is open.')}</p>
                     </>

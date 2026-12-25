@@ -372,3 +372,49 @@ test('sessions still going on, as one: every dose once, in order, and a day of t
     assert.ok(chartable([{ ...s('n', 0), whole: true }], t0 + 41 * HOUR)('n0'));
     assert.ok(!chartable([s('n', 0)], t0 + 41 * HOUR)('n0'));
 });
+
+test('one session a drink: they’re over together, when the estimate for all of them is, and one long after isn’t added', () => {
+    const t0 = new Date(2026, 11, 24, 20, 0).getTime();
+    const details = { alcohol: detail('alcohol'), lsd: detail('lsd') };
+    const drink = (id: string, h: number, g = 20) => dose('alcohol', t0 + h * HOUR, { id, dose: g, unit: 'g', fresh: true });
+    const at = (list: Ingestion[], t: number) => goingOn(sessionsOf(list), details, t).map(g => g.doses.map(i => i.id).join(''));
+    const eight = Array.from({ length: 8 }, (_, k) => drink(`${k}`, k / 2));
+    const clear = bloodAlcohol(eight, 60)!.clearAt;
+    assert.ok(clear > t0 + 24 * HOUR);
+    for (const t of [t0 + 5 * HOUR, t0 + 9 * HOUR, clear - 60_000]) assert.deepEqual(at(eight, t), ['7', '6', '5', '4', '3', '2', '1', '0']);
+    assert.deepEqual(at(eight, clear), []);
+    // Two evenings: the first is long over in the second.
+    assert.deepEqual(at([drink('a', 0), drink('b', 24)], t0 + 25 * HOUR), ['b']);
+    // The newest may be over and the drinks before it not.
+    assert.deepEqual(at([drink('a', 0, 84), drink('b', 4, 42)], t0 + 17 * HOUR), ['b', 'a']);
+});
+
+test('what’s going on: kinds, what isn’t in yet, and how far back', () => {
+    const t0 = new Date(2026, 11, 25, 8, 0).getTime();
+    const ids = ['oxycodone', 'lsd', 'caffeine', 'water', 'glucose', 'estradiol-cypionate', 'amitriptyline', 'amisulpride', 'bromo-dragonfly'];
+    const details = Object.fromEntries(ids.map(id => [id, detail(id)]));
+    const took = (id: string, substance: string, h: number, over: Partial<Ingestion> = {}) => dose(substance, t0 + h * HOUR, { id, route: 'Oral', dose: null, fresh: true, ...over });
+    const at = (h: number, list: Ingestion[], known?: (s: Session) => boolean, d: Record<string, Detail> = details) => goingOn(sessionsOf(list), d, t0 + h * HOUR, known, undefined, byId).map(g => g.doses.map(i => i.id).join(''));
+    const coffee = took('c', 'caffeine', 1);
+    // Antidepressants and antipsychotics are carried over; sugar isn't.
+    for (const id of ['amitriptyline', 'amisulpride']) {
+        assert.equal(wordingOf(details[id]), 'level', id);
+        assert.deepEqual(at(1.5, [took('x', id, 0), coffee]), ['c', 'x'], id);
+    }
+    assert.deepEqual(at(1.5, [took('x', 'glucose', 0), coffee]), ['c']);
+    // Details that wouldn't load: the catalogue still says it's a hormone.
+    const { 'estradiol-cypionate': _, ...without } = details;
+    assert.deepEqual(at(1.5, [took('x', 'estradiol-cypionate', 0), coffee], undefined, without), ['c']);
+    // Every dose of what's still active, and three sessions at once.
+    assert.deepEqual(at(9.5, [took('a', 'oxycodone', 0), took('b', 'oxycodone', 5, { fresh: undefined }), took('l', 'lsd', 6, { route: 'Sublingual' }), took('c', 'caffeine', 9)]), ['c', 'l', 'ab']);
+    // Days back, but not weeks.
+    assert.deepEqual(at(51, [took('b', 'bromo-dragonfly', 0), took('c', 'caffeine', 50)]), ['c', 'b']);
+    assert.deepEqual(at(24 * 16, [took('e', 'estradiol-cypionate', 0, { route: 'Intramuscular' })]), []);
+    // The newest seems over but isn't known to be: what came before doesn't take its place.
+    const past = [took('l', 'lsd', 0, { route: 'Sublingual' }), took('w', 'water', 1)];
+    const but = (id: string) => (s: Session) => s.id !== id;
+    assert.deepEqual(at(8, past, but('w')), []);
+    // Nor does one planned for later, while one before isn't known; with everything over, it's shown.
+    const plan = [...past, took('p', 'caffeine', 40)];
+    assert.deepEqual([at(8, plan, but('l')), at(8, plan), at(30, plan)], [[], ['l'], ['p']]);
+});

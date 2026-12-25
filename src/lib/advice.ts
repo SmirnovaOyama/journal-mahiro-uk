@@ -319,6 +319,21 @@ export interface Going {
     whole?: boolean;
 }
 
+/** When each drink is out of the blood, whatever session it's logged in: one
+ *  taken while there's still some from the last is added to it, and they're
+ *  gone together. One session a drink, and each would seem to be over alone. */
+function soberAt(doses: Ingestion[], kg: number): Map<string, number> {
+    const out = new Map<string, number>();
+    let run: Ingestion[] = [];
+    let clear = -Infinity;
+    for (const i of doses.filter(i => alcoholGrams(i) != null).sort((a, b) => a.time - b.time)) {
+        run = i.time <= clear ? [...run, i] : [i];
+        clear = bloodAlcohol(run, kg)?.clearAt ?? i.time;
+        for (const x of run) out.set(x.id, clear);
+    }
+    return out;
+}
+
 /** The sessions still going on at `now`, the newest first. A dose is logged as
  *  a new session of its own unless it's added to one, so what was taken before
  *  can still be at work beside it.
@@ -327,32 +342,36 @@ export interface Going {
  *  doses until it's over. Of one before it, only what's still active, with
  *  every dose of it. Not what's always there and isn't felt: a medicine on the
  *  daily list, a hormone, heart medicine or vitamin, water, sugar. An injection
- *  that lasts two weeks would keep something "going on" all the time.
+ *  that lasts two weeks would keep something "going on" all the time. `byId`
+ *  says what kind a thing is when its details wouldn't load.
  *
  *  `known`: whether it's known yet how long a session's doses last. Until it
  *  is, one that came before isn't counted, and one that seems to be over isn't
  *  passed over for them. With nothing going on, one logged for later. */
 export function goingOn(
     sessions: Session[], details: Record<string, Detail>, now: number,
-    known: (s: Session) => boolean = () => true, daily: ReadonlySet<string> = new Set(),
+    known: (s: Session) => boolean = () => true, daily: ReadonlySet<string> = new Set(), byId?: ReadonlyMap<string, IndexEntry>,
 ): Going[] {
     const begun = sessions.filter(s => s.start <= now + HOUR && now - s.end < GOING_DAYS * DAY);
     const [newest, ...before] = begun;
-    const whole = (s?: Session) => (s && !sessionOver(s, details, now) ? [{ session: s, doses: s.ingestions, whole: true }] : []);
+    const sober = soberAt(begun.flatMap(s => s.ingestions), getWeight()?.kg ?? SOMEONE_KG);
+    const active = (s: Session, i: Ingestion) => now < Math.max(doseEnd(s, i, details), sober.get(i.id) ?? 0);
+    const whole = (s?: Session) => (s?.ingestions.some(i => active(s, i)) ? [{ session: s, doses: s.ingestions, whole: true }] : []);
     if (!newest) return whole(sessions[0]);
     const out: Going[] = whole(newest);
     if (!out.length && !known(newest)) return out;
     const always = (id: string) => {
-        const d = details[id];
+        const d = details[id] ?? byId?.get(id);
         const w = wordingOf(d);
-        return daily.has(id) || w === 'absorb' || w === 'sugar' || (w === 'level' && d.category !== 'Antidepressant' && d.category !== 'Antipsychotic');
+        return daily.has(id) || w === 'absorb' || w === 'sugar' || (w === 'level' && d?.category !== 'Antidepressant' && d?.category !== 'Antipsychotic');
     };
     for (const s of before) {
         if (!known(s)) continue;
-        const active = new Set(s.ingestions.filter(i => !always(i.substance) && now < doseEnd(s, i, details)).map(i => i.substance));
-        if (active.size) out.push({ session: s, doses: s.ingestions.filter(i => active.has(i.substance)) });
+        const still = new Set(s.ingestions.filter(i => !always(i.substance) && active(s, i)).map(i => i.substance));
+        if (still.size) out.push({ session: s, doses: s.ingestions.filter(i => still.has(i.substance)) });
     }
-    return out.length ? out : sessions[0] !== newest ? whole(sessions[0]) : out;
+    // Not before it's known that nothing is: it would be shown, then swapped.
+    return !out.length && sessions[0] !== newest && before.every(known) ? whole(sessions[0]) : out;
 }
 
 /** Those sessions as one, for a chart and what doesn't mix: what was drunk in
