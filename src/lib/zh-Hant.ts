@@ -2657,6 +2657,7 @@ const zh: Record<string, string> = {
     'Lists that change, such as search results, ease to their new height again, instead of jumping.': '會變動的列表（例如搜尋結果）重新平滑過渡到新的高度，不再直接跳過去',
     'Now and Overview also show what’s still active from an earlier session, and check it for mixing with what’s been taken since.': '「現在」和「概覽」也會顯示之前的場次裡還在作用的藥，並檢查它和後來服用的能不能混用',
     'Lithium carbonate now draws a body-level curve from its 24-hour half-life and carries lithium’s interaction warnings.': '碳酸鋰現在會按 24 小時半衰期畫出體內濃度曲線，並補上與鋰鹽一致的混用警示',
+    'Scrolling the page with a finger that lands on a dose scale, or on the scale for how it feels, no longer changes it. When logging a dose, a tap on the scale no longer does either: slide sideways along it.': '捲動頁面時手指碰到劑量刻度或感受的評分尺，不會再改掉數值。記錄用量時，輕點刻度也不會改，要沿著刻度橫向滑動',
 };
 
 export default zh;
